@@ -212,183 +212,175 @@ export function GlobalCopilot() {
 
   const content = (
     <>
-      {/* ── 1. Floating Launch Trigger Orb (Bottom Right) ── */}
+      {/* ── 1. Floating Launch Trigger Pill (Bottom Right) ── */}
       {!isChatOpen && (
         <button
           type="button"
           id="copilot-floating-trigger"
           title="ClauseGraph AI Copilot (QUINTESSENCE MINUS INFINITY)"
           onClick={() => setIsChatOpen(true)}
-          className="fixed bottom-6 right-6 z-[9999] group flex items-center gap-3 rounded-full border border-[var(--brass)]/40 bg-[var(--shell-bg)]/90 px-4 py-2.5 shadow-[0_12px_40px_-6px_rgba(94,234,212,0.4)] backdrop-blur-2xl transition-all duration-300 hover:scale-[1.05] hover:border-[var(--brass)] hover:shadow-[0_14px_50px_-4px_rgba(94,234,212,0.65)] active:scale-95 cursor-pointer ring-1 ring-white/10"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[9999] group flex min-h-[48px] items-center gap-2.5 rounded-full border-2 border-[#111111] bg-[#FFF08A] px-3.5 py-2 text-[#111111] shadow-[4px_4px_0_#111111] transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:bg-[#8FE3B8] active:translate-x-0 active:translate-y-0 cursor-pointer"
         >
-          <div className="relative flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-tr from-[var(--brass)] to-[#14b8a6] text-black font-bold shadow-[var(--glow-brass)]">
+          <div className="relative flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#111111] bg-[#0B7A4B] text-white shrink-0">
             <Sparkles className="h-4 w-4" />
-            <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80"></span>
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
-            </span>
+            <span className="absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border border-[#111111] bg-[#8FE3B8]" />
           </div>
-          <div className="text-left">
+          <div className="text-left hidden xs:block">
             <div className="flex items-center gap-1.5">
-              <span className="font-display text-xs font-bold text-foreground">ClauseGraph Copilot</span>
-              <span className="font-mono text-[9px] font-bold uppercase text-[var(--brass)] bg-[var(--brass)]/15 px-1.5 py-0.5 rounded-full border border-[var(--brass)]/30">
+              <span className="font-display text-sm tracking-wide uppercase text-[#111111]">Copilot</span>
+              <span className="font-mono text-[9px] font-bold uppercase text-[#111111] bg-[#FFFFFF] px-1.5 py-0.5 rounded-full border border-[#111111]">
                 QMI
               </span>
             </div>
-            <span className="text-[10px] text-muted-foreground flex items-center gap-1">
-              Click to chat or press Inspect (🎯)
+            <span className="text-[10px] font-medium text-[#4A4A4A] flex items-center gap-1">
+              Click to chat or Inspect
             </span>
           </div>
         </button>
       )}
 
-      {/* ── 2. Full Glassmorphic Chat Panel ── */}
+      {/* ── 2. Flat Bold Chat Panel ── */}
       {isChatOpen && (
         <>
-          {/* Subtle click-outside backdrop to easily exit/close */}
           <div
             onClick={() => setIsChatOpen(false)}
             aria-label="Close Copilot chat"
-            className="fixed inset-0 z-[9998] bg-black/40 backdrop-blur-[2px] transition-opacity duration-300 animate-in fade-in cursor-pointer sm:bg-black/25"
+            className="fixed inset-0 z-[9998] bg-black/35 cursor-pointer"
           />
 
           <div
             id="global-copilot-panel"
-            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[9999] flex h-[620px] max-h-[calc(100vh-2.5rem)] w-[460px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[24px] border border-[var(--hairline-strong)] bg-[var(--shell-bg)]/95 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.9),0_0_40px_-5px_rgba(94,234,212,0.2)] backdrop-blur-3xl animate-in slide-in-from-bottom-5 fade-in-50 duration-200"
+            className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[9999] flex h-[600px] max-h-[calc(100vh-2rem)] w-[440px] max-w-[calc(100vw-2rem)] flex-col overflow-hidden rounded-[24px] border-2 border-[#111111] bg-[#FFFFFF] shadow-[6px_6px_0_#111111]"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-[var(--hairline)] bg-gradient-to-b from-white/[0.05] via-white/[0.02] to-transparent px-4 py-3 backdrop-blur-md shrink-0">
+            <div className="flex items-center justify-between border-b-2 border-[#111111] bg-[#FFF08A] px-4 py-3 shrink-0">
               <div className="flex items-center gap-2.5 min-w-0">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-tr from-[var(--brass)] to-[#14b8a6] text-black shadow-[0_0_16px_rgba(94,234,212,0.4)] ring-1 ring-white/20 shrink-0">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl border-2 border-[#111111] bg-[#0B7A4B] text-white shrink-0">
                   <Sparkles className="h-4 w-4" />
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <h3 className="font-display text-xs font-bold text-foreground tracking-tight truncate">
+                    <h3 className="font-display text-sm uppercase tracking-wide text-[#111111] truncate">
                       ClauseGraph Copilot
                     </h3>
-                    <span className="inline-flex items-center gap-1 font-mono text-[9px] font-bold text-[var(--brass)] bg-[var(--brass)]/15 px-1.5 py-0.5 rounded-full border border-[var(--brass)]/30 shrink-0">
-                      <Zap className="h-2.5 w-2.5 fill-current" /> QUINTESSENCE MINUS INFINITY
+                    <span className="inline-flex items-center gap-1 font-mono text-[9px] font-bold text-[#111111] bg-[#FFFFFF] px-1.5 py-0.5 rounded-full border border-[#111111] shrink-0">
+                      <Zap className="h-2.5 w-2.5 fill-current" /> QMI
                     </span>
                   </div>
-                  <p className="text-[10px] text-muted-foreground/80 font-mono truncate">
+                  <p className="text-[10px] text-[#4A4A4A] font-mono truncate">
                     {groqApiKey ? "Llama 3.3 70B Versatile" : "Built-in Neural Legal Engine"}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1 shrink-0 ml-2">
-                {/* Inspect Lens Toggle Button */}
+              <div className="flex items-center gap-1.5 shrink-0 ml-2">
                 <button
                   type="button"
                   onClick={toggleInspectMode}
                   title="Activate Inspect Lens (Click any card to analyze)"
-                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--hairline)] bg-white/[0.03] text-muted-foreground hover:text-[var(--brass)] hover:border-[var(--brass)]/50 hover:bg-[var(--brass)]/10 transition-all cursor-pointer"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#111111] bg-[#FFFFFF] text-[#111111] hover:bg-[#8FE3B8] transition-colors cursor-pointer"
                 >
-                  <Target className="h-3.5 w-3.5" />
+                  <Target className="h-4 w-4" />
                 </button>
 
-                {/* Settings Toggle */}
                 <button
                   type="button"
                   onClick={() => setShowSettings(!showSettings)}
                   title="Configure Groq API Key"
-                  className={`flex h-7 w-7 items-center justify-center rounded-lg border transition-all cursor-pointer ${
+                  className={`flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#111111] transition-colors cursor-pointer ${
                     showSettings
-                      ? "border-[var(--brass)] text-[var(--brass)] bg-[var(--brass)]/15 shadow-[0_0_12px_rgba(94,234,212,0.25)]"
-                      : "border-[var(--hairline)] bg-white/[0.03] text-muted-foreground hover:text-foreground hover:bg-white/[0.06]"
+                      ? "bg-[#111111] text-white"
+                      : "bg-[#FFFFFF] text-[#111111] hover:bg-[#FBF6E6]"
                   }`}
                 >
-                  <Sliders className="h-3.5 w-3.5" />
+                  <Sliders className="h-4 w-4" />
                 </button>
 
-                {/* Clear History */}
                 <button
                   type="button"
                   onClick={handleClearHistory}
                   title="Reset conversation"
-                  className="flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--hairline)] bg-white/[0.03] text-muted-foreground hover:text-foreground hover:bg-white/[0.06] transition-all cursor-pointer"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#111111] bg-[#FFFFFF] text-[#111111] hover:bg-[#FBF6E6] transition-colors cursor-pointer"
                 >
-                  <RotateCcw className="h-3.5 w-3.5" />
+                  <RotateCcw className="h-4 w-4" />
                 </button>
 
-                {/* Prominent Exit / Close Button */}
                 <button
                   type="button"
                   onClick={() => setIsChatOpen(false)}
                   title="Close Copilot (Esc)"
                   aria-label="Close Copilot"
-                  className="group/close flex items-center gap-1 rounded-lg border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/25 px-2 py-1 text-rose-300 hover:text-rose-100 transition-all cursor-pointer shadow-sm ml-0.5"
+                  className="flex h-9 items-center gap-1 rounded-full border-2 border-[#111111] bg-[#FFFFFF] hover:bg-[#FFD1E3] px-2.5 text-[#111111] transition-colors cursor-pointer"
                 >
-                  <X className="h-3.5 w-3.5 group-hover/close:rotate-90 transition-transform duration-200" />
+                  <X className="h-4 w-4" />
                   <span className="text-[10px] font-mono font-bold uppercase tracking-wider hidden sm:inline">Close</span>
                 </button>
               </div>
             </div>
 
-            {/* Active Context Banner (If an element was clicked) */}
+            {/* Active Context Banner */}
             {activeContext && (
-              <div className="flex items-center justify-between border-b border-[var(--brass)]/30 bg-gradient-to-r from-[var(--brass)]/15 via-[var(--brass)]/8 to-transparent px-4 py-2 backdrop-blur-md shrink-0">
+              <div className="flex items-center justify-between border-b-2 border-[#111111] bg-[#8FE3B8] px-4 py-2 shrink-0">
                 <div className="flex items-center gap-2 min-w-0">
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[var(--brass)]/20 text-[var(--brass)] shrink-0 ring-1 ring-[var(--brass)]/40">
-                    <Target className="h-3 w-3" />
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#111111] bg-[#FFFFFF] text-[#0B7A4B] shrink-0">
+                    <Target className="h-3.5 w-3.5" />
                   </span>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-mono text-[9px] uppercase tracking-wider font-bold text-[var(--brass)] bg-[var(--brass)]/20 px-1 rounded">
-                        {activeContext.type}
-                      </span>
-                      <span className="text-[11px] font-medium text-foreground truncate">
-                        {activeContext.title}
-                      </span>
-                    </div>
+                  <div className="min-w-0 flex items-center gap-1.5">
+                    <span className="font-mono text-[9px] uppercase tracking-wider font-bold text-[#111111] bg-[#FFFFFF] px-1.5 py-0.5 rounded border border-[#111111]">
+                      {activeContext.type}
+                    </span>
+                    <span className="text-xs font-bold text-[#111111] truncate">
+                      {activeContext.title}
+                    </span>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={clearContext}
-                  className="text-[10px] font-mono text-muted-foreground hover:text-rose-400 flex items-center gap-1 shrink-0 ml-3 py-0.5 px-1.5 rounded hover:bg-rose-500/10 transition-colors cursor-pointer"
+                  className="text-[10px] font-mono font-bold text-[#111111] flex items-center gap-1 shrink-0 ml-2 py-1 px-2 rounded-full border border-[#111111] bg-[#FFFFFF] hover:bg-[#FFD1E3] transition-colors cursor-pointer"
                 >
-                  Dismiss <X className="h-2.5 w-2.5" />
+                  Dismiss <X className="h-3 w-3" />
                 </button>
               </div>
             )}
 
-            {/* Settings Tab Modal */}
+            {/* Settings Drawer */}
             {showSettings && (
-              <form onSubmit={handleSaveKey} className="border-b border-[var(--hairline)] bg-[var(--shell-secondary)]/95 backdrop-blur-xl p-4 space-y-3 animate-in slide-in-from-top-2 duration-200 shrink-0">
+              <form onSubmit={handleSaveKey} className="border-b-2 border-[#111111] bg-[#FBF6E6] p-4 space-y-3 shrink-0">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
-                    <div className="p-1 rounded-md bg-[var(--brass)]/15 text-[var(--brass)]">
-                      <Key className="h-3.5 w-3.5" />
-                    </div>
+                  <div className="flex items-center gap-2 text-xs font-bold text-[#111111]">
+                    <Key className="h-4 w-4 text-[#0B7A4B]" />
                     <span>Custom Groq API Key</span>
                   </div>
-                  <span className="font-mono text-[9px] text-[var(--brass)] bg-[var(--brass)]/10 px-2 py-0.5 rounded-full border border-[var(--brass)]/20">
+                  <span className="font-mono text-[9px] font-bold text-[#111111] bg-[#8FE3B8] px-2 py-0.5 rounded-full border border-[#111111]">
                     Fast Inference
                   </span>
                 </div>
-                <p className="text-[11px] text-muted-foreground leading-relaxed">
-                  Provide your free Groq API key (`gsk_...`) from <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer" className="text-[var(--brass)] underline underline-offset-2 hover:opacity-80">console.groq.com</a> for ultra-low latency legal inference.
+                <p className="text-[11px] text-[#4A4A4A] leading-relaxed">
+                  Provide your Groq API key (<code className="font-mono text-[#111111]">gsk_...</code>) from{" "}
+                  <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer" className="font-semibold text-[#0B7A4B] underline underline-offset-2">
+                    console.groq.com
+                  </a>{" "}
+                  for ultra-low latency legal inference.
                 </p>
                 <input
                   type="password"
                   placeholder="gsk_..."
                   value={tempApiKey}
                   onChange={(e) => setTempApiKey(e.target.value)}
-                  className="w-full rounded-xl border border-[var(--hairline)] bg-black/40 px-3.5 py-2 font-mono text-xs text-foreground placeholder:text-muted-foreground/40 focus:border-[var(--brass)] focus:ring-1 focus:ring-[var(--brass)]/40 focus:outline-none transition-all shadow-inner"
+                  className="brio-input px-3.5 py-2 font-mono text-xs"
                 />
                 <div className="flex items-center justify-end gap-2 pt-1">
                   <button
                     type="button"
                     onClick={() => setShowSettings(false)}
-                    className="rounded-lg border border-[var(--hairline)] px-3 py-1.5 text-xs text-muted-foreground hover:text-foreground hover:bg-white/5 transition-colors cursor-pointer"
+                    className="brio-btn-secondary px-3.5 py-1.5 text-xs min-h-[38px]"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="rounded-lg bg-[var(--brass)] px-3.5 py-1.5 text-xs font-semibold text-black hover:brightness-110 active:scale-95 transition-all shadow-[var(--glow-brass)] cursor-pointer"
+                    className="brio-btn-green px-4 py-1.5 text-xs min-h-[38px]"
                   >
                     Save Key
                   </button>
@@ -397,30 +389,29 @@ export function GlobalCopilot() {
             )}
 
             {/* Chat Messages Scrollable Area */}
-            <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-5 premium-scrollbar bg-gradient-to-b from-transparent via-black/10 to-black/25">
+            <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-4 bg-[#FBF6E6]">
               {messages.map((m, idx) => (
                 <div
                   key={idx}
-                  className={`flex flex-col space-y-2 group ${
+                  className={`flex flex-col space-y-1.5 group ${
                     m.role === "user" ? "items-end" : "items-start"
                   }`}
                 >
-                  {/* Header Tag above bubble */}
-                  <div className="flex items-center gap-2 px-1 text-[11px] font-mono text-muted-foreground">
+                  <div className="flex items-center gap-2 px-1 text-[11px] font-mono text-[#4A4A4A]">
                     {m.role === "assistant" ? (
                       <>
-                        <div className="flex h-5 w-5 items-center justify-center rounded-md bg-[var(--brass)]/20 text-[var(--brass)] ring-1 ring-[var(--brass)]/40">
+                        <div className="flex h-5 w-5 items-center justify-center rounded-md border border-[#111111] bg-[#8FE3B8] text-[#111111]">
                           <Bot className="h-3 w-3" />
                         </div>
-                        <span className="font-semibold text-[var(--brass)] tracking-wide">ClauseGraph Copilot</span>
+                        <span className="font-bold text-[#111111]">ClauseGraph Copilot</span>
                         <button
                           type="button"
                           onClick={() => handleSpeakMessage(m.content, idx)}
-                          title={isSpeakingId(`msg-${idx}`) ? "Stop reading" : "Read aloud with natural voice"}
-                          className="ml-1 p-1 rounded-md text-muted-foreground hover:text-emerald-400 hover:bg-emerald-500/10 transition-all cursor-pointer opacity-80 group-hover:opacity-100"
+                          title={isSpeakingId(`msg-${idx}`) ? "Stop reading" : "Read aloud"}
+                          className="ml-1 p-1 rounded-full border border-transparent hover:border-[#111111] hover:bg-[#FFF08A] text-[#111111] transition-colors cursor-pointer"
                         >
                           {isSpeakingId(`msg-${idx}`) ? (
-                            <Pause className="h-3 w-3 text-emerald-400 fill-current animate-pulse" />
+                            <Pause className="h-3 w-3 text-[#0B7A4B] fill-current" />
                           ) : (
                             <Volume2 className="h-3 w-3" />
                           )}
@@ -428,8 +419,8 @@ export function GlobalCopilot() {
                       </>
                     ) : (
                       <>
-                        <span className="font-medium text-foreground/80">You</span>
-                        <div className="flex h-5 w-5 items-center justify-center rounded-md bg-white/10 text-foreground ring-1 ring-white/20">
+                        <span className="font-bold text-[#111111]">You</span>
+                        <div className="flex h-5 w-5 items-center justify-center rounded-md border border-[#111111] bg-[#FFFFFF] text-[#111111]">
                           <User className="h-3 w-3" />
                         </div>
                       </>
@@ -438,38 +429,37 @@ export function GlobalCopilot() {
 
                   {/* Message Bubble */}
                   <div
-                    className={`relative max-w-[90%] rounded-2xl px-4 py-3.5 text-[13px] leading-relaxed transition-all ${
+                    className={`relative max-w-[90%] rounded-[20px] border-2 border-[#111111] px-4 py-3 text-[13px] leading-relaxed ${
                       m.role === "user"
-                        ? "bg-gradient-to-br from-[var(--brass)] to-[#14b8a6] text-black font-medium shadow-[0_8px_20px_-6px_rgba(94,234,212,0.4)] rounded-tr-sm"
-                        : "border border-[var(--hairline-strong)] bg-[var(--surface-raised)]/90 text-foreground rounded-tl-sm shadow-[0_4px_24px_-4px_rgba(0,0,0,0.5)] backdrop-blur-xl"
+                        ? "bg-[#0B7A4B] text-white font-medium rounded-tr-sm shadow-[3px_3px_0_#111111]"
+                        : "bg-[#FFFFFF] text-[#111111] rounded-tl-sm shadow-[3px_3px_0_#111111]"
                     }`}
                   >
-                    {/* Collapsible Chain-of-Thought (Reasoning Trace) */}
                     {m.thought_steps && m.thought_steps.length > 0 && (
-                      <div className="mb-3.5 rounded-xl border border-[var(--hairline)] bg-black/40 backdrop-blur-md overflow-hidden text-xs">
+                      <div className="mb-3 rounded-xl border-2 border-[#111111] bg-[#FBF6E6] overflow-hidden text-xs">
                         <button
                           type="button"
                           onClick={() =>
                             setExpandedThoughtIdx(expandedThoughtIdx === idx ? null : idx)
                           }
-                          className="flex w-full items-center justify-between px-3.5 py-2 font-mono text-[11px] text-muted-foreground hover:text-foreground bg-white/[0.02] hover:bg-white/[0.05] transition-colors cursor-pointer"
+                          className="flex w-full items-center justify-between px-3 py-2 font-mono text-[11px] font-bold text-[#111111] hover:bg-[#FFF08A] transition-colors cursor-pointer"
                         >
-                          <span className="flex items-center gap-2 text-[var(--brass)] font-semibold">
-                            <Brain className="h-3.5 w-3.5 animate-pulse" />
-                            <span>Chain-of-Thought Trace ({m.thought_steps.length} steps)</span>
+                          <span className="flex items-center gap-2 text-[#0B7A4B]">
+                            <Brain className="h-3.5 w-3.5" />
+                            <span>Chain-of-Thought ({m.thought_steps.length} steps)</span>
                           </span>
                           {expandedThoughtIdx === idx ? (
-                            <ChevronUp className="h-3.5 w-3.5 text-[var(--brass)]" />
+                            <ChevronUp className="h-3.5 w-3.5" />
                           ) : (
-                            <ChevronDown className="h-3.5 w-3.5 text-muted-foreground" />
+                            <ChevronDown className="h-3.5 w-3.5" />
                           )}
                         </button>
 
                         {expandedThoughtIdx === idx && (
-                          <div className="p-3 space-y-2 font-mono text-[11px] border-t border-[var(--hairline)] text-foreground/80 bg-black/20">
+                          <div className="p-2.5 space-y-1.5 font-mono text-[11px] border-t-2 border-[#111111] text-[#111111] bg-[#FFFFFF]">
                             {m.thought_steps.map((step, sIdx) => (
-                              <div key={sIdx} className="flex items-start gap-2 bg-white/[0.02] p-1.5 rounded-lg border border-white/[0.04]">
-                                <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                              <div key={sIdx} className="flex items-start gap-2 rounded-lg border border-[#111111]/20 bg-[#FBF6E6] p-1.5">
+                                <CheckCircle2 className="h-3.5 w-3.5 text-[#0B7A4B] shrink-0 mt-0.5" />
                                 <span className="leading-snug">{step}</span>
                               </div>
                             ))}
@@ -478,20 +468,14 @@ export function GlobalCopilot() {
                       </div>
                     )}
 
-                    {/* Body Content with formatted rendering */}
-                    <div className={`space-y-2.5 text-[13px] ${m.role === "user" ? "text-slate-950 font-normal" : "text-foreground"}`}>
+                    <div className={`space-y-2 text-[13px] ${m.role === "user" ? "text-white" : "text-[#111111]"}`}>
                       {m.content.split("\n\n").map((paragraph, pIdx) => {
-                        // Format bold tokens **text** and bullet items
                         const formatted = paragraph.split(/(\*\*.*?\*\*)/g).map((chunk, cIdx) => {
                           if (chunk.startsWith("**") && chunk.endsWith("**")) {
                             return (
                               <strong
                                 key={cIdx}
-                                className={
-                                  m.role === "user"
-                                    ? "font-bold text-black"
-                                    : "font-semibold text-[var(--brass)] drop-shadow-[0_0_8px_rgba(94,234,212,0.25)]"
-                                }
+                                className={m.role === "user" ? "font-bold text-[#FFF08A]" : "font-bold text-[#0B7A4B]"}
                               >
                                 {chunk.slice(2, -2)}
                               </strong>
@@ -503,7 +487,7 @@ export function GlobalCopilot() {
                         if (paragraph.startsWith("- ") || paragraph.startsWith("• ")) {
                           return (
                             <div key={pIdx} className="flex items-start gap-2 pl-1">
-                              <span className={`inline-block h-1.5 w-1.5 rounded-full mt-2 shrink-0 ${m.role === "user" ? "bg-black" : "bg-[var(--brass)]"}`} />
+                              <span className={`inline-block h-1.5 w-1.5 rounded-full mt-2 shrink-0 ${m.role === "user" ? "bg-[#FFF08A]" : "bg-[#0B7A4B]"}`} />
                               <div className="leading-relaxed">{formatted}</div>
                             </div>
                           );
@@ -518,17 +502,16 @@ export function GlobalCopilot() {
                     </div>
                   </div>
 
-                  {/* Suggested Follow-up Action Chips */}
                   {m.suggested_actions && m.suggested_actions.length > 0 && (
-                    <div className="flex flex-wrap gap-2 pt-1 max-w-[95%]">
+                    <div className="flex flex-wrap gap-1.5 pt-1 max-w-[95%]">
                       {m.suggested_actions.map((act, aIdx) => (
                         <button
                           key={aIdx}
                           type="button"
                           onClick={() => handleSend(act)}
-                          className="group flex items-center gap-1.5 rounded-xl border border-[var(--hairline-strong)] bg-white/[0.04] hover:bg-[var(--brass)]/15 hover:border-[var(--brass)]/60 px-3 py-1.5 text-[11px] font-mono text-muted-foreground hover:text-foreground transition-all duration-200 cursor-pointer shadow-sm hover:shadow-[0_0_15px_rgba(94,234,212,0.15)] hover:scale-[1.02] active:scale-98 text-left"
+                          className="flex min-h-[34px] items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#FFFFFF] hover:bg-[#FFF08A] px-3 py-1 text-[11px] font-mono font-bold text-[#111111] transition-colors cursor-pointer text-left"
                         >
-                          <Zap className="h-3 w-3 text-[var(--brass)] group-hover:scale-110 transition-transform" />
+                          <Zap className="h-3 w-3 text-[#0B7A4B] shrink-0" />
                           <span className="leading-tight">{act}</span>
                         </button>
                       ))}
@@ -538,20 +521,14 @@ export function GlobalCopilot() {
               ))}
 
               {loading && (
-                <div className="flex items-start gap-3 text-xs text-muted-foreground animate-in fade-in-50 duration-300">
-                  <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--brass)]/20 text-[var(--brass)] ring-1 ring-[var(--brass)]/40 shadow-[0_0_12px_rgba(94,234,212,0.3)]">
+                <div className="flex items-start gap-2.5 text-xs text-[#111111]">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#111111] bg-[#8FE3B8] text-[#111111] shrink-0">
                     <Loader2 className="h-4 w-4 animate-spin" />
                   </div>
-                  <div className="rounded-2xl border border-[var(--hairline-strong)] bg-[var(--surface-raised)]/80 px-4 py-2.5 backdrop-blur-xl shadow-lg">
-                    <div className="flex items-center gap-2">
-                      <span className="relative flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--brass)] opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--brass)]"></span>
-                      </span>
-                      <span className="font-mono text-[11px] font-medium text-[var(--brass)]">
-                        QUINTESSENCE MINUS INFINITY reasoning across legal graph...
-                      </span>
-                    </div>
+                  <div className="rounded-[18px] border-2 border-[#111111] bg-[#FFFFFF] px-4 py-2.5">
+                    <span className="font-mono text-[11px] font-bold text-[#0B7A4B]">
+                      Reasoning across legal graph...
+                    </span>
                   </div>
                 </div>
               )}
@@ -559,13 +536,13 @@ export function GlobalCopilot() {
             </div>
 
             {/* Chat Input Bar */}
-            <div className="border-t border-[var(--hairline)] bg-[var(--shell-bg)]/95 backdrop-blur-2xl p-3 sm:p-3.5 shrink-0">
+            <div className="border-t-2 border-[#111111] bg-[#FFFFFF] p-3 shrink-0">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
                   handleSend();
                 }}
-                className="relative flex items-center gap-2 rounded-2xl border border-[var(--hairline-strong)] bg-black/40 p-1.5 transition-all focus-within:border-[var(--brass)] focus-within:ring-2 focus-within:ring-[var(--brass)]/20 shadow-inner"
+                className="flex items-center gap-2 rounded-full border-2 border-[#111111] bg-[#FBF6E6] p-1.5 focus-within:bg-[#FFFFFF]"
               >
                 <input
                   type="text"
@@ -577,44 +554,42 @@ export function GlobalCopilot() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   disabled={loading}
-                  className="flex-1 bg-transparent px-3 py-1.5 text-xs text-foreground placeholder:text-muted-foreground/50 focus:outline-none transition-all"
+                  className="flex-1 min-w-0 bg-transparent px-3 py-1.5 text-xs text-[#111111] placeholder:text-[#4A4A4A]/70 focus:outline-none"
                 />
 
-                <div className="flex items-center gap-1.5 pr-0.5">
-                  {/* Voice Dictation Button */}
+                <div className="flex items-center gap-1.5 shrink-0">
                   <button
                     type="button"
                     onClick={handleMicToggle}
-                    title={listeningState === "listening" ? "Stop dictating" : "Voice dictation (Speak your query)"}
-                    className={`flex h-8 w-8 items-center justify-center rounded-xl border transition-all shrink-0 cursor-pointer ${
+                    title={listeningState === "listening" ? "Stop dictating" : "Voice dictation"}
+                    className={`flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#111111] transition-colors cursor-pointer ${
                       listeningState === "listening"
-                        ? "border-rose-500 bg-rose-500/25 text-rose-400 animate-pulse shadow-[0_0_14px_rgba(244,63,94,0.5)]"
-                        : "border-[var(--hairline)] bg-white/[0.04] text-muted-foreground hover:text-emerald-400 hover:border-emerald-500/40 hover:bg-emerald-500/10"
+                        ? "bg-[#D9391E] text-white"
+                        : "bg-[#FFFFFF] text-[#111111] hover:bg-[#8FE3B8]"
                     }`}
                   >
-                    <Mic className="h-3.5 w-3.5" />
+                    <Mic className="h-4 w-4" />
                   </button>
 
-                  {/* Send Button */}
                   <button
                     type="submit"
                     disabled={!input.trim() || loading}
-                    className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[var(--brass)] to-[#0d9488] text-black hover:brightness-110 active:scale-95 disabled:opacity-30 disabled:pointer-events-none transition-all cursor-pointer shrink-0 shadow-[0_0_15px_rgba(94,234,212,0.35)]"
+                    className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#111111] bg-[#0B7A4B] text-white hover:opacity-90 disabled:opacity-35 disabled:pointer-events-none transition-opacity cursor-pointer"
                   >
                     {loading ? (
-                      <Loader2 className="h-3.5 w-3.5 animate-spin text-black" />
+                      <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
-                      <Send className="h-3.5 w-3.5" />
+                      <Send className="h-4 w-4" />
                     )}
                   </button>
                 </div>
               </form>
-              <div className="flex items-center justify-between px-2 pt-2 text-[10px] text-muted-foreground/70 font-mono">
-                <span className="flex items-center gap-1">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                  Groq 800+ tok/s
+              <div className="flex items-center justify-between px-2 pt-2 text-[10px] text-[#4A4A4A] font-mono">
+                <span className="flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-[#0B7A4B]" />
+                  Groq Fast Inference
                 </span>
-                <span>Press 🎯 to inspect &middot; Esc to close</span>
+                <span>Press Target to inspect &middot; Esc to close</span>
               </div>
             </div>
           </div>

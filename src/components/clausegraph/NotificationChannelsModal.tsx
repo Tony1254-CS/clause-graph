@@ -75,20 +75,20 @@ export function NotificationChannelsModal() {
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-in fade-in duration-200"
+      className="fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-black/50"
     >
-      <div className="relative w-full max-w-lg rounded-2xl border border-[var(--hairline-strong)] bg-[var(--surface-raised)] p-6 shadow-2xl backdrop-blur-2xl text-[var(--ink)]">
+      <div className="relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-[24px] border-2 border-[#111111] bg-[#FFFFFF] p-5 sm:p-6 shadow-[6px_6px_0_#111111] text-[#111111]">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[var(--hairline)] pb-4">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+        <div className="flex items-start justify-between gap-3 border-b-2 border-[#111111] pb-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[#111111] bg-[#8FE3B8] text-[#111111]">
               <Sliders className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="text-base font-semibold tracking-tight">
-                Alert Channels & Dispatch
+              <h3 className="font-display text-lg uppercase tracking-wide text-[#111111]">
+                Alert Channels &amp; Dispatch
               </h3>
-              <p className="text-xs text-[var(--text-muted)]">
+              <p className="text-xs text-[#4A4A4A]">
                 Connect Slack webhooks, email digests, and incident triggers
               </p>
             </div>
@@ -97,20 +97,21 @@ export function NotificationChannelsModal() {
           <button
             type="button"
             onClick={() => setIsChannelsModalOpen(false)}
-            className="rounded-lg p-1.5 text-[var(--text-muted)] hover:bg-white/10 hover:text-[var(--ink)] transition-colors"
+            aria-label="Close"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#111111] bg-[#FBF6E6] text-[#111111] hover:bg-[#FFD1E3] transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
         {/* Form Body */}
-        <div className="mt-5 space-y-5 text-xs">
+        <div className="mt-5 space-y-4 text-xs">
           {/* Slack Webhook Section */}
-          <div className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-glass)] p-4 space-y-3">
-            <div className="flex items-center justify-between">
+          <div className="rounded-[20px] border-2 border-[#111111] bg-[#FBF6E6] p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <MessageSquare className="h-4 w-4 text-emerald-400" />
-                <span className="font-semibold text-sm">Slack Incident Channel</span>
+                <MessageSquare className="h-4 w-4 text-[#0B7A4B]" />
+                <span className="font-bold text-sm text-[#111111]">Slack Incident Channel</span>
               </div>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
@@ -119,12 +120,12 @@ export function NotificationChannelsModal() {
                   onChange={(e) => setSlackEnabled(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-9 h-5 bg-stone-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
+                <div className="w-11 h-6 bg-[#FFFFFF] border-2 border-[#111111] rounded-full peer peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-[#111111] after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#8FE3B8]"></div>
               </label>
             </div>
 
             <div>
-              <label className="block text-[11px] text-[var(--text-muted)] mb-1">
+              <label className="block font-mono text-[11px] font-bold text-[#111111] mb-1">
                 Incoming Webhook URL
               </label>
               <input
@@ -132,19 +133,19 @@ export function NotificationChannelsModal() {
                 value={slackUrl}
                 onChange={(e) => setSlackUrl(e.target.value)}
                 placeholder="https://hooks.slack.com/services/T00/B00/XXXX"
-                className="w-full rounded-lg border border-[var(--hairline-strong)] bg-stone-900/60 px-3 py-2 text-xs font-mono text-[var(--ink)] placeholder:text-stone-600 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
+                className="brio-input px-3 py-2 text-xs font-mono"
               />
             </div>
 
-            <div className="flex items-center justify-between pt-1">
-              <span className="text-[11px] text-[var(--text-muted)]">
-                Dispatches high-severity regulatory shocks & blast radius alerts
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <span className="text-[11px] text-[#4A4A4A]">
+                Dispatches high-severity regulatory shocks &amp; blast radius alerts
               </span>
               <button
                 type="button"
                 onClick={handleSendTest}
                 disabled={isSendingTest}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+                className="brio-btn-secondary px-3 py-1.5 text-[11px] min-h-[38px]"
               >
                 <Send className="h-3 w-3" />
                 {isSendingTest ? "Sending..." : "Test Webhook"}
@@ -153,11 +154,11 @@ export function NotificationChannelsModal() {
           </div>
 
           {/* Email Digest Section */}
-          <div className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-glass)] p-4 space-y-3">
-            <div className="flex items-center justify-between">
+          <div className="rounded-[20px] border-2 border-[#111111] bg-[#FBF6E6] p-4 space-y-3">
+            <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-sky-400" />
-                <span className="font-semibold text-sm">Compliance Email Alerts</span>
+                <Mail className="h-4 w-4 text-[#0B7A4B]" />
+                <span className="font-bold text-sm text-[#111111]">Compliance Email Alerts</span>
               </div>
               <label className="relative inline-flex items-center cursor-pointer">
                 <input
@@ -166,12 +167,12 @@ export function NotificationChannelsModal() {
                   onChange={(e) => setEmailDigest(e.target.checked)}
                   className="sr-only peer"
                 />
-                <div className="w-9 h-5 bg-stone-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-sky-500"></div>
+                <div className="w-11 h-6 bg-[#FFFFFF] border-2 border-[#111111] rounded-full peer peer-checked:after:translate-x-5 after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-[#111111] after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#7EC8F5]"></div>
               </label>
             </div>
 
             <div>
-              <label className="block text-[11px] text-[var(--text-muted)] mb-1">
+              <label className="block font-mono text-[11px] font-bold text-[#111111] mb-1">
                 Recipient Email Address
               </label>
               <input
@@ -179,35 +180,37 @@ export function NotificationChannelsModal() {
                 value={emailRecipient}
                 onChange={(e) => setEmailRecipient(e.target.value)}
                 placeholder="general-counsel@company.com"
-                className="w-full rounded-lg border border-[var(--hairline-strong)] bg-stone-900/60 px-3 py-2 text-xs text-[var(--ink)] placeholder:text-stone-600 focus:border-sky-500 focus:outline-none focus:ring-1 focus:ring-sky-500"
+                className="brio-input px-3 py-2 text-xs"
               />
             </div>
           </div>
 
           {/* Alert Threshold Filters */}
-          <div className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-glass)] p-4 space-y-2.5">
-            <h4 className="font-semibold text-xs text-[var(--ink)]">Notification Triggers</h4>
-            
-            <label className="flex items-center gap-2.5 cursor-pointer">
+          <div className="rounded-[20px] border-2 border-[#111111] bg-[#FBF6E6] p-4 space-y-3">
+            <h4 className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111]">
+              Notification Triggers
+            </h4>
+
+            <label className="flex items-start gap-2.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={criticalOnly}
                 onChange={(e) => setCriticalOnly(e.target.checked)}
-                className="rounded border-[var(--hairline-strong)] bg-stone-900 text-emerald-500 focus:ring-0"
+                className="mt-0.5 h-4 w-4 rounded border-2 border-[#111111] accent-[#0B7A4B]"
               />
-              <span className="text-xs text-[var(--ink)]">
-                Notify immediately on <strong>Critical Violations & Repealed Acts</strong>
+              <span className="text-xs text-[#111111]">
+                Notify immediately on <strong>Critical Violations &amp; Repealed Acts</strong>
               </span>
             </label>
 
-            <label className="flex items-center gap-2.5 cursor-pointer">
+            <label className="flex items-start gap-2.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={notifyCandidates}
                 onChange={(e) => setNotifyCandidates(e.target.checked)}
-                className="rounded border-[var(--hairline-strong)] bg-stone-900 text-emerald-500 focus:ring-0"
+                className="mt-0.5 h-4 w-4 rounded border-2 border-[#111111] accent-[#0B7A4B]"
               />
-              <span className="text-xs text-[var(--ink)]">
+              <span className="text-xs text-[#111111]">
                 Notify when new <strong>Regulatory Candidate Gazettes</strong> are discovered
               </span>
             </label>
@@ -215,22 +218,22 @@ export function NotificationChannelsModal() {
         </div>
 
         {/* Footer Actions */}
-        <div className="mt-6 flex items-center justify-end gap-3 border-t border-[var(--hairline)] pt-4">
+        <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t-2 border-[#111111] pt-4">
           <button
             type="button"
             onClick={() => setIsChannelsModalOpen(false)}
-            className="rounded-xl border border-[var(--hairline)] px-4 py-2 text-xs font-medium text-[var(--text-muted)] hover:bg-white/5 hover:text-[var(--ink)] transition-colors"
+            className="brio-btn-secondary px-5 py-2 text-xs min-h-[44px]"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={handleSave}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-5 py-2 text-xs font-semibold text-stone-950 hover:bg-emerald-400 transition-colors shadow-lg shadow-emerald-500/20"
+            className="brio-btn-green px-6 py-2 text-xs min-h-[44px]"
           >
             {saveSuccess ? (
               <>
-                <CheckCircle2 className="h-3.5 w-3.5" />
+                <CheckCircle2 className="h-4 w-4" />
                 Saved!
               </>
             ) : (

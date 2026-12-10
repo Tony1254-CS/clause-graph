@@ -93,19 +93,19 @@ function AccountPage() {
 
   return (
     <AppShell>
-      <div className="w-full max-w-[900px] flex flex-col gap-8">
-        <header>
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-brass">Account</p>
-          <h1 className="mt-2 font-display text-[36px] leading-tight text-foreground">
-            Account & workspace
+      <div className="w-full max-w-[900px] flex flex-col gap-7 pb-12">
+        <header className="border-b-2 border-[#111111] pb-5">
+          <span className="brio-sticker bg-[#FFF08A] text-[#111111]">Account</span>
+          <h1 className="mt-3 font-display text-3xl sm:text-4xl uppercase leading-tight text-[#111111]">
+            Account &amp; Workspace
           </h1>
-          <p className="mt-2 text-[13.5px] text-muted-foreground max-w-[62ch]">
+          <p className="mt-2 text-sm text-[#4A4A4A] max-w-[62ch]">
             Your profile, sign-out, and workspace controls. Only admins can delete a workspace.
           </p>
         </header>
 
-        <section className="glass-panel p-6">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+        <section className="brio-card p-6">
+          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0B7A4B]">
             Profile
           </p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -114,29 +114,31 @@ function AccountPage() {
             <Field label="Workspace" value={profile.data?.org?.name ?? "—"} />
             <Field label="Plan" value={(usage.data?.plan ?? "free").toUpperCase()} mono />
           </div>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3 border-t-2 border-[#111111] pt-5">
             <button
               type="button"
               onClick={handleSignOut}
               disabled={busy === "signout"}
-              className="inline-flex items-center gap-2 rounded-[12px] border border-[var(--hairline-strong)] px-4 py-2 text-[13px] text-foreground hover:border-brass hover:text-brass transition-colors disabled:opacity-60"
+              className="brio-btn-secondary px-5 py-2.5 text-xs min-h-[44px] disabled:opacity-60"
             >
-              {busy === "signout" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+              {busy === "signout" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               Sign out
             </button>
           </div>
         </section>
 
         {isAdmin ? (
-          <section className="glass-panel border-[rgba(225,82,75,0.3)] p-6">
+          <section className="brio-card bg-[#FFD1E3] p-6">
             <div className="flex items-start gap-3">
-              <AlertTriangle className="h-4 w-4 text-[var(--risk)] mt-0.5 shrink-0" />
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-[#111111] bg-[#FFFFFF] text-[#D9391E]">
+                <AlertTriangle className="h-4 w-4" />
+              </div>
               <div>
-                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--risk)]">
-                  Danger zone
+                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#D9391E]">
+                  Danger Zone
                 </p>
-                <h2 className="mt-2 font-display text-[22px] text-foreground">Delete workspace</h2>
-                <p className="mt-2 text-[13px] text-muted-foreground max-w-[62ch]">
+                <h2 className="mt-1 font-display text-2xl uppercase text-[#111111]">Delete workspace</h2>
+                <p className="mt-2 text-xs leading-relaxed text-[#111111]/85 max-w-[62ch]">
                   This permanently removes the {orgName} workspace, all contracts, simulation
                   results, action plans, and teammates. Any active subscription will be canceled at
                   the end of the current billing period. Deletion is scheduled for 30 days from
@@ -146,29 +148,29 @@ function AccountPage() {
             </div>
 
             {scheduledAt ? (
-              <div className="mt-5 rounded-[12px] border border-[rgba(225,82,75,0.35)] bg-[rgba(225,82,75,0.06)] p-4">
-                <p className="text-[13px] text-foreground">
+              <div className="mt-5 rounded-[18px] border-2 border-[#111111] bg-[#FFFFFF] p-4">
+                <p className="text-xs font-medium text-[#111111]">
                   Deletion is scheduled for{" "}
-                  <span className="font-mono">{fmtDate(scheduledAt)}</span>.
+                  <span className="font-mono font-bold">{fmtDate(scheduledAt)}</span>.
                 </p>
                 <button
                   type="button"
                   onClick={handleCancel}
                   disabled={busy === "cancel"}
-                  className="mt-3 inline-flex items-center gap-2 rounded-[12px] bg-brass px-4 py-2 text-[13px] text-[color:var(--primary-foreground)] hover:bg-[color:var(--brass-strong)] transition-colors disabled:opacity-60"
+                  className="mt-3 brio-btn-green px-5 py-2.5 text-xs min-h-[44px] disabled:opacity-60"
                 >
-                  {busy === "cancel" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+                  {busy === "cancel" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                   Cancel deletion
                 </button>
               </div>
             ) : (
-              <div className="mt-5">
-                <label className="block text-[12.5px] text-muted-foreground">
+              <div className="mt-5 rounded-[18px] border-2 border-[#111111] bg-[#FFFFFF] p-4 sm:p-5">
+                <label className="block text-xs font-medium text-[#111111]">
                   Type{" "}
-                  <span className="font-mono text-foreground">{orgName}</span> to confirm
+                  <span className="font-mono font-bold">{orgName}</span> to confirm
                 </label>
                 <input
-                  className="mt-2 w-full glass-input"
+                  className="mt-2 brio-input"
                   value={confirm}
                   onChange={(e) => setConfirm(e.target.value)}
                   placeholder={orgName}
@@ -177,16 +179,16 @@ function AccountPage() {
                   type="button"
                   onClick={handleDelete}
                   disabled={!canConfirm || busy === "delete"}
-                  className="mt-3 inline-flex items-center gap-2 rounded-[12px] border border-[rgba(225,82,75,0.4)] bg-[rgba(225,82,75,0.08)] px-4 py-2 text-[13px] text-[var(--risk)] hover:bg-[rgba(225,82,75,0.14)] transition-colors disabled:opacity-40"
+                  className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full border-2 border-[#111111] bg-[#D9391E] px-5 py-2.5 text-xs font-bold text-white hover:opacity-90 transition-opacity disabled:opacity-40 cursor-pointer"
                 >
-                  {busy === "delete" ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : null}
+                  {busy === "delete" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                   Delete workspace
                 </button>
               </div>
             )}
 
             {error ? (
-              <p className="mt-3 text-[13px] text-[var(--risk)]">{error}</p>
+              <p className="mt-3 rounded-xl border-2 border-[#111111] bg-[#FFFFFF] p-3 text-xs font-bold text-[#D9391E]">{error}</p>
             ) : null}
           </section>
         ) : null}
@@ -205,11 +207,11 @@ function Field({
   mono?: boolean;
 }) {
   return (
-    <div>
-      <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+    <div className="rounded-[16px] border-2 border-[#111111] bg-[#FBF6E6] p-4">
+      <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#4A4A4A]">
         {label}
       </p>
-      <p className={`mt-1.5 text-[15px] text-foreground ${mono ? "font-mono" : ""}`}>{value}</p>
+      <p className={`mt-1.5 text-sm font-bold text-[#111111] ${mono ? "font-mono" : ""}`}>{value}</p>
     </div>
   );
 }

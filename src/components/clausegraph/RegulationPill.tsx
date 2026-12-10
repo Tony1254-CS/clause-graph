@@ -11,14 +11,12 @@ export function RegulationPill({ regId }: { regId: string }) {
     <Link
       to="/regulations/$regId"
       params={{ regId }}
-      className="group inline-flex items-center gap-2 rounded-full border border-[var(--hairline-strong)] bg-[color-mix(in_oklab,var(--brass)_8%,transparent)] px-3 py-1 text-[11.5px] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--brass)] hover:bg-[color-mix(in_oklab,var(--brass)_18%,transparent)] hover:shadow-[0_4px_16px_-4px_rgba(94,234,212,0.35)]"
+      className="group inline-flex min-h-[36px] items-center gap-2 rounded-full border-2 border-[#111111] bg-[#FBF6E6] px-3 py-1 text-[12px] font-semibold text-[#111111] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[#8FE3B8] hover:shadow-[2px_2px_0_#111111]"
     >
-      <ShieldCheck className="h-3.5 w-3.5 text-[var(--brass)] opacity-80 transition-opacity group-hover:opacity-100" />
-      <span className="font-mono text-[10px] font-semibold text-[var(--brass)]">{regId}</span>
-      <span className="h-3 w-px bg-[var(--hairline-strong)] group-hover:bg-[var(--brass)]" />
-      <span className="font-medium text-foreground/90 transition-colors group-hover:text-foreground">
-        {title}
-      </span>
+      <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#0B7A4B]" strokeWidth={2.2} />
+      <span className="font-mono text-[11px] font-bold text-[#0B7A4B]">{regId}</span>
+      <span className="h-3 w-[2px] bg-[#111111]/20" />
+      <span className="truncate max-w-[28ch]">{title}</span>
     </Link>
   );
 }

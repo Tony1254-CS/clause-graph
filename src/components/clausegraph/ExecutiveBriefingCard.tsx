@@ -55,48 +55,45 @@ export function ExecutiveBriefingCard({
   };
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/25 via-stone-900/60 to-emerald-950/20 p-4 shadow-[0_8px_30px_rgba(0,0,0,0.5)] backdrop-blur-xl">
-      {/* Subtle ambient light */}
-      <div className="pointer-events-none absolute -right-16 -top-16 h-36 w-36 rounded-full bg-emerald-500/10 blur-3xl" />
-
+    <div className="rounded-[24px] border-2 border-[#111111] bg-[#8FE3B8] p-4 sm:p-5 text-[#111111] shadow-[4px_4px_0_#111111]">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        {/* Left: Podcast / Radio Badge & Info */}
+        {/* Left: Radio Badge & Info */}
         <div className="flex items-start gap-3.5 min-w-0">
-          <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-400/40 bg-emerald-500/15 text-emerald-300 shadow-[0_0_16px_rgba(16,185,129,0.25)]">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[#111111] bg-[#0B7A4B] text-white">
             {isPlayingThis ? (
-              <Radio className="h-5 w-5 animate-pulse text-emerald-400" />
+              <Radio className="h-5 w-5" />
             ) : (
-              <Volume2 className="h-5 w-5 text-emerald-400" />
+              <Volume2 className="h-5 w-5" />
             )}
           </div>
 
           <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 border border-emerald-500/30 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-emerald-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-ping" />
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#111111] bg-[#FFF08A] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#111111]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#0B7A4B]" />
                 Live Voice Intelligence
               </span>
-              <span className="text-[10px] text-stone-400">45s Audio Podcast</span>
+              <span className="font-mono text-[11px] font-bold text-[#111111]/80">45s Audio Briefing</span>
             </div>
 
-            <h3 className="mt-1 font-display text-sm font-semibold tracking-tight text-[var(--ink)]">
+            <h3 className="mt-1 font-display text-lg uppercase tracking-wide text-[#111111]">
               Executive Compliance Morning Briefing
             </h3>
-            <p className="mt-0.5 text-xs text-[var(--text-muted)] line-clamp-1">
+            <p className="mt-0.5 text-xs text-[#111111]/85 line-clamp-1">
               AI General Counsel portfolio overview: Statutory shocks, exposure triage, and health score.
             </p>
           </div>
         </div>
 
         {/* Right: Audio Play Controls */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={handlePlayToggle}
-            className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold tracking-wide transition-all ${
+            className={`min-h-[44px] inline-flex items-center gap-2 rounded-full border-2 border-[#111111] px-4 py-2 text-xs font-bold tracking-wide transition-colors cursor-pointer ${
               isPlayingThis
-                ? "border border-emerald-400 bg-emerald-500 text-stone-950 shadow-[0_0_20px_rgba(16,185,129,0.4)]"
-                : "border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 hover:border-emerald-400"
+                ? "bg-[#0B7A4B] text-white"
+                : "bg-[#FFFFFF] text-[#111111] hover:bg-[#FFF08A]"
             }`}
           >
             {isPlayingThis ? (
@@ -122,9 +119,9 @@ export function ExecutiveBriefingCard({
               type="button"
               onClick={handleReplay}
               title="Replay from start"
-              className="rounded-xl border border-stone-800 bg-stone-900/60 p-2 text-stone-400 hover:text-white transition-colors"
+              className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#111111] bg-[#FFFFFF] text-[#111111] hover:bg-[#FFF08A] transition-colors cursor-pointer"
             >
-              <RotateCcw className="h-3.5 w-3.5" />
+              <RotateCcw className="h-4 w-4" />
             </button>
           )}
 
@@ -132,19 +129,19 @@ export function ExecutiveBriefingCard({
             type="button"
             onClick={() => setShowTranscript((prev) => !prev)}
             title={showTranscript ? "Hide transcript" : "View transcript"}
-            className="rounded-xl border border-stone-800 bg-stone-900/60 px-2.5 py-2 text-[11px] font-medium text-stone-400 hover:text-stone-200 transition-colors inline-flex items-center gap-1"
+            className="min-h-[44px] rounded-full border-2 border-[#111111] bg-[#FFFFFF] px-3.5 py-2 text-xs font-bold text-[#111111] hover:bg-[#FBF6E6] transition-colors inline-flex items-center gap-1 cursor-pointer"
           >
             Transcript
-            {showTranscript ? <ChevronUp className="h-3 w-3" /> : <ChevronDown className="h-3 w-3" />}
+            {showTranscript ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
           </button>
         </div>
       </div>
 
       {/* Expandable Transcript */}
       {showTranscript && (
-        <div className="mt-3.5 border-t border-emerald-500/20 pt-3 text-xs leading-relaxed text-stone-300 bg-black/20 rounded-xl p-3 animate-in fade-in duration-200 font-mono">
-          <p className="text-[11px] text-emerald-400 font-sans font-semibold mb-1 uppercase tracking-wider">
-            Synthesized Narration Transcript:
+        <div className="mt-4 border-t-2 border-[#111111] pt-3 text-xs leading-relaxed text-[#111111] bg-[#FFFFFF] rounded-[16px] border-2 p-3.5 font-mono">
+          <p className="text-[11px] text-[#0B7A4B] font-sans font-bold mb-1 uppercase tracking-wider">
+            Synthesized Narration Transcript
           </p>
           {briefingText}
         </div>

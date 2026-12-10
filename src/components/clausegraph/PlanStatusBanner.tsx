@@ -14,7 +14,6 @@ type OrgStatus = {
   trial_days_left?: number | null;
 };
 
-
 function fmtDate(iso: string | null | undefined) {
   if (!iso) return "";
   try {
@@ -29,8 +28,6 @@ function fmtDate(iso: string | null | undefined) {
 }
 
 export function PlanStatusBanner() {
-  // Billing is parked — no dunning, pause or upgrade state can exist, so only
-  // the workspace-deletion notice can ever surface.
   if (!BILLING_ENABLED) return <DeletionBanner />;
   return <BillingStatusBanner />;
 }
@@ -47,15 +44,14 @@ function DeletionBanner() {
   return (
     <Banner tone="risk" icon={<AlertTriangle className="h-4 w-4" />}>
       Your workspace is scheduled for deletion on{" "}
-      <span className="font-mono">{fmtDate(scheduledDelete)}</span>.{" "}
-      <Link to="/settings/account" className="underline underline-offset-2">
+      <span className="font-mono font-bold">{fmtDate(scheduledDelete)}</span>.{" "}
+      <Link to="/settings/account" className="font-bold underline underline-offset-2">
         Cancel deletion
       </Link>
       .
     </Banner>
   );
 }
-
 
 function BillingStatusBanner() {
   const getUsage = useServerFn(getOrgUsage);
@@ -76,8 +72,8 @@ function BillingStatusBanner() {
     return (
       <Banner tone="risk" icon={<AlertTriangle className="h-4 w-4" />}>
         Your workspace is scheduled for deletion on{" "}
-        <span className="font-mono">{fmtDate(scheduledDelete)}</span>.{" "}
-        <Link to="/settings/account" className="underline underline-offset-2">
+        <span className="font-mono font-bold">{fmtDate(scheduledDelete)}</span>.{" "}
+        <Link to="/settings/account" className="font-bold underline underline-offset-2">
           Cancel deletion
         </Link>
         .
@@ -88,9 +84,8 @@ function BillingStatusBanner() {
   if (isPastDue) {
     return (
       <Banner tone="risk" icon={<AlertTriangle className="h-4 w-4" />}>
-        We couldn't process your last payment. Update your card in the subscription portal to
-        avoid losing access.{" "}
-        <Link to="/settings/billing" className="underline underline-offset-2">
+        We couldn&apos;t process your last payment. Update your card in the subscription portal.{" "}
+        <Link to="/settings/billing" className="font-bold underline underline-offset-2">
           Manage subscription
         </Link>
         .
@@ -101,9 +96,8 @@ function BillingStatusBanner() {
   if (isPaused) {
     return (
       <Banner tone="warn" icon={<Clock className="h-4 w-4" />}>
-        Your subscription is paused. Resume it from the subscription portal to keep uploading
-        contracts.{" "}
-        <Link to="/settings/billing" className="underline underline-offset-2">
+        Your subscription is paused. Resume it from the subscription portal to keep uploading contracts.{" "}
+        <Link to="/settings/billing" className="font-bold underline underline-offset-2">
           Manage subscription
         </Link>
         .
@@ -111,13 +105,8 @@ function BillingStatusBanner() {
     );
   }
 
-  // Trial countdown is intentionally NOT shown here — the user rejected
-  // trial/test banners in the header. Trial state lives on /settings/billing.
-
-
   return null;
 }
-
 
 function Banner({
   tone,
@@ -128,17 +117,14 @@ function Banner({
   icon: React.ReactNode;
   children: React.ReactNode;
 }) {
-  const cls =
-    tone === "risk"
-      ? "bg-[rgba(225,82,75,0.08)] border-[rgba(225,82,75,0.3)] text-[var(--risk)]"
-      : "bg-[color-mix(in_oklab,var(--brass)_8%,transparent)] border-[var(--hairline)] text-[var(--brass)]";
+  const cls = tone === "risk" ? "bg-[#FFD1E3] text-[#111111]" : "bg-[#FFF08A] text-[#111111]";
   return (
     <div
       role="status"
-      className={`flex w-full items-center justify-center gap-2 border-b px-4 py-2 text-center text-[12px] backdrop-blur-xl ${cls}`}
+      className={`flex w-full items-center justify-center gap-2 border-b-2 border-[#111111] px-4 py-2.5 text-center text-[13px] font-medium ${cls}`}
     >
       <span className="shrink-0">{icon}</span>
-      <span className="text-foreground">{children}</span>
+      <span>{children}</span>
     </div>
   );
 }

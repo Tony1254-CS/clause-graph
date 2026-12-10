@@ -84,36 +84,36 @@ const STATUS_BADGES: Record<
 > = {
   PENDING_REVIEW: {
     label: "Pending Review",
-    badge: "border-amber-500/30 bg-amber-500/10 text-amber-400",
+    badge: "border-[#111111] bg-[#FFF08A] text-[#111111]",
     icon: Clock,
   },
   IN_REVIEW: {
     label: "In Review",
-    badge: "border-blue-500/30 bg-blue-500/10 text-blue-400",
+    badge: "border-[#111111] bg-[#7EC8F5] text-[#111111]",
     icon: User,
   },
   NEEDS_CORRECTION: {
     label: "Needs Correction",
-    badge: "border-purple-500/30 bg-purple-500/10 text-purple-400",
+    badge: "border-[#111111] bg-[#D9B8F5] text-[#111111]",
     icon: AlertTriangle,
   },
   APPROVED: {
     label: "Approved",
-    badge: "border-emerald-500/30 bg-emerald-500/10 text-emerald-400",
+    badge: "border-[#111111] bg-[#8FE3B8] text-[#111111]",
     icon: CheckCircle2,
   },
   REJECTED: {
     label: "Rejected",
-    badge: "border-rose-500/30 bg-rose-500/10 text-rose-400",
+    badge: "border-[#111111] bg-[#D9391E] text-white",
     icon: XCircle,
   },
 };
 
 const RISK_BADGES: Record<ReviewRiskLevel, string> = {
-  critical: "border-rose-600/40 bg-rose-600/15 text-rose-300",
-  high: "border-rose-500/30 bg-rose-500/10 text-rose-400",
-  medium: "border-amber-500/30 bg-amber-500/10 text-amber-400",
-  low: "border-slate-500/30 bg-slate-500/10 text-slate-300",
+  critical: "border-[#111111] bg-[#D9391E] text-white",
+  high: "border-[#111111] bg-[#FFD1E3] text-[#D9391E]",
+  medium: "border-[#111111] bg-[#FFF08A] text-[#111111]",
+  low: "border-[#111111] bg-[#FBF6E6] text-[#111111]",
 };
 
 type ViewMode = "table" | "split";
@@ -298,35 +298,30 @@ function ReviewQueuePage() {
 
   return (
     <AppShell>
-      <div className="w-full max-w-[1440px] mx-auto space-y-6">
-        
-        {/* ── Executive Header ── */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[var(--hairline)]">
+      <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-12">
+        {/* Executive Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b-2 border-[#111111]">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="flex h-2 w-2 rounded-full bg-amber-400 animate-pulse shadow-[0_0_8px_rgba(251,191,36,0.6)]" />
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--brass)]">
-                Human-in-the-Loop Governance &middot; Consequential Verification
-              </p>
-            </div>
-            <h1 className="mt-2 text-2xl sm:text-3xl font-display font-semibold tracking-tight text-foreground">
+            <span className="brio-sticker bg-[#FFF08A] text-[#111111]">
+              Human-in-the-Loop Governance &middot; Consequential Verification
+            </span>
+            <h1 className="mt-3 text-3xl sm:text-4xl font-display uppercase tracking-tight text-[#111111]">
               Compliance Review Queue
             </h1>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground max-w-2xl">
+            <p className="mt-1.5 text-sm leading-relaxed text-[#4A4A4A] max-w-2xl">
               Inspect, verify, approve, or correct AI-generated regulatory outputs flagged for unverified statutes, repealed provisions, or high-risk exposure.
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
-            {/* View Switcher: Table vs Split-Screen */}
-            <div className="flex items-center gap-1.5 rounded-xl switcher-track p-1.5 shadow-sm text-xs font-sans">
+          <div className="flex flex-wrap items-center gap-3">
+            <div className="flex items-center gap-1 rounded-full border-2 border-[#111111] bg-[#FBF6E6] p-1 text-xs font-bold">
               <button
                 type="button"
                 onClick={() => setViewMode("table")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all duration-200 cursor-pointer ${
+                className={`flex min-h-[38px] items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-colors cursor-pointer ${
                   viewMode === "table"
-                    ? "bg-[var(--brass)] text-[var(--primary-foreground)] font-semibold shadow-sm ring-1 ring-black/10 dark:ring-white/20"
-                    : "text-muted-foreground hover:text-foreground hover:bg-white/60 dark:hover:bg-white/[0.08]"
+                    ? "bg-[#111111] text-white"
+                    : "text-[#111111] hover:bg-[#FFF08A]"
                 }`}
               >
                 <TableIcon className="h-3.5 w-3.5" />
@@ -335,10 +330,10 @@ function ReviewQueuePage() {
               <button
                 type="button"
                 onClick={() => setViewMode("split")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all duration-200 cursor-pointer ${
+                className={`flex min-h-[38px] items-center gap-1.5 px-3.5 py-1.5 rounded-full transition-colors cursor-pointer ${
                   viewMode === "split"
-                    ? "bg-[var(--brass)] text-[var(--primary-foreground)] font-semibold shadow-sm ring-1 ring-black/10 dark:ring-white/20"
-                    : "text-muted-foreground hover:text-foreground hover:bg-white/60 dark:hover:bg-white/[0.08]"
+                    ? "bg-[#111111] text-white"
+                    : "text-[#111111] hover:bg-[#FFF08A]"
                 }`}
               >
                 <Columns2 className="h-3.5 w-3.5" />
@@ -350,144 +345,139 @@ function ReviewQueuePage() {
               type="button"
               onClick={refreshQueue}
               disabled={isLoading}
-              className="inline-flex items-center gap-2 rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)]/70 px-4 py-2 font-mono text-xs font-medium text-foreground hover:border-[var(--brass)]/50 hover:bg-[var(--surface-raised)] transition-all shadow-[var(--shadow-soft)] hover:shadow-[0_12px_28px_-10px_rgba(94,234,212,0.18)] cursor-pointer"
+              className="brio-btn-secondary px-4 py-2 text-xs min-h-[44px]"
             >
-              <RefreshCw className={`h-3.5 w-3.5 text-[var(--brass)] ${isLoading ? "animate-spin" : ""}`} />
+              <RefreshCw className={`h-3.5 w-3.5 text-[#0B7A4B] ${isLoading ? "animate-spin" : ""}`} />
               Refresh
             </button>
           </div>
         </div>
 
-        {/* ── KPI Metric Ribbon with App Brand Glow & Lift ── */}
+        {/* KPI Metric Ribbon */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-          <div className="group relative overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-4 backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-amber-400/50 hover:shadow-[0_18px_36px_-12px_rgba(251,191,36,0.22)] shadow-[var(--shadow-soft)]">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            <div className="flex items-center justify-between text-muted-foreground">
-              <span className="font-mono text-[10px] uppercase tracking-wider">Pending Review</span>
-              <Clock className="h-4 w-4 text-amber-400" />
+          <div className="brio-card bg-[#FFF08A] p-4">
+            <div className="flex items-center justify-between text-[#111111]">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider">Pending Review</span>
+              <Clock className="h-4 w-4 text-[#111111]" />
             </div>
-            <div className="mt-2 text-2xl font-bold tracking-tight text-amber-400 font-mono">
+            <div className="mt-2 text-2xl font-bold tracking-tight text-[#111111] font-mono">
               {stats.totalPending}
             </div>
           </div>
 
-          <div className="group relative overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-4 backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-blue-400/50 hover:shadow-[0_18px_36px_-12px_rgba(96,165,250,0.22)] shadow-[var(--shadow-soft)]">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-blue-400 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            <div className="flex items-center justify-between text-muted-foreground">
-              <span className="font-mono text-[10px] uppercase tracking-wider">In Review</span>
-              <User className="h-4 w-4 text-blue-400" />
+          <div className="brio-card bg-[#7EC8F5] p-4">
+            <div className="flex items-center justify-between text-[#111111]">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider">In Review</span>
+              <User className="h-4 w-4 text-[#111111]" />
             </div>
-            <div className="mt-2 text-2xl font-bold tracking-tight text-blue-400 font-mono">
+            <div className="mt-2 text-2xl font-bold tracking-tight text-[#111111] font-mono">
               {stats.totalInReview}
             </div>
           </div>
 
-          <div className="group relative overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-4 backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-purple-400/50 hover:shadow-[0_18px_36px_-12px_rgba(192,132,252,0.22)] shadow-[var(--shadow-soft)]">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-purple-400 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            <div className="flex items-center justify-between text-muted-foreground">
-              <span className="font-mono text-[10px] uppercase tracking-wider">Corrections</span>
-              <AlertTriangle className="h-4 w-4 text-purple-400" />
+          <div className="brio-card bg-[#D9B8F5] p-4">
+            <div className="flex items-center justify-between text-[#111111]">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider">Corrections</span>
+              <AlertTriangle className="h-4 w-4 text-[#111111]" />
             </div>
-            <div className="mt-2 text-2xl font-bold tracking-tight text-purple-400 font-mono">
+            <div className="mt-2 text-2xl font-bold tracking-tight text-[#111111] font-mono">
               {stats.totalNeedsCorrection}
             </div>
           </div>
 
-          <div className="group relative overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-4 backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-rose-400/50 hover:shadow-[0_18px_36px_-12px_rgba(251,113,133,0.24)] shadow-[var(--shadow-soft)]">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-rose-500 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            <div className="flex items-center justify-between text-muted-foreground">
-              <span className="font-mono text-[10px] uppercase tracking-wider">High Risk</span>
-              <AlertOctagon className="h-4 w-4 text-rose-400" />
+          <div className="brio-card bg-[#FFD1E3] p-4">
+            <div className="flex items-center justify-between text-[#D9391E]">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider">High Risk</span>
+              <AlertOctagon className="h-4 w-4 text-[#D9391E]" />
             </div>
-            <div className="mt-2 text-2xl font-bold tracking-tight text-rose-400 font-mono">
+            <div className="mt-2 text-2xl font-bold tracking-tight text-[#D9391E] font-mono">
               {stats.highRiskCount}
             </div>
           </div>
 
-          <div className="group relative overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-4 backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-emerald-400/50 hover:shadow-[0_18px_36px_-12px_rgba(52,211,153,0.22)] shadow-[var(--shadow-soft)]">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            <div className="flex items-center justify-between text-muted-foreground">
-              <span className="font-mono text-[10px] uppercase tracking-wider">Approved</span>
-              <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+          <div className="brio-card bg-[#8FE3B8] p-4 col-span-2 sm:col-span-1">
+            <div className="flex items-center justify-between text-[#111111]">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider">Approved</span>
+              <CheckCircle2 className="h-4 w-4 text-[#0B7A4B]" />
             </div>
-            <div className="mt-2 text-2xl font-bold tracking-tight text-emerald-400 font-mono">
+            <div className="mt-2 text-2xl font-bold tracking-tight text-[#0B7A4B] font-mono">
               {stats.totalApproved}
             </div>
           </div>
         </div>
 
-        {/* ── Search & Filter Strip ── */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-3.5 backdrop-blur-xl shadow-[var(--shadow-soft)]">
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="relative min-w-[240px]">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+        {/* Search & Filter Strip */}
+        <div className="brio-card flex flex-wrap items-center justify-between gap-3 p-3.5">
+          <div className="flex flex-wrap items-center gap-3 flex-1">
+            <div className="relative min-w-[220px] flex-1 max-w-sm">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4A4A4A]" />
               <input
                 type="text"
                 placeholder="Search citation or response..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-9 pr-3 py-1.5 rounded-xl border search-input-theme text-xs font-sans text-foreground placeholder:text-muted-foreground focus:border-[var(--brass)] focus:outline-none transition-colors"
+                className="brio-input pl-10 pr-4 text-xs"
               />
             </div>
 
             <div className="flex items-center gap-1.5 text-xs font-mono">
-              <Filter className="h-3.5 w-3.5 text-muted-foreground mr-1" />
+              <Filter className="h-4 w-4 text-[#4A4A4A] mr-1" />
               <Select value={statusFilter} onValueChange={(val) => setStatusFilter(val as any)}>
-                <SelectTrigger className="h-8 rounded-xl border search-input-theme px-3 font-mono text-xs text-foreground hover:border-[var(--brass)]/40 focus:ring-1 focus:ring-[var(--brass)] cursor-pointer">
+                <SelectTrigger className="min-h-[40px] rounded-full border-2 border-[#111111] bg-[#FFFFFF] px-3.5 font-mono text-xs font-bold text-[#111111] cursor-pointer">
                   <SelectValue placeholder="All Statuses" />
                 </SelectTrigger>
-                <SelectContent className="border border-[var(--hairline)] bg-[var(--surface-raised)]/95 backdrop-blur-xl text-foreground font-mono text-xs shadow-xl">
-                  <SelectItem value="ALL" className="cursor-pointer hover:bg-white/[0.08] focus:bg-[var(--brass)]/20 focus:text-foreground">All Statuses</SelectItem>
-                  <SelectItem value="PENDING_REVIEW" className="cursor-pointer hover:bg-white/[0.08] focus:bg-[var(--brass)]/20 focus:text-foreground">Pending Review</SelectItem>
-                  <SelectItem value="IN_REVIEW" className="cursor-pointer hover:bg-white/[0.08] focus:bg-[var(--brass)]/20 focus:text-foreground">In Review</SelectItem>
-                  <SelectItem value="NEEDS_CORRECTION" className="cursor-pointer hover:bg-white/[0.08] focus:bg-[var(--brass)]/20 focus:text-foreground">Needs Correction</SelectItem>
-                  <SelectItem value="APPROVED" className="cursor-pointer hover:bg-white/[0.08] focus:bg-[var(--brass)]/20 focus:text-foreground">Approved</SelectItem>
-                  <SelectItem value="REJECTED" className="cursor-pointer hover:bg-white/[0.08] focus:bg-[var(--brass)]/20 focus:text-foreground">Rejected</SelectItem>
+                <SelectContent className="border-2 border-[#111111] bg-[#FFFFFF] text-[#111111] font-mono text-xs shadow-[4px_4px_0_#111111]">
+                  <SelectItem value="ALL" className="cursor-pointer focus:bg-[#FFF08A]">All Statuses</SelectItem>
+                  <SelectItem value="PENDING_REVIEW" className="cursor-pointer focus:bg-[#FFF08A]">Pending Review</SelectItem>
+                  <SelectItem value="IN_REVIEW" className="cursor-pointer focus:bg-[#FFF08A]">In Review</SelectItem>
+                  <SelectItem value="NEEDS_CORRECTION" className="cursor-pointer focus:bg-[#FFF08A]">Needs Correction</SelectItem>
+                  <SelectItem value="APPROVED" className="cursor-pointer focus:bg-[#FFF08A]">Approved</SelectItem>
+                  <SelectItem value="REJECTED" className="cursor-pointer focus:bg-[#FFF08A]">Rejected</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             <div className="flex items-center gap-1.5 text-xs font-mono">
               <Select value={riskFilter} onValueChange={(val) => setRiskFilter(val as any)}>
-                <SelectTrigger className="h-8 rounded-xl border search-input-theme px-3 font-mono text-xs text-foreground hover:border-[var(--brass)]/40 focus:ring-1 focus:ring-[var(--brass)] cursor-pointer">
+                <SelectTrigger className="min-h-[40px] rounded-full border-2 border-[#111111] bg-[#FFFFFF] px-3.5 font-mono text-xs font-bold text-[#111111] cursor-pointer">
                   <SelectValue placeholder="All Risk Levels" />
                 </SelectTrigger>
-                <SelectContent className="border border-[var(--hairline)] bg-[var(--surface-raised)]/95 backdrop-blur-xl text-foreground font-mono text-xs shadow-xl">
-                  <SelectItem value="ALL" className="cursor-pointer hover:bg-white/[0.08] focus:bg-[var(--brass)]/20 focus:text-foreground">All Risk Levels</SelectItem>
-                  <SelectItem value="high" className="cursor-pointer hover:bg-white/[0.08] focus:bg-[var(--brass)]/20 focus:text-foreground">High Risk</SelectItem>
-                  <SelectItem value="medium" className="cursor-pointer hover:bg-white/[0.08] focus:bg-[var(--brass)]/20 focus:text-foreground">Medium Risk</SelectItem>
-                  <SelectItem value="low" className="cursor-pointer hover:bg-white/[0.08] focus:bg-[var(--brass)]/20 focus:text-foreground">Low Risk</SelectItem>
+                <SelectContent className="border-2 border-[#111111] bg-[#FFFFFF] text-[#111111] font-mono text-xs shadow-[4px_4px_0_#111111]">
+                  <SelectItem value="ALL" className="cursor-pointer focus:bg-[#FFF08A]">All Risk Levels</SelectItem>
+                  <SelectItem value="high" className="cursor-pointer focus:bg-[#FFF08A]">High Risk</SelectItem>
+                  <SelectItem value="medium" className="cursor-pointer focus:bg-[#FFF08A]">Medium Risk</SelectItem>
+                  <SelectItem value="low" className="cursor-pointer focus:bg-[#FFF08A]">Low Risk</SelectItem>
                 </SelectContent>
               </Select>
             </div>
           </div>
 
-          <div className="text-xs font-mono text-muted-foreground">
-            Showing <strong className="text-foreground">{filteredTasks.length}</strong> of {tasks.length} tasks
+          <div className="text-xs font-mono text-[#4A4A4A]">
+            Showing <strong className="text-[#111111]">{filteredTasks.length}</strong> of {tasks.length} tasks
           </div>
         </div>
 
-        {/* ── VIEW MODE 1: PROPORTIONAL DENSE TABLE (Default & Highly Recommended) ── */}
+        {/* VIEW MODE 1: PROPORTIONAL TABLE */}
         {viewMode === "table" ? (
-          <div className="overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/70 backdrop-blur-xl shadow-[var(--shadow-lift)]">
+          <div className="brio-card overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[var(--hairline)] bg-white/[0.03] font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                    <th className="px-6 py-4">Title & Context</th>
-                    <th className="px-4 py-4">Status</th>
-                    <th className="px-4 py-4">Risk Level</th>
-                    <th className="px-4 py-4">Assigned Counsel</th>
-                    <th className="px-4 py-4">Created Date</th>
-                    <th className="px-6 py-4 text-right">Review Action</th>
+                  <tr className="border-b-2 border-[#111111] bg-[#FFF08A] font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111111]">
+                    <th className="px-5 py-3.5">Title &amp; Context</th>
+                    <th className="px-4 py-3.5">Status</th>
+                    <th className="px-4 py-3.5">Risk Level</th>
+                    <th className="px-4 py-3.5">Assigned Counsel</th>
+                    <th className="px-4 py-3.5">Created Date</th>
+                    <th className="px-5 py-3.5 text-right">Review Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[var(--hairline)] text-xs">
+                <tbody className="divide-y-2 divide-[#111111]/15 text-xs">
                   {filteredTasks.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="py-14 text-center text-muted-foreground">
-                        <CheckCircle2 className="h-9 w-9 text-emerald-400 mx-auto mb-2 opacity-70" />
-                        <span className="font-semibold block text-foreground">No Review Tasks Match Filter</span>
+                      <td colSpan={6} className="py-14 text-center text-[#4A4A4A]">
+                        <CheckCircle2 className="h-9 w-9 text-[#0B7A4B] mx-auto mb-2" />
+                        <span className="font-bold block text-[#111111]">No Review Tasks Match Filter</span>
                         <span className="text-[11px] block mt-1">Adjust search terms or status filters above.</span>
                       </td>
                     </tr>
@@ -501,71 +491,61 @@ function ReviewQueuePage() {
                         <tr
                           key={t.id}
                           onClick={() => openTaskDetail(t.id)}
-                          className={`group cursor-pointer transition-colors duration-150 ${
-                            isSelected
-                              ? "bg-[color-mix(in_oklab,var(--brass)_8%,transparent)]"
-                              : "hover:bg-white/[0.03]"
+                          className={`group cursor-pointer transition-colors ${
+                            isSelected ? "bg-[#FFF08A]/50" : "hover:bg-[#FBF6E6]"
                           }`}
                         >
-                          {/* Title & Description */}
-                          <td className="px-6 py-4 max-w-md">
-                            <div className="font-semibold text-foreground group-hover:text-[var(--brass)] transition-colors line-clamp-1">
+                          <td className="px-5 py-4 max-w-md">
+                            <div className="font-bold text-[#111111] group-hover:text-[#0B7A4B] line-clamp-1">
                               {t.title}
                             </div>
-                            <div className="mt-0.5 text-[11px] text-muted-foreground line-clamp-1">
+                            <div className="mt-0.5 text-[11px] text-[#4A4A4A] line-clamp-1">
                               {t.description || t.originalAiResponse.slice(0, 100)}
                             </div>
                           </td>
 
-                          {/* Status Badge */}
                           <td className="px-4 py-4 whitespace-nowrap">
                             <span
-                              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono border uppercase tracking-wider ${statusConf.badge}`}
+                              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold border uppercase tracking-wider ${statusConf.badge}`}
                             >
                               <StatusIcon className="h-2.5 w-2.5" />
                               {statusConf.label}
                             </span>
                           </td>
 
-                          {/* Risk Level */}
                           <td className="px-4 py-4 whitespace-nowrap">
                             <span
-                              className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono border uppercase tracking-wider ${
-                                RISK_BADGES[t.riskLevel]
-                              }`}
+                              className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold border uppercase tracking-wider ${RISK_BADGES[t.riskLevel]}`}
                             >
                               {t.riskLevel}
                             </span>
                           </td>
 
-                          {/* Assigned Reviewer */}
-                          <td className="px-4 py-4 whitespace-nowrap font-mono text-[11px] text-muted-foreground">
+                          <td className="px-4 py-4 whitespace-nowrap font-mono text-[11px] text-[#4A4A4A]">
                             {t.assignedToName ? (
-                              <span className="text-foreground font-medium flex items-center gap-1.5">
-                                <User className="h-3 w-3 text-[var(--brass)]" />
+                              <span className="text-[#111111] font-bold flex items-center gap-1.5">
+                                <User className="h-3 w-3 text-[#0B7A4B]" />
                                 {t.assignedToName}
                               </span>
                             ) : (
-                              <span className="text-muted-foreground/60">Unassigned</span>
+                              <span>Unassigned</span>
                             )}
                           </td>
 
-                          {/* Date */}
-                          <td className="px-4 py-4 whitespace-nowrap font-mono text-[11px] text-muted-foreground">
+                          <td className="px-4 py-4 whitespace-nowrap font-mono text-[11px] text-[#4A4A4A]">
                             {new Date(t.createdAt).toLocaleDateString()}
                           </td>
 
-                          {/* Action Button */}
-                          <td className="px-6 py-4 whitespace-nowrap text-right">
+                          <td className="px-5 py-4 whitespace-nowrap text-right">
                             <button
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 openTaskDetail(t.id);
                               }}
-                              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--hairline)] bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] font-semibold text-foreground hover:border-[var(--brass)] hover:bg-[var(--brass)]/10 hover:text-[var(--brass)] transition-all cursor-pointer shadow-sm"
+                              className="brio-btn-secondary px-3.5 py-1.5 text-[11px] min-h-[36px]"
                             >
-                              Inspect & Act
+                              Inspect &amp; Act
                               <ArrowRight className="h-3 w-3" />
                             </button>
                           </td>
@@ -577,27 +557,26 @@ function ReviewQueuePage() {
               </table>
             </div>
 
-            {/* ── Table Pagination Footer ── */}
             {filteredTasks.length > 0 && (
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-6 py-3.5 border-t border-[var(--hairline)] bg-white/[0.02]">
-                <div className="text-xs font-mono text-muted-foreground">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 border-t-2 border-[#111111] bg-[#FBF6E6]">
+                <div className="text-xs font-mono text-[#4A4A4A]">
                   Showing{" "}
-                  <span className="font-semibold text-foreground">
+                  <span className="font-bold text-[#111111]">
                     {Math.min((safeCurrentPage - 1) * pageSize + 1, filteredTasks.length)}
                   </span>{" "}
                   to{" "}
-                  <span className="font-semibold text-foreground">
+                  <span className="font-bold text-[#111111]">
                     {Math.min(safeCurrentPage * pageSize, filteredTasks.length)}
                   </span>{" "}
-                  of <span className="font-semibold text-foreground">{filteredTasks.length}</span> entries
+                  of <span className="font-bold text-[#111111]">{filteredTasks.length}</span> entries
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={safeCurrentPage === 1}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[var(--hairline)] bg-white/[0.03] text-xs font-mono text-foreground hover:border-[var(--brass)] hover:bg-[var(--brass)]/10 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
+                    className="brio-btn-secondary px-3 py-1.5 text-xs min-h-[38px] disabled:opacity-40"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     Previous
@@ -611,10 +590,10 @@ function ReviewQueuePage() {
                           key={pg}
                           type="button"
                           onClick={() => setCurrentPage(pg)}
-                          className={`h-7 w-7 rounded-lg border text-xs font-medium transition-all cursor-pointer ${
+                          className={`h-8 w-8 rounded-full border-2 text-xs font-bold transition-colors cursor-pointer ${
                             isActive
-                              ? "border-[var(--brass)] bg-[var(--brass)]/15 text-[var(--brass)] font-bold shadow-sm"
-                              : "border-transparent text-muted-foreground hover:border-[var(--hairline)] hover:text-foreground"
+                              ? "border-[#111111] bg-[#0B7A4B] text-white"
+                              : "border-transparent text-[#4A4A4A] hover:border-[#111111] hover:bg-[#FFFFFF]"
                           }`}
                         >
                           {pg}
@@ -627,7 +606,7 @@ function ReviewQueuePage() {
                     type="button"
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                     disabled={safeCurrentPage === totalPages}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[var(--hairline)] bg-white/[0.03] text-xs font-mono text-foreground hover:border-[var(--brass)] hover:bg-[var(--brass)]/10 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
+                    className="brio-btn-secondary px-3 py-1.5 text-xs min-h-[38px] disabled:opacity-40"
                   >
                     Next
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -637,15 +616,13 @@ function ReviewQueuePage() {
             )}
           </div>
         ) : (
-          /* ── VIEW MODE 2: SPLIT SCREEN (With Fixed Height & Inner Scroll) ── */
+          /* VIEW MODE 2: SPLIT SCREEN */
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            
-            {/* Left Column: Task Queue List (5 cols, fixed height with scroll) */}
             <div className="lg:col-span-5 space-y-3 max-h-[780px] overflow-y-auto pr-1">
               {filteredTasks.length === 0 ? (
-                <div className="rounded-2xl border border-[var(--hairline)] border-dashed bg-[var(--surface-raised)]/40 p-12 text-center text-muted-foreground shadow-[var(--shadow-soft)]">
-                  <CheckCircle2 className="h-10 w-10 text-emerald-400 mx-auto mb-3 opacity-80" />
-                  <h3 className="font-display text-base font-semibold text-foreground">
+                <div className="brio-card border-dashed p-10 text-center text-[#4A4A4A]">
+                  <CheckCircle2 className="h-10 w-10 text-[#0B7A4B] mx-auto mb-3" />
+                  <h3 className="font-display text-xl uppercase text-[#111111]">
                     No Review Tasks Pending
                   </h3>
                   <p className="mt-1 text-xs max-w-xs mx-auto">
@@ -666,59 +643,45 @@ function ReviewQueuePage() {
                         setDecisionAction(null);
                         setDecisionError(null);
                       }}
-                      className={`group relative overflow-hidden cursor-pointer rounded-2xl border p-4.5 transition-all duration-300 ease-out ${
+                      className={`cursor-pointer rounded-[20px] border-2 border-[#111111] p-4 transition-all ${
                         isSelected
-                          ? "border-[var(--brass)] bg-[var(--surface-raised)] shadow-[0_16px_36px_-10px_rgba(94,234,212,0.22)] -translate-y-0.5"
-                          : "border-[var(--hairline)] bg-[var(--surface-raised)]/50 hover:border-white/20 hover:bg-[var(--surface-raised)]/80 shadow-[var(--shadow-soft)] hover:-translate-y-0.5"
+                          ? "bg-[#FFF08A] shadow-[4px_4px_0_#111111]"
+                          : "bg-[#FFFFFF] hover:bg-[#FBF6E6]"
                       }`}
                     >
-                      <div
-                        className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--brass)] to-transparent transition-opacity duration-300 ${
-                          isSelected ? "opacity-100" : "opacity-0 group-hover:opacity-60"
-                        }`}
-                      />
-
                       <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0 flex-1">
-                          <div className="flex items-center gap-2 flex-wrap">
+                          <div className="flex items-center gap-1.5 flex-wrap">
                             <span
-                              className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono border uppercase tracking-wider ${statusConf.badge}`}
+                              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border uppercase tracking-wider ${statusConf.badge}`}
                             >
                               <StatusIcon className="h-2.5 w-2.5" />
                               {statusConf.label}
                             </span>
                             <span
-                              className={`px-2 py-0.5 rounded-full text-[10px] font-mono border uppercase tracking-wider ${
-                                RISK_BADGES[t.riskLevel]
-                              }`}
+                              className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border uppercase tracking-wider ${RISK_BADGES[t.riskLevel]}`}
                             >
                               {t.riskLevel}
                             </span>
                           </div>
 
-                          <h3 className="mt-2.5 text-sm font-semibold text-foreground line-clamp-1 group-hover:text-[var(--brass)] transition-colors">
+                          <h3 className="mt-2.5 text-sm font-bold text-[#111111] line-clamp-1">
                             {t.title}
                           </h3>
 
                           {t.description && (
-                            <p className="mt-1 text-xs text-muted-foreground line-clamp-2 leading-relaxed">
+                            <p className="mt-1 text-xs text-[#4A4A4A] line-clamp-2 leading-relaxed">
                               {t.description}
                             </p>
                           )}
                         </div>
 
-                        <ChevronRight
-                          className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
-                            isSelected
-                              ? "text-[var(--brass)] translate-x-1"
-                              : "text-muted-foreground group-hover:text-foreground group-hover:translate-x-0.5"
-                          }`}
-                        />
+                        <ChevronRight className="h-4 w-4 shrink-0 text-[#111111]" />
                       </div>
 
-                      <div className="mt-3.5 pt-2.5 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+                      <div className="mt-3 pt-2.5 border-t border-[#111111]/20 flex items-center justify-between text-[11px] font-mono text-[#4A4A4A]">
                         <span>{new Date(t.createdAt).toLocaleDateString()}</span>
-                        <span className={t.assignedTo ? "text-[var(--brass)] font-semibold" : ""}>
+                        <span className={t.assignedTo ? "text-[#0B7A4B] font-bold" : ""}>
                           {t.assignedToName ? `Reviewer: ${t.assignedToName}` : "Unassigned"}
                         </span>
                       </div>
@@ -728,7 +691,6 @@ function ReviewQueuePage() {
               )}
             </div>
 
-            {/* Right Column: Inline Panel in Split Mode */}
             <div className="lg:col-span-7">
               {selectedTask ? (
                 <DetailInspector
@@ -748,38 +710,39 @@ function ReviewQueuePage() {
                   handleDecisionSubmit={handleDecisionSubmit}
                 />
               ) : (
-                <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/30 p-12 text-center text-muted-foreground shadow-[var(--shadow-soft)]">
-                  <FileText className="h-10 w-10 mx-auto mb-2 opacity-50" />
-                  <p className="text-xs">Select a review task on the left to inspect evidence and submit determinations.</p>
+                <div className="brio-card p-12 text-center text-[#4A4A4A]">
+                  <FileText className="h-10 w-10 mx-auto mb-2 text-[#111111]" />
+                  <p className="text-xs font-medium">Select a review task on the left to inspect evidence and submit determinations.</p>
                 </div>
               )}
             </div>
           </div>
         )}
 
-        {/* ── MODAL / SLIDE-OVER DRAWER (When in Table View) ── */}
+        {/* MODAL DRAWER (When in Table View) */}
         {viewMode === "table" && isDetailDrawerOpen && selectedTask && typeof document !== "undefined" && createPortal(
           <div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/55"
             onClick={() => setIsDetailDrawerOpen(false)}
             role="dialog"
             aria-modal="true"
           >
             <div
-              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl border border-[var(--hairline)] bg-[var(--shell-bg)] p-6 sm:p-8 shadow-[var(--shadow-lift)] space-y-6"
+              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[24px] border-2 border-[#111111] bg-[#FBF6E6] p-4 sm:p-6 shadow-[6px_6px_0_#111111] space-y-4"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* User-friendly Close Button with clear contrast, border, and Esc hint */}
-              <button
-                type="button"
-                onClick={() => setIsDetailDrawerOpen(false)}
-                className="absolute top-5 right-5 z-20 flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] hover:bg-white/[0.12] hover:border-white/25 px-3 py-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-all duration-150 shadow-md cursor-pointer group active:scale-95"
-                aria-label="Close details inspector"
-                title="Close (or press Esc)"
-              >
-                <span className="hidden sm:inline text-[11px] font-medium text-muted-foreground/80 group-hover:text-foreground">Close</span>
-                <X className="h-4 w-4 transition-transform group-hover:rotate-90" />
-              </button>
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => setIsDetailDrawerOpen(false)}
+                  className="brio-btn-secondary px-4 py-2 text-xs min-h-[40px]"
+                  aria-label="Close details inspector"
+                  title="Close (or press Esc)"
+                >
+                  <span>Close</span>
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
 
               <DetailInspector
                 task={selectedTask}
@@ -804,15 +767,10 @@ function ReviewQueuePage() {
           </div>,
           document.body
         )}
-
       </div>
     </AppShell>
   );
 }
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Reusable Task Detail Inspector & Action Panel Component
-// ─────────────────────────────────────────────────────────────────────────────
 
 interface DetailInspectorProps {
   task: ReviewTask;
@@ -848,57 +806,51 @@ function DetailInspector({
   handleDecisionSubmit,
 }: DetailInspectorProps) {
   return (
-    <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/70 backdrop-blur-xl shadow-[var(--shadow-lift)] overflow-hidden">
-      
+    <div className="brio-card overflow-hidden">
       {/* Task Header & Claim Button */}
-      <div className="p-6 border-b border-[var(--hairline)] bg-gradient-to-b from-white/[0.02] to-transparent">
+      <div className="p-5 sm:p-6 border-b-2 border-[#111111] bg-[#FFF08A]">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <span
-                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono border uppercase tracking-wider ${
-                  STATUS_BADGES[task.status].badge
-                }`}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border uppercase tracking-wider ${STATUS_BADGES[task.status].badge}`}
               >
                 {STATUS_BADGES[task.status].label}
               </span>
               <span
-                className={`px-2.5 py-0.5 rounded-full text-xs font-mono border uppercase tracking-wider ${
-                  RISK_BADGES[task.riskLevel]
-                }`}
+                className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border uppercase tracking-wider ${RISK_BADGES[task.riskLevel]}`}
               >
                 {task.riskLevel} Risk
               </span>
-              <span className="font-mono text-xs text-muted-foreground">
-                Trigger: <strong className="text-foreground">{task.triggerType}</strong>
+              <span className="font-mono text-xs text-[#111111]">
+                Trigger: <strong>{task.triggerType}</strong>
               </span>
             </div>
 
-            <h2 className="mt-3 text-lg font-display font-semibold text-foreground">
+            <h2 className="mt-3 text-xl sm:text-2xl font-display uppercase text-[#111111]">
               {task.title}
             </h2>
 
-            <p className="mt-1 font-mono text-xs text-muted-foreground">
+            <p className="mt-1 font-mono text-xs text-[#4A4A4A]">
               Created {new Date(task.createdAt).toLocaleString()} by{" "}
               {task.createdByName || "System Engine"}
             </p>
           </div>
 
-          {/* Claim/Release Controls */}
           <div className="shrink-0">
             {task.assignedTo ? (
-              <div className="text-right">
-                <span className="text-[11px] font-mono text-muted-foreground block">
+              <div className="sm:text-right">
+                <span className="text-[11px] font-mono font-bold text-[#4A4A4A] block">
                   Assigned Reviewer:
                 </span>
-                <span className="text-xs font-semibold text-[var(--brass)] font-mono block">
+                <span className="text-xs font-bold text-[#0B7A4B] font-mono block">
                   {task.assignedToName || task.assignedToEmail}
                 </span>
                 {task.status !== "APPROVED" && task.status !== "REJECTED" && (
                   <button
                     type="button"
                     onClick={() => handleAssign(task.id, task.assignedTo || null)}
-                    className="mt-1 text-[11px] font-mono text-muted-foreground hover:text-rose-400 hover:underline cursor-pointer"
+                    className="mt-1 text-[11px] font-mono font-bold text-[#D9391E] hover:underline cursor-pointer"
                   >
                     Release Task
                   </button>
@@ -908,7 +860,7 @@ function DetailInspector({
               <button
                 type="button"
                 onClick={() => handleAssign(task.id, null)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--brass)]/40 bg-[var(--brass)]/10 px-4 py-2 font-mono text-xs font-semibold text-[var(--brass)] hover:bg-[var(--brass)]/20 transition-all shadow-[var(--glow-brass)] cursor-pointer"
+                className="brio-btn-green px-4 py-2 text-xs min-h-[44px]"
               >
                 <UserCheck className="h-3.5 w-3.5" />
                 Claim Task
@@ -918,40 +870,40 @@ function DetailInspector({
         </div>
 
         {/* Inspector Tabs Navigation */}
-        <div className="flex items-center gap-4 mt-6 border-b border-[var(--hairline)] text-xs font-mono">
+        <div className="flex flex-wrap items-center gap-2 mt-5 text-xs font-mono">
           <button
             type="button"
             onClick={() => setInspectorTab("content")}
-            className={`pb-2.5 flex items-center gap-1.5 border-b-2 transition-colors cursor-pointer ${
+            className={`min-h-[38px] px-3.5 py-1.5 rounded-full border-2 border-[#111111] flex items-center gap-1.5 font-bold transition-colors cursor-pointer ${
               inspectorTab === "content"
-                ? "border-[var(--brass)] text-[var(--brass)] font-semibold"
-                : "border-transparent text-muted-foreground hover:text-foreground"
+                ? "bg-[#111111] text-white"
+                : "bg-[#FFFFFF] text-[#111111] hover:bg-[#FBF6E6]"
             }`}
           >
             <FileCode2 className="h-3.5 w-3.5" />
-            Content & Warnings
+            Content &amp; Warnings
           </button>
 
           <button
             type="button"
             onClick={() => setInspectorTab("diff")}
-            className={`pb-2.5 flex items-center gap-1.5 border-b-2 transition-colors cursor-pointer ${
+            className={`min-h-[38px] px-3.5 py-1.5 rounded-full border-2 border-[#111111] flex items-center gap-1.5 font-bold transition-colors cursor-pointer ${
               inspectorTab === "diff"
-                ? "border-[var(--brass)] text-[var(--brass)] font-semibold"
-                : "border-transparent text-muted-foreground hover:text-foreground"
+                ? "bg-[#111111] text-white"
+                : "bg-[#FFFFFF] text-[#111111] hover:bg-[#FBF6E6]"
             }`}
           >
             <GitCompare className="h-3.5 w-3.5" />
-            Side-by-Side Diff {task.correctedContent && <span className="h-1.5 w-1.5 rounded-full bg-purple-400" />}
+            Side-by-Side Diff {task.correctedContent && <span className="h-2 w-2 rounded-full bg-[#D9B8F5]" />}
           </button>
 
           <button
             type="button"
             onClick={() => setInspectorTab("audit")}
-            className={`pb-2.5 flex items-center gap-1.5 border-b-2 transition-colors cursor-pointer ${
+            className={`min-h-[38px] px-3.5 py-1.5 rounded-full border-2 border-[#111111] flex items-center gap-1.5 font-bold transition-colors cursor-pointer ${
               inspectorTab === "audit"
-                ? "border-[var(--brass)] text-[var(--brass)] font-semibold"
-                : "border-transparent text-muted-foreground hover:text-foreground"
+                ? "bg-[#111111] text-white"
+                : "bg-[#FFFFFF] text-[#111111] hover:bg-[#FBF6E6]"
             }`}
           >
             <History className="h-3.5 w-3.5" />
@@ -961,17 +913,16 @@ function DetailInspector({
       </div>
 
       {/* Tab Body */}
-      <div className="p-6 space-y-6">
+      <div className="p-5 sm:p-6 space-y-6 bg-[#FFFFFF]">
         {inspectorTab === "content" && (
           <div className="space-y-5">
-            {/* Statutory Warnings */}
             {task.warningsSnapshot && task.warningsSnapshot.length > 0 && (
-              <div className="rounded-xl border border-rose-500/30 bg-rose-950/20 p-4 space-y-2 shadow-[0_12px_24px_-8px_rgba(225,82,75,0.18)]">
-                <div className="flex items-center gap-2 text-rose-400 font-mono text-xs font-bold uppercase tracking-wider">
+              <div className="rounded-[18px] border-2 border-[#111111] bg-[#FFD1E3] p-4 space-y-2">
+                <div className="flex items-center gap-2 text-[#D9391E] font-mono text-xs font-bold uppercase tracking-wider">
                   <AlertOctagon className="h-4 w-4" />
                   Triggered Statutory Citations / Risk Warnings
                 </div>
-                <ul className="list-disc pl-5 space-y-1.5 text-xs text-rose-200/90 leading-relaxed font-sans">
+                <ul className="list-disc pl-5 space-y-1.5 text-xs text-[#111111] leading-relaxed">
                   {task.warningsSnapshot.map((w, i) => (
                     <li key={i}>{w}</li>
                   ))}
@@ -979,17 +930,16 @@ function DetailInspector({
               </div>
             )}
 
-            {/* Preserved Original AI Output */}
             <div>
-              <div className="flex items-center justify-between mb-2">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#111111]">
                   Preserved Original AI Output
                 </span>
-                <span className="font-mono text-[10px] text-muted-foreground/60 border border-white/5 rounded px-2 py-0.5">
+                <span className="font-mono text-[10px] font-bold text-[#111111] border border-[#111111] bg-[#FBF6E6] rounded-full px-2.5 py-0.5">
                   SHA-256 Verified Snapshot
                 </span>
               </div>
-              <div className="rounded-xl border inspect-code-box p-4 max-h-[260px] overflow-y-auto text-xs font-mono whitespace-pre-wrap leading-relaxed shadow-inner">
+              <div className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-4 max-h-[260px] overflow-y-auto text-xs font-mono text-[#111111] whitespace-pre-wrap leading-relaxed">
                 {task.originalAiResponse}
               </div>
             </div>
@@ -1002,32 +952,32 @@ function DetailInspector({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-semibold text-rose-400">
+                    <span className="font-mono text-xs font-bold text-[#D9391E]">
                       - Original Output
                     </span>
-                    <span className="text-[10px] font-mono text-muted-foreground">Flagged</span>
+                    <span className="text-[10px] font-mono font-bold text-[#4A4A4A]">Flagged</span>
                   </div>
-                  <div className="rounded-xl border border-rose-500/30 bg-rose-950/15 p-3.5 text-xs font-mono text-rose-200/90 whitespace-pre-wrap max-h-[300px] overflow-y-auto leading-relaxed">
+                  <div className="rounded-[18px] border-2 border-[#111111] bg-[#FFD1E3] p-4 text-xs font-mono text-[#111111] whitespace-pre-wrap max-h-[300px] overflow-y-auto leading-relaxed">
                     {task.originalAiResponse}
                   </div>
                 </div>
 
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-semibold text-emerald-400">
+                    <span className="font-mono text-xs font-bold text-[#0B7A4B]">
                       + Corrected Counsel Provision
                     </span>
-                    <span className="text-[10px] font-mono text-emerald-400/80">Amended</span>
+                    <span className="text-[10px] font-mono font-bold text-[#0B7A4B]">Amended</span>
                   </div>
-                  <div className="rounded-xl border border-emerald-500/30 bg-emerald-950/15 p-3.5 text-xs font-mono text-emerald-200/90 whitespace-pre-wrap max-h-[300px] overflow-y-auto leading-relaxed">
+                  <div className="rounded-[18px] border-2 border-[#111111] bg-[#8FE3B8] p-4 text-xs font-mono text-[#111111] whitespace-pre-wrap max-h-[300px] overflow-y-auto leading-relaxed">
                     {task.correctedContent}
                   </div>
                 </div>
               </div>
             ) : (
-              <div className="p-8 text-center border border-[var(--hairline)] rounded-xl bg-white/[0.02]">
-                <GitCompare className="h-8 w-8 mx-auto text-muted-foreground opacity-50 mb-2" />
-                <p className="text-xs text-muted-foreground">
+              <div className="p-8 text-center border-2 border-dashed border-[#111111] rounded-[18px] bg-[#FBF6E6]">
+                <GitCompare className="h-8 w-8 mx-auto text-[#111111] mb-2" />
+                <p className="text-xs text-[#4A4A4A]">
                   No corrective language has been proposed yet. Submit a determination with <strong>"Correct"</strong> to generate a side-by-side diff.
                 </p>
               </div>
@@ -1038,24 +988,24 @@ function DetailInspector({
         {inspectorTab === "audit" && (
           <div className="space-y-3">
             {task.decisionHistory && task.decisionHistory.length > 0 ? (
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 {task.decisionHistory.map((d) => (
                   <div
                     key={d.id}
-                    className="rounded-xl border border-white/10 bg-white/[0.02] p-4 text-xs space-y-2 shadow-[var(--shadow-soft)]"
+                    className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-4 text-xs space-y-2"
                   >
-                    <div className="flex items-center justify-between text-muted-foreground font-mono text-[10px]">
-                      <span className="font-semibold text-foreground">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[#4A4A4A] font-mono text-[11px]">
+                      <span className="font-bold text-[#111111]">
                         {d.reviewerName || d.reviewerEmail || "Reviewer"} &middot;{" "}
-                        <span className="text-[var(--brass)] uppercase">{d.action}</span>
+                        <span className="text-[#0B7A4B] uppercase">{d.action}</span>
                       </span>
                       <span>{new Date(d.createdAt).toLocaleString()}</span>
                     </div>
-                    <p className="text-foreground/90 leading-relaxed font-sans">
+                    <p className="text-[#111111] leading-relaxed">
                       {d.reason}
                     </p>
                     {d.proposedCorrections && (
-                      <div className="mt-2 text-purple-300 font-mono text-[11px] bg-purple-950/30 p-2.5 rounded-lg border border-purple-500/20">
+                      <div className="mt-2 text-[#111111] font-mono text-xs bg-[#D9B8F5] p-3 rounded-xl border border-[#111111]">
                         <strong>Proposed Substitution:</strong> {d.proposedCorrections}
                       </div>
                     )}
@@ -1063,60 +1013,60 @@ function DetailInspector({
                 ))}
               </div>
             ) : (
-              <div className="p-8 text-center border border-[var(--hairline)] rounded-xl bg-white/[0.02]">
-                <History className="h-8 w-8 mx-auto text-muted-foreground opacity-50 mb-2" />
-                <p className="text-xs text-muted-foreground">No prior review decisions recorded for this task.</p>
+              <div className="p-8 text-center border-2 border-dashed border-[#111111] rounded-[18px] bg-[#FBF6E6]">
+                <History className="h-8 w-8 mx-auto text-[#111111] mb-2" />
+                <p className="text-xs text-[#4A4A4A]">No prior review decisions recorded for this task.</p>
               </div>
             )}
           </div>
         )}
 
-        {/* Decision Action Form (Only available if task is not in terminal state) */}
+        {/* Decision Action Form */}
         {task.status !== "APPROVED" && task.status !== "REJECTED" ? (
-          <div className="pt-5 border-t border-[var(--hairline)] space-y-4">
-            <div className="flex items-center justify-between">
-              <span className="font-mono text-xs uppercase tracking-wider text-foreground font-semibold flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-[var(--brass)]" />
+          <div className="pt-5 border-t-2 border-[#111111] space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-mono text-xs uppercase tracking-wider text-[#111111] font-bold flex items-center gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-[#0B7A4B]" />
                 Submit Review Determination
               </span>
-              <span className="font-mono text-[10px] text-muted-foreground">
-                Audited & Non-Repudiable
+              <span className="font-mono text-[11px] font-bold text-[#4A4A4A]">
+                Audited &amp; Non-Repudiable
               </span>
             </div>
 
             {decisionAction === null ? (
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <button
                   type="button"
                   onClick={() => setDecisionAction("APPROVE")}
-                  className="group flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 hover:border-emerald-500/50 hover:shadow-[0_12px_24px_-8px_rgba(52,211,153,0.22)] transition-all cursor-pointer"
+                  className="flex min-h-[60px] flex-col items-center justify-center gap-1.5 p-3.5 rounded-[18px] border-2 border-[#111111] bg-[#8FE3B8] text-[#111111] hover:bg-[#0B7A4B] hover:text-white transition-colors cursor-pointer"
                 >
-                  <CheckCircle2 className="h-5 w-5 group-hover:scale-110 transition-transform" />
-                  <span className="font-mono text-xs font-semibold">Approve</span>
+                  <CheckCircle2 className="h-5 w-5" />
+                  <span className="font-mono text-xs font-bold">Approve</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setDecisionAction("REQUEST_CORRECTION")}
-                  className="group flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 hover:border-purple-500/50 hover:shadow-[0_12px_24px_-8px_rgba(192,132,252,0.22)] transition-all cursor-pointer"
+                  className="flex min-h-[60px] flex-col items-center justify-center gap-1.5 p-3.5 rounded-[18px] border-2 border-[#111111] bg-[#D9B8F5] text-[#111111] hover:bg-[#FFF08A] transition-colors cursor-pointer"
                 >
-                  <AlertTriangle className="h-5 w-5 group-hover:scale-110 transition-transform" />
-                  <span className="font-mono text-xs font-semibold">Correct</span>
+                  <AlertTriangle className="h-5 w-5" />
+                  <span className="font-mono text-xs font-bold">Correct</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setDecisionAction("REJECT")}
-                  className="group flex flex-col items-center justify-center gap-1.5 p-3.5 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-400 hover:bg-rose-500/20 hover:border-rose-500/50 hover:shadow-[0_12px_24px_-8px_rgba(251,113,133,0.22)] transition-all cursor-pointer"
+                  className="flex min-h-[60px] flex-col items-center justify-center gap-1.5 p-3.5 rounded-[18px] border-2 border-[#111111] bg-[#FFD1E3] text-[#D9391E] hover:bg-[#D9391E] hover:text-white transition-colors cursor-pointer"
                 >
-                  <XCircle className="h-5 w-5 group-hover:scale-110 transition-transform" />
-                  <span className="font-mono text-xs font-semibold">Reject</span>
+                  <XCircle className="h-5 w-5" />
+                  <span className="font-mono text-xs font-bold">Reject</span>
                 </button>
               </div>
             ) : (
               <form onSubmit={handleDecisionSubmit} className="space-y-4">
-                <div className="flex items-center justify-between pb-2 border-b border-white/5">
-                  <span className="font-mono text-xs font-semibold text-[var(--brass)] uppercase">
+                <div className="flex items-center justify-between pb-2 border-b-2 border-[#111111]">
+                  <span className="font-mono text-xs font-bold text-[#0B7A4B] uppercase">
                     Executing Action: {decisionAction}
                   </span>
                   <button
@@ -1125,20 +1075,20 @@ function DetailInspector({
                       setDecisionAction(null);
                       setDecisionError(null);
                     }}
-                    className="font-mono text-xs text-muted-foreground hover:underline cursor-pointer"
+                    className="font-mono text-xs font-bold text-[#4A4A4A] hover:text-[#111111] hover:underline cursor-pointer"
                   >
                     Cancel
                   </button>
                 </div>
 
                 {decisionError && (
-                  <div className="p-3 rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-400 text-xs">
+                  <div className="p-3 rounded-xl border-2 border-[#111111] bg-[#FFD1E3] text-[#D9391E] text-xs font-bold">
                     {decisionError}
                   </div>
                 )}
 
                 <div>
-                  <label className="block text-xs font-mono text-muted-foreground mb-1">
+                  <label className="block text-xs font-mono font-bold text-[#111111] mb-1.5">
                     Substantive Legal Justification / Reason *
                   </label>
                   <textarea
@@ -1146,14 +1096,14 @@ function DetailInspector({
                     value={decisionReason}
                     onChange={(e) => setDecisionReason(e.target.value)}
                     placeholder="Detail statutory grounds, precedent, or verification evidence for this review determination..."
-                    className="w-full rounded-xl border border-white/10 bg-white/[0.03] p-3 text-xs text-foreground focus:outline-none focus:border-[var(--brass)] transition-colors"
+                    className="brio-input rounded-[16px] py-2.5 text-xs"
                     required
                   />
                 </div>
 
                 {decisionAction === "REQUEST_CORRECTION" && (
                   <div>
-                    <label className="block text-xs font-mono text-muted-foreground mb-1">
+                    <label className="block text-xs font-mono font-bold text-[#111111] mb-1.5">
                       Mandatory Corrected Statutory Language
                     </label>
                     <textarea
@@ -1161,21 +1111,21 @@ function DetailInspector({
                       value={proposedCorrection}
                       onChange={(e) => setProposedCorrection(e.target.value)}
                       placeholder="Input the amended or corrected language to substitute for the flagged AI response..."
-                      className="w-full rounded-xl border border-white/10 bg-white/[0.03] p-3 text-xs text-foreground focus:outline-none focus:border-purple-400 transition-colors"
+                      className="brio-input rounded-[16px] py-2.5 text-xs"
                       required
                     />
                   </div>
                 )}
 
-                <div className="flex items-center justify-between pt-2">
-                  <p className="text-[11px] text-muted-foreground/80 max-w-sm">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                  <p className="text-[11px] text-[#4A4A4A] max-w-sm">
                     * Approvals record reviewer audit determination and enforce statutory traceability.
                   </p>
 
                   <button
                     type="submit"
                     disabled={isSubmittingDecision}
-                    className="rounded-full bg-[var(--brass)] px-5 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--primary-foreground)] shadow-[var(--glow-brass)] hover:bg-[var(--brass-strong)] disabled:opacity-40 transition-all cursor-pointer"
+                    className="brio-btn-green px-6 py-2.5 text-xs uppercase tracking-wider min-h-[44px] disabled:opacity-40"
                   >
                     {isSubmittingDecision ? "Submitting Audit..." : "Confirm Decision"}
                   </button>
@@ -1184,12 +1134,12 @@ function DetailInspector({
             )}
           </div>
         ) : (
-          <div className="rounded-xl border border-emerald-500/20 bg-emerald-950/10 p-4 flex items-center justify-between text-xs font-mono text-emerald-400">
+          <div className="rounded-[18px] border-2 border-[#111111] bg-[#8FE3B8] p-4 flex flex-wrap items-center justify-between gap-2 text-xs font-mono font-bold text-[#111111]">
             <span className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4" />
+              <CheckCircle2 className="h-4 w-4 text-[#0B7A4B]" />
               Task finalized with terminal decision: {task.status}
             </span>
-            <span className="text-muted-foreground">
+            <span className="text-[#111111]/80">
               Completed {task.completedAt ? new Date(task.completedAt).toLocaleDateString() : ""}
             </span>
           </div>

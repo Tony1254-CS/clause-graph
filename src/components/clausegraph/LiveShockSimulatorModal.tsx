@@ -6,7 +6,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { Zap, AlertTriangle, ShieldAlert, ArrowRight, CheckCircle2, Sparkles, Volume2 } from "lucide-react";
+import { Zap, ShieldAlert, ArrowRight, Volume2 } from "lucide-react";
 import { toast } from "sonner";
 import { useVoice } from "@/lib/voice.context";
 
@@ -94,7 +94,6 @@ export function LiveShockSimulatorModal({
     setInjecting(true);
 
     setTimeout(() => {
-      // 1. Dispatch custom window event for real-time reactivity
       if (typeof window !== "undefined") {
         window.dispatchEvent(
           new CustomEvent("clausegraph:regulatory_shock", {
@@ -103,13 +102,11 @@ export function LiveShockSimulatorModal({
         );
       }
 
-      // 2. High-impact Toast Alert
-      toast.error(`🚨 BREAKING REGULATORY AMENDMENT [${selectedScenario.jurisdiction}]`, {
+      toast.error(`BREAKING REGULATORY AMENDMENT [${selectedScenario.jurisdiction}]`, {
         description: `${selectedScenario.title} — Exposure Increased by ${selectedScenario.exposureDelta}!`,
         duration: 8000,
       });
 
-      // 3. Audio Narration
       speak(selectedScenario.voiceAnnouncement, {
         id: `shock-${selectedScenario.id}`,
         rate: 1.04,
@@ -123,35 +120,31 @@ export function LiveShockSimulatorModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-xl max-h-[calc(100vh-3rem)] flex flex-col overflow-hidden rounded-[24px] border border-amber-500/40 bg-[var(--shell-bg)] p-0 shadow-[0_25px_70px_rgba(0,0,0,0.95)] backdrop-blur-2xl">
-        {/* Ambient Top Glow */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-amber-500/15 via-transparent to-transparent" />
-
-        {/* Modal Header - Fixed */}
-        <div className="relative px-6 pt-6 pb-4 sm:px-7 sm:pt-7 sm:pb-4 border-b border-[var(--hairline)] shrink-0">
-          <DialogHeader className="space-y-2">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-500/40 bg-amber-500/15 text-amber-400 shadow-[0_0_16px_rgba(245,158,11,0.3)]">
-                <Zap className="h-5 w-5 animate-pulse" />
+      <DialogContent className="max-w-xl max-h-[calc(100vh-2rem)] flex flex-col overflow-hidden rounded-[24px] border-2 border-[#111111] bg-[#FFFFFF] p-0 shadow-[6px_6px_0_#111111]">
+        {/* Header */}
+        <div className="border-b-2 border-[#111111] bg-[#FFF08A] px-5 pt-5 pb-4 sm:px-6 shrink-0">
+          <DialogHeader className="space-y-2 text-left">
+            <div className="flex items-center gap-3 pr-8">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[#111111] bg-[#FFFFFF] text-[#111111]">
+                <Zap className="h-5 w-5 fill-[#FFF08A]" />
               </div>
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-amber-400">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A4A4A]">
                   Live Demonstration Engine
                 </span>
-                <DialogTitle className="font-display text-lg font-bold tracking-tight text-foreground sm:text-xl">
+                <DialogTitle className="font-display text-xl tracking-wide text-[#111111] uppercase sm:text-2xl">
                   Simulate Live Statutory Shock
                 </DialogTitle>
               </div>
             </div>
-            <DialogDescription className="text-xs text-muted-foreground">
-              Select an overnight regulatory gazette to inject into the live portfolio. Demonstrates real-time autonomous detection, blast radius recalculation, notification dispatch, and neural voice advisory.
+            <DialogDescription className="text-xs leading-relaxed text-[#111111]/85">
+              Select an overnight regulatory gazette to inject into the live portfolio. Demonstrates real-time autonomous detection, blast radius recalculation, notification dispatch, and voice advisory.
             </DialogDescription>
           </DialogHeader>
         </div>
 
-        {/* Scrollable Body Content */}
-        <div className="flex-1 min-h-0 overflow-y-auto px-6 py-4 sm:px-7 space-y-4 premium-scrollbar">
-          {/* Scenario Selection Grid */}
+        {/* Body */}
+        <div className="flex-1 min-h-0 overflow-y-auto px-5 py-4 sm:px-6 space-y-4 bg-[#FFFFFF]">
           <div className="space-y-2.5">
             {PRESET_SHOCK_SCENARIOS.map((scenario) => {
               const isSelected = scenario.id === selectedId;
@@ -160,29 +153,29 @@ export function LiveShockSimulatorModal({
                   key={scenario.id}
                   type="button"
                   onClick={() => setSelectedId(scenario.id)}
-                  className={`w-full text-left rounded-xl border p-3.5 transition-all cursor-pointer ${
+                  className={`w-full min-h-[48px] text-left rounded-[18px] border-2 border-[#111111] p-3.5 transition-all cursor-pointer ${
                     isSelected
-                      ? "border-amber-400/80 bg-amber-500/10 shadow-[0_0_15px_rgba(245,158,11,0.2)] ring-1 ring-amber-400/30"
-                      : "border-[var(--hairline)] bg-[var(--surface-raised)]/40 hover:border-white/20 hover:bg-[var(--surface-raised)]/70"
+                      ? "bg-[#FFD1E3] shadow-[4px_4px_0_#111111]"
+                      : "bg-[#FBF6E6] hover:bg-[#FFFFFF]"
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="text-lg shrink-0">{scenario.flag}</span>
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+                    <div className="flex items-start gap-2.5 min-w-0">
+                      <span className="text-lg shrink-0" aria-hidden="true">{scenario.flag}</span>
                       <div className="min-w-0">
-                        <h4 className="text-xs font-semibold text-foreground truncate">
+                        <h4 className="text-xs font-bold text-[#111111] leading-snug">
                           {scenario.title}
                         </h4>
-                        <p className="font-mono text-[10px] text-muted-foreground truncate mt-0.5">
+                        <p className="font-mono text-[10px] text-[#4A4A4A] truncate mt-0.5">
                           {scenario.statutoryInstrument}
                         </p>
                       </div>
                     </div>
-                    <div className="shrink-0 text-right">
-                      <span className="font-mono text-xs font-bold text-rose-400">
+                    <div className="shrink-0 sm:text-right flex items-center justify-between sm:block">
+                      <span className="inline-block rounded-full border-2 border-[#111111] bg-[#D9391E] px-2.5 py-0.5 font-mono text-[11px] font-bold text-white">
                         {scenario.exposureDelta}
                       </span>
-                      <p className="text-[10px] text-stone-400 mt-0.5">
+                      <p className="font-mono text-[10px] font-semibold text-[#4A4A4A] sm:mt-1">
                         {scenario.affectedContracts} contracts
                       </p>
                     </div>
@@ -192,28 +185,27 @@ export function LiveShockSimulatorModal({
             })}
           </div>
 
-          {/* Detailed Selected Shock Preview */}
-          <div className="rounded-xl border border-[var(--hairline)] bg-black/40 p-3.5 space-y-2">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                <ShieldAlert className="h-3.5 w-3.5 text-amber-400" /> Expected Cascade Reaction:
+          <div className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-4 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#111111] flex items-center gap-1.5">
+                <ShieldAlert className="h-4 w-4 text-[#D9391E]" /> Expected Cascade Reaction
               </span>
-              <span className="font-mono text-[10px] text-emerald-400 flex items-center gap-1.5">
-                <Volume2 className="h-3.5 w-3.5" /> Voice Narration Active
+              <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#111111] bg-[#8FE3B8] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#111111]">
+                <Volume2 className="h-3 w-3" /> Voice Narration Active
               </span>
             </div>
-            <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+            <p className="text-xs text-[#4A4A4A] leading-relaxed">
               {selectedScenario.summary}
             </p>
           </div>
         </div>
 
-        {/* Action Trigger Footer - Fixed */}
-        <div className="px-6 py-4 sm:px-7 border-t border-[var(--hairline)] bg-black/30 flex items-center justify-end gap-3 shrink-0">
+        {/* Footer */}
+        <div className="px-5 py-4 sm:px-6 border-t-2 border-[#111111] bg-[#FBF6E6] flex flex-wrap items-center justify-end gap-3 shrink-0">
           <button
             type="button"
             onClick={() => onOpenChange(false)}
-            className="rounded-xl px-4 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+            className="brio-btn-secondary px-4 py-2 text-xs min-h-[44px]"
           >
             Cancel
           </button>
@@ -221,7 +213,7 @@ export function LiveShockSimulatorModal({
             type="button"
             disabled={injecting}
             onClick={handleExecuteShock}
-            className="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-4 py-2.5 text-xs font-bold text-stone-950 hover:bg-amber-400 hover:brightness-110 active:scale-95 transition-all shadow-[0_0_20px_rgba(245,158,11,0.4)] cursor-pointer disabled:opacity-50"
+            className="brio-btn-primary px-5 py-2 text-xs min-h-[44px] disabled:opacity-50"
           >
             {injecting ? (
               <>Injecting Telemetry...</>

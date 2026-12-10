@@ -200,422 +200,403 @@ export function OnboardingModal({ open, profile, onComplete }: OnboardingModalPr
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onComplete()}>
       <DialogContent
-        className="max-w-2xl max-h-[92vh] w-[95vw] flex flex-col overflow-hidden rounded-[24px] border border-[var(--hairline)] bg-[var(--shell-bg)] p-0 shadow-[var(--shadow-lift)] backdrop-blur-2xl sm:max-w-2xl"
+        className="max-w-2xl max-h-[92vh] w-[95vw] flex flex-col overflow-hidden rounded-[24px] border-2 border-[#111111] bg-[#FFFFFF] p-0 shadow-[6px_6px_0_#111111] sm:max-w-2xl"
       >
-        {/* Ambient Top Glow */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[var(--brass)]/15 via-transparent to-transparent" />
-
-        <div className="relative p-5 sm:p-7 overflow-y-auto max-h-[92vh] flex flex-col justify-between space-y-4">
+        <div className="relative overflow-y-auto max-h-[92vh] flex flex-col justify-between space-y-4">
           <div>
             {/* Header */}
-            <DialogHeader className="space-y-1.5 pr-6">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--brass)]/30 bg-[var(--brass)]/10 text-[var(--brass)] shadow-[var(--glow-brass)]">
-                  <ShieldCheck className="h-5 w-5" />
-                </div>
-                <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--brass)]">
-                    Enterprise Workspace Setup
-                  </span>
-                  <DialogTitle className="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-                    Configure Compliance Profile
-                  </DialogTitle>
-                </div>
-              </div>
-              {/* Step indicator and Close X */}
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-1.5 font-mono text-xs font-semibold text-muted-foreground">
-                  <span className={`px-2 py-0.5 rounded-full ${step >= 1 ? "bg-[var(--brass)] text-black" : "bg-white/5"}`}>1</span>
-                  <span className="text-[var(--hairline)]">/</span>
-                  <span className={`px-2 py-0.5 rounded-full ${step >= 2 ? "bg-[var(--brass)] text-black" : "bg-white/5"}`}>2</span>
-                  <span className="text-[var(--hairline)]">/</span>
-                  <span className={`px-2 py-0.5 rounded-full ${step >= 3 ? "bg-[var(--brass)] text-black" : "bg-white/5"}`}>3</span>
-                </div>
-                <button
-                  type="button"
-                  onClick={onComplete}
-                  className="rounded-lg p-1 text-muted-foreground hover:text-foreground hover:bg-white/10 transition-colors cursor-pointer"
-                  title="Close / Skip setup"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-            <DialogDescription className="text-xs text-muted-foreground sm:text-sm">
-              ClauseGraph tailors statutory ontology, contract extraction, and blast radius calculations to your business.
-            </DialogDescription>
-          </DialogHeader>
-
-          {/* Step 1: Entity & Base Location */}
-          {step === 1 && (
-            <div className="mt-6 space-y-5 animate-in fade-in duration-300">
-              <div className="space-y-2">
-                <label className="text-xs font-medium text-foreground">
-                  Legal Entity / Organization Name <span className="text-[var(--risk)]">*</span>
-                </label>
-                <input
-                  type="text"
-                  value={entityName}
-                  onChange={(e) => setEntityName(e.target.value)}
-                  placeholder="e.g. Acme FinTech Technologies Ltd."
-                  className="search-input-theme w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[var(--brass)]"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <label className="text-xs font-medium text-foreground">
-                    Headquarters / Incorporation
-                  </label>
-                  <select
-                    value={hqCountry}
-                    onChange={(e) => setHqCountry(e.target.value)}
-                    className="search-input-theme w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[var(--brass)]"
-                  >
-                    {COUNTRIES.map((c) => (
-                      <option key={c.code} value={c.code} className="bg-background text-foreground">
-                        {c.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-xs font-medium text-foreground">
-                    Primary Industry Vertical
-                  </label>
-                  <select
-                    value={industry}
-                    onChange={(e) => setIndustry(e.target.value)}
-                    className="search-input-theme w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[var(--brass)]"
-                  >
-                    {INDUSTRIES.map((ind) => (
-                      <option key={ind.id} value={ind.id} className="bg-background text-foreground">
-                        {ind.name}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              {/* Publicly traded toggle */}
-              <div className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-4 transition-colors">
-                <div className="flex items-center justify-between gap-4">
-                  <div className="space-y-0.5">
-                    <div className="flex items-center gap-2">
-                      <Scale className="h-4 w-4 text-[var(--brass)]" />
-                      <span className="text-xs font-semibold text-foreground">Publicly Traded / Exchange-Listed Entity</span>
-                    </div>
-                    <p className="text-[11px] text-muted-foreground">
-                      Enable if your company is listed on stock exchanges (triggers Sarbanes-Oxley SOX §302/§404 internal control audits).
-                    </p>
-                  </div>
-                  <Switch checked={isPublic} onCheckedChange={setIsPublic} />
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Step 2: Industry & Data Footprint */}
-          {step === 2 && (
-            <div className="mt-5 space-y-3.5 animate-in fade-in duration-300">
-              <p className="text-xs font-medium text-muted-foreground">
-                Select your company's operational footprint and data processing activities:
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {/* EU Residents Data */}
-                <div 
-                  onClick={() => setProcessesEu(!processesEu)}
-                  className={`flex items-start justify-between gap-2.5 rounded-xl border p-2.5 transition-all cursor-pointer ${
-                    processesEu 
-                      ? "border-sky-500/50 bg-sky-950/20 shadow-[0_0_12px_rgba(56,189,248,0.12)]" 
-                      : "border-[var(--hairline)] bg-[var(--surface-raised)]/50 hover:border-sky-500/30"
-                  }`}
-                >
-                  <div className="min-w-0 space-y-1">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <Globe2 className="h-3.5 w-3.5 text-sky-400 shrink-0" />
-                      <span className="text-xs font-semibold text-foreground leading-tight">EU/EEA Data</span>
-                      <Badge variant="outline" className="text-[8.5px] px-1 py-0 font-mono border-sky-500/30 text-sky-400">
-                        GDPR
-                      </Badge>
-                    </div>
-                    <p className="text-[10px] text-muted-foreground leading-normal line-clamp-2">
-                      72h breach notices & transfer restrictions.
-                    </p>
-                  </div>
-                  <div onClick={(e) => e.stopPropagation()} className="shrink-0 pt-0.5">
-                    <Switch checked={processesEu} onCheckedChange={setProcessesEu} />
-                  </div>
-                </div>
-
-                {/* Digital Payments */}
-                <div 
-                  onClick={() => setProcessesPayments(!processesPayments)}
-                  className={`flex items-start justify-between gap-2.5 rounded-xl border p-2.5 transition-all cursor-pointer ${
-                    processesPayments 
-                      ? "border-emerald-500/50 bg-emerald-950/20 shadow-[0_0_12px_rgba(16,185,129,0.12)]" 
-                      : "border-[var(--hairline)] bg-[var(--surface-raised)]/50 hover:border-emerald-500/30"
-                  }`}
-                >
-                  <div className="min-w-0 space-y-1">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <CreditCard className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                      <span className="text-xs font-semibold text-foreground leading-tight">Digital Payments</span>
-                      <Badge variant="outline" className="text-[8.5px] px-1 py-0 font-mono border-emerald-500/30 text-emerald-400">
-                        BB 2023
-                      </Badge>
-                    </div>
-                    <p className="text-[10px] text-muted-foreground leading-normal line-clamp-2">
-                      2FA, tokenisation, fraud detection compliance.
-                    </p>
-                  </div>
-                  <div onClick={(e) => e.stopPropagation()} className="shrink-0 pt-0.5">
-                    <Switch checked={processesPayments} onCheckedChange={setProcessesPayments} />
-                  </div>
-                </div>
-
-                {/* US Healthcare */}
-                <div 
-                  onClick={() => setProcessesHealth(!processesHealth)}
-                  className={`flex items-start justify-between gap-2.5 rounded-xl border p-2.5 transition-all cursor-pointer ${
-                    processesHealth 
-                      ? "border-rose-500/50 bg-rose-950/20 shadow-[0_0_12px_rgba(244,63,94,0.12)]" 
-                      : "border-[var(--hairline)] bg-[var(--surface-raised)]/50 hover:border-rose-500/30"
-                  }`}
-                >
-                  <div className="min-w-0 space-y-1">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <HeartPulse className="h-3.5 w-3.5 text-rose-400 shrink-0" />
-                      <span className="text-xs font-semibold text-foreground leading-tight">US Health Info (ePHI)</span>
-                      <Badge variant="outline" className="text-[8.5px] px-1 py-0 font-mono border-rose-500/30 text-rose-400">
-                        HIPAA
-                      </Badge>
-                    </div>
-                    <p className="text-[10px] text-muted-foreground leading-normal line-clamp-2">
-                      BAA agreements & encrypted health storage.
-                    </p>
-                  </div>
-                  <div onClick={(e) => e.stopPropagation()} className="shrink-0 pt-0.5">
-                    <Switch checked={processesHealth} onCheckedChange={setProcessesHealth} />
-                  </div>
-                </div>
-
-                {/* California Consumers */}
-                <div 
-                  onClick={() => setProcessesUsConsumer(!processesUsConsumer)}
-                  className={`flex items-start justify-between gap-2.5 rounded-xl border p-2.5 transition-all cursor-pointer ${
-                    processesUsConsumer 
-                      ? "border-amber-500/50 bg-amber-950/20 shadow-[0_0_12px_rgba(245,158,11,0.12)]" 
-                      : "border-[var(--hairline)] bg-[var(--surface-raised)]/50 hover:border-amber-500/30"
-                  }`}
-                >
-                  <div className="min-w-0 space-y-1">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <Users className="h-3.5 w-3.5 text-amber-400 shrink-0" />
-                      <span className="text-xs font-semibold text-foreground leading-tight">California / US Retail</span>
-                      <Badge variant="outline" className="text-[8.5px] px-1 py-0 font-mono border-amber-500/30 text-amber-400">
-                        CCPA
-                      </Badge>
-                    </div>
-                    <p className="text-[10px] text-muted-foreground leading-normal line-clamp-2">
-                      Do-Not-Sell opt-out & consumer disclosures.
-                    </p>
-                  </div>
-                  <div onClick={(e) => e.stopPropagation()} className="shrink-0 pt-0.5">
-                    <Switch checked={processesUsConsumer} onCheckedChange={setProcessesUsConsumer} />
-                  </div>
-                </div>
-
-                {/* AI / LLM Tech (Spans 2 columns on sm for balance) */}
-                <div 
-                  onClick={() => setDevelopsAi(!developsAi)}
-                  className={`sm:col-span-2 flex items-start justify-between gap-2.5 rounded-xl border p-2.5 transition-all cursor-pointer ${
-                    developsAi 
-                      ? "border-purple-500/50 bg-purple-950/20 shadow-[0_0_12px_rgba(168,85,247,0.12)]" 
-                      : "border-[var(--hairline)] bg-[var(--surface-raised)]/50 hover:border-purple-500/30"
-                  }`}
-                >
-                  <div className="min-w-0 space-y-1">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <Cpu className="h-3.5 w-3.5 text-purple-400 shrink-0" />
-                      <span className="text-xs font-semibold text-foreground leading-tight">AI & LLM Model Deployment</span>
-                      <Badge variant="outline" className="text-[8.5px] px-1 py-0 font-mono border-purple-500/30 text-purple-400">
-                        EU AI Act 2024
-                      </Badge>
-                    </div>
-                    <p className="text-[10px] text-muted-foreground leading-normal">
-                      High-Risk AI conformity assessments and human-in-the-loop oversight checks.
-                    </p>
-                  </div>
-                  <div onClick={(e) => e.stopPropagation()} className="shrink-0 pt-0.5">
-                    <Switch checked={developsAi} onCheckedChange={setDevelopsAi} />
-                  </div>
-                </div>
-              </div>
-
-              {/* Cloud selection */}
-              <div className="space-y-2 pt-1">
-                <label className="text-xs font-medium text-foreground">
-                  Primary Cloud Infrastructure (For Compliance-as-Code scripts)
-                </label>
-                <div className="flex flex-wrap gap-2">
-                  {["aws", "gcp", "azure", "onprem"].map((provider) => {
-                    const active = cloudProviders.includes(provider);
-                    return (
-                      <button
-                        key={provider}
-                        type="button"
-                        onClick={() => toggleCloud(provider)}
-                        className={`rounded-lg border px-3 py-1.5 text-xs font-mono font-medium transition-all ${
-                          active
-                            ? "border-[var(--brass)] bg-[var(--brass)]/15 text-[var(--brass)]"
-                            : "border-[var(--hairline)] bg-[var(--surface-raised)]/40 text-muted-foreground hover:border-[var(--brass)]/40"
-                        }`}
-                      >
-                        {provider.toUpperCase()}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-          )}
-
-          {/* Step 3: Discovered Statutory Scope */}
-          {step === 3 && (
-            <div className="mt-5 space-y-4 animate-in fade-in duration-300">
-              {/* Modern Discovery Header Banner */}
-              <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-r from-emerald-950/25 via-[var(--surface-raised)] to-emerald-950/10 p-4 shadow-[0_0_25px_rgba(16,185,129,0.08)]">
+            <DialogHeader className="border-b-2 border-[#111111] bg-[#FFF08A] p-5 sm:p-6 space-y-2 text-left">
+              <div className="flex flex-wrap items-center justify-between gap-2 pr-8">
                 <div className="flex items-center gap-3">
-                  <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-emerald-400 to-[#0d9488] text-black shadow-[0_0_15px_rgba(16,185,129,0.4)]">
-                    <Sparkles className="h-5 w-5" />
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[#111111] bg-[#0B7A4B] text-white">
+                    <ShieldCheck className="h-5 w-5" />
                   </div>
-                  <div className="min-w-0">
-                    <h4 className="font-display text-sm sm:text-base font-bold text-foreground flex items-center gap-2">
-                      Applicable Regulatory Scope Discovered
-                      <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-ping" />
-                    </h4>
-                    <p className="text-xs text-muted-foreground mt-0.5">
-                      Automatically mapped to your operational footprint and contract blast radius engine.
-                    </p>
+                  <div>
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#111111]">
+                      Enterprise Workspace Setup
+                    </span>
+                    <DialogTitle className="font-display text-xl uppercase tracking-wide text-[#111111] sm:text-2xl">
+                      Configure Compliance Profile
+                    </DialogTitle>
                   </div>
                 </div>
-
-                {/* Micro Metrics Chips */}
-                <div className="mt-3 flex flex-wrap items-center gap-2 pt-2.5 border-t border-emerald-500/15">
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold text-emerald-400">
-                    <ShieldCheck className="h-3 w-3" />
-                    {deducedFrameworkIds.length} Laws Enforced
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--hairline)] bg-white/5 px-2 py-0.5 font-mono text-[10px] text-stone-300">
-                    ⚡ Continuous Audit Sync
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--hairline)] bg-white/5 px-2 py-0.5 font-mono text-[10px] text-stone-400">
-                    🎯 Zero Manual Rule Config
-                  </span>
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1 font-mono text-xs font-bold text-[#111111]">
+                    <span className={`px-2.5 py-0.5 rounded-full border-2 border-[#111111] ${step >= 1 ? "bg-[#0B7A4B] text-white" : "bg-[#FFFFFF]"}`}>1</span>
+                    <span>/</span>
+                    <span className={`px-2.5 py-0.5 rounded-full border-2 border-[#111111] ${step >= 2 ? "bg-[#0B7A4B] text-white" : "bg-[#FFFFFF]"}`}>2</span>
+                    <span>/</span>
+                    <span className={`px-2.5 py-0.5 rounded-full border-2 border-[#111111] ${step >= 3 ? "bg-[#0B7A4B] text-white" : "bg-[#FFFFFF]"}`}>3</span>
+                  </div>
                 </div>
               </div>
+              <DialogDescription className="text-xs text-[#111111]/85 sm:text-sm">
+                ClauseGraph tailors statutory ontology, contract extraction, and blast radius calculations to your business.
+              </DialogDescription>
+            </DialogHeader>
 
-              {/* 2-Column Responsive Card Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[290px] overflow-y-auto pr-1">
-                {deducedFrameworkIds.map((id) => {
-                  const meta = FRAMEWORK_DESCRIPTIONS[id] || {
-                    title: id,
-                    citation: "Statutory Instrument",
-                    jurisdiction: "International",
-                  };
+            <div className="p-5 sm:p-6">
+              {/* Step 1: Entity & Base Location */}
+              {step === 1 && (
+                <div className="space-y-4">
+                  <div className="space-y-1.5">
+                    <label className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111]">
+                      Legal Entity / Organization Name <span className="text-[#D9391E]">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      value={entityName}
+                      onChange={(e) => setEntityName(e.target.value)}
+                      placeholder="e.g. Acme FinTech Technologies Ltd."
+                      className="brio-input"
+                    />
+                  </div>
 
-                  const getJurisdictionBadge = (j: string) => {
-                    const lower = j.toLowerCase();
-                    if (lower.includes("bangladesh")) return { label: "BD National", flag: "🇧🇩", color: "border-emerald-500/30 text-emerald-400 bg-emerald-500/10" };
-                    if (lower.includes("united states") || lower.includes("us") || lower.includes("california")) return { label: "US Federal", flag: "🇺🇸", color: "border-sky-500/30 text-sky-400 bg-sky-500/10" };
-                    if (lower.includes("european")) return { label: "EU Statutory", flag: "🇪🇺", color: "border-purple-500/30 text-purple-400 bg-purple-500/10" };
-                    return { label: j, flag: "🌐", color: "border-amber-500/30 text-amber-400 bg-amber-500/10" };
-                  };
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111]">
+                        Headquarters / Incorporation
+                      </label>
+                      <select
+                        value={hqCountry}
+                        onChange={(e) => setHqCountry(e.target.value)}
+                        className="brio-input"
+                      >
+                        {COUNTRIES.map((c) => (
+                          <option key={c.code} value={c.code}>
+                            {c.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
 
-                  const jBadge = getJurisdictionBadge(meta.jurisdiction);
+                    <div className="space-y-1.5">
+                      <label className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111]">
+                        Primary Industry Vertical
+                      </label>
+                      <select
+                        value={industry}
+                        onChange={(e) => setIndustry(e.target.value)}
+                        className="brio-input"
+                      >
+                        {INDUSTRIES.map((ind) => (
+                          <option key={ind.id} value={ind.id}>
+                            {ind.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
 
-                  return (
-                    <div
-                      key={id}
-                      className="group flex flex-col justify-between rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-3 hover:border-emerald-500/40 hover:bg-emerald-950/15 transition-all shadow-sm"
-                    >
-                      <div className="space-y-1.5">
-                        <div className="flex items-start justify-between gap-1.5">
-                          <span className="font-semibold text-xs text-foreground group-hover:text-emerald-300 transition-colors line-clamp-1">
-                            {meta.title}
-                          </span>
-                          <span className={`inline-flex items-center gap-1 px-1.5 py-0.2 rounded-md font-mono text-[9px] font-medium border shrink-0 ${jBadge.color}`}>
-                            <span>{jBadge.flag}</span>
-                            <span>{jBadge.label}</span>
-                          </span>
+                  <div className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-4">
+                    <div className="flex items-center justify-between gap-4">
+                      <div className="space-y-0.5">
+                        <div className="flex items-center gap-2">
+                          <Scale className="h-4 w-4 text-[#0B7A4B]" />
+                          <span className="text-xs font-bold text-[#111111]">Publicly Traded / Exchange-Listed Entity</span>
                         </div>
-                        <p className="font-mono text-[10px] text-muted-foreground line-clamp-1">
-                          {meta.citation}
+                        <p className="text-[11px] text-[#4A4A4A]">
+                          Enable if your company is listed on stock exchanges (triggers Sarbanes-Oxley SOX §302/§404 internal control audits).
                         </p>
                       </div>
+                      <Switch checked={isPublic} onCheckedChange={setIsPublic} />
+                    </div>
+                  </div>
+                </div>
+              )}
 
-                      <div className="mt-2.5 flex items-center justify-between border-t border-[var(--hairline)] pt-2">
-                        <span className="inline-flex items-center gap-1.5 font-mono text-[9px] text-emerald-400 font-medium">
-                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 inline-block animate-pulse" />
-                          LIVE ENFORCEMENT
-                        </span>
-                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+              {/* Step 2: Industry & Data Footprint */}
+              {step === 2 && (
+                <div className="space-y-4">
+                  <p className="text-xs font-semibold text-[#4A4A4A]">
+                    Select your company's operational footprint and data processing activities:
+                  </p>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div
+                      onClick={() => setProcessesEu(!processesEu)}
+                      className={`flex items-start justify-between gap-3 rounded-[18px] border-2 border-[#111111] p-3 transition-all cursor-pointer ${
+                        processesEu
+                          ? "bg-[#7EC8F5] shadow-[3px_3px_0_#111111]"
+                          : "bg-[#FBF6E6] hover:bg-[#FFFFFF]"
+                      }`}
+                    >
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <Globe2 className="h-3.5 w-3.5 text-[#111111] shrink-0" />
+                          <span className="text-xs font-bold text-[#111111] leading-tight">EU/EEA Data</span>
+                          <Badge className="text-[9px] px-1.5 py-0 font-mono border border-[#111111] bg-[#FFFFFF] text-[#111111]">
+                            GDPR
+                          </Badge>
+                        </div>
+                        <p className="text-[11px] text-[#4A4A4A] leading-normal">
+                          72h breach notices &amp; transfer restrictions.
+                        </p>
+                      </div>
+                      <div onClick={(e) => e.stopPropagation()} className="shrink-0 pt-0.5">
+                        <Switch checked={processesEu} onCheckedChange={setProcessesEu} />
                       </div>
                     </div>
-                  );
-                })}
+
+                    <div
+                      onClick={() => setProcessesPayments(!processesPayments)}
+                      className={`flex items-start justify-between gap-3 rounded-[18px] border-2 border-[#111111] p-3 transition-all cursor-pointer ${
+                        processesPayments
+                          ? "bg-[#8FE3B8] shadow-[3px_3px_0_#111111]"
+                          : "bg-[#FBF6E6] hover:bg-[#FFFFFF]"
+                      }`}
+                    >
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <CreditCard className="h-3.5 w-3.5 text-[#111111] shrink-0" />
+                          <span className="text-xs font-bold text-[#111111] leading-tight">Digital Payments</span>
+                          <Badge className="text-[9px] px-1.5 py-0 font-mono border border-[#111111] bg-[#FFFFFF] text-[#111111]">
+                            BB 2023
+                          </Badge>
+                        </div>
+                        <p className="text-[11px] text-[#4A4A4A] leading-normal">
+                          2FA, tokenisation, fraud detection compliance.
+                        </p>
+                      </div>
+                      <div onClick={(e) => e.stopPropagation()} className="shrink-0 pt-0.5">
+                        <Switch checked={processesPayments} onCheckedChange={setProcessesPayments} />
+                      </div>
+                    </div>
+
+                    <div
+                      onClick={() => setProcessesHealth(!processesHealth)}
+                      className={`flex items-start justify-between gap-3 rounded-[18px] border-2 border-[#111111] p-3 transition-all cursor-pointer ${
+                        processesHealth
+                          ? "bg-[#FFD1E3] shadow-[3px_3px_0_#111111]"
+                          : "bg-[#FBF6E6] hover:bg-[#FFFFFF]"
+                      }`}
+                    >
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <HeartPulse className="h-3.5 w-3.5 text-[#D9391E] shrink-0" />
+                          <span className="text-xs font-bold text-[#111111] leading-tight">US Health Info (ePHI)</span>
+                          <Badge className="text-[9px] px-1.5 py-0 font-mono border border-[#111111] bg-[#FFFFFF] text-[#111111]">
+                            HIPAA
+                          </Badge>
+                        </div>
+                        <p className="text-[11px] text-[#4A4A4A] leading-normal">
+                          BAA agreements &amp; encrypted health storage.
+                        </p>
+                      </div>
+                      <div onClick={(e) => e.stopPropagation()} className="shrink-0 pt-0.5">
+                        <Switch checked={processesHealth} onCheckedChange={setProcessesHealth} />
+                      </div>
+                    </div>
+
+                    <div
+                      onClick={() => setProcessesUsConsumer(!processesUsConsumer)}
+                      className={`flex items-start justify-between gap-3 rounded-[18px] border-2 border-[#111111] p-3 transition-all cursor-pointer ${
+                        processesUsConsumer
+                          ? "bg-[#FFF08A] shadow-[3px_3px_0_#111111]"
+                          : "bg-[#FBF6E6] hover:bg-[#FFFFFF]"
+                      }`}
+                    >
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <Users className="h-3.5 w-3.5 text-[#111111] shrink-0" />
+                          <span className="text-xs font-bold text-[#111111] leading-tight">California / US Retail</span>
+                          <Badge className="text-[9px] px-1.5 py-0 font-mono border border-[#111111] bg-[#FFFFFF] text-[#111111]">
+                            CCPA
+                          </Badge>
+                        </div>
+                        <p className="text-[11px] text-[#4A4A4A] leading-normal">
+                          Do-Not-Sell opt-out &amp; consumer disclosures.
+                        </p>
+                      </div>
+                      <div onClick={(e) => e.stopPropagation()} className="shrink-0 pt-0.5">
+                        <Switch checked={processesUsConsumer} onCheckedChange={setProcessesUsConsumer} />
+                      </div>
+                    </div>
+
+                    <div
+                      onClick={() => setDevelopsAi(!developsAi)}
+                      className={`sm:col-span-2 flex items-start justify-between gap-3 rounded-[18px] border-2 border-[#111111] p-3 transition-all cursor-pointer ${
+                        developsAi
+                          ? "bg-[#D9B8F5] shadow-[3px_3px_0_#111111]"
+                          : "bg-[#FBF6E6] hover:bg-[#FFFFFF]"
+                      }`}
+                    >
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <Cpu className="h-3.5 w-3.5 text-[#111111] shrink-0" />
+                          <span className="text-xs font-bold text-[#111111] leading-tight">AI &amp; LLM Model Deployment</span>
+                          <Badge className="text-[9px] px-1.5 py-0 font-mono border border-[#111111] bg-[#FFFFFF] text-[#111111]">
+                            EU AI Act 2024
+                          </Badge>
+                        </div>
+                        <p className="text-[11px] text-[#4A4A4A] leading-normal">
+                          High-Risk AI conformity assessments and human-in-the-loop oversight checks.
+                        </p>
+                      </div>
+                      <div onClick={(e) => e.stopPropagation()} className="shrink-0 pt-0.5">
+                        <Switch checked={developsAi} onCheckedChange={setDevelopsAi} />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 pt-1">
+                    <label className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111]">
+                      Primary Cloud Infrastructure
+                    </label>
+                    <div className="flex flex-wrap gap-2">
+                      {["aws", "gcp", "azure", "onprem"].map((provider) => {
+                        const active = cloudProviders.includes(provider);
+                        return (
+                          <button
+                            key={provider}
+                            type="button"
+                            onClick={() => toggleCloud(provider)}
+                            className={`min-h-[40px] rounded-full border-2 border-[#111111] px-4 py-1.5 text-xs font-mono font-bold transition-all cursor-pointer ${
+                              active
+                                ? "bg-[#0B7A4B] text-white shadow-[2px_2px_0_#111111]"
+                                : "bg-[#FBF6E6] text-[#111111] hover:bg-[#FFF08A]"
+                            }`}
+                          >
+                            {provider.toUpperCase()}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 3: Discovered Statutory Scope */}
+              {step === 3 && (
+                <div className="space-y-4">
+                  <div className="rounded-[20px] border-2 border-[#111111] bg-[#8FE3B8] p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border-2 border-[#111111] bg-[#0B7A4B] text-white">
+                        <Sparkles className="h-5 w-5" />
+                      </div>
+                      <div className="min-w-0">
+                        <h4 className="font-display text-base uppercase text-[#111111]">
+                          Applicable Regulatory Scope Discovered
+                        </h4>
+                        <p className="text-xs text-[#111111]/85 mt-0.5">
+                          Automatically mapped to your operational footprint and contract blast radius engine.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-3 flex flex-wrap items-center gap-2 pt-3 border-t-2 border-[#111111]">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#FFFFFF] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#111111]">
+                        <ShieldCheck className="h-3 w-3 text-[#0B7A4B]" />
+                        {deducedFrameworkIds.length} Laws Enforced
+                      </span>
+                      <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#FFF08A] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#111111]">
+                        Continuous Audit Sync
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-h-[290px] overflow-y-auto pr-1">
+                    {deducedFrameworkIds.map((id) => {
+                      const meta = FRAMEWORK_DESCRIPTIONS[id] || {
+                        title: id,
+                        citation: "Statutory Instrument",
+                        jurisdiction: "International",
+                      };
+
+                      const getJurisdictionBadge = (j: string) => {
+                        const lower = j.toLowerCase();
+                        if (lower.includes("bangladesh")) return { label: "BD National", flag: "🇧🇩", bg: "bg-[#8FE3B8]" };
+                        if (lower.includes("united states") || lower.includes("us") || lower.includes("california")) return { label: "US Federal", flag: "🇺🇸", bg: "bg-[#7EC8F5]" };
+                        if (lower.includes("european")) return { label: "EU Statutory", flag: "🇪🇺", bg: "bg-[#D9B8F5]" };
+                        return { label: j, flag: "🌐", bg: "bg-[#FFF08A]" };
+                      };
+
+                      const jBadge = getJurisdictionBadge(meta.jurisdiction);
+
+                      return (
+                        <div
+                          key={id}
+                          className="flex flex-col justify-between rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-3.5"
+                        >
+                          <div className="space-y-1.5">
+                            <div className="flex items-start justify-between gap-2">
+                              <span className="font-bold text-xs text-[#111111] line-clamp-1">
+                                {meta.title}
+                              </span>
+                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-[9px] font-bold border border-[#111111] shrink-0 text-[#111111] ${jBadge.bg}`}>
+                                <span>{jBadge.flag}</span>
+                                <span>{jBadge.label}</span>
+                              </span>
+                            </div>
+                            <p className="font-mono text-[10px] text-[#4A4A4A] line-clamp-1">
+                              {meta.citation}
+                            </p>
+                          </div>
+
+                          <div className="mt-2.5 flex items-center justify-between border-t border-[#111111]/20 pt-2">
+                            <span className="inline-flex items-center gap-1.5 font-mono text-[9px] text-[#0B7A4B] font-bold">
+                              <span className="h-2 w-2 rounded-full bg-[#0B7A4B] inline-block" />
+                              LIVE ENFORCEMENT
+                            </span>
+                            <CheckCircle2 className="h-3.5 w-3.5 text-[#0B7A4B] shrink-0" />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  <p className="text-[11px] text-[#4A4A4A] text-center">
+                    Your workspace starts with a clean portfolio. You can customize regulatory scope anytime in Settings.
+                  </p>
+                </div>
+              )}
+
+              {/* Footer Controls */}
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t-2 border-[#111111] pt-4">
+                {step > 1 ? (
+                  <button
+                    type="button"
+                    onClick={() => setStep((s) => (s - 1) as 1 | 2 | 3)}
+                    className="brio-btn-secondary px-4 py-2 text-xs min-h-[44px]"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" /> Back
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={onComplete}
+                    className="text-xs font-bold text-[#4A4A4A] hover:text-[#111111] underline underline-offset-2 min-h-[44px] px-2 cursor-pointer"
+                  >
+                    Skip for now
+                  </button>
+                )}
+
+                {step < 3 ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (step === 1 && !entityName.trim()) {
+                        toast.error("Please enter your organization name");
+                        return;
+                      }
+                      setStep((s) => (s + 1) as 1 | 2 | 3);
+                    }}
+                    className="brio-btn-green px-6 py-2 text-xs min-h-[44px]"
+                  >
+                    Continue <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={saveMutation.isPending}
+                    onClick={handleFinish}
+                    className="brio-btn-green px-6 py-2 text-xs min-h-[44px] disabled:opacity-50"
+                  >
+                    {saveMutation.isPending ? "Configuring..." : "Launch Clean Workspace"}
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                  </button>
+                )}
               </div>
-
-              <p className="text-[10px] text-muted-foreground/80 italic text-center">
-                Your workspace will start with a clean portfolio. You can customize regulatory scope anytime in Settings.
-              </p>
-            </div>
-          )}
-
-            {/* Footer Controls */}
-            <div className="mt-6 flex items-center justify-between border-t border-[var(--hairline)] pt-4">
-              {step > 1 ? (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setStep((s) => (s - 1) as 1 | 2 | 3)}
-                  className="gap-1.5 border-[var(--hairline)] text-xs"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5" /> Back
-                </Button>
-              ) : (
-                <div />
-              )}
-
-              {step < 3 ? (
-                <Button
-                  size="sm"
-                  onClick={() => {
-                    if (step === 1 && !entityName.trim()) {
-                      toast.error("Please enter your organization name");
-                      return;
-                    }
-                    setStep((s) => (s + 1) as 1 | 2 | 3);
-                  }}
-                  className="gap-1.5 bg-[var(--brass)] text-black hover:bg-[var(--brass)]/90 text-xs font-semibold"
-                >
-                  Continue <ArrowRight className="h-3.5 w-3.5" />
-                </Button>
-              ) : (
-                <Button
-                  size="sm"
-                  disabled={saveMutation.isPending}
-                  onClick={handleFinish}
-                  className="gap-1.5 bg-[var(--brass)] text-black hover:bg-[var(--brass)]/90 text-xs font-semibold shadow-[var(--glow-brass)]"
-                >
-                  {saveMutation.isPending ? "Configuring..." : "Launch Clean Workspace"}
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                </Button>
-              )}
             </div>
           </div>
         </div>

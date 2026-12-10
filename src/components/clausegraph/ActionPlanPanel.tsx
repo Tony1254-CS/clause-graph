@@ -195,10 +195,10 @@ export function ActionPlanPanel({ regulationText, summary, impacts, variant = "r
 
   if (status === "loading") {
     return (
-      <div className="glass-panel p-6 flex items-center gap-3">
-        <Loader2 className="h-4 w-4 animate-spin text-[var(--brass)]" strokeWidth={2} />
-        <p className="text-[13px] text-muted-foreground">
-          Drafting policy, amendments, and technical checklist…
+      <div className="brio-card p-6 flex items-center gap-3">
+        <Loader2 className="h-4 w-4 animate-spin text-[#0B7A4B]" strokeWidth={2.5} />
+        <p className="text-sm font-medium text-[#4A4A4A]">
+          Drafting policy, amendments, and technical checklist...
         </p>
       </div>
     );
@@ -206,65 +206,62 @@ export function ActionPlanPanel({ regulationText, summary, impacts, variant = "r
 
   if (status === "error") {
     return (
-      <div className="glass-panel p-6">
-        <p className="flex items-center gap-2 text-[13px] text-muted-foreground">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--risk)]" />
+      <div className="brio-card p-6">
+        <p className="flex items-center gap-2 text-sm font-semibold text-[#D9391E]">
+          <span className="inline-block h-2 w-2 rounded-full bg-[#D9391E]" />
           {error}
         </p>
         <button
           onClick={onGenerate}
-          className="mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--brass)] transition-colors duration-200 ease-out hover:underline"
+          className="mt-4 brio-btn-secondary px-4 py-2 text-xs min-h-[44px]"
         >
-          Retry →
+          Retry &rarr;
         </button>
       </div>
     );
   }
 
-
   if (!plan) return null;
 
   return (
-    <div className="glass-panel p-6 flex flex-col gap-6">
-      <header className="flex items-start justify-between gap-4">
+    <div className="brio-card p-5 sm:p-6 flex flex-col gap-6">
+      <header className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[#111111] pb-4">
         <div>
-          <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--brass)]">
-            <ClipboardList className="h-3 w-3" strokeWidth={1.8} />
-            Compliance Action Plan
-          </p>
-          <h3 className="mt-2 font-display text-[26px] leading-[1.1] tracking-tight text-foreground">
-            Draft remediation
+          <span className="brio-sticker bg-[#8FE3B8] text-[#111111]">
+            <ClipboardList className="h-3.5 w-3.5 mr-1 inline" /> Action Plan
+          </span>
+          <h3 className="mt-2 font-display text-2xl sm:text-3xl uppercase tracking-tight text-[#111111]">
+            Draft Remediation
           </h3>
-          <p className="mt-1 font-mono text-[10px] text-muted-foreground">
+          <p className="mt-1 font-mono text-[11px] text-[#4A4A4A]">
             {new Date().toLocaleString()}
             {plan.fallback && " · demo fallback"}
           </p>
         </div>
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             onClick={onCopy}
-            className="inline-flex items-center gap-1.5 rounded-[12px] border border-[var(--hairline-strong)] px-3 py-2 text-[12px] text-foreground transition-colors duration-200 ease-out hover:bg-[var(--surface-glass)]"
+            className="brio-btn-secondary px-4 py-2 text-xs min-h-[44px]"
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-[var(--brass)]" strokeWidth={2} />
+                <Check className="h-3.5 w-3.5 text-[#0B7A4B]" strokeWidth={2.5} />
                 Copied
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5" strokeWidth={1.8} />
+                <Copy className="h-3.5 w-3.5" strokeWidth={2} />
                 Copy
               </>
             )}
           </button>
           <button
             onClick={() => exportPdf(plan, regulationText)}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--brass)] px-3 py-2 text-[12px] font-semibold text-[var(--primary-foreground)] shadow-[var(--glow-brass)] transition-all duration-200 ease-out hover:-translate-y-px hover:bg-[var(--brass-strong)] active:scale-[0.98]"
+            className="brio-btn-green px-4 py-2 text-xs min-h-[44px]"
           >
             <FileDown className="h-3.5 w-3.5" strokeWidth={2} />
             Export PDF
           </button>
-
         </div>
       </header>
 
@@ -273,52 +270,54 @@ export function ActionPlanPanel({ regulationText, summary, impacts, variant = "r
         <StaleCitationVerificationPanel verification={plan.citation_verification} />
       )}
 
-      <div className="rounded-[12px] border border-[var(--hairline-strong)] bg-[color-mix(in_oklab,var(--brass)_6%,transparent)] p-3.5">
-        <p className="flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.2em] text-[var(--brass)]">
-          <ShieldAlert className="h-3 w-3" strokeWidth={1.8} />
+      <div className="rounded-[18px] border-2 border-[#111111] bg-[#FFF08A] p-4">
+        <p className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#111111]">
+          <ShieldAlert className="h-3.5 w-3.5" strokeWidth={2} />
           Draft output — for legal review
         </p>
-        <p className="mt-1.5 text-[12px] leading-[1.55] text-muted-foreground">
+        <p className="mt-1.5 text-xs leading-[1.6] text-[#111111]/85">
           Every amendment below is a suggestion. Nothing here is a final legal position;
           route through counsel before adopting.
         </p>
       </div>
 
       <section>
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-2">
+        <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#4A4A4A] mb-2">
           Updated policy draft
         </p>
-        <p className="text-[13.5px] leading-[1.7] text-foreground/90">{plan.policy_draft}</p>
+        <div className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-4 text-sm leading-[1.7] text-[#111111]">
+          {plan.policy_draft}
+        </div>
       </section>
 
       <section>
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-3">
+        <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#4A4A4A] mb-3">
           Contract amendments
         </p>
         <ul className="flex flex-col gap-3">
           {plan.amendments.map((a, idx) => (
             <li
               key={`${a.contract_id}-${idx}`}
-              className="rounded-[12px] border border-[var(--hairline)] p-4"
+              className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-4"
             >
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <div className="min-w-0">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--brass)]">
+                <div className="min-w-0 flex flex-wrap items-center gap-2">
+                  <span className="rounded-full border border-[#111111] bg-[#FFFFFF] px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#0B7A4B]">
                     {a.contract_id}
                   </span>
-                  <span className="ml-2 text-[13px] text-foreground">{a.contract_name}</span>
+                  <span className="text-sm font-bold text-[#111111]">{a.contract_name}</span>
                 </div>
-                <span className="rounded-full border border-[var(--hairline-strong)] px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.18em] text-[var(--brass)]">
+                <span className="rounded-full border border-[#111111] bg-[#FFF08A] px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#111111]">
                   For legal review
                 </span>
               </div>
-              <p className="mt-2 text-[13px] leading-[1.6] text-foreground/90">
+              <p className="mt-2.5 text-xs leading-[1.65] text-[#111111]">
                 {a.suggestion}
               </p>
               {a.rationale && (
-                <p className="mt-1.5 text-[12px] leading-[1.55] text-muted-foreground">
-                  <span className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-muted-foreground mr-1.5">
-                    Why
+                <p className="mt-2 text-xs leading-[1.55] text-[#4A4A4A]">
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111111] mr-1.5">
+                    Why:
                   </span>
                   {a.rationale}
                 </p>
@@ -329,20 +328,18 @@ export function ActionPlanPanel({ regulationText, summary, impacts, variant = "r
       </section>
 
       <section>
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground mb-3">
+        <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#4A4A4A] mb-3">
           Technical fix checklist
         </p>
-        <ul className="flex flex-col gap-2">
+        <ul className="flex flex-col gap-2.5">
           {plan.tech_fixes.map((t, idx) => {
             const key = `${t.title}-${idx}`;
             const done = doneFixes.has(key);
             return (
               <li
                 key={key}
-                className={`rounded-[12px] border p-3 flex gap-3 transition-ui ${
-                  done
-                    ? "border-[var(--hairline)] opacity-60"
-                    : "border-[var(--hairline)]"
+                className={`rounded-[18px] border-2 border-[#111111] bg-[#FFFFFF] p-3.5 flex items-start gap-3 transition-opacity ${
+                  done ? "opacity-60" : ""
                 }`}
               >
                 <input
@@ -356,23 +353,23 @@ export function ActionPlanPanel({ regulationText, summary, impacts, variant = "r
                       return next;
                     })
                   }
-                  className="mt-1 h-3.5 w-3.5 accent-[var(--brass)] cursor-pointer"
+                  className="mt-0.5 h-5 w-5 accent-[#0B7A4B] cursor-pointer shrink-0"
                   aria-label={`Mark ${t.title} done`}
                 />
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <span className={`h-1.5 w-1.5 rounded-full ${PRIORITY_DOT[t.priority]}`} />
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--brass)]">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className={`h-2 w-2 rounded-full border border-[#111111] ${PRIORITY_DOT[t.priority]}`} />
+                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#0B7A4B]">
                       {t.priority}
                     </span>
                     <span
-                      className={`text-[13px] text-foreground ${done ? "line-through decoration-[var(--hairline-strong)]" : ""}`}
+                      className={`text-sm font-bold text-[#111111] ${done ? "line-through" : ""}`}
                     >
                       {t.title}
                     </span>
                   </div>
                   {t.detail && (
-                    <p className="mt-1 text-[12px] leading-[1.55] text-muted-foreground">
+                    <p className="mt-1 text-xs leading-[1.55] text-[#4A4A4A]">
                       {t.detail}
                     </p>
                   )}
@@ -381,7 +378,6 @@ export function ActionPlanPanel({ regulationText, summary, impacts, variant = "r
             );
           })}
         </ul>
-
       </section>
     </div>
   );

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { z } from "zod";
-import { Loader2, ArrowRight } from "lucide-react";
+import { ArrowRight, Loader2, Scale, Zap } from "lucide-react";
 import {
   getToken,
   signInWithPassword,
@@ -66,7 +66,7 @@ function AuthPage() {
 
   async function handleDemoAccess() {
     setError(null);
-    setNotice("Signing in to pre-seeded enterprise evaluation workspace (PostgreSQL 16)...");
+    setNotice("Signing in to pre-seeded enterprise evaluation workspace...");
     setBusy(true);
     try {
       await signInDemo();
@@ -102,25 +102,34 @@ function AuthPage() {
   }
 
   return (
-    <main className="min-h-screen bg-background">
-      <div className="mx-auto max-w-[440px] px-6 pt-16 pb-24">
+    <main className="min-h-screen bg-[#FBF6E6] px-6 py-10 text-[#111111] md:py-16">
+      <div className="mx-auto max-w-[460px]">
         <Link
           to="/"
-          className="inline-flex items-center gap-2.5 mb-12 group"
+          className="inline-flex items-center gap-2.5 rounded-full border-2 border-[#111111] bg-white px-4 py-2 shadow-[2px_2px_0_#111111] transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#111111]"
         >
-          <div className="h-8 w-8 rounded-full border border-[var(--hairline-strong)] grid place-items-center">
-            <div className="h-2 w-2 rounded-full bg-brass" />
-          </div>
-          <span className="font-display text-[19px] tracking-tight text-foreground group-hover:text-brass transition-colors">
+          <span className="grid h-7 w-7 place-items-center rounded-full border-2 border-[#111111] bg-[#8FE3B8]">
+            <Scale className="h-3.5 w-3.5 text-[#111111]" strokeWidth={2.2} />
+          </span>
+          <span className="font-display text-[18px] uppercase tracking-wide text-[#111111]">
             ClauseGraph
           </span>
         </Link>
 
-        <div className="glass-panel p-8">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-brass">
-            {mode === "signup" ? "Create workspace" : mode === "forgot" ? "Reset password" : "Sign in"}
-          </p>
-          <h1 className="mt-3 font-display text-[26px] leading-[1.15] tracking-tight text-foreground">
+        <div className="relative mt-8 rounded-[24px] border-2 border-[#111111] bg-white p-6 shadow-[6px_6px_0_#111111] sm:p-8">
+          <span
+            aria-hidden="true"
+            className="brio-sticker bg-[#FFF08A] mb-3"
+            style={{ ["--sticker-rot" as string]: "-2deg" }}
+          >
+            {mode === "signup"
+              ? "NEW WORKSPACE"
+              : mode === "forgot"
+                ? "PASSWORD RECOVERY"
+                : "WORKSPACE ACCESS"}
+          </span>
+
+          <h1 className="font-display-md text-[#111111]">
             {mode === "signup"
               ? "Start a new workspace"
               : mode === "forgot"
@@ -134,54 +143,47 @@ function AuthPage() {
                 type="button"
                 onClick={handleDemoAccess}
                 disabled={busy}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-[12px] bg-gradient-to-r from-[var(--brass)] to-[#14c6a4] px-4 py-2.5 text-[13.5px] font-semibold text-[color:var(--primary-foreground)] shadow-[0_0_24px_-4px_rgba(14,164,143,0.55)] transition-all duration-150 ease-out hover:brightness-110 active:scale-[0.98] disabled:opacity-50"
+                className="brio-btn-green w-full disabled:opacity-50"
               >
-                <span>⚡ Instant Hackathon Demo (1-Click Judge Access)</span>
+                <Zap className="h-4 w-4" />
+                <span>Instant Hackathon Demo (1-Click Access)</span>
               </button>
 
               <div className="mt-5 flex items-center gap-3">
-                <div className="h-px flex-1 bg-[var(--hairline)]" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                  or with email
-                </span>
-                <div className="h-px flex-1 bg-[var(--hairline)]" />
+                <div className="h-[2px] flex-1 bg-[#111111]/15" />
+                <span className="type-label text-[#4A4A4A]">or with email</span>
+                <div className="h-[2px] flex-1 bg-[#111111]/15" />
               </div>
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="flex flex-col gap-3">
+          <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-4">
             {mode === "signup" && (
               <label className="flex flex-col gap-1.5">
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                  Full name
-                </span>
+                <span className="type-label text-[#4A4A4A]">Full name</span>
                 <input
                   type="text"
                   autoComplete="name"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="rounded-[12px] border border-[var(--hairline)] bg-[rgba(255,255,255,0.02)] px-3.5 py-2.5 text-[13.5px] text-foreground focus:border-[var(--hairline-strong)] transition-colors"
+                  className="glass-input w-full"
                 />
               </label>
             )}
             <label className="flex flex-col gap-1.5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                Email
-              </span>
+              <span className="type-label text-[#4A4A4A]">Email</span>
               <input
                 type="email"
                 required
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="rounded-[12px] border border-[var(--hairline)] bg-[rgba(255,255,255,0.02)] px-3.5 py-2.5 text-[13.5px] text-foreground focus:border-[var(--hairline-strong)] transition-colors"
+                className="glass-input w-full"
               />
             </label>
             {mode !== "forgot" && (
               <label className="flex flex-col gap-1.5">
-                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                  Password
-                </span>
+                <span className="type-label text-[#4A4A4A]">Password</span>
                 <input
                   type="password"
                   required
@@ -189,29 +191,30 @@ function AuthPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   minLength={8}
-                  className="rounded-[12px] border border-[var(--hairline)] bg-[rgba(255,255,255,0.02)] px-3.5 py-2.5 text-[13.5px] text-foreground focus:border-[var(--hairline-strong)] transition-colors"
+                  className="glass-input w-full"
                 />
               </label>
             )}
 
             {error && (
-              <p className="flex items-center gap-2 text-[12.5px] text-muted-foreground">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--risk)]" />
+              <p className="rounded-xl border-2 border-[#111111] bg-[#FFD1E3] px-3 py-2 text-[13px] font-semibold text-[#111111]">
                 {error}
               </p>
             )}
             {notice && (
-              <p className="text-[12.5px] text-muted-foreground">{notice}</p>
+              <p className="rounded-xl border-2 border-[#111111] bg-[#8FE3B8] px-3 py-2 text-[13px] font-semibold text-[#111111]">
+                {notice}
+              </p>
             )}
 
             <button
               type="submit"
               disabled={busy}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-[12px] bg-brass px-5 py-2.5 text-[13px] font-medium text-[color:var(--primary-foreground)] shadow-[0_0_24px_-6px_rgba(201,166,107,0.4)] transition-all duration-150 ease-out hover:bg-[color:var(--brass-strong)] active:scale-[0.98] disabled:opacity-50"
+              className="brio-btn-primary mt-1 w-full disabled:opacity-50"
             >
               {busy ? (
                 <>
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={2} />
+                  <Loader2 className="h-4 w-4 animate-spin" />
                   Working…
                 </>
               ) : (
@@ -219,15 +222,15 @@ function AuthPage() {
                   {mode === "signup"
                     ? "Create workspace"
                     : mode === "forgot"
-                      ? "Send reset link"
+                      ? "Send reset instructions"
                       : "Sign in"}
-                  <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
+                  <ArrowRight className="h-4 w-4" strokeWidth={2.2} />
                 </>
               )}
             </button>
           </form>
 
-          <div className="mt-6 flex items-center justify-between text-[12px] text-muted-foreground">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t-2 border-[#111111]/15 pt-4 text-[13px] font-semibold text-[#4A4A4A]">
             {mode === "signin" && (
               <>
                 <button
@@ -237,7 +240,7 @@ function AuthPage() {
                     setError(null);
                     setNotice(null);
                   }}
-                  className="hover:text-brass transition-colors"
+                  className="min-h-[36px] hover:text-[#111111] underline underline-offset-4 cursor-pointer"
                 >
                   Create a workspace
                 </button>
@@ -248,13 +251,13 @@ function AuthPage() {
                     setError(null);
                     setNotice(null);
                   }}
-                  className="hover:text-brass transition-colors"
+                  className="min-h-[36px] hover:text-[#111111] underline underline-offset-4 cursor-pointer"
                 >
                   Forgot password?
                 </button>
               </>
             )}
-            {mode === "signup" && (
+            {mode !== "signin" && (
               <button
                 type="button"
                 onClick={() => {
@@ -262,26 +265,19 @@ function AuthPage() {
                   setError(null);
                   setNotice(null);
                 }}
-                className="hover:text-brass transition-colors"
+                className="min-h-[36px] hover:text-[#111111] underline underline-offset-4 cursor-pointer"
               >
-                Have an account? Sign in
-              </button>
-            )}
-            {mode === "forgot" && (
-              <button
-                type="button"
-                onClick={() => {
-                  setMode("signin");
-                  setError(null);
-                  setNotice(null);
-                }}
-                className="hover:text-brass transition-colors"
-              >
-                Back to sign in
+                ← Back to sign in
               </button>
             )}
           </div>
         </div>
+
+        <footer className="mt-8 flex flex-wrap items-center justify-center gap-5 text-[13px] font-semibold text-[#4A4A4A]">
+          <Link to="/terms" className="hover:text-[#111111] hover:underline">Terms</Link>
+          <Link to="/privacy" className="hover:text-[#111111] hover:underline">Privacy</Link>
+          <Link to="/refund" className="hover:text-[#111111] hover:underline">Refunds</Link>
+        </footer>
       </div>
     </main>
   );

@@ -13,62 +13,51 @@ export function ClauseRow({ clause, index }: { clause: Clause; index?: number })
   }
 
   return (
-    <div className="group relative overflow-hidden rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-6 backdrop-blur-xl transition-all duration-300 ease-out hover:border-[color-mix(in_oklab,var(--brass)_35%,transparent)] hover:shadow-[var(--shadow-soft)]">
-      {/* Top indicator hairline on hover */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--brass)] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-
-      {/* Header bar */}
+    <div className="brio-card p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {typeof index === "number" && (
-            <span className="flex h-5 items-center rounded-md border border-[var(--hairline-strong)] bg-[color-mix(in_oklab,var(--brass)_10%,transparent)] px-2 font-mono text-[10px] font-semibold text-[var(--brass)]">
-              Obligation #{index + 1}
+            <span className="rounded-full border-2 border-[#111111] bg-[#FFF08A] px-2.5 py-0.5 text-[11px] font-bold uppercase text-[#111111]">
+              Clause #{index + 1}
             </span>
           )}
-          <span className="rounded-md border border-white/5 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] text-muted-foreground">
-            {clause.id}
+          <span className="rounded-full border border-[#111111] bg-[#FBF6E6] px-2.5 py-0.5 font-mono text-[11px] text-[#4A4A4A]">
+            {clause.id.slice(0, 12)}
           </span>
         </div>
 
         <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/5 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10.5px] text-muted-foreground">
-            <Scale className="h-3 w-3 text-[var(--brass)]" />
+          <span className="inline-flex items-center gap-1 rounded-full border border-[#111111] bg-[#FBF6E6] px-2.5 py-0.5 text-[11px] font-bold text-[#111111]">
+            <Scale className="h-3 w-3 text-[#0B7A4B]" />
             {clause.linked_regs.length} citation{clause.linked_regs.length === 1 ? "" : "s"}
           </span>
           <button
+            type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1 rounded-md border border-white/5 bg-white/[0.03] px-2 py-0.5 font-mono text-[10px] text-muted-foreground transition-colors hover:border-[var(--hairline-strong)] hover:text-foreground"
-            title="Copy clause language"
+            className="inline-flex min-h-[36px] items-center gap-1 rounded-full border-2 border-[#111111] bg-white px-3 py-1 text-[11px] font-bold text-[#111111] hover:bg-[#8FE3B8] cursor-pointer"
           >
             {copied ? (
               <>
-                <Check className="h-3 w-3 text-[var(--success)]" />
-                <span className="text-[var(--success)]">Copied</span>
+                <Check className="h-3.5 w-3.5" />
+                Copied
               </>
             ) : (
               <>
-                <Copy className="h-3 w-3" />
-                <span>Copy</span>
+                <Copy className="h-3.5 w-3.5" />
+                Copy
               </>
             )}
           </button>
         </div>
       </div>
 
-      {/* Clause Text with Legal Quotation styling */}
-      <div className="relative mt-4 border-l-2 border-[var(--brass)]/50 pl-4 py-0.5">
-        <p className="text-[14.5px] font-normal leading-[1.7] text-foreground/90">
-          "{clause.text}"
-        </p>
-      </div>
+      <blockquote className="mt-4 border-l-4 border-[#0B7A4B] pl-4 text-[15.5px] leading-[1.65] text-[#111111]">
+        &ldquo;{clause.text}&rdquo;
+      </blockquote>
 
-      {/* Regulatory Mapping Pills */}
       {clause.linked_regs.length > 0 && (
-        <div className="mt-5 border-t border-[var(--hairline)] pt-4">
-          <div className="mb-2.5 flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-            <Scale className="h-3 w-3 text-[var(--brass)]" />
-            Governing Regulatory Frameworks
-          </div>
+        <div className="mt-4 border-t-2 border-[#111111]/15 pt-4">
+          <p className="type-label mb-2.5 text-[#4A4A4A]">Governing Frameworks</p>
           <div className="flex flex-wrap gap-2">
             {clause.linked_regs.map((regId) => (
               <RegulationPill key={regId} regId={regId} />

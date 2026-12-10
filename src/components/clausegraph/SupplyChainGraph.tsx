@@ -203,20 +203,17 @@ export function SupplyChainGraph({ nodes, edges, hits, animating, onNodeClick, s
           const isDimmed = activePath ? !activePath.nodeIds.has(n.id) : false;
 
           const r = isSelf ? 32 : 25;
-          const stroke = hit
-            ? SEV_COLOR[hit.severity]
-            : isHovered || isSelected
-              ? "var(--brass-strong)"
-              : isSelf
-                ? "var(--brass)"
-                : "color-mix(in oklab, var(--brass) 55%, transparent)";
+          const stroke = "#111111";
           const fill = hit
-            ? "color-mix(in oklab, var(--risk) 16%, #0d1218)"
-            : isHovered
-              ? "color-mix(in oklab, var(--brass) 18%, #0d1218)"
+            ? hit.severity === "high"
+              ? "#D9391E"
+              : "#FFD1E3"
+            : isHovered || isSelected
+              ? "#FFF08A"
               : isSelf
-                ? "color-mix(in oklab, var(--brass) 12%, #0d1218)"
-                : "#0d1218";
+                ? "#0B7A4B"
+                : "#8FE3B8";
+          const iconColor = hit?.severity === "high" || isSelf ? "#FFFFFF" : "#111111";
 
           return (
             <g
@@ -225,85 +222,72 @@ export function SupplyChainGraph({ nodes, edges, hits, animating, onNodeClick, s
               onClick={onNodeClick ? () => onNodeClick(n) : undefined}
               onMouseEnter={() => setHoveredNode(n)}
               onMouseLeave={() => setHoveredNode(null)}
-              className="cursor-pointer transition-all duration-200"
+              className="cursor-pointer transition-opacity duration-150"
               style={{
                 opacity: isDimmed ? 0.25 : 1,
               }}
             >
-              {/* Outer Glow Halo */}
-              {hit ? (
-                <circle r={r + 16} fill="url(#hit-glow)" className="animate-pulse" />
-              ) : isSelf ? (
-                <circle r={r + 14} fill="url(#self-glow)" opacity="0.75" />
-              ) : null}
+              {(isSelected || isHovered) && (
+                <circle r={r + 8} fill="none" stroke="#111111" strokeWidth="2" strokeDasharray="4 3" />
+              )}
 
-              {/* Node Body Circle */}
               <circle
-                r={isHovered ? r + 4 : r}
+                r={isHovered ? r + 3 : r}
                 fill={fill}
                 stroke={stroke}
-                strokeWidth={isSelected || isHovered ? 2.5 : isSelf ? 2 : 1.5}
-                className="transition-all duration-200"
-                style={{
-                  transformOrigin: "center",
-                }}
+                strokeWidth="2.5"
               />
 
-              {/* Role / Entity SVG Icon inside the node */}
               <g transform="translate(0, -6)" pointerEvents="none">
                 {isSelf ? (
-                  /* Shield / Fortress Icon for 'YOU' */
                   <path
                     d="M -7 -4 L 0 -8 L 7 -4 L 7 3 C 7 7, 0 11, 0 11 C 0 11, -7 7, -7 3 Z"
                     fill="none"
-                    stroke={hit ? "var(--risk)" : "var(--brass)"}
-                    strokeWidth="1.6"
+                    stroke={iconColor}
+                    strokeWidth="1.8"
                     strokeLinejoin="round"
                   />
                 ) : n.role === "supplier" ? (
-                  /* Server / Cloud Database Icon */
-                  <g stroke={hit ? "var(--risk)" : "var(--brass)"} strokeWidth="1.4" fill="none">
+                  <g stroke={iconColor} strokeWidth="1.6" fill="none">
                     <rect x="-8" y="-7" width="16" height="6" rx="2" />
                     <rect x="-8" y="2" width="16" height="6" rx="2" />
-                    <circle cx="4" cy="-4" r="0.8" fill={hit ? "var(--risk)" : "var(--brass)"} />
-                    <circle cx="4" cy="5" r="0.8" fill={hit ? "var(--risk)" : "var(--brass)"} />
+                    <circle cx="4" cy="-4" r="0.9" fill={iconColor} />
+                    <circle cx="4" cy="5" r="0.9" fill={iconColor} />
                   </g>
                 ) : (
-                  /* Vendor / Network Connection Icon */
-                  <g stroke={hit ? "var(--risk)" : "var(--brass)"} strokeWidth="1.4" fill="none">
+                  <g stroke={iconColor} strokeWidth="1.6" fill="none">
                     <circle cx="0" cy="-2" r="4.5" />
                     <path d="M -6 7 C -6 4, 6 4, 6 7" />
                   </g>
                 )}
               </g>
 
-              {/* Sub-label inside node */}
               <text
-                y={13}
+                y={14}
                 textAnchor="middle"
                 className="select-none font-mono"
                 style={{
                   font: `700 ${isSelf ? 10.5 : 9.5}px var(--font-mono, monospace)`,
-                  fill: hit ? SEV_COLOR[hit.severity] : isSelf ? "var(--brass)" : "var(--text-muted)",
+                  fill: iconColor,
                 }}
               >
                 {hit ? `HOP ${hit.hop}` : isSelf ? "YOU" : `T${n.tier}`}
               </text>
 
-              {/* Node Labels: Auto-hide label on hover to completely prevent collision with the floating tooltip */}
               <g className={`transition-opacity duration-150 ${isHovered ? "opacity-0" : "opacity-100"}`}>
                 <text
                   y={-r - 8}
                   textAnchor="middle"
-                  className="fill-foreground font-semibold text-[12px] select-none"
-                  style={{ font: "600 12px var(--font-display, serif)" }}
+                  className="font-bold text-[12px] select-none"
+                  style={{ font: "700 12px var(--font-sans)", fill: "#111111" }}
                 >
                   {n.name}
                 </text>
                 <text
                   y={-r - 22}
                   textAnchor="middle"
-                  className="fill-muted-foreground font-mono text-[9.5px] uppercase tracking-[0.14em] select-none"
+                  className="font-mono text-[9.5px] font-bold uppercase tracking-[0.12em] select-none"
+                  style={{ fill: "#4A4A4A" }}
                 >
                   {isSelf ? "Enterprise Core" : `T${n.tier} · ${n.jurisdiction ?? "Global"}`}
                 </text>
@@ -313,10 +297,10 @@ export function SupplyChainGraph({ nodes, edges, hits, animating, onNodeClick, s
         })}
       </svg>
 
-      {/* Floating Smart Tooltip: Fully opaque obsidian background with vibrant glow, cleanly floating above nodes */}
+      {/* Flat Tooltip */}
       {hoveredNode && hoveredPos && (
         <div
-          className="pointer-events-none absolute z-50 min-w-[260px] max-w-[320px] rounded-[16px] border border-[color-mix(in_oklab,var(--brass)_40%,transparent)] bg-[#0d1218] p-4 shadow-[0_24px_60px_-10px_rgba(0,0,0,0.9),0_0_30px_-5px_rgba(94,234,212,0.28)] backdrop-blur-3xl transition-all duration-150 animate-in fade-in zoom-in-95"
+          className="pointer-events-none absolute z-50 hidden sm:block min-w-[260px] max-w-[320px] rounded-[20px] border-2 border-[#111111] bg-[#FFFFFF] p-4 shadow-[4px_4px_0_#111111]"
           style={{
             left: `${(hoveredPos.x / W) * 100}%`,
             top: `${(hoveredPos.y / H) * 100}%`,
@@ -327,53 +311,43 @@ export function SupplyChainGraph({ nodes, edges, hits, animating, onNodeClick, s
             })`,
           }}
         >
-          {/* Top glowing hairline accent */}
-          <div
-            className="absolute inset-x-0 top-0 h-[2px] rounded-t-[16px]"
-            style={{
-              background: hoveredHit
-                ? "linear-gradient(to right, transparent, var(--risk), transparent)"
-                : "linear-gradient(to right, transparent, var(--brass), transparent)",
-            }}
-          />
-
-          <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2 mb-2.5">
+          <div className="flex items-center justify-between gap-2 border-b-2 border-[#111111] pb-2 mb-2.5">
             <span
-              className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em]"
-              style={{ color: hoveredHit ? "var(--risk)" : "var(--brass)" }}
+              className="font-mono text-[10px] font-bold uppercase tracking-[0.12em]"
+              style={{ color: hoveredHit ? "#D9391E" : "#0B7A4B" }}
             >
-              {hoveredNode.role === "self" ? "Enterprise Organization (Target)" : `Tier ${hoveredNode.tier} Provider`}
+              {hoveredNode.role === "self" ? "Enterprise Core (Target)" : `Tier ${hoveredNode.tier} Provider`}
             </span>
-            <span className="rounded-md border border-white/10 bg-white/[0.06] px-2 py-0.5 font-mono text-[9px] text-muted-foreground">
+            <span className="rounded-full border border-[#111111] bg-[#FBF6E6] px-2 py-0.5 font-mono text-[9px] font-bold text-[#111111]">
               {hoveredNode.jurisdiction ?? "Global"}
             </span>
           </div>
 
-          <p className="font-display text-[14px] font-semibold leading-snug text-foreground">
+          <p className="font-display text-base uppercase tracking-wide leading-snug text-[#111111]">
             {hoveredNode.name}
           </p>
 
           {hoveredHit ? (
-            <div className="mt-2.5 space-y-2 pt-2.5 border-t border-white/10 text-[11.5px]">
+            <div className="mt-2.5 space-y-2 pt-2.5 border-t border-[#111111]/20 text-xs">
               <div className="flex items-center justify-between font-mono">
-                <span className="text-muted-foreground">Cascade Hop:</span>
-                <span className="font-semibold text-[var(--risk)]">Hop {hoveredHit.hop} &middot; {hoveredHit.severity.toUpperCase()}</span>
+                <span className="text-[#4A4A4A]">Cascade Hop:</span>
+                <span className="font-bold text-[#D9391E]">Hop {hoveredHit.hop} &middot; {hoveredHit.severity.toUpperCase()}</span>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">
+              <p className="text-xs text-[#4A4A4A] leading-relaxed">
                 {hoveredHit.reason}
               </p>
               {hoveredHit.indirect_exposure_usd > 0 && (
-                <div className="flex items-center justify-between font-mono text-[11px] pt-1 border-t border-white/5">
-                  <span className="text-muted-foreground">Exposure at Risk:</span>
-                  <span className="text-foreground font-semibold">${hoveredHit.indirect_exposure_usd.toLocaleString()}</span>
+                <div className="flex items-center justify-between font-mono text-[11px] pt-1 border-t border-[#111111]/15">
+                  <span className="text-[#4A4A4A]">Exposure at Risk:</span>
+                  <span className="text-[#111111] font-bold">${hoveredHit.indirect_exposure_usd.toLocaleString()}</span>
                 </div>
               )}
             </div>
           ) : (
-            <div className="mt-2.5 flex items-center justify-between pt-2 border-t border-white/10 text-[11.5px] font-mono">
-              <span className="text-muted-foreground">Status:</span>
-              <span className="text-[var(--brass)] font-semibold inline-flex items-center gap-1.5">
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--brass)] shadow-[0_0_8px_var(--brass)]" />
+            <div className="mt-2.5 flex items-center justify-between pt-2 border-t border-[#111111]/20 text-xs font-mono">
+              <span className="text-[#4A4A4A]">Status:</span>
+              <span className="text-[#0B7A4B] font-bold inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-[#0B7A4B]" />
                 Healthy / No Breach
               </span>
             </div>

@@ -158,38 +158,34 @@ export function GraphMedallion({ contracts, regulations, impacts, pulsing, hideH
         </div>
       )}
 
-      <div className="relative">
-        <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--brass)_28%,transparent),transparent_65%)] blur-3xl" />
-
+      <div className="relative flex w-full justify-center">
         <div
-          className={`relative rounded-full border border-[var(--hairline-strong)] bg-[color-mix(in_oklab,var(--surface-glass)_70%,transparent)] p-3 transition-shadow duration-200 ease-out backdrop-blur-2xl ${pulsing && !reducedMotion ? "rim-pulse" : ""}`}
-          style={{ height: SIZE + 24, width: SIZE + 24, maxWidth: "80vw", maxHeight: "80vw" }}
+          className="relative rounded-full border-2 border-[#111111] bg-[#FFFFFF] p-3 shadow-[4px_4px_0_#111111] w-full max-w-[464px] aspect-square"
         >
-          <div className="relative h-full w-full rounded-full border border-[var(--hairline)] p-3">
-            <div className="glass-panel relative h-full w-full overflow-hidden !rounded-full">
-              <div className="pointer-events-none absolute inset-[16%] rounded-full bg-[radial-gradient(circle,color-mix(in_oklab,var(--brass)_16%,transparent),transparent_68%)] radar-breathe" />
+          <div className="relative h-full w-full rounded-full border-2 border-[#111111] bg-[#FBF6E6] p-2.5">
+            <div className="relative h-full w-full overflow-hidden rounded-full border-2 border-[#111111] bg-[#FFFFFF]">
               <svg
                 viewBox={`0 0 ${SIZE} ${SIZE}`}
                 className="absolute inset-0 h-full w-full select-none"
                 aria-label="Contract-regulation topology"
               >
-                <circle cx={CENTER} cy={CENTER} r={outerRadius} fill="none" stroke="var(--hairline-strong)" strokeWidth="1" opacity="0.35" />
-                <circle cx={CENTER} cy={CENTER} r={innerRadius} fill="none" stroke="var(--hairline)" strokeWidth="1" opacity="0.4" />
-                <circle cx={CENTER} cy={CENTER} r={50} fill="none" stroke="var(--brass)" strokeWidth="1" opacity="0.25" />
+                <circle cx={CENTER} cy={CENTER} r={outerRadius} fill="none" stroke="#111111" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.25" />
+                <circle cx={CENTER} cy={CENTER} r={innerRadius} fill="none" stroke="#111111" strokeWidth="1.5" opacity="0.3" />
+                <circle cx={CENTER} cy={CENTER} r={52} fill="#FFF08A" stroke="#111111" strokeWidth="2" />
 
-                {/* Edges with smart focus highlight */}
+                {/* Edges */}
                 <g>
                   {edges.map((e) => {
                     const isConnected = hover ? connectedEdgeKeys.has(e.key) : true;
-                    const stroke = e.impacted ? "var(--risk)" : "var(--hairline-strong)";
-                    const strokeWidth = hover && isConnected ? (e.impacted ? "2.5" : "1.8") : e.impacted ? "1.5" : "0.75";
+                    const stroke = e.impacted ? "#D9391E" : "#111111";
+                    const strokeWidth = hover && isConnected ? (e.impacted ? "3" : "2.2") : e.impacted ? "2" : "1";
                     const opacity = hover
                       ? isConnected
                         ? 1
-                        : 0.12 // Dim unconnected lines when hovering
+                        : 0.12
                       : e.impacted
                         ? 0.95
-                        : 0.55;
+                        : 0.35;
 
                     return (
                       <line
@@ -215,13 +211,18 @@ export function GraphMedallion({ contracts, regulations, impacts, pulsing, hideH
                     const isConnected = hover ? connectedNodeIds.has(n.id) : true;
                     const isBlast = Boolean(sev);
 
-                    // Proportional sizing based on contract monetary value
                     const valRatio = (Number(n.contract?.value) || 0) / maxContractVal;
-                    const baseRadius = 4 + valRatio * 3.5; // Scaled between 4px and 7.5px
-                    const r = isHover ? baseRadius + 2.5 : baseRadius;
+                    const baseRadius = 5 + valRatio * 4;
+                    const r = isHover ? baseRadius + 3 : baseRadius;
 
-                    const fill = isBlast ? (sev ? SEV_COLOR[sev] : "var(--risk)") : "var(--paper)";
-                    const stroke = isBlast ? "var(--risk)" : "var(--brass)";
+                    const fill = isBlast
+                      ? sev === "high"
+                        ? "#D9391E"
+                        : sev === "medium"
+                          ? "#FFD1E3"
+                          : "#FFF08A"
+                      : "#8FE3B8";
+                    const stroke = "#111111";
                     const opacity = hover && !isConnected ? 0.25 : 1;
                     const delay = sev && !reducedMotion ? `${idx * 40}ms` : "0ms";
                     const cascadeStyle = nodeTransition
@@ -237,33 +238,18 @@ export function GraphMedallion({ contracts, regulations, impacts, pulsing, hideH
                         onMouseLeave={() => setHover(null)}
                         onClick={() => handleNodeClick(n)}
                       >
-                        {/* Invisible larger hit-area to eliminate hover flickering/jitter */}
                         <circle cx={n.x} cy={n.y} r={16} fill="transparent" />
 
-                        {/* Blast halo glow */}
-                        {isBlast && (
-                          <circle
-                            cx={n.x}
-                            cy={n.y}
-                            r={r + 5}
-                            fill={sev ? SEV_COLOR[sev] : "var(--risk)"}
-                            opacity={hover && isConnected ? 0.45 : 0.25}
-                            className="pointer-events-none"
-                            style={cascadeStyle}
-                          />
-                        )}
-
-                        {/* Outer hover ring highlight */}
                         {(isHover || (hover && isConnected && n.id !== hover.id)) && (
                           <circle
                             cx={n.x}
                             cy={n.y}
-                            r={r + 3.5}
+                            r={r + 4}
                             fill="none"
-                            stroke={stroke}
-                            strokeWidth="1.2"
-                            opacity={isHover ? 0.8 : 0.4}
-                            className="pointer-events-none animate-pulse"
+                            stroke="#111111"
+                            strokeWidth="2"
+                            strokeDasharray="3 2"
+                            className="pointer-events-none"
                           />
                         )}
 
@@ -273,7 +259,7 @@ export function GraphMedallion({ contracts, regulations, impacts, pulsing, hideH
                           r={r}
                           fill={fill}
                           stroke={stroke}
-                          strokeWidth={isBlast ? "2" : "1.5"}
+                          strokeWidth="2"
                           className="pointer-events-none"
                           style={cascadeStyle}
                         />
@@ -287,7 +273,7 @@ export function GraphMedallion({ contracts, regulations, impacts, pulsing, hideH
                   {regNodes.map((n) => {
                     const isHover = hover?.id === n.id;
                     const isConnected = hover ? connectedNodeIds.has(n.id) : true;
-                    const size = isHover ? 7.5 : 5.5;
+                    const size = isHover ? 9 : 7;
                     const points = `${n.x},${n.y - size} ${n.x - size * 0.87},${n.y + size * 0.5} ${n.x + size * 0.87},${n.y + size * 0.5}`;
                     const opacity = hover && !isConnected ? 0.25 : 1;
 
@@ -300,28 +286,25 @@ export function GraphMedallion({ contracts, regulations, impacts, pulsing, hideH
                         onMouseLeave={() => setHover(null)}
                         onClick={() => handleNodeClick(n)}
                       >
-                        {/* Invisible larger hit-area to prevent mouseleave jitter */}
                         <circle cx={n.x} cy={n.y} r={16} fill="transparent" />
 
-                        {/* Hover accent ring */}
                         {(isHover || (hover && isConnected && n.id !== hover.id)) && (
                           <circle
                             cx={n.x}
                             cy={n.y}
-                            r={11}
+                            r={13}
                             fill="none"
-                            stroke="var(--brass)"
-                            strokeWidth="1.2"
-                            opacity={isHover ? 0.75 : 0.35}
-                            className="pointer-events-none animate-pulse"
+                            stroke="#0B7A4B"
+                            strokeWidth="2"
+                            className="pointer-events-none"
                           />
                         )}
 
                         <polygon
                           points={points}
-                          fill="var(--paper)"
-                          stroke="var(--brass)"
-                          strokeWidth="1.5"
+                          fill="#FFF08A"
+                          stroke="#111111"
+                          strokeWidth="2"
                           className="pointer-events-none"
                         />
                       </g>
@@ -329,15 +312,15 @@ export function GraphMedallion({ contracts, regulations, impacts, pulsing, hideH
                   })}
                 </g>
 
-                <circle cx={CENTER} cy={CENTER} r={4.5} fill="var(--brass)" className="shadow-[0_0_8px_var(--brass)]" />
+                <circle cx={CENTER} cy={CENTER} r={6} fill="#0B7A4B" stroke="#111111" strokeWidth="2" />
               </svg>
             </div>
           </div>
 
-          {/* Smart Executive Tooltip outside overflow-hidden */}
+          {/* Crisp Flat Tooltip outside overflow-hidden */}
           {hover && (
             <div
-              className="pointer-events-none absolute z-50 min-w-[260px] max-w-[340px] rounded-2xl border border-[color-mix(in_oklab,var(--brass)_45%,transparent)] bg-[var(--shell-bg)]/95 p-4 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.75),0_0_24px_-4px_rgba(94,234,212,0.25)] backdrop-blur-2xl transition-opacity duration-150 ease-out"
+              className="pointer-events-none absolute z-50 hidden sm:block min-w-[260px] max-w-[320px] rounded-[20px] border-2 border-[#111111] bg-[#FFFFFF] p-4 shadow-[4px_4px_0_#111111]"
               style={{
                 left: `${(hover.x / SIZE) * 100}%`,
                 top: `${(hover.y / SIZE) * 100}%`,
@@ -348,86 +331,78 @@ export function GraphMedallion({ contracts, regulations, impacts, pulsing, hideH
                 })`,
               }}
             >
-              {/* Glowing Hairline Accent */}
-              <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--brass)] to-transparent rounded-t-2xl" />
-
-              {/* Status Header Badge */}
-              <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2 mb-2.5">
+              <div className="flex items-center justify-between gap-2 border-b-2 border-[#111111] pb-2 mb-2.5">
                 <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider">
                   {hover.kind === "contract" ? (
                     impacts?.has(hover.id) ? (
-                      <span className="flex items-center gap-1 text-[var(--risk)]">
-                        <ShieldAlert className="h-3 w-3" /> In Blast Radius
+                      <span className="flex items-center gap-1 text-[#D9391E]">
+                        <ShieldAlert className="h-3.5 w-3.5" /> In Blast Radius
                       </span>
                     ) : (
-                      <span className="flex items-center gap-1 text-emerald-400">
-                        <CheckCircle className="h-3 w-3" /> Compliant Instrument
+                      <span className="flex items-center gap-1 text-[#0B7A4B]">
+                        <CheckCircle className="h-3.5 w-3.5" /> Compliant Instrument
                       </span>
                     )
                   ) : (
-                    <span className="flex items-center gap-1 text-[var(--brass)]">
-                      <Scale className="h-3 w-3" /> Regulatory Framework
+                    <span className="flex items-center gap-1 text-[#0B7A4B]">
+                      <Scale className="h-3.5 w-3.5" /> Regulatory Framework
                     </span>
                   )}
                 </span>
-                <span className="rounded-full border border-white/10 bg-white/[0.05] px-2 py-0.5 font-mono text-[9px] text-muted-foreground uppercase">
+                <span className="rounded-full border border-[#111111] bg-[#FBF6E6] px-2 py-0.5 font-mono text-[9px] font-bold text-[#111111] uppercase">
                   {hover.kind}
                 </span>
               </div>
 
-              {/* Title & Organization */}
-              <p className="font-display text-[13.5px] font-semibold leading-snug text-foreground">
+              <p className="font-display text-base uppercase tracking-wide leading-snug text-[#111111]">
                 {hover.label}
               </p>
 
-              {/* Contract Specific Details */}
               {hover.kind === "contract" && hover.contract && (
-                <div className="mt-3 space-y-2 border-t border-white/5 pt-2.5 text-xs font-mono">
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">Counterparty</span>
-                    <strong className="text-foreground font-medium">{hover.contract.counterparty}</strong>
+                <div className="mt-3 space-y-1.5 border-t border-[#111111]/20 pt-2.5 text-xs font-mono">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#4A4A4A]">Counterparty</span>
+                    <strong className="text-[#111111] font-bold truncate">{hover.contract.counterparty}</strong>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">Contract Valuation</span>
-                    <strong className="text-[var(--brass)] text-[13px] font-bold">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#4A4A4A]">Valuation</span>
+                    <strong className="text-[#0B7A4B] font-bold">
                       ${((hover.contract.value || 0) / 1_000_000).toFixed(2)}M
                     </strong>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">Linked Citations</span>
-                    <span className="text-foreground/90">
-                      {(hover.contract.clauses || []).flatMap((c) => c.linked_regs).length} Statutory links
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#4A4A4A]">Linked Citations</span>
+                    <span className="text-[#111111] font-bold">
+                      {(hover.contract.clauses || []).flatMap((c) => c.linked_regs).length} links
                     </span>
                   </div>
                 </div>
               )}
 
-              {/* Regulation Specific Details */}
               {hover.kind === "regulation" && hover.regulation && (
-                <div className="mt-3 space-y-2 border-t border-white/5 pt-2.5 text-xs font-mono">
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">Jurisdiction</span>
-                    <strong className="text-foreground font-medium">{hover.regulation.jurisdiction || "Global"}</strong>
+                <div className="mt-3 space-y-1.5 border-t border-[#111111]/20 pt-2.5 text-xs font-mono">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#4A4A4A]">Jurisdiction</span>
+                    <strong className="text-[#111111] font-bold">{hover.regulation.jurisdiction || "Global"}</strong>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">Compliance Rules</span>
-                    <span className="text-[var(--brass)] font-semibold">
-                      {hover.regulation.obligations?.length || 0} Mandated Obligations
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#4A4A4A]">Rules</span>
+                    <span className="text-[#0B7A4B] font-bold">
+                      {hover.regulation.obligations?.length || 0} Mandated
                     </span>
                   </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-muted-foreground">Dependent Contracts</span>
-                    <span className="text-foreground/90">
-                      {edges.filter((e) => e.to.id === hover.id).length} Active Agreements
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#4A4A4A]">Agreements</span>
+                    <span className="text-[#111111] font-bold">
+                      {edges.filter((e) => e.to.id === hover.id).length} Linked
                     </span>
                   </div>
                 </div>
               )}
 
-              {/* Interactive Action Prompt */}
-              <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2 text-[10px] font-mono text-[var(--brass)]">
-                <span>Click node to view details</span>
-                <ArrowUpRight className="h-3 w-3" />
+              <div className="mt-3 flex items-center justify-between border-t border-[#111111]/20 pt-2 text-[10px] font-mono font-bold text-[#0B7A4B]">
+                <span>Click node to inspect</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
               </div>
             </div>
           )}
@@ -435,19 +410,19 @@ export function GraphMedallion({ contracts, regulations, impacts, pulsing, hideH
       </div>
 
       {/* Legend */}
-      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+      <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111111]">
         <span className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full border border-[var(--brass)] bg-[var(--paper)]" />
+          <span className="h-3 w-3 rounded-full border-2 border-[#111111] bg-[#8FE3B8]" />
           contract
         </span>
         <span className="flex items-center gap-2">
-          <svg width="11" height="11" viewBox="0 0 10 10">
-            <polygon points="5,1 1,9 9,9" fill="var(--paper)" stroke="var(--brass)" strokeWidth="1.2" />
+          <svg width="12" height="12" viewBox="0 0 12 12">
+            <polygon points="6,1 1,11 11,11" fill="#FFF08A" stroke="#111111" strokeWidth="1.8" />
           </svg>
           regulation
         </span>
         <span className="flex items-center gap-2">
-          <span className="h-2.5 w-2.5 rounded-full bg-[var(--risk)] shadow-[0_0_8px_var(--risk)]" />
+          <span className="h-3 w-3 rounded-full border-2 border-[#111111] bg-[#D9391E]" />
           in blast radius
         </span>
       </div>

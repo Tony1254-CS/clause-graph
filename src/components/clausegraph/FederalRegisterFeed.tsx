@@ -13,48 +13,45 @@ export function FederalRegisterFeed() {
     >
       <header className="flex items-center justify-between mb-5">
         <div className="flex items-center gap-2.5">
-          <span className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full rounded-full bg-[var(--brass)] opacity-60 animate-ping" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--brass)]" />
-          </span>
-          <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--brass)]">
+          <span className="inline-block h-2.5 w-2.5 rounded-full border border-[#111111] bg-[#0B7A4B]" />
+          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#0B7A4B]">
             LIVE · Federal Register
           </span>
         </div>
-        <span className="font-mono text-[10px] text-muted-foreground">
+        <span className="font-mono text-[10px] font-semibold text-[#4A4A4A]">
           federalregister.gov/api/v1
         </span>
       </header>
 
       {hasError && (
-        <div className="rounded-[12px] border border-[var(--hairline)] p-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+        <div className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-5">
+          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#D9391E]">
             Live feed unavailable
           </p>
-          <p className="mt-2 font-display text-[17px] leading-[1.3] text-foreground">
+          <p className="mt-2 font-display text-lg uppercase text-[#111111]">
             The Federal Register API didn't respond.
           </p>
-          <p className="mt-1.5 text-[13px] leading-[1.55] text-muted-foreground">
+          <p className="mt-1.5 text-sm leading-[1.55] text-[#4A4A4A]">
             Curated ontology above is unaffected — try again in a moment.
           </p>
         </div>
       )}
 
       {isEmpty && (
-        <div className="rounded-[12px] border border-[var(--hairline)] p-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+        <div className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-5">
+          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A4A4A]">
             No filings today
           </p>
-          <p className="mt-2 font-display text-[17px] leading-[1.3] text-foreground">
+          <p className="mt-2 font-display text-lg uppercase text-[#111111]">
             The Federal Register returned no recent filings.
           </p>
-          <p className="mt-1.5 text-[13px] leading-[1.55] text-muted-foreground">
+          <p className="mt-1.5 text-sm leading-[1.55] text-[#4A4A4A]">
             The curated ontology above is still available.
           </p>
         </div>
       )}
 
-      <ul className="flex flex-col divide-y divide-dashed divide-[var(--hairline)]">
+      <ul className="flex flex-col divide-y-2 divide-[#111111]/15">
         {data.results.map((doc) => (
           <li key={doc.document_number} className="py-4">
             <a
@@ -63,21 +60,21 @@ export function FederalRegisterFeed() {
               rel="noopener noreferrer"
               className="group grid grid-cols-1 md:grid-cols-[110px_1fr_auto] items-start gap-2 md:gap-4"
             >
-              <span className="font-mono text-[11px] text-muted-foreground pt-0.5">
+              <span className="font-mono text-[11px] font-bold text-[#4A4A4A] pt-0.5">
                 {doc.publication_date}
               </span>
               <div className="min-w-0">
-                <p className="text-[13.5px] leading-[1.5] text-foreground transition-colors duration-200 ease-out group-hover:text-[var(--brass)]">
+                <p className="text-sm font-semibold leading-[1.5] text-[#111111] transition-colors group-hover:text-[#0B7A4B]">
                   {doc.title}
                 </p>
-                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#4A4A4A]">
                   {doc.agencies?.map((a) => a.name).join(" · ") || "—"}
                   {doc.type ? ` · ${doc.type}` : ""}
                 </p>
               </div>
               <ExternalLink
-                className="mt-1 hidden h-3.5 w-3.5 text-muted-foreground transition-colors duration-200 ease-out group-hover:text-[var(--brass)] md:block"
-                strokeWidth={1.6}
+                className="mt-1 hidden h-4 w-4 text-[#111111] transition-colors group-hover:text-[#0B7A4B] md:block"
+                strokeWidth={2}
               />
             </a>
           </li>
@@ -89,23 +86,21 @@ export function FederalRegisterFeed() {
 
 export function FederalRegisterFeedSkeleton() {
   return (
-    <section
-      className="glass-panel p-6"
-    >
+    <section className="brio-card p-6">
       <header className="flex items-center gap-2.5 mb-5">
-        <span className="h-2 w-2 rounded-full bg-[color-mix(in_oklab,var(--brass)_40%,transparent)]" />
-        <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+        <span className="h-2.5 w-2.5 rounded-full border border-[#111111] bg-[#FFF08A]" />
+        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-[#4A4A4A]">
           LIVE · Federal Register · reading
         </span>
       </header>
-      <div className="rounded-[12px] border border-[var(--hairline)] p-5">
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
+      <div className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-5">
+        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A4A4A]">
           Fetching latest filings
         </p>
-        <p className="mt-2 font-display text-[17px] leading-[1.3] text-foreground">
+        <p className="mt-2 font-display text-lg uppercase text-[#111111]">
           Pulling the newest rulemaking activity from the Federal Register.
         </p>
-        <p className="mt-1.5 text-[13px] leading-[1.55] text-muted-foreground">
+        <p className="mt-1.5 text-sm leading-[1.55] text-[#4A4A4A]">
           Five most recent documents will appear here as soon as the API responds.
         </p>
       </div>

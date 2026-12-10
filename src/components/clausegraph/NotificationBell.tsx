@@ -137,27 +137,27 @@ export function NotificationBell() {
   const getNotificationIcon = (type: NotificationType, severity: string) => {
     if (severity === "critical" || type === "critical_violation") {
       return (
-        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-rose-500/30 bg-rose-500/10 text-rose-400">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border-2 border-[#111111] bg-[#FFD1E3] text-[#D9391E]">
           <ShieldAlert className="h-4 w-4" />
         </div>
       );
     }
     if (type === "regulatory_update") {
       return (
-        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-amber-500/30 bg-amber-500/10 text-amber-400">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border-2 border-[#111111] bg-[#FFF08A] text-[#111111]">
           <Sparkles className="h-4 w-4" />
         </div>
       );
     }
     if (type === "job_complete") {
       return (
-        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border-2 border-[#111111] bg-[#8FE3B8] text-[#0B7A4B]">
           <FileCheck2 className="h-4 w-4" />
         </div>
       );
     }
     return (
-      <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-sky-500/30 bg-sky-500/10 text-sky-400">
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border-2 border-[#111111] bg-[#7EC8F5] text-[#111111]">
         <Clock className="h-4 w-4" />
       </div>
     );
@@ -173,21 +173,20 @@ export function NotificationBell() {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label="View compliance notifications"
         aria-expanded={isOpen}
-        className={`relative inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all cursor-pointer ${
+        className={`relative inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#111111] transition-colors cursor-pointer ${
           isOpen
-            ? "border-emerald-400 bg-emerald-500/15 text-emerald-300 shadow-[0_0_14px_rgba(16,185,129,0.3)]"
-            : "border-[var(--hairline-strong)] bg-[var(--surface-glass)] text-[var(--ink)] hover:border-emerald-400/50 hover:bg-[var(--surface-glass-strong)] hover:text-emerald-400"
+            ? "bg-[#FFF08A] text-[#111111] shadow-[2px_2px_0_#111111]"
+            : "bg-[#FFFFFF] text-[#111111] hover:bg-[#8FE3B8]"
         }`}
       >
         <Bell className="h-4 w-4" />
 
-        {/* Unread Badge Counter */}
         {unreadCount > 0 && (
           <span
-            className={`absolute -top-1 -right-1 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[9px] font-bold tracking-tight text-white ${
+            className={`absolute -top-1.5 -right-1.5 flex h-5 min-w-[20px] items-center justify-center rounded-full border-2 border-[#111111] px-1 text-[10px] font-bold tracking-tight ${
               criticalCount > 0
-                ? "bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.7)] animate-pulse"
-                : "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.7)]"
+                ? "bg-[#D9391E] text-white"
+                : "bg-[#8FE3B8] text-[#111111]"
             }`}
           >
             {unreadCount > 9 ? "9+" : unreadCount}
@@ -195,7 +194,6 @@ export function NotificationBell() {
         )}
       </button>
 
-      {/* Dropdown Panel rendered via Portal so it never gets clipped and always maintains a clean bottom gap */}
       {isOpen && isMounted && coords && createPortal(
         <div
           ref={dropdownRef}
@@ -203,28 +201,30 @@ export function NotificationBell() {
             position: "fixed",
             top: `${coords.top}px`,
             right: `${Math.max(16, coords.right)}px`,
-            maxHeight: `min(520px, calc(100vh - ${coords.top + 32}px))`,
+            maxHeight: `min(540px, calc(100vh - ${coords.top + 32}px))`,
           }}
-          className="z-[9999] flex w-[360px] sm:w-[420px] max-w-[calc(100vw-2rem)] flex-col rounded-2xl border border-stone-700/80 bg-[#0c1017]/95 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95)] backdrop-blur-3xl animate-in fade-in zoom-in-95 duration-150 overflow-hidden text-[var(--ink)]"
+          className="z-[9999] flex w-[360px] sm:w-[420px] max-w-[calc(100vw-2rem)] flex-col rounded-[24px] border-2 border-[#111111] bg-[#FFFFFF] shadow-[6px_6px_0_#111111] overflow-hidden text-[#111111]"
         >
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-[var(--hairline)] px-4 py-3 bg-white/[0.02] shrink-0">
+          <div className="flex items-center justify-between border-b-2 border-[#111111] px-4 py-3 bg-[#FFF08A] shrink-0">
             <div className="flex items-center gap-2">
-              <h3 className="font-semibold text-xs tracking-tight">Compliance Notifications</h3>
+              <h3 className="font-display text-sm uppercase tracking-wide text-[#111111]">
+                Notifications
+              </h3>
               {unreadCount > 0 && (
-                <span className="rounded-full bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
+                <span className="rounded-full bg-[#111111] px-2 py-0.5 font-mono text-[10px] font-bold text-white">
                   {unreadCount} new
                 </span>
               )}
             </div>
 
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-1.5">
               {unreadCount > 0 && (
                 <button
                   type="button"
                   onClick={markAllAsRead}
                   title="Mark all as read"
-                  className="rounded-lg p-1.5 text-[var(--text-muted)] hover:text-emerald-400 hover:bg-white/5 transition-colors cursor-pointer"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#111111] bg-[#FFFFFF] text-[#111111] hover:bg-[#8FE3B8] transition-colors cursor-pointer"
                 >
                   <CheckCheck className="h-3.5 w-3.5" />
                 </button>
@@ -236,7 +236,7 @@ export function NotificationBell() {
                   setIsChannelsModalOpen(true);
                 }}
                 title="Configure alert channels & webhooks"
-                className="rounded-lg p-1.5 text-[var(--text-muted)] hover:text-[var(--ink)] hover:bg-white/5 transition-colors cursor-pointer"
+                className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#111111] bg-[#FFFFFF] text-[#111111] hover:bg-[#8FE3B8] transition-colors cursor-pointer"
               >
                 <Sliders className="h-3.5 w-3.5" />
               </button>
@@ -244,14 +244,14 @@ export function NotificationBell() {
           </div>
 
           {/* Filter Tabs */}
-          <div className="flex items-center gap-1 border-b border-[var(--hairline)] px-3 py-1.5 bg-black/20 text-[11px] shrink-0">
+          <div className="flex flex-wrap items-center gap-1.5 border-b-2 border-[#111111] px-3 py-2 bg-[#FBF6E6] text-[11px] shrink-0">
             <button
               type="button"
               onClick={() => setActiveTab("all")}
-              className={`rounded-lg px-2.5 py-1 font-medium transition-colors cursor-pointer ${
+              className={`rounded-full border-2 px-2.5 py-1 font-bold transition-colors cursor-pointer ${
                 activeTab === "all"
-                  ? "bg-white/10 text-[var(--ink)]"
-                  : "text-[var(--text-muted)] hover:text-[var(--ink)]"
+                  ? "border-[#111111] bg-[#111111] text-white"
+                  : "border-transparent text-[#4A4A4A] hover:border-[#111111] hover:bg-[#FFFFFF]"
               }`}
             >
               All ({notifications.length})
@@ -259,34 +259,34 @@ export function NotificationBell() {
             <button
               type="button"
               onClick={() => setActiveTab("critical")}
-              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 rounded-full border-2 px-2.5 py-1 font-bold transition-colors cursor-pointer ${
                 activeTab === "critical"
-                  ? "bg-rose-500/20 text-rose-300 border border-rose-500/30"
-                  : "text-[var(--text-muted)] hover:text-rose-400"
+                  ? "border-[#111111] bg-[#FFD1E3] text-[#111111]"
+                  : "border-transparent text-[#4A4A4A] hover:border-[#111111] hover:bg-[#FFFFFF]"
               }`}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-rose-500" />
+              <span className="h-2 w-2 rounded-full bg-[#D9391E]" />
               Critical
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("regulatory")}
-              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 font-medium transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 rounded-full border-2 px-2.5 py-1 font-bold transition-colors cursor-pointer ${
                 activeTab === "regulatory"
-                  ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
-                  : "text-[var(--text-muted)] hover:text-amber-400"
+                  ? "border-[#111111] bg-[#FFF08A] text-[#111111]"
+                  : "border-transparent text-[#4A4A4A] hover:border-[#111111] hover:bg-[#FFFFFF]"
               }`}
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+              <span className="h-2 w-2 rounded-full bg-[#111111]" />
               Regulatory
             </button>
             <button
               type="button"
               onClick={() => setActiveTab("pipeline")}
-              className={`rounded-lg px-2.5 py-1 font-medium transition-colors cursor-pointer ${
+              className={`rounded-full border-2 px-2.5 py-1 font-bold transition-colors cursor-pointer ${
                 activeTab === "pipeline"
-                  ? "bg-white/10 text-[var(--ink)]"
-                  : "text-[var(--text-muted)] hover:text-[var(--ink)]"
+                  ? "border-[#111111] bg-[#8FE3B8] text-[#111111]"
+                  : "border-transparent text-[#4A4A4A] hover:border-[#111111] hover:bg-[#FFFFFF]"
               }`}
             >
               Pipeline
@@ -294,11 +294,11 @@ export function NotificationBell() {
           </div>
 
           {/* List Content */}
-          <div className="flex-1 min-h-0 overflow-y-auto divide-y divide-[var(--hairline)] premium-scrollbar">
+          <div className="flex-1 min-h-0 overflow-y-auto divide-y-2 divide-[#111111]/15">
             {filteredNotifications.length === 0 ? (
-              <div className="flex flex-col items-center justify-center p-8 text-center text-xs text-[var(--text-muted)]">
-                <Bell className="h-8 w-8 text-stone-600 mb-2 stroke-[1.5]" />
-                <p className="font-medium text-[var(--ink)]">No notifications in this category</p>
+              <div className="flex flex-col items-center justify-center p-8 text-center text-xs text-[#4A4A4A]">
+                <Bell className="h-8 w-8 text-[#111111] mb-2 stroke-[1.75]" />
+                <p className="font-bold text-[#111111]">No notifications in this category</p>
                 <p className="text-[11px] mt-0.5">All monitored statutory and contract feeds are clear.</p>
               </div>
             ) : (
@@ -306,47 +306,43 @@ export function NotificationBell() {
                 <div
                   key={notif.id}
                   className={`group relative flex items-start gap-3 p-3.5 transition-colors ${
-                    !notif.isRead ? "bg-white/[0.03]" : "hover:bg-white/[0.02]"
+                    !notif.isRead ? "bg-[#FBF6E6]" : "bg-[#FFFFFF] hover:bg-[#FBF6E6]/60"
                   }`}
                 >
-                  {/* Icon */}
                   {getNotificationIcon(notif.type, notif.severity)}
 
-                  {/* Body */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-1.5">
                       <div className="flex items-center gap-1.5 min-w-0">
                         <h4
-                          className={`text-xs font-semibold truncate ${
-                            !notif.isRead ? "text-[var(--ink)]" : "text-stone-400"
+                          className={`text-xs font-bold truncate ${
+                            !notif.isRead ? "text-[#111111]" : "text-[#4A4A4A]"
                           }`}
                         >
                           {notif.title}
                         </h4>
                         {notif.jurisdiction && (
-                          <span className="shrink-0 rounded bg-white/10 px-1 py-0.2 text-[9px] font-mono text-[var(--text-muted)]">
+                          <span className="shrink-0 rounded border border-[#111111] bg-[#FFFFFF] px-1.5 py-0.5 text-[9px] font-mono font-bold text-[#111111]">
                             {notif.jurisdiction}
                           </span>
                         )}
                       </div>
-                      <span className="text-[10px] text-stone-500 shrink-0">
+                      <span className="font-mono text-[10px] text-[#4A4A4A] shrink-0">
                         {formatRelativeTime(notif.timestamp)}
                       </span>
                     </div>
 
-                    <p className="mt-1 text-[11px] text-[var(--text-muted)] leading-relaxed">
+                    <p className="mt-1 text-[11px] text-[#4A4A4A] leading-relaxed">
                       {notif.message}
                     </p>
 
-                    {/* Metadata Pill */}
                     {notif.metadata?.exposureUsd && (
-                      <div className="mt-1.5 inline-flex items-center gap-1 rounded bg-rose-500/10 border border-rose-500/20 px-1.5 py-0.5 text-[10px] font-mono text-rose-300">
+                      <div className="mt-1.5 inline-flex items-center gap-1 rounded-full border border-[#111111] bg-[#FFD1E3] px-2 py-0.5 text-[10px] font-mono font-bold text-[#D9391E]">
                         Exposure: ${notif.metadata.exposureUsd.toLocaleString()} USD
                       </div>
                     )}
 
-                    {/* Actions Row */}
-                    <div className="mt-2.5 flex items-center gap-2 pt-0.5">
+                    <div className="mt-2.5 flex flex-wrap items-center gap-1.5 pt-0.5">
                       {notif.actionUrl && (
                         <Link
                           to={notif.actionUrl}
@@ -354,22 +350,21 @@ export function NotificationBell() {
                             markAsRead(notif.id);
                             setIsOpen(false);
                           }}
-                          className="inline-flex items-center gap-1 rounded-md border border-[var(--hairline-strong)] bg-white/5 px-2 py-1 text-[10px] font-medium text-[var(--ink)] hover:bg-white/15 transition-colors"
+                          className="inline-flex min-h-[30px] items-center gap-1 rounded-full border-2 border-[#111111] bg-[#FFFFFF] px-2.5 py-0.5 text-[10px] font-bold text-[#111111] hover:bg-[#FFF08A] transition-colors"
                         >
                           {notif.actionLabel || "Inspect"}
                           <ExternalLink className="h-2.5 w-2.5" />
                         </Link>
                       )}
 
-                      {/* Listen to Alert Voice Button */}
                       <button
                         type="button"
                         onClick={() => handleListenNotification(notif)}
-                        title={isSpeakingId(notif.id) ? "Stop reading" : "Listen to notification voice narration"}
-                        className={`inline-flex items-center gap-1 rounded-md border px-2 py-1 text-[10px] font-medium transition-colors ${
+                        title={isSpeakingId(notif.id) ? "Stop reading" : "Listen to notification"}
+                        className={`inline-flex min-h-[30px] items-center gap-1 rounded-full border-2 border-[#111111] px-2.5 py-0.5 text-[10px] font-bold transition-colors cursor-pointer ${
                           isSpeakingId(notif.id)
-                            ? "border-emerald-400 bg-emerald-500/25 text-emerald-300 animate-pulse"
-                            : "border-[var(--hairline-strong)] bg-white/5 text-[var(--ink)] hover:bg-white/15 hover:text-emerald-300"
+                            ? "bg-[#0B7A4B] text-white"
+                            : "bg-[#FFFFFF] text-[#111111] hover:bg-[#8FE3B8]"
                         }`}
                       >
                         {isSpeakingId(notif.id) ? (
@@ -379,23 +374,21 @@ export function NotificationBell() {
                           </>
                         ) : (
                           <>
-                            <Volume2 className="h-2.5 w-2.5 text-emerald-400" />
+                            <Volume2 className="h-2.5 w-2.5" />
                             Listen
                           </>
                         )}
                       </button>
 
-                      {/* Ask Copilot Button */}
                       <button
                         type="button"
                         onClick={() => handleAskCopilot(notif)}
-                        className="inline-flex items-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-1 text-[10px] font-medium text-emerald-300 hover:bg-emerald-500/20 transition-colors"
+                        className="inline-flex min-h-[30px] items-center gap-1 rounded-full border-2 border-[#111111] bg-[#8FE3B8] px-2.5 py-0.5 text-[10px] font-bold text-[#111111] hover:bg-[#0B7A4B] hover:text-white transition-colors cursor-pointer"
                       >
                         <Bot className="h-3 w-3" />
-                        Ask Copilot 🎯
+                        Ask Copilot
                       </button>
 
-                      {/* Auto Redline Button for Critical Alerts */}
                       {(notif.severity === "critical" || notif.type === "critical_violation") && (
                         <button
                           type="button"
@@ -403,32 +396,31 @@ export function NotificationBell() {
                             setIsOpen(false);
                             window.dispatchEvent(new CustomEvent("clausegraph:open_redline_modal"));
                           }}
-                          className="inline-flex items-center gap-1 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-1 text-[10px] font-medium text-amber-300 hover:bg-amber-500/20 transition-colors cursor-pointer"
+                          className="inline-flex min-h-[30px] items-center gap-1 rounded-full border-2 border-[#111111] bg-[#FFF08A] px-2.5 py-0.5 text-[10px] font-bold text-[#111111] hover:bg-[#FFD1E3] transition-colors cursor-pointer"
                         >
                           <GitCompare className="h-3 w-3" />
                           Auto Redline
                         </button>
                       )}
 
-                      {/* Right icons */}
-                      <div className="ml-auto flex items-center gap-1 opacity-60 group-hover:opacity-100 transition-opacity">
+                      <div className="ml-auto flex items-center gap-1">
                         {!notif.isRead && (
                           <button
                             type="button"
                             onClick={() => markAsRead(notif.id)}
                             title="Mark as read"
-                            className="p-1 rounded text-stone-400 hover:text-emerald-400 transition-colors"
+                            className="p-1.5 rounded-full text-[#4A4A4A] hover:bg-[#8FE3B8] hover:text-[#111111] transition-colors cursor-pointer"
                           >
-                            <Check className="h-3 w-3" />
+                            <Check className="h-3.5 w-3.5" />
                           </button>
                         )}
                         <button
                           type="button"
                           onClick={() => deleteNotification(notif.id)}
                           title="Dismiss notification"
-                          className="p-1 rounded text-stone-500 hover:text-rose-400 transition-colors"
+                          className="p-1.5 rounded-full text-[#4A4A4A] hover:bg-[#FFD1E3] hover:text-[#D9391E] transition-colors cursor-pointer"
                         >
-                          <Trash2 className="h-3 w-3" />
+                          <Trash2 className="h-3.5 w-3.5" />
                         </button>
                       </div>
                     </div>
@@ -439,7 +431,7 @@ export function NotificationBell() {
           </div>
 
           {/* Footer */}
-          <div className="border-t border-[var(--hairline)] px-4 py-2.5 bg-black/30 flex items-center justify-between text-[11px] text-[var(--text-muted)] shrink-0">
+          <div className="border-t-2 border-[#111111] px-4 py-2.5 bg-[#FBF6E6] flex items-center justify-between text-[11px] font-medium text-[#4A4A4A] shrink-0">
             <span>Enterprise Statutory Watcher</span>
             <button
               type="button"
@@ -447,9 +439,9 @@ export function NotificationBell() {
                 setIsOpen(false);
                 setIsChannelsModalOpen(true);
               }}
-              className="text-emerald-400 hover:underline inline-flex items-center gap-1 text-[10px]"
+              className="font-bold text-[#0B7A4B] hover:underline inline-flex items-center gap-1 text-[11px] cursor-pointer"
             >
-              Slack & Webhooks &rarr;
+              Slack &amp; Webhooks &rarr;
             </button>
           </div>
         </div>,

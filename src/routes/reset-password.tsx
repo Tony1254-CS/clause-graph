@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Loader2 } from "lucide-react";
+import { Loader2, Scale } from "lucide-react";
 import { updatePasswordFn } from "@/lib/auth.functions";
 
 export const Route = createFileRoute("/reset-password")({
@@ -41,28 +41,33 @@ function ResetPassword() {
   }
 
   return (
-    <main className="min-h-screen bg-background">
-      <div className="mx-auto max-w-[440px] px-6 pt-16 pb-24">
-        <Link to="/" className="inline-flex items-center gap-2.5 mb-12 group">
-          <div className="h-8 w-8 rounded-full border border-[var(--hairline-strong)] grid place-items-center">
-            <div className="h-2 w-2 rounded-full bg-brass" />
-          </div>
-          <span className="font-display text-[19px] tracking-tight text-foreground group-hover:text-brass transition-colors">
+    <main className="min-h-screen bg-[#FBF6E6] px-6 py-12 text-[#111111]">
+      <div className="mx-auto max-w-[460px]">
+        <Link
+          to="/"
+          className="inline-flex items-center gap-2.5 rounded-full border-2 border-[#111111] bg-white px-4 py-2 shadow-[2px_2px_0_#111111]"
+        >
+          <span className="grid h-7 w-7 place-items-center rounded-full border-2 border-[#111111] bg-[#8FE3B8]">
+            <Scale className="h-3.5 w-3.5 text-[#111111]" strokeWidth={2.2} />
+          </span>
+          <span className="font-display text-[18px] uppercase tracking-wide text-[#111111]">
             ClauseGraph
           </span>
         </Link>
-        <div className="glass-panel p-8">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-brass">
-            New password
-          </p>
-          <h1 className="mt-3 font-display text-[26px] leading-[1.15] tracking-tight text-foreground">
-            Set a new password
-          </h1>
-          <form onSubmit={onSubmit} className="mt-6 flex flex-col gap-3">
+
+        <div className="mt-8 rounded-[24px] border-2 border-[#111111] bg-white p-6 shadow-[6px_6px_0_#111111] sm:p-8">
+          <span
+            aria-hidden="true"
+            className="brio-sticker bg-[#7EC8F5] mb-3"
+            style={{ ["--sticker-rot" as string]: "-2deg" }}
+          >
+            SECURITY
+          </span>
+          <h1 className="font-display-md text-[#111111]">Set a new password</h1>
+
+          <form onSubmit={onSubmit} className="mt-6 flex flex-col gap-4">
             <label className="flex flex-col gap-1.5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
-                New password
-              </span>
+              <span className="type-label text-[#4A4A4A]">New password</span>
               <input
                 type="password"
                 required
@@ -70,21 +75,20 @@ function ResetPassword() {
                 autoComplete="new-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="rounded-[12px] border border-[var(--hairline)] bg-[rgba(255,255,255,0.02)] px-3.5 py-2.5 text-[13.5px] text-foreground focus:border-[var(--hairline-strong)] transition-colors"
+                className="glass-input w-full"
               />
             </label>
             {error && (
-              <p className="flex items-center gap-2 text-[12.5px] text-muted-foreground">
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--risk)]" />
+              <p className="rounded-xl border-2 border-[#111111] bg-[#FFD1E3] px-3 py-2 text-[13px] font-semibold text-[#111111]">
                 {error}
               </p>
             )}
             <button
               type="submit"
               disabled={busy}
-              className="mt-2 inline-flex items-center justify-center gap-2 rounded-[12px] bg-brass px-5 py-2.5 text-[13px] font-medium text-[color:var(--primary-foreground)] transition-all duration-150 ease-out hover:bg-[color:var(--brass-strong)] disabled:opacity-50"
+              className="brio-btn-primary mt-1 w-full disabled:opacity-50"
             >
-              {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={2} />}
+              {busy && <Loader2 className="h-4 w-4 animate-spin" />}
               Update password
             </button>
           </form>
