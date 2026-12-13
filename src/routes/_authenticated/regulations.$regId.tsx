@@ -47,14 +47,14 @@ export const Route = createFileRoute("/_authenticated/regulations/$regId")({
     const { regId } = Route.useParams();
     return (
       <AppShell>
-        <div className="glass-panel p-8 text-center max-w-md mx-auto">
-          <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+        <div className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-8 text-center max-w-md mx-auto">
+          <p className="text-xs font-medium text-[#082738]/70">
             Not found
           </p>
-          <p className="mt-2 text-foreground">No regulation with ID {regId}.</p>
+          <p className="mt-2 font-editorial text-xl text-[#082738]">No regulation with ID {regId}.</p>
           <Link
             to="/feed"
-            className="mt-4 inline-block rounded-full border border-[var(--hairline-strong)] px-4 py-2 text-sm text-[var(--brass)]"
+            className="coastal-pill-outline mt-5"
           >
             Back to regulatory feed
           </Link>
@@ -108,115 +108,112 @@ function RegulationDetail() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link
             to="/dashboard"
-            className="brio-btn-secondary px-4 py-2 text-xs min-h-[44px]"
+            className="coastal-pill-outline min-h-[44px] px-4 text-sm"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Dashboard Topology</span>
+            <ArrowLeft className="h-4 w-4" />
+            <span>Dashboard topology</span>
           </Link>
 
           <Link
             to="/simulate"
             search={{ text: `${reg.title}: ${reg.summary}` }}
-            className="brio-btn-green px-5 py-2 text-xs min-h-[44px]"
+            className="coastal-pill-btn min-h-[44px] px-5 text-sm"
           >
-            <Zap className="h-3.5 w-3.5" />
-            <span>Simulate Blast Radius</span>
+            <Zap className="h-4 w-4" />
+            <span>Simulate blast radius</span>
           </Link>
         </div>
 
         {/* Hero Regulation Card */}
-        <header className="brio-card p-6 sm:p-8">
+        <header className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div className="flex flex-wrap items-center gap-2.5">
               <JurisdictionChip jurisdiction={reg.jurisdiction} />
               <button
                 onClick={handleCopyId}
-                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#FBF6E6] px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#111111] hover:bg-[#FFF08A] transition-colors cursor-pointer"
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#EEEBE5] px-3.5 py-1 font-mono text-xs font-medium text-[#082738] hover:bg-[#C4E0EB] transition-colors cursor-pointer"
                 title="Click to copy framework ID"
               >
                 <span>{reg.id}</span>
                 {idCopied ? (
-                  <Check className="h-3 w-3 text-[#0B7A4B]" />
+                  <Check className="h-3.5 w-3.5" />
                 ) : (
-                  <Copy className="h-3 w-3" />
+                  <Copy className="h-3.5 w-3.5" />
                 )}
               </button>
             </div>
-            <span className="brio-sticker bg-[#FFF08A] text-[#111111]">
-              Statutory Ontology
-            </span>
           </div>
 
-          <h1 className="font-display text-3xl sm:text-4xl uppercase leading-[1.1] tracking-tight text-[#111111]">
+          <h1 className="font-editorial text-3xl sm:text-4xl text-[#082738]">
             {reg.title}
           </h1>
 
-          <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#4A4A4A] max-w-3xl">
+          <p className="mt-4 text-base leading-7 text-[#082738]/75 max-w-3xl">
             {reg.summary}
           </p>
 
           {/* KPI Metrics Grid */}
-          <div className="mt-7 grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-4 gap-3.5 border-t-2 border-[#111111] pt-6 font-mono">
-            <div className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-4 space-y-1">
-              <span className="text-[10px] font-bold uppercase text-[#4A4A4A] tracking-wider block">
-                Total Valuation Linked
+          <div className="mt-7 grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-4 gap-3.5 border-t border-[#DEDBD1] pt-6">
+            <div className="rounded-[20px] bg-[#EEEBE5]/60 p-4 space-y-1">
+              <span className="text-xs font-medium text-[#082738]/70 block">
+                Total valuation linked
               </span>
-              <p className="text-lg sm:text-xl font-bold text-[#0B7A4B] tracking-tight">
+              <p className="stat-number !text-xl">
                 {formatUSD(totalExposure)}
               </p>
             </div>
 
-            <div className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-4 space-y-1">
-              <span className="text-[10px] font-bold uppercase text-[#4A4A4A] tracking-wider block">
-                Citing Agreements
+            <div className="rounded-[20px] bg-[#EEEBE5]/60 p-4 space-y-1">
+              <span className="text-xs font-medium text-[#082738]/70 block">
+                Citing agreements
               </span>
-              <p className="text-lg sm:text-xl font-bold text-[#111111] tracking-tight">
-                {citingContracts.length} <span className="text-xs text-[#4A4A4A] font-normal">Contracts</span>
+              <p className="stat-number !text-xl">
+                {citingContracts.length} <span className="text-xs text-[#082738]/70 font-normal">contracts</span>
               </p>
             </div>
 
-            <div className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-4 space-y-1">
-              <span className="text-[10px] font-bold uppercase text-[#4A4A4A] tracking-wider block">
-                Active Provisions
+            <div className="rounded-[20px] bg-[#EEEBE5]/60 p-4 space-y-1">
+              <span className="text-xs font-medium text-[#082738]/70 block">
+                Active provisions
               </span>
-              <p className="text-lg sm:text-xl font-bold text-[#111111] tracking-tight">
-                {citingClauses} <span className="text-xs text-[#4A4A4A] font-normal">Clauses</span>
+              <p className="stat-number !text-xl">
+                {citingClauses} <span className="text-xs text-[#082738]/70 font-normal">clauses</span>
               </p>
             </div>
 
-            <div className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-4 space-y-1">
-              <span className="text-[10px] font-bold uppercase text-[#4A4A4A] tracking-wider block">
-                Mandated Rules
+            <div className="rounded-[20px] bg-[#EEEBE5]/60 p-4 space-y-1">
+              <span className="text-xs font-medium text-[#082738]/70 block">
+                Mandated rules
               </span>
-              <p className="text-lg sm:text-xl font-bold text-[#111111] tracking-tight">
-                {reg.obligations.length} <span className="text-xs text-[#4A4A4A] font-normal">Obligations</span>
+              <p className="stat-number !text-xl">
+                {reg.obligations.length} <span className="text-xs text-[#082738]/70 font-normal">obligations</span>
               </p>
             </div>
           </div>
         </header>
 
         {/* Citing Contracts Section */}
-        <section className="brio-card p-6 sm:p-7 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#111111] pb-4">
+        <section className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-7 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DEDBD1] pb-4">
             <div>
               <div className="flex items-center gap-2">
-                <FileText className="h-4 w-4 text-[#0B7A4B]" />
-                <h2 className="text-xs sm:text-sm font-bold text-[#111111] uppercase tracking-wider font-mono">
+                <FileText className="h-4 w-4 text-[#082738]" />
+                <h2 className="font-editorial text-xl text-[#082738]">
                   Downstream Agreements Citing This Framework ({citingContracts.length})
                 </h2>
               </div>
-              <p className="text-xs text-[#4A4A4A] mt-0.5">
+              <p className="text-xs text-[#082738]/70 mt-1">
                 Commercial agreements in your portfolio whose clauses cite {reg.title}.
               </p>
             </div>
-            <span className="rounded-full border border-[#111111] bg-[#FBF6E6] px-3 py-1 font-mono text-xs font-bold text-[#111111]">
+            <span className="rounded-full bg-[#C7E3DE] px-3 py-1 text-xs font-medium text-[#082738]">
               {citingClauses} citation points mapped
             </span>
           </div>
 
           {citingContracts.length === 0 ? (
-            <div className="rounded-[18px] border-2 border-dashed border-[#111111] bg-[#FBF6E6] p-8 text-center">
-              <p className="text-xs font-mono font-bold text-[#4A4A4A]">
+            <div className="rounded-[20px] border border-dashed border-[#DEDBD1] bg-[#EEEBE5]/50 p-8 text-center">
+              <p className="text-sm text-[#082738]/70">
                 No active contracts in your indexed portfolio currently cite this statutory framework.
               </p>
             </div>
@@ -229,33 +226,33 @@ function RegulationDetail() {
                     key={c.id}
                     to="/contracts/$contractId"
                     params={{ contractId: c.id }}
-                    className="brio-card-interactive bg-[#FBF6E6] p-4 space-y-3 flex flex-col justify-between"
+                    className="group rounded-[20px] border border-[#DEDBD1] bg-[#EEEBE5]/40 hover:border-[#082738] p-5 space-y-3 flex flex-col justify-between transition-colors"
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#111111] border border-[#111111] bg-[#FFFFFF] px-2 py-0.5 rounded-full">
+                        <span className="font-mono text-xs text-[#082738]/70 bg-[#FDF8EC] px-2.5 py-0.5 rounded-full">
                           {c.id.slice(0, 8)}
                         </span>
-                        <h3 className="mt-2 text-sm font-bold text-[#111111] line-clamp-1">
+                        <h3 className="mt-2 font-editorial text-lg text-[#082738] line-clamp-1">
                           {c.name}
                         </h3>
-                        <p className="text-xs text-[#4A4A4A] mt-0.5">
-                          Counterparty: <strong className="text-[#111111] font-semibold">{c.counterparty}</strong>
+                        <p className="text-xs text-[#082738]/70 mt-0.5">
+                          Counterparty: <strong className="text-[#082738] font-medium">{c.counterparty}</strong>
                         </p>
                       </div>
 
                       <div className="text-right shrink-0">
-                        <span className="font-mono text-xs font-bold text-[#0B7A4B] block">
+                        <span className="font-mono text-sm font-medium text-[#082738] block">
                           {formatUSD(Number(c.value) || 0)}
                         </span>
-                        <span className="font-mono text-[10px] text-[#4A4A4A] mt-0.5 block">
+                        <span className="text-xs text-[#082738]/65 mt-0.5 block">
                           {clauseMatches} {clauseMatches === 1 ? "clause" : "clauses"}
                         </span>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between pt-2.5 border-t border-[#111111]/20 text-xs font-mono font-bold text-[#0B7A4B]">
-                      <span>Inspect Contract Provisions</span>
+                    <div className="flex items-center justify-between pt-2.5 border-t border-[#DEDBD1] text-xs font-medium text-[#082738]">
+                      <span className="group-hover:underline underline-offset-4">Inspect contract provisions</span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </div>
                   </Link>
@@ -266,28 +263,28 @@ function RegulationDetail() {
         </section>
 
         {/* Statutory Obligations Section */}
-        <section className="brio-card p-6 sm:p-7 space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#111111] pb-4">
+        <section className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-7 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DEDBD1] pb-4">
             <div>
               <div className="flex items-center gap-2">
-                <Scale className="h-4 w-4 text-[#0B7A4B]" />
-                <h2 className="text-xs sm:text-sm font-bold text-[#111111] uppercase tracking-wider font-mono">
+                <Scale className="h-4 w-4 text-[#082738]" />
+                <h2 className="font-editorial text-xl text-[#082738]">
                   Mandated Obligations ({filteredObligations.length})
                 </h2>
               </div>
-              <p className="text-xs text-[#4A4A4A] mt-0.5">
+              <p className="text-xs text-[#082738]/70 mt-1">
                 Exact statutory requirements parsed from this regulation.
               </p>
             </div>
 
             <div className="relative w-full sm:w-auto sm:min-w-[240px]">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4A4A4A]" />
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#082738]/60" />
               <input
                 type="text"
                 placeholder="Filter obligations..."
                 value={obligationQueryStr}
                 onChange={(e) => setObligationQueryStr(e.target.value)}
-                className="brio-input pl-10 pr-4 text-xs"
+                className="coastal-input w-full rounded-full pl-10 pr-4 text-sm"
               />
             </div>
           </div>
@@ -296,22 +293,22 @@ function RegulationDetail() {
             {filteredObligations.map((ob, i) => (
               <div
                 key={ob.id}
-                className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-4"
+                className="rounded-[20px] border border-[#DEDBD1] bg-[#EEEBE5]/40 p-4"
               >
                 <div className="flex items-start gap-3.5">
-                  <span className="font-mono text-xs font-bold text-[#111111] bg-[#FFF08A] border-2 border-[#111111] px-2.5 py-0.5 rounded-lg shrink-0">
+                  <span className="font-mono text-xs font-medium text-[#082738] bg-[#F4E5C3] px-2.5 py-1 rounded-full shrink-0">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <div className="space-y-1.5 flex-1 min-w-0">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-[10px] font-bold text-[#4A4A4A] uppercase tracking-wider">
+                      <span className="font-mono text-xs text-[#082738]/65">
                         Rule ID: {ob.id}
                       </span>
-                      <span className="inline-flex items-center gap-1 rounded-full border border-[#111111] bg-[#8FE3B8] px-2 py-0.5 font-mono text-[10px] font-bold text-[#111111]">
-                        <ShieldCheck className="h-3 w-3 text-[#0B7A4B]" /> Mandatory
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#C7E3DE] px-2.5 py-0.5 text-xs font-medium text-[#082738]">
+                        <ShieldCheck className="h-3.5 w-3.5" /> Mandatory
                       </span>
                     </div>
-                    <p className="text-sm leading-relaxed text-[#111111]">
+                    <p className="text-sm leading-6 text-[#082738]">
                       {ob.text}
                     </p>
                   </div>
@@ -329,14 +326,14 @@ function DetailError({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
   return (
     <AppShell>
-      <div className="brio-card p-8 max-w-md mx-auto text-center">
-        <p className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#D9391E]">
-          Couldn't load regulation
+      <div className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-8 max-w-md mx-auto text-center">
+        <p className="text-xs font-medium text-[#082738]/70">
+          Couldn&apos;t load regulation
         </p>
-        <p className="mt-2 font-display text-2xl uppercase leading-[1.2] text-[#111111]">
-          This ontology entry isn't responding right now.
+        <p className="font-editorial mt-2 text-2xl text-[#082738]">
+          This ontology entry isn&apos;t responding right now.
         </p>
-        <p className="mt-2 text-xs leading-[1.55] text-[#4A4A4A]">
+        <p className="mt-2 text-sm leading-6 text-[#082738]/75">
           {error.message}
         </p>
         <button
@@ -344,7 +341,7 @@ function DetailError({ error, reset }: { error: Error; reset: () => void }) {
             router.invalidate();
             reset();
           }}
-          className="mt-5 brio-btn-green px-5 py-2.5 text-xs min-h-[44px]"
+          className="coastal-pill-btn mt-6 min-h-[44px] px-6 text-sm"
         >
           Retry
         </button>

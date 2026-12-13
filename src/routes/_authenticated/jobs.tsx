@@ -144,18 +144,15 @@ function BackgroundJobsPage() {
 
   return (
     <AppShell>
-      <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-12">
+      <div className="w-full max-w-[1280px] mx-auto space-y-6 pb-12">
         {/* Top Header */}
-        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end pb-5 border-b-2 border-[#111111]">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end pb-5 border-b border-[#DEDBD1]">
           <div>
-            <span className="brio-sticker bg-[#8FE3B8] text-[#111111]">
-              Asynchronous Task Orchestration &middot; Pipeline
-            </span>
-            <h1 className="mt-3 font-display text-3xl sm:text-4xl uppercase tracking-tight text-[#111111]">
-              Background Jobs &amp; Worker Queue
+            <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
+              Background jobs &amp; worker queue
             </h1>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#4A4A4A] max-w-2xl">
-              Real-time monitoring for long-running AI contract extractions, citation re-verification, and batch audits.
+            <p className="mt-1.5 text-[14px] text-[#082738]/70">
+              Asynchronous contract extraction, statutory citation audits, and evaluation runs.
             </p>
           </div>
 
@@ -163,19 +160,19 @@ function BackgroundJobsPage() {
             <button
               onClick={() => auditMutation.mutate()}
               disabled={auditMutation.isPending}
-              className="brio-btn-secondary px-4 py-2 text-xs min-h-[44px] disabled:opacity-50"
+              className="coastal-pill-outline px-4 py-2 text-[12px] font-medium min-h-[44px] inline-flex items-center gap-2 disabled:opacity-50 cursor-pointer"
             >
               {auditMutation.isPending ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
               ) : (
-                <ShieldAlert className="h-3.5 w-3.5 text-[#0B7A4B]" />
+                <ShieldAlert className="h-3.5 w-3.5 text-[#082738]" />
               )}
               Trigger Citation Audit
             </button>
             <button
               onClick={() => evalMutation.mutate()}
               disabled={evalMutation.isPending}
-              className="brio-btn-green px-4 py-2 text-xs min-h-[44px] disabled:opacity-50"
+              className="coastal-pill-btn px-4 py-2 text-[12px] font-medium min-h-[44px] inline-flex items-center gap-2 disabled:opacity-50 cursor-pointer"
             >
               {evalMutation.isPending ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -189,114 +186,114 @@ function BackgroundJobsPage() {
 
         {/* KPI Metrics Strip */}
         <div className="grid grid-cols-2 gap-3.5 md:grid-cols-3 lg:grid-cols-6">
-          <div className="brio-card bg-[#FFF08A] p-4">
+          <div className="rounded-[12px] border border-[#DEDBD1] bg-[#F4E5C3] p-4">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111111]">Queued</span>
-              <Clock className="h-4 w-4 text-[#111111]" />
+              <span className="text-[12px] font-medium text-[#082738]">Queued</span>
+              <Clock className="h-4 w-4 text-[#082738]/75" />
             </div>
-            <div className="mt-2 text-2xl font-mono font-bold text-[#111111]">{metrics?.queuedCount ?? 0}</div>
+            <div className="mt-2 stat-number text-[24px] text-[#082738]">{metrics?.queuedCount ?? 0}</div>
           </div>
 
-          <div className="brio-card bg-[#7EC8F5] p-4">
+          <div className="rounded-[12px] border border-[#DEDBD1] bg-[#C4E0EB] p-4">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111111]">Running</span>
-              <Activity className="h-4 w-4 text-[#111111]" />
+              <span className="text-[12px] font-medium text-[#082738]">Running</span>
+              <Activity className="h-4 w-4 text-[#082738]/75" />
             </div>
-            <div className="mt-2 text-2xl font-mono font-bold text-[#111111]">{metrics?.runningCount ?? 0}</div>
+            <div className="mt-2 stat-number text-[24px] text-[#082738]">{metrics?.runningCount ?? 0}</div>
           </div>
 
-          <div className="brio-card p-4">
+          <div className="coastal-card p-4">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#4A4A4A]">Retrying</span>
-              <RotateCcw className="h-4 w-4 text-[#111111]" />
+              <span className="text-[12px] font-medium text-[#082738]/70">Retrying</span>
+              <RotateCcw className="h-4 w-4 text-[#082738]/70" />
             </div>
-            <div className="mt-2 text-2xl font-mono font-bold text-[#111111]">{metrics?.retryingCount ?? 0}</div>
+            <div className="mt-2 stat-number text-[24px] text-[#082738]">{metrics?.retryingCount ?? 0}</div>
           </div>
 
-          <div className="brio-card bg-[#8FE3B8] p-4">
+          <div className="rounded-[12px] border border-[#DEDBD1] bg-[#C7E3DE] p-4">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111111]">Completed</span>
-              <CheckCircle2 className="h-4 w-4 text-[#0B7A4B]" />
+              <span className="text-[12px] font-medium text-[#082738]">Completed</span>
+              <CheckCircle2 className="h-4 w-4 text-[#082738]" />
             </div>
-            <div className="mt-2 text-2xl font-mono font-bold text-[#111111]">{metrics?.completedCount ?? 0}</div>
+            <div className="mt-2 stat-number text-[24px] text-[#082738]">{metrics?.completedCount ?? 0}</div>
           </div>
 
-          <div className="brio-card bg-[#FFD1E3] p-4">
+          <div className="on-navy rounded-[12px] border border-[#082738] bg-[#082738] p-4 text-[#FDF8EC]">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#D9391E]">Failed</span>
-              <AlertCircle className="h-4 w-4 text-[#D9391E]" />
+              <span className="text-[12px] font-medium text-[#FDF8EC]/85">Failed</span>
+              <AlertCircle className="h-4 w-4 text-[#F4E5C3]" />
             </div>
-            <div className="mt-2 text-2xl font-mono font-bold text-[#D9391E]">{metrics?.failedCount ?? 0}</div>
+            <div className="mt-2 stat-number text-[24px] text-[#FDF8EC]">{metrics?.failedCount ?? 0}</div>
           </div>
 
-          <div className="brio-card p-4">
+          <div className="coastal-card p-4">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#4A4A4A]">Avg Duration</span>
-              <FileText className="h-4 w-4 text-[#0B7A4B]" />
+              <span className="text-[12px] font-medium text-[#082738]/70">Avg duration</span>
+              <FileText className="h-4 w-4 text-[#082738]/70" />
             </div>
-            <div className="mt-2 text-2xl font-mono font-bold text-[#111111]">
+            <div className="mt-2 stat-number text-[24px] text-[#082738]">
               {metrics?.avgDurationMs ? `${(metrics.avgDurationMs / 1000).toFixed(1)}s` : "0s"}
             </div>
           </div>
         </div>
 
         {/* Filter Toolbar */}
-        <div className="brio-card flex flex-wrap items-center justify-between gap-3 p-3.5">
+        <div className="coastal-card flex flex-wrap items-center justify-between gap-3 p-4">
           <div className="flex flex-wrap items-center gap-3 flex-1">
-            <div className="relative min-w-[220px] flex-1 max-w-sm">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4A4A4A]" />
+            <div className="relative min-w-[200px] flex-1 max-w-sm">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#082738]/55" />
               <input
                 type="text"
                 placeholder="Search job ID, type, or error..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="brio-input pl-10 pr-4 text-xs"
+                className="coastal-input w-full pl-10 pr-4 text-[13px]"
               />
             </div>
 
-            <div className="flex items-center gap-1.5 text-xs font-mono">
+            <div className="flex items-center gap-1.5 text-[12px]">
               <Select value={statusFilter} onValueChange={(val) => setStatusFilter(val)}>
-                <SelectTrigger className="min-h-[40px] rounded-full border-2 border-[#111111] bg-[#FFFFFF] px-3.5 font-mono text-xs font-bold text-[#111111] cursor-pointer">
+                <SelectTrigger className="min-h-[40px] rounded-full border border-[#DEDBD1] bg-[#FDF8EC] px-3.5 text-[12px] font-medium text-[#082738] cursor-pointer">
                   <SelectValue placeholder="All Statuses" />
                 </SelectTrigger>
-                <SelectContent className="border-2 border-[#111111] bg-[#FFFFFF] text-[#111111] font-mono text-xs shadow-[4px_4px_0_#111111]">
-                  <SelectItem value="ALL" className="cursor-pointer focus:bg-[#FFF08A]">All Statuses</SelectItem>
-                  <SelectItem value="QUEUED" className="cursor-pointer focus:bg-[#FFF08A]">Queued</SelectItem>
-                  <SelectItem value="RUNNING" className="cursor-pointer focus:bg-[#FFF08A]">Running</SelectItem>
-                  <SelectItem value="RETRYING" className="cursor-pointer focus:bg-[#FFF08A]">Retrying</SelectItem>
-                  <SelectItem value="COMPLETED" className="cursor-pointer focus:bg-[#FFF08A]">Completed</SelectItem>
-                  <SelectItem value="FAILED" className="cursor-pointer focus:bg-[#FFF08A]">Failed</SelectItem>
-                  <SelectItem value="CANCELLED" className="cursor-pointer focus:bg-[#FFF08A]">Cancelled</SelectItem>
+                <SelectContent className="border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] text-[12px]">
+                  <SelectItem value="ALL" className="cursor-pointer focus:bg-[#F4E5C3]">All Statuses</SelectItem>
+                  <SelectItem value="QUEUED" className="cursor-pointer focus:bg-[#F4E5C3]">Queued</SelectItem>
+                  <SelectItem value="RUNNING" className="cursor-pointer focus:bg-[#F4E5C3]">Running</SelectItem>
+                  <SelectItem value="RETRYING" className="cursor-pointer focus:bg-[#F4E5C3]">Retrying</SelectItem>
+                  <SelectItem value="COMPLETED" className="cursor-pointer focus:bg-[#F4E5C3]">Completed</SelectItem>
+                  <SelectItem value="FAILED" className="cursor-pointer focus:bg-[#F4E5C3]">Failed</SelectItem>
+                  <SelectItem value="CANCELLED" className="cursor-pointer focus:bg-[#F4E5C3]">Cancelled</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
-            <div className="flex items-center gap-1.5 text-xs font-mono">
+            <div className="flex items-center gap-1.5 text-[12px]">
               <Select value={typeFilter} onValueChange={(val) => setTypeFilter(val)}>
-                <SelectTrigger className="min-h-[40px] rounded-full border-2 border-[#111111] bg-[#FFFFFF] px-3.5 font-mono text-xs font-bold text-[#111111] cursor-pointer">
+                <SelectTrigger className="min-h-[40px] rounded-full border border-[#DEDBD1] bg-[#FDF8EC] px-3.5 text-[12px] font-medium text-[#082738] cursor-pointer">
                   <SelectValue placeholder="All Job Types" />
                 </SelectTrigger>
-                <SelectContent className="border-2 border-[#111111] bg-[#FFFFFF] text-[#111111] font-mono text-xs shadow-[4px_4px_0_#111111]">
-                  <SelectItem value="ALL" className="cursor-pointer focus:bg-[#FFF08A]">All Job Types</SelectItem>
-                  <SelectItem value="CONTRACT_EXTRACTION" className="cursor-pointer focus:bg-[#FFF08A]">Contract Extraction</SelectItem>
-                  <SelectItem value="CITATION_REVERIFY" className="cursor-pointer focus:bg-[#FFF08A]">Citation Re-verify</SelectItem>
-                  <SelectItem value="BATCH_EVAL_RUN" className="cursor-pointer focus:bg-[#FFF08A]">Batch Evaluation</SelectItem>
+                <SelectContent className="border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] text-[12px]">
+                  <SelectItem value="ALL" className="cursor-pointer focus:bg-[#F4E5C3]">All Job Types</SelectItem>
+                  <SelectItem value="CONTRACT_EXTRACTION" className="cursor-pointer focus:bg-[#F4E5C3]">Contract Extraction</SelectItem>
+                  <SelectItem value="CITATION_REVERIFY" className="cursor-pointer focus:bg-[#F4E5C3]">Citation Re-verify</SelectItem>
+                  <SelectItem value="BATCH_EVAL_RUN" className="cursor-pointer focus:bg-[#F4E5C3]">Batch Evaluation</SelectItem>
                 </SelectContent>
               </Select>
             </div>
           </div>
 
-          <div className="text-xs font-mono text-[#4A4A4A]">
-            Auto-refreshing 4s &middot; <strong className="text-[#111111]">{jobs.length}</strong> tasks
+          <div className="text-[12px] font-mono text-[#082738]/70">
+            <strong className="text-[#082738]">{jobs.length}</strong> tasks
           </div>
         </div>
 
         {/* Proportional Jobs Table */}
-        <div className="brio-card overflow-hidden">
+        <div className="coastal-card overflow-hidden p-0">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
+            <table className="w-full text-left text-[13px]">
               <thead>
-                <tr className="border-b-2 border-[#111111] bg-[#FFF08A] font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111111]">
+                <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5]/70 text-[12px] font-medium text-[#082738]/75">
                   <th className="px-5 py-3.5">Job ID &amp; Task Type</th>
                   <th className="px-4 py-3.5">Status</th>
                   <th className="px-4 py-3.5">Execution Progress</th>
@@ -305,20 +302,20 @@ function BackgroundJobsPage() {
                   <th className="px-5 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y-2 divide-[#111111]/15 text-xs">
+              <tbody className="divide-y divide-[#DEDBD1] text-[13px]">
                 {isLoading ? (
                   <tr>
-                    <td colSpan={6} className="py-14 text-center text-[#4A4A4A]">
-                      <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#0B7A4B]" />
-                      <span className="mt-2 block font-mono text-xs font-bold">Loading asynchronous queue...</span>
+                    <td colSpan={6} className="py-14 text-center text-[#082738]/65">
+                      <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#082738]" />
+                      <span className="mt-2 block font-mono text-[12px]">Loading asynchronous queue...</span>
                     </td>
                   </tr>
                 ) : jobs.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="py-14 text-center text-[#4A4A4A]">
-                      <CheckCircle2 className="mx-auto h-9 w-9 text-[#0B7A4B]" />
-                      <span className="mt-2 block font-bold text-[#111111]">Queue is Clear</span>
-                      <span className="text-[11px] block mt-0.5">No background tasks match current search or filters.</span>
+                    <td colSpan={6} className="py-14 text-center text-[#082738]/65">
+                      <CheckCircle2 className="mx-auto h-8 w-8 text-[#082738]" />
+                      <span className="mt-2 font-editorial text-[18px] block text-[#082738]">Queue is clear</span>
+                      <span className="text-[12px] block mt-0.5">No background tasks match current search or filters.</span>
                     </td>
                   </tr>
                 ) : (
@@ -329,14 +326,14 @@ function BackgroundJobsPage() {
                         key={j.id}
                         onClick={() => setSelectedJob(j)}
                         className={`group cursor-pointer transition-colors ${
-                          isSelected ? "bg-[#FFF08A]/50" : "hover:bg-[#FBF6E6]"
+                          isSelected ? "bg-[#F4E5C3]/35" : "hover:bg-[#EEEBE5]/50"
                         }`}
                       >
                         <td className="px-5 py-4">
-                          <div className="font-mono text-xs font-bold text-[#111111] group-hover:text-[#0B7A4B]">
+                          <div className="font-mono text-[12px] font-semibold text-[#082738]">
                             {j.id.slice(0, 10)}...
                           </div>
-                          <div className="text-[11px] text-[#4A4A4A] mt-0.5 flex items-center gap-1.5 font-medium">
+                          <div className="text-[12px] text-[#082738]/70 mt-0.5 flex items-center gap-1.5">
                             <Layers className="h-3 w-3" />
                             {j.job_type}
                           </div>
@@ -344,16 +341,16 @@ function BackgroundJobsPage() {
 
                         <td className="px-4 py-4 whitespace-nowrap">
                           <span
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold border border-[#111111] uppercase tracking-wider ${
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium border ${
                               j.status === "COMPLETED"
-                                ? "bg-[#8FE3B8] text-[#111111]"
+                                ? "bg-[#C7E3DE] text-[#082738] border-[#DEDBD1]"
                                 : j.status === "RUNNING"
-                                ? "bg-[#7EC8F5] text-[#111111]"
+                                ? "bg-[#C4E0EB] text-[#082738] border-[#DEDBD1]"
                                 : j.status === "RETRYING"
-                                ? "bg-[#D9B8F5] text-[#111111]"
+                                ? "bg-[#EEEBE5] text-[#082738] border-[#DEDBD1]"
                                 : j.status === "FAILED"
-                                ? "bg-[#D9391E] text-white"
-                                : "bg-[#FFF08A] text-[#111111]"
+                                ? "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
+                                : "bg-[#F4E5C3] text-[#082738] border-[#DEDBD1]"
                             }`}
                           >
                             {j.status === "RUNNING" && <Loader2 className="h-2.5 w-2.5 animate-spin" />}
@@ -363,18 +360,18 @@ function BackgroundJobsPage() {
 
                         <td className="px-4 py-4 whitespace-nowrap">
                           <div className="w-28">
-                            <div className="flex justify-between text-[10px] font-mono font-bold text-[#111111] mb-1">
+                            <div className="flex justify-between text-[11px] font-mono text-[#082738] mb-1">
                               <span>{j.progress}%</span>
-                              <span className="truncate max-w-[80px] text-[#4A4A4A]">{j.progress_stage || "Processing"}</span>
+                              <span className="truncate max-w-[80px] text-[#082738]/65">{j.progress_stage || "Processing"}</span>
                             </div>
-                            <div className="h-2 w-full rounded-full border border-[#111111] bg-[#FFFFFF] overflow-hidden">
+                            <div className="h-2 w-full rounded-full border border-[#DEDBD1] bg-[#EEEBE5] overflow-hidden">
                               <div
                                 className={`h-full ${
                                   j.status === "COMPLETED"
-                                    ? "bg-[#0B7A4B]"
+                                    ? "bg-[#082738]"
                                     : j.status === "FAILED"
-                                    ? "bg-[#D9391E]"
-                                    : "bg-[#7EC8F5]"
+                                    ? "bg-[#082738]"
+                                    : "bg-[#082738]/65"
                                 }`}
                                 style={{ width: `${j.progress}%` }}
                               />
@@ -382,11 +379,11 @@ function BackgroundJobsPage() {
                           </div>
                         </td>
 
-                        <td className="px-4 py-4 whitespace-nowrap font-mono text-xs font-bold text-[#111111]">
+                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px] font-medium text-[#082738]">
                           {j.retry_count} / {j.max_retries}
                         </td>
 
-                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[11px] text-[#4A4A4A]">
+                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px] text-[#082738]/70">
                           {new Date(j.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
                         </td>
 
@@ -396,7 +393,7 @@ function BackgroundJobsPage() {
                               <button
                                 onClick={() => retryMutation.mutate(j.id)}
                                 disabled={retryMutation.isPending}
-                                className="brio-btn-secondary px-3 py-1 text-[11px] min-h-[36px]"
+                                className="coastal-pill-outline px-3 py-1 text-[12px] font-medium min-h-[36px] inline-flex items-center gap-1 cursor-pointer"
                               >
                                 <RotateCcw className="h-3 w-3" /> Retry
                               </button>
@@ -404,7 +401,7 @@ function BackgroundJobsPage() {
                               <button
                                 onClick={() => cancelMutation.mutate(j.id)}
                                 disabled={cancelMutation.isPending}
-                                className="inline-flex min-h-[36px] items-center gap-1 rounded-full border-2 border-[#111111] bg-[#FFD1E3] px-3 py-1 font-mono text-[11px] font-bold text-[#D9391E] hover:bg-[#D9391E] hover:text-white transition-colors cursor-pointer"
+                                className="inline-flex min-h-[36px] items-center gap-1 rounded-full border border-[#DEDBD1] bg-[#F4E5C3] px-3 py-1 text-[12px] font-medium text-[#082738] hover:bg-[#082738] hover:text-[#FDF8EC] transition-colors cursor-pointer"
                               >
                                 <XCircle className="h-3 w-3" /> Cancel
                               </button>
@@ -413,7 +410,7 @@ function BackgroundJobsPage() {
                             <button
                               type="button"
                               onClick={() => setSelectedJob(j)}
-                              className="brio-btn-secondary px-3.5 py-1 text-[11px] min-h-[36px]"
+                              className="coastal-pill-outline px-3.5 py-1 text-[12px] font-medium min-h-[36px] inline-flex items-center gap-1 cursor-pointer"
                             >
                               Details
                               <ArrowRight className="h-3 w-3" />
@@ -429,17 +426,16 @@ function BackgroundJobsPage() {
           </div>
 
           {jobs.length > 0 && (
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 border-t-2 border-[#111111] bg-[#FBF6E6]">
-              <div className="text-xs font-mono text-[#4A4A4A]">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 border-t border-[#DEDBD1] bg-[#EEEBE5]/40">
+              <div className="text-[12px] font-mono text-[#082738]/70">
                 Showing{" "}
-                <span className="font-bold text-[#111111]">
+                <span className="font-semibold text-[#082738]">
                   {Math.min((safeCurrentPage - 1) * pageSize + 1, jobs.length)}
                 </span>{" "}
                 to{" "}
-                <span className="font-bold text-[#111111]">
+                <span className="font-semibold text-[#082738]">
                   {Math.min(safeCurrentPage * pageSize, jobs.length)}
-                </span>{" "}
-                of <span className="font-bold text-[#111111]">{jobs.length}</span> entries
+                </span>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
@@ -447,13 +443,13 @@ function BackgroundJobsPage() {
                   type="button"
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   disabled={safeCurrentPage === 1}
-                  className="brio-btn-secondary px-3 py-1.5 text-xs min-h-[38px] disabled:opacity-40"
+                  className="coastal-pill-outline px-3 py-1.5 text-[12px] font-medium min-h-[38px] inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer"
                 >
                   <ChevronLeft className="h-3.5 w-3.5" />
                   Previous
                 </button>
 
-                <div className="flex items-center gap-1 font-mono text-xs">
+                <div className="flex items-center gap-1 font-mono text-[12px]">
                   {Array.from({ length: totalPages }, (_, i) => i + 1).map((pg) => {
                     const isActive = pg === safeCurrentPage;
                     return (
@@ -461,10 +457,10 @@ function BackgroundJobsPage() {
                         key={pg}
                         type="button"
                         onClick={() => setCurrentPage(pg)}
-                        className={`h-8 w-8 rounded-full border-2 text-xs font-bold transition-colors cursor-pointer ${
+                        className={`h-8 w-8 rounded-full border text-[12px] font-medium transition-colors cursor-pointer ${
                           isActive
-                            ? "border-[#111111] bg-[#0B7A4B] text-white"
-                            : "border-transparent text-[#4A4A4A] hover:border-[#111111] hover:bg-[#FFFFFF]"
+                            ? "on-navy border-[#082738] bg-[#082738] text-[#FDF8EC]"
+                            : "border-transparent text-[#082738]/70 hover:border-[#DEDBD1] hover:bg-[#FDF8EC]"
                         }`}
                       >
                         {pg}
@@ -477,7 +473,7 @@ function BackgroundJobsPage() {
                   type="button"
                   onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                   disabled={safeCurrentPage === totalPages}
-                  className="brio-btn-secondary px-3 py-1.5 text-xs min-h-[38px] disabled:opacity-40"
+                  className="coastal-pill-outline px-3 py-1.5 text-[12px] font-medium min-h-[38px] inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer"
                 >
                   Next
                   <ChevronRight className="h-3.5 w-3.5" />
@@ -490,19 +486,19 @@ function BackgroundJobsPage() {
         {/* Full Details Modal */}
         {selectedJob && typeof document !== "undefined" && createPortal(
           <div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/55"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/55"
             onClick={() => setSelectedJob(null)}
             role="dialog"
             aria-modal="true"
           >
             <div
-              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[24px] border-2 border-[#111111] bg-[#FFFFFF] p-6 sm:p-8 shadow-[6px_6px_0_#111111] space-y-6"
+              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8 space-y-6"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 type="button"
                 onClick={() => setSelectedJob(null)}
-                className="brio-btn-secondary absolute top-5 right-5 z-20 px-3.5 py-1.5 text-xs min-h-[40px]"
+                className="coastal-pill-outline absolute top-5 right-5 z-20 px-3.5 py-1.5 text-[12px] font-medium min-h-[40px] inline-flex items-center gap-1.5 cursor-pointer"
                 aria-label="Close job details"
                 title="Close (or press Esc)"
               >
@@ -510,113 +506,113 @@ function BackgroundJobsPage() {
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="border-b-2 border-[#111111] pb-5 pr-20">
+              <div className="border-b border-[#DEDBD1] pb-5 pr-20">
                 <div className="flex items-center gap-2 flex-wrap">
                   <span
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold border border-[#111111] uppercase tracking-wider ${
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium border ${
                       selectedJob.status === "COMPLETED"
-                        ? "bg-[#8FE3B8] text-[#111111]"
+                        ? "bg-[#C7E3DE] text-[#082738] border-[#DEDBD1]"
                         : selectedJob.status === "RUNNING"
-                        ? "bg-[#7EC8F5] text-[#111111]"
+                        ? "bg-[#C4E0EB] text-[#082738] border-[#DEDBD1]"
                         : selectedJob.status === "RETRYING"
-                        ? "bg-[#D9B8F5] text-[#111111]"
+                        ? "bg-[#EEEBE5] text-[#082738] border-[#DEDBD1]"
                         : selectedJob.status === "FAILED"
-                        ? "bg-[#D9391E] text-white"
-                        : "bg-[#FFF08A] text-[#111111]"
+                        ? "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
+                        : "bg-[#F4E5C3] text-[#082738] border-[#DEDBD1]"
                     }`}
                   >
                     {selectedJob.status === "RUNNING" && <Loader2 className="h-2.5 w-2.5 animate-spin" />}
                     {selectedJob.status}
                   </span>
-                  <span className="font-mono text-xs font-bold text-[#0B7A4B]">{selectedJob.job_type}</span>
+                  <span className="font-mono text-[12px] font-semibold text-[#082738]">{selectedJob.job_type}</span>
                 </div>
-                <h2 className="mt-2 text-2xl font-display uppercase text-[#111111]">
-                  Job Execution Inspector
+                <h2 className="mt-2 font-editorial text-[24px] text-[#082738]">
+                  Job execution inspector
                 </h2>
-                <div className="mt-1 font-mono text-xs text-[#4A4A4A] break-all">
+                <div className="mt-1 font-mono text-[12px] text-[#082738]/65 break-all">
                   ID: {selectedJob.id}
                 </div>
               </div>
 
-              <div className="space-y-5 text-xs">
-                <div className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-4 space-y-2">
-                  <div className="flex items-center justify-between font-mono text-xs">
-                    <span className="text-[#4A4A4A]">Current Stage:</span>
-                    <span className="font-bold text-[#111111]">{selectedJob.progress_stage || "Queued in runner"}</span>
+              <div className="space-y-5 text-[13px]">
+                <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 space-y-2">
+                  <div className="flex items-center justify-between font-mono text-[12px]">
+                    <span className="text-[#082738]/70">Current stage:</span>
+                    <span className="font-semibold text-[#082738]">{selectedJob.progress_stage || "Queued in runner"}</span>
                   </div>
-                  <div className="h-3 w-full rounded-full border-2 border-[#111111] bg-[#FFFFFF] overflow-hidden">
+                  <div className="h-2.5 w-full rounded-full border border-[#DEDBD1] bg-[#FDF8EC] overflow-hidden">
                     <div
                       className={`h-full ${
                         selectedJob.status === "COMPLETED"
-                          ? "bg-[#0B7A4B]"
+                          ? "bg-[#082738]"
                           : selectedJob.status === "FAILED"
-                          ? "bg-[#D9391E]"
-                          : "bg-[#7EC8F5]"
+                          ? "bg-[#082738]"
+                          : "bg-[#082738]/65"
                       }`}
                       style={{ width: `${selectedJob.progress}%` }}
                     />
                   </div>
-                  <div className="text-right font-mono text-[11px] font-bold text-[#111111]">
+                  <div className="text-right font-mono text-[11px] font-medium text-[#082738]">
                     {selectedJob.progress}% completed
                   </div>
                 </div>
 
                 {selectedJob.error_message && (
-                  <div className="rounded-[18px] border-2 border-[#111111] bg-[#FFD1E3] p-4 text-[#111111]">
-                    <div className="font-bold text-[#D9391E] flex items-center gap-1.5 mb-2 text-xs">
+                  <div className="rounded-[12px] border border-[#082738]/25 bg-[#F4E5C3] p-4 text-[#082738]">
+                    <div className="font-semibold text-[#082738] flex items-center gap-1.5 mb-2 text-[12px]">
                       <AlertCircle className="h-4 w-4" />
-                      Execution Error Diagnostic:
+                      Execution error diagnostic
                     </div>
-                    <div className="font-mono text-[11px] whitespace-pre-wrap bg-[#FFFFFF] p-3 rounded-xl border-2 border-[#111111]">
+                    <div className="font-mono text-[12px] whitespace-pre-wrap bg-[#FDF8EC] p-3 rounded-[8px] border border-[#DEDBD1]">
                       {selectedJob.error_message}
                     </div>
                   </div>
                 )}
 
                 <div>
-                  <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#111111] mb-1.5">
-                    <Terminal className="h-3.5 w-3.5 text-[#0B7A4B]" />
-                    Invocation Payload:
+                  <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#082738] mb-1.5">
+                    <Terminal className="h-3.5 w-3.5 text-[#082738]" />
+                    Invocation payload
                   </div>
-                  <pre className="max-h-48 overflow-auto rounded-[16px] border-2 border-[#111111] bg-[#FBF6E6] p-3.5 font-mono text-[11px] text-[#111111]">
+                  <pre className="max-h-48 overflow-auto rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3.5 font-mono text-[12px] text-[#082738]">
                     {JSON.stringify(selectedJob.payload, null, 2)}
                   </pre>
                 </div>
 
                 {selectedJob.result && (
                   <div>
-                    <div className="flex items-center gap-1.5 font-mono text-[11px] font-bold text-[#111111] mb-1.5">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#0B7A4B]" />
-                      Execution Result Output:
+                    <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#082738] mb-1.5">
+                      <CheckCircle2 className="h-3.5 w-3.5 text-[#082738]" />
+                      Execution result output
                     </div>
-                    <pre className="max-h-56 overflow-auto rounded-[16px] border-2 border-[#111111] bg-[#8FE3B8]/30 p-3.5 font-mono text-[11px] text-[#111111]">
+                    <pre className="max-h-56 overflow-auto rounded-[12px] border border-[#DEDBD1] bg-[#C7E3DE]/40 p-3.5 font-mono text-[12px] text-[#082738]">
                       {JSON.stringify(selectedJob.result, null, 2)}
                     </pre>
                   </div>
                 )}
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t-2 border-[#111111] font-mono text-[11px]">
-                  <div className="rounded-xl border-2 border-[#111111] bg-[#FBF6E6] p-3">
-                    <span className="text-[#4A4A4A] block text-[10px] font-bold uppercase">Started</span>
-                    <span className="font-bold text-[#111111]">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#DEDBD1] font-mono text-[12px]">
+                  <div className="rounded-[10px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3">
+                    <span className="text-[#082738]/65 block text-[11px]">Started</span>
+                    <span className="font-semibold text-[#082738]">
                       {selectedJob.started_at ? new Date(selectedJob.started_at).toLocaleTimeString() : "—"}
                     </span>
                   </div>
-                  <div className="rounded-xl border-2 border-[#111111] bg-[#FBF6E6] p-3">
-                    <span className="text-[#4A4A4A] block text-[10px] font-bold uppercase">Finished</span>
-                    <span className="font-bold text-[#111111]">
+                  <div className="rounded-[10px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3">
+                    <span className="text-[#082738]/65 block text-[11px]">Finished</span>
+                    <span className="font-semibold text-[#082738]">
                       {selectedJob.completed_at ? new Date(selectedJob.completed_at).toLocaleTimeString() : "—"}
                     </span>
                   </div>
-                  <div className="rounded-xl border-2 border-[#111111] bg-[#FBF6E6] p-3">
-                    <span className="text-[#4A4A4A] block text-[10px] font-bold uppercase">Locked By</span>
-                    <span className="font-bold text-[#111111] truncate block">
+                  <div className="rounded-[10px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3">
+                    <span className="text-[#082738]/65 block text-[11px]">Locked By</span>
+                    <span className="font-semibold text-[#082738] truncate block">
                       {selectedJob.locked_by || "—"}
                     </span>
                   </div>
-                  <div className="rounded-xl border-2 border-[#111111] bg-[#FBF6E6] p-3">
-                    <span className="text-[#4A4A4A] block text-[10px] font-bold uppercase">Retries</span>
-                    <span className="font-bold text-[#111111]">
+                  <div className="rounded-[10px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3">
+                    <span className="text-[#082738]/65 block text-[11px]">Retries</span>
+                    <span className="font-semibold text-[#082738]">
                       {selectedJob.retry_count} / {selectedJob.max_retries}
                     </span>
                   </div>

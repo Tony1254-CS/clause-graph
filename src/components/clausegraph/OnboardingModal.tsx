@@ -200,67 +200,65 @@ export function OnboardingModal({ open, profile, onComplete }: OnboardingModalPr
   return (
     <Dialog open={open} onOpenChange={(isOpen) => !isOpen && onComplete()}>
       <DialogContent
-        className="max-w-2xl max-h-[92vh] w-[95vw] flex flex-col overflow-hidden rounded-[24px] border-2 border-[#111111] bg-[#FFFFFF] p-0 shadow-[6px_6px_0_#111111] sm:max-w-2xl"
+        className="max-w-2xl max-h-[92vh] w-[95vw] flex flex-col overflow-hidden rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-0 sm:max-w-2xl"
       >
         <div className="relative overflow-y-auto max-h-[92vh] flex flex-col justify-between space-y-4">
           <div>
             {/* Header */}
-            <DialogHeader className="border-b-2 border-[#111111] bg-[#FFF08A] p-5 sm:p-6 space-y-2 text-left">
-              <div className="flex flex-wrap items-center justify-between gap-2 pr-8">
+            <DialogHeader className="border-b border-[#DEDBD1] bg-[#BDE1F5] p-6 space-y-2 text-left">
+              <div className="flex flex-wrap items-center justify-between gap-2 pr-10">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[#111111] bg-[#0B7A4B] text-white">
+                  <div className="on-navy flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#082738] text-[#FDF8EC]">
                     <ShieldCheck className="h-5 w-5" />
                   </div>
                   <div>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#111111]">
-                      Enterprise Workspace Setup
+                    <span className="text-xs font-medium text-[#082738]/75">
+                      Workspace setup
                     </span>
-                    <DialogTitle className="font-display text-xl uppercase tracking-wide text-[#111111] sm:text-2xl">
-                      Configure Compliance Profile
+                    <DialogTitle className="font-editorial text-xl text-[#082738] sm:text-2xl">
+                      Configure compliance profile
                     </DialogTitle>
                   </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <div className="flex items-center gap-1 font-mono text-xs font-bold text-[#111111]">
-                    <span className={`px-2.5 py-0.5 rounded-full border-2 border-[#111111] ${step >= 1 ? "bg-[#0B7A4B] text-white" : "bg-[#FFFFFF]"}`}>1</span>
-                    <span>/</span>
-                    <span className={`px-2.5 py-0.5 rounded-full border-2 border-[#111111] ${step >= 2 ? "bg-[#0B7A4B] text-white" : "bg-[#FFFFFF]"}`}>2</span>
-                    <span>/</span>
-                    <span className={`px-2.5 py-0.5 rounded-full border-2 border-[#111111] ${step >= 3 ? "bg-[#0B7A4B] text-white" : "bg-[#FFFFFF]"}`}>3</span>
-                  </div>
+                <div className="flex items-center gap-1.5 text-xs font-medium text-[#082738]">
+                  <span className={`px-3 py-1 rounded-full ${step >= 1 ? "bg-[#082738] text-[#FDF8EC]" : "bg-[#FDF8EC] text-[#082738]"}`}>1</span>
+                  <span>/</span>
+                  <span className={`px-3 py-1 rounded-full ${step >= 2 ? "bg-[#082738] text-[#FDF8EC]" : "bg-[#FDF8EC] text-[#082738]"}`}>2</span>
+                  <span>/</span>
+                  <span className={`px-3 py-1 rounded-full ${step >= 3 ? "bg-[#082738] text-[#FDF8EC]" : "bg-[#FDF8EC] text-[#082738]"}`}>3</span>
                 </div>
               </div>
-              <DialogDescription className="text-xs text-[#111111]/85 sm:text-sm">
+              <DialogDescription className="text-sm text-[#082738]/80">
                 ClauseGraph tailors statutory ontology, contract extraction, and blast radius calculations to your business.
               </DialogDescription>
             </DialogHeader>
 
-            <div className="p-5 sm:p-6">
+            <div className="p-6">
               {/* Step 1: Entity & Base Location */}
               {step === 1 && (
                 <div className="space-y-4">
                   <div className="space-y-1.5">
-                    <label className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111]">
-                      Legal Entity / Organization Name <span className="text-[#D9391E]">*</span>
+                    <label className="text-sm font-medium text-[#082738]">
+                      Legal entity or organization name *
                     </label>
                     <input
                       type="text"
                       value={entityName}
                       onChange={(e) => setEntityName(e.target.value)}
                       placeholder="e.g. Acme FinTech Technologies Ltd."
-                      className="brio-input"
+                      className="coastal-input w-full"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111]">
-                        Headquarters / Incorporation
+                      <label className="text-sm font-medium text-[#082738]">
+                        Headquarters / incorporation
                       </label>
                       <select
                         value={hqCountry}
                         onChange={(e) => setHqCountry(e.target.value)}
-                        className="brio-input"
+                        className="coastal-input w-full"
                       >
                         {COUNTRIES.map((c) => (
                           <option key={c.code} value={c.code}>
@@ -271,13 +269,13 @@ export function OnboardingModal({ open, profile, onComplete }: OnboardingModalPr
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111]">
-                        Primary Industry Vertical
+                      <label className="text-sm font-medium text-[#082738]">
+                        Primary industry vertical
                       </label>
                       <select
                         value={industry}
                         onChange={(e) => setIndustry(e.target.value)}
-                        className="brio-input"
+                        className="coastal-input w-full"
                       >
                         {INDUSTRIES.map((ind) => (
                           <option key={ind.id} value={ind.id}>
@@ -288,14 +286,14 @@ export function OnboardingModal({ open, profile, onComplete }: OnboardingModalPr
                     </div>
                   </div>
 
-                  <div className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-4">
+                  <div className="rounded-[24px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4">
                     <div className="flex items-center justify-between gap-4">
-                      <div className="space-y-0.5">
+                      <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <Scale className="h-4 w-4 text-[#0B7A4B]" />
-                          <span className="text-xs font-bold text-[#111111]">Publicly Traded / Exchange-Listed Entity</span>
+                          <Scale className="h-4 w-4 text-[#082738]" />
+                          <span className="text-sm font-medium text-[#082738]">Publicly traded / exchange-listed entity</span>
                         </div>
-                        <p className="text-[11px] text-[#4A4A4A]">
+                        <p className="text-xs text-[#082738]/75">
                           Enable if your company is listed on stock exchanges (triggers Sarbanes-Oxley SOX §302/§404 internal control audits).
                         </p>
                       </div>
@@ -308,28 +306,28 @@ export function OnboardingModal({ open, profile, onComplete }: OnboardingModalPr
               {/* Step 2: Industry & Data Footprint */}
               {step === 2 && (
                 <div className="space-y-4">
-                  <p className="text-xs font-semibold text-[#4A4A4A]">
-                    Select your company's operational footprint and data processing activities:
+                  <p className="text-sm text-[#082738]/75">
+                    Select your company&apos;s operational footprint and data processing activities:
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div
                       onClick={() => setProcessesEu(!processesEu)}
-                      className={`flex items-start justify-between gap-3 rounded-[18px] border-2 border-[#111111] p-3 transition-all cursor-pointer ${
+                      className={`flex items-start justify-between gap-3 rounded-[24px] border p-4 transition-colors cursor-pointer ${
                         processesEu
-                          ? "bg-[#7EC8F5] shadow-[3px_3px_0_#111111]"
-                          : "bg-[#FBF6E6] hover:bg-[#FFFFFF]"
+                          ? "border-[#082738] bg-[#C4E0EB]"
+                          : "border-[#DEDBD1] bg-[#FDF8EC] hover:bg-[#EEEBE5]"
                       }`}
                     >
                       <div className="min-w-0 space-y-1">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <Globe2 className="h-3.5 w-3.5 text-[#111111] shrink-0" />
-                          <span className="text-xs font-bold text-[#111111] leading-tight">EU/EEA Data</span>
-                          <Badge className="text-[9px] px-1.5 py-0 font-mono border border-[#111111] bg-[#FFFFFF] text-[#111111]">
+                          <Globe2 className="h-4 w-4 text-[#082738] shrink-0" />
+                          <span className="text-sm font-medium text-[#082738] leading-tight">EU/EEA Data</span>
+                          <Badge variant="outline" className="text-[10px] font-mono">
                             GDPR
                           </Badge>
                         </div>
-                        <p className="text-[11px] text-[#4A4A4A] leading-normal">
+                        <p className="text-xs text-[#082738]/75 leading-normal">
                           72h breach notices &amp; transfer restrictions.
                         </p>
                       </div>
@@ -340,21 +338,21 @@ export function OnboardingModal({ open, profile, onComplete }: OnboardingModalPr
 
                     <div
                       onClick={() => setProcessesPayments(!processesPayments)}
-                      className={`flex items-start justify-between gap-3 rounded-[18px] border-2 border-[#111111] p-3 transition-all cursor-pointer ${
+                      className={`flex items-start justify-between gap-3 rounded-[24px] border p-4 transition-colors cursor-pointer ${
                         processesPayments
-                          ? "bg-[#8FE3B8] shadow-[3px_3px_0_#111111]"
-                          : "bg-[#FBF6E6] hover:bg-[#FFFFFF]"
+                          ? "border-[#082738] bg-[#C7E3DE]"
+                          : "border-[#DEDBD1] bg-[#FDF8EC] hover:bg-[#EEEBE5]"
                       }`}
                     >
                       <div className="min-w-0 space-y-1">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <CreditCard className="h-3.5 w-3.5 text-[#111111] shrink-0" />
-                          <span className="text-xs font-bold text-[#111111] leading-tight">Digital Payments</span>
-                          <Badge className="text-[9px] px-1.5 py-0 font-mono border border-[#111111] bg-[#FFFFFF] text-[#111111]">
+                          <CreditCard className="h-4 w-4 text-[#082738] shrink-0" />
+                          <span className="text-sm font-medium text-[#082738] leading-tight">Digital Payments</span>
+                          <Badge variant="outline" className="text-[10px] font-mono">
                             BB 2023
                           </Badge>
                         </div>
-                        <p className="text-[11px] text-[#4A4A4A] leading-normal">
+                        <p className="text-xs text-[#082738]/75 leading-normal">
                           2FA, tokenisation, fraud detection compliance.
                         </p>
                       </div>
@@ -365,21 +363,21 @@ export function OnboardingModal({ open, profile, onComplete }: OnboardingModalPr
 
                     <div
                       onClick={() => setProcessesHealth(!processesHealth)}
-                      className={`flex items-start justify-between gap-3 rounded-[18px] border-2 border-[#111111] p-3 transition-all cursor-pointer ${
+                      className={`flex items-start justify-between gap-3 rounded-[24px] border p-4 transition-colors cursor-pointer ${
                         processesHealth
-                          ? "bg-[#FFD1E3] shadow-[3px_3px_0_#111111]"
-                          : "bg-[#FBF6E6] hover:bg-[#FFFFFF]"
+                          ? "border-[#082738] bg-[#F4E5C3]"
+                          : "border-[#DEDBD1] bg-[#FDF8EC] hover:bg-[#EEEBE5]"
                       }`}
                     >
                       <div className="min-w-0 space-y-1">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <HeartPulse className="h-3.5 w-3.5 text-[#D9391E] shrink-0" />
-                          <span className="text-xs font-bold text-[#111111] leading-tight">US Health Info (ePHI)</span>
-                          <Badge className="text-[9px] px-1.5 py-0 font-mono border border-[#111111] bg-[#FFFFFF] text-[#111111]">
+                          <HeartPulse className="h-4 w-4 text-[#082738] shrink-0" />
+                          <span className="text-sm font-medium text-[#082738] leading-tight">US Health Info (ePHI)</span>
+                          <Badge variant="outline" className="text-[10px] font-mono">
                             HIPAA
                           </Badge>
                         </div>
-                        <p className="text-[11px] text-[#4A4A4A] leading-normal">
+                        <p className="text-xs text-[#082738]/75 leading-normal">
                           BAA agreements &amp; encrypted health storage.
                         </p>
                       </div>
@@ -390,21 +388,21 @@ export function OnboardingModal({ open, profile, onComplete }: OnboardingModalPr
 
                     <div
                       onClick={() => setProcessesUsConsumer(!processesUsConsumer)}
-                      className={`flex items-start justify-between gap-3 rounded-[18px] border-2 border-[#111111] p-3 transition-all cursor-pointer ${
+                      className={`flex items-start justify-between gap-3 rounded-[24px] border p-4 transition-colors cursor-pointer ${
                         processesUsConsumer
-                          ? "bg-[#FFF08A] shadow-[3px_3px_0_#111111]"
-                          : "bg-[#FBF6E6] hover:bg-[#FFFFFF]"
+                          ? "border-[#082738] bg-[#BDE1F5]"
+                          : "border-[#DEDBD1] bg-[#FDF8EC] hover:bg-[#EEEBE5]"
                       }`}
                     >
                       <div className="min-w-0 space-y-1">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <Users className="h-3.5 w-3.5 text-[#111111] shrink-0" />
-                          <span className="text-xs font-bold text-[#111111] leading-tight">California / US Retail</span>
-                          <Badge className="text-[9px] px-1.5 py-0 font-mono border border-[#111111] bg-[#FFFFFF] text-[#111111]">
+                          <Users className="h-4 w-4 text-[#082738] shrink-0" />
+                          <span className="text-sm font-medium text-[#082738] leading-tight">California / US Retail</span>
+                          <Badge variant="outline" className="text-[10px] font-mono">
                             CCPA
                           </Badge>
                         </div>
-                        <p className="text-[11px] text-[#4A4A4A] leading-normal">
+                        <p className="text-xs text-[#082738]/75 leading-normal">
                           Do-Not-Sell opt-out &amp; consumer disclosures.
                         </p>
                       </div>
@@ -415,21 +413,21 @@ export function OnboardingModal({ open, profile, onComplete }: OnboardingModalPr
 
                     <div
                       onClick={() => setDevelopsAi(!developsAi)}
-                      className={`sm:col-span-2 flex items-start justify-between gap-3 rounded-[18px] border-2 border-[#111111] p-3 transition-all cursor-pointer ${
+                      className={`sm:col-span-2 flex items-start justify-between gap-3 rounded-[24px] border p-4 transition-colors cursor-pointer ${
                         developsAi
-                          ? "bg-[#D9B8F5] shadow-[3px_3px_0_#111111]"
-                          : "bg-[#FBF6E6] hover:bg-[#FFFFFF]"
+                          ? "border-[#082738] bg-[#C4E0EB]"
+                          : "border-[#DEDBD1] bg-[#FDF8EC] hover:bg-[#EEEBE5]"
                       }`}
                     >
                       <div className="min-w-0 space-y-1">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <Cpu className="h-3.5 w-3.5 text-[#111111] shrink-0" />
-                          <span className="text-xs font-bold text-[#111111] leading-tight">AI &amp; LLM Model Deployment</span>
-                          <Badge className="text-[9px] px-1.5 py-0 font-mono border border-[#111111] bg-[#FFFFFF] text-[#111111]">
+                          <Cpu className="h-4 w-4 text-[#082738] shrink-0" />
+                          <span className="text-sm font-medium text-[#082738] leading-tight">AI &amp; LLM Model Deployment</span>
+                          <Badge variant="outline" className="text-[10px] font-mono">
                             EU AI Act 2024
                           </Badge>
                         </div>
-                        <p className="text-[11px] text-[#4A4A4A] leading-normal">
+                        <p className="text-xs text-[#082738]/75 leading-normal">
                           High-Risk AI conformity assessments and human-in-the-loop oversight checks.
                         </p>
                       </div>
@@ -440,8 +438,8 @@ export function OnboardingModal({ open, profile, onComplete }: OnboardingModalPr
                   </div>
 
                   <div className="space-y-2 pt-1">
-                    <label className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111]">
-                      Primary Cloud Infrastructure
+                    <label className="text-sm font-medium text-[#082738]">
+                      Primary cloud infrastructure
                     </label>
                     <div className="flex flex-wrap gap-2">
                       {["aws", "gcp", "azure", "onprem"].map((provider) => {
@@ -451,10 +449,10 @@ export function OnboardingModal({ open, profile, onComplete }: OnboardingModalPr
                             key={provider}
                             type="button"
                             onClick={() => toggleCloud(provider)}
-                            className={`min-h-[40px] rounded-full border-2 border-[#111111] px-4 py-1.5 text-xs font-mono font-bold transition-all cursor-pointer ${
+                            className={`min-h-[44px] rounded-full px-5 py-1.5 text-xs font-mono font-medium transition-colors cursor-pointer ${
                               active
-                                ? "bg-[#0B7A4B] text-white shadow-[2px_2px_0_#111111]"
-                                : "bg-[#FBF6E6] text-[#111111] hover:bg-[#FFF08A]"
+                                ? "bg-[#082738] text-[#FDF8EC]"
+                                : "border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] hover:bg-[#EEEBE5]"
                             }`}
                           >
                             {provider.toUpperCase()}
@@ -469,28 +467,28 @@ export function OnboardingModal({ open, profile, onComplete }: OnboardingModalPr
               {/* Step 3: Discovered Statutory Scope */}
               {step === 3 && (
                 <div className="space-y-4">
-                  <div className="rounded-[20px] border-2 border-[#111111] bg-[#8FE3B8] p-4">
+                  <div className="rounded-[24px] bg-[#C7E3DE] p-5">
                     <div className="flex items-center gap-3">
-                      <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border-2 border-[#111111] bg-[#0B7A4B] text-white">
+                      <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#082738] text-[#FDF8EC]">
                         <Sparkles className="h-5 w-5" />
                       </div>
                       <div className="min-w-0">
-                        <h4 className="font-display text-base uppercase text-[#111111]">
-                          Applicable Regulatory Scope Discovered
+                        <h4 className="font-editorial text-lg text-[#082738]">
+                          Applicable regulatory scope discovered
                         </h4>
-                        <p className="text-xs text-[#111111]/85 mt-0.5">
+                        <p className="text-xs text-[#082738]/80 mt-0.5">
                           Automatically mapped to your operational footprint and contract blast radius engine.
                         </p>
                       </div>
                     </div>
 
-                    <div className="mt-3 flex flex-wrap items-center gap-2 pt-3 border-t-2 border-[#111111]">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#FFFFFF] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#111111]">
-                        <ShieldCheck className="h-3 w-3 text-[#0B7A4B]" />
-                        {deducedFrameworkIds.length} Laws Enforced
+                    <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#082738]/15 pt-3">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FDF8EC] px-3 py-1 text-xs font-medium text-[#082738]">
+                        <ShieldCheck className="h-3.5 w-3.5" />
+                        {deducedFrameworkIds.length} laws enforced
                       </span>
-                      <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#FFF08A] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#111111]">
-                        Continuous Audit Sync
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F4E5C3] px-3 py-1 text-xs font-medium text-[#082738]">
+                        Continuous audit sync
                       </span>
                     </div>
                   </div>
@@ -505,10 +503,10 @@ export function OnboardingModal({ open, profile, onComplete }: OnboardingModalPr
 
                       const getJurisdictionBadge = (j: string) => {
                         const lower = j.toLowerCase();
-                        if (lower.includes("bangladesh")) return { label: "BD National", flag: "🇧🇩", bg: "bg-[#8FE3B8]" };
-                        if (lower.includes("united states") || lower.includes("us") || lower.includes("california")) return { label: "US Federal", flag: "🇺🇸", bg: "bg-[#7EC8F5]" };
-                        if (lower.includes("european")) return { label: "EU Statutory", flag: "🇪🇺", bg: "bg-[#D9B8F5]" };
-                        return { label: j, flag: "🌐", bg: "bg-[#FFF08A]" };
+                        if (lower.includes("bangladesh")) return { label: "BD National", flag: "🇧🇩", bg: "bg-[#C7E3DE]" };
+                        if (lower.includes("united states") || lower.includes("us") || lower.includes("california")) return { label: "US Federal", flag: "🇺🇸", bg: "bg-[#BDE1F5]" };
+                        if (lower.includes("european")) return { label: "EU Statutory", flag: "🇪🇺", bg: "bg-[#C4E0EB]" };
+                        return { label: j, flag: "🌐", bg: "bg-[#F4E5C3]" };
                       };
 
                       const jBadge = getJurisdictionBadge(meta.jurisdiction);
@@ -516,56 +514,56 @@ export function OnboardingModal({ open, profile, onComplete }: OnboardingModalPr
                       return (
                         <div
                           key={id}
-                          className="flex flex-col justify-between rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-3.5"
+                          className="flex flex-col justify-between rounded-[20px] border border-[#DEDBD1] bg-[#FDF8EC] p-4"
                         >
                           <div className="space-y-1.5">
                             <div className="flex items-start justify-between gap-2">
-                              <span className="font-bold text-xs text-[#111111] line-clamp-1">
+                              <span className="font-medium text-xs text-[#082738] line-clamp-1">
                                 {meta.title}
                               </span>
-                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-mono text-[9px] font-bold border border-[#111111] shrink-0 text-[#111111] ${jBadge.bg}`}>
+                              <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium shrink-0 text-[#082738] ${jBadge.bg}`}>
                                 <span>{jBadge.flag}</span>
                                 <span>{jBadge.label}</span>
                               </span>
                             </div>
-                            <p className="font-mono text-[10px] text-[#4A4A4A] line-clamp-1">
+                            <p className="font-mono text-[11px] text-[#082738]/70 line-clamp-1">
                               {meta.citation}
                             </p>
                           </div>
 
-                          <div className="mt-2.5 flex items-center justify-between border-t border-[#111111]/20 pt-2">
-                            <span className="inline-flex items-center gap-1.5 font-mono text-[9px] text-[#0B7A4B] font-bold">
-                              <span className="h-2 w-2 rounded-full bg-[#0B7A4B] inline-block" />
-                              LIVE ENFORCEMENT
+                          <div className="mt-3 flex items-center justify-between border-t border-[#DEDBD1] pt-2">
+                            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#082738]">
+                              <span className="h-2 w-2 rounded-full bg-[#082738] inline-block" />
+                              Live enforcement
                             </span>
-                            <CheckCircle2 className="h-3.5 w-3.5 text-[#0B7A4B] shrink-0" />
+                            <CheckCircle2 className="h-4 w-4 text-[#082738] shrink-0" />
                           </div>
                         </div>
                       );
                     })}
                   </div>
 
-                  <p className="text-[11px] text-[#4A4A4A] text-center">
+                  <p className="text-xs text-[#082738]/70 text-center">
                     Your workspace starts with a clean portfolio. You can customize regulatory scope anytime in Settings.
                   </p>
                 </div>
               )}
 
               {/* Footer Controls */}
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t-2 border-[#111111] pt-4">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#DEDBD1] pt-5">
                 {step > 1 ? (
                   <button
                     type="button"
                     onClick={() => setStep((s) => (s - 1) as 1 | 2 | 3)}
-                    className="brio-btn-secondary px-4 py-2 text-xs min-h-[44px]"
+                    className="coastal-pill-outline min-h-[44px] px-5 text-sm"
                   >
-                    <ArrowLeft className="h-3.5 w-3.5" /> Back
+                    <ArrowLeft className="h-4 w-4" /> Back
                   </button>
                 ) : (
                   <button
                     type="button"
                     onClick={onComplete}
-                    className="text-xs font-bold text-[#4A4A4A] hover:text-[#111111] underline underline-offset-2 min-h-[44px] px-2 cursor-pointer"
+                    className="text-sm font-medium text-[#082738]/70 hover:text-[#082738] underline underline-offset-4 min-h-[44px] px-2 cursor-pointer"
                   >
                     Skip for now
                   </button>
@@ -581,19 +579,19 @@ export function OnboardingModal({ open, profile, onComplete }: OnboardingModalPr
                       }
                       setStep((s) => (s + 1) as 1 | 2 | 3);
                     }}
-                    className="brio-btn-green px-6 py-2 text-xs min-h-[44px]"
+                    className="coastal-pill-btn min-h-[44px] px-6 text-sm"
                   >
-                    Continue <ArrowRight className="h-3.5 w-3.5" />
+                    Continue <ArrowRight className="h-4 w-4" />
                   </button>
                 ) : (
                   <button
                     type="button"
                     disabled={saveMutation.isPending}
                     onClick={handleFinish}
-                    className="brio-btn-green px-6 py-2 text-xs min-h-[44px] disabled:opacity-50"
+                    className="coastal-pill-btn min-h-[44px] px-6 text-sm"
                   >
-                    {saveMutation.isPending ? "Configuring..." : "Launch Clean Workspace"}
-                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    {saveMutation.isPending ? "Configuring..." : "Launch workspace"}
+                    <CheckCircle2 className="h-4 w-4" />
                   </button>
                 )}
               </div>

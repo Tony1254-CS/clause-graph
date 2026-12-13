@@ -14,9 +14,9 @@ import type { ActionPlan, ActionPlanInput, TechPriority } from "@/lib/action-pla
 import { StaleCitationVerificationPanel } from "./StaleCitationVerificationPanel";
 
 const PRIORITY_DOT: Record<TechPriority, string> = {
-  P0: "bg-[var(--risk)]",
-  P1: "bg-[var(--brass)]",
-  P2: "bg-muted-foreground/60",
+  P0: "bg-[#082738]",
+  P1: "bg-[#082738]/60",
+  P2: "bg-[#082738]/30",
 };
 
 function planToMarkdown(plan: ActionPlan, regulationText: string): string {
@@ -170,12 +170,12 @@ export function ActionPlanPanel({ regulationText, summary, impacts, variant = "r
 
   if (status === "idle") {
     return (
-      <div className="glass-panel p-5 flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6">
         <div className="min-w-0">
-          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--brass)]">
+          <p className="text-xs font-medium text-[#082738]/70">
             {isForecast ? "Anticipatory step" : "Next step"}
           </p>
-          <p className="mt-1 text-[13px] text-foreground">
+          <p className="mt-1 text-sm text-[#082738]">
             {isForecast
               ? "Draft a preemptive remediation plan before this amendment could be enacted."
               : "Turn this simulation into a structured remediation plan."}
@@ -183,21 +183,20 @@ export function ActionPlanPanel({ regulationText, summary, impacts, variant = "r
         </div>
         <button
           onClick={onGenerate}
-          className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[var(--brass)] px-4 py-2.5 text-[13px] font-semibold text-[var(--primary-foreground)] shadow-[var(--glow-brass)] transition-all duration-200 ease-out hover:-translate-y-px hover:bg-[var(--brass-strong)] active:scale-[0.98]"
+          className="coastal-pill-btn shrink-0 text-sm"
         >
-          <Wand2 className="h-3.5 w-3.5" strokeWidth={2} />
-          Generate Action Plan
+          <Wand2 className="h-4 w-4" strokeWidth={1.75} />
+          Generate action plan
         </button>
-
       </div>
     );
   }
 
   if (status === "loading") {
     return (
-      <div className="brio-card p-6 flex items-center gap-3">
-        <Loader2 className="h-4 w-4 animate-spin text-[#0B7A4B]" strokeWidth={2.5} />
-        <p className="text-sm font-medium text-[#4A4A4A]">
+      <div className="flex items-center gap-3 rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6">
+        <Loader2 className="h-4 w-4 animate-spin text-[#082738]" strokeWidth={2} />
+        <p className="text-sm text-[#082738]/75">
           Drafting policy, amendments, and technical checklist...
         </p>
       </div>
@@ -206,14 +205,14 @@ export function ActionPlanPanel({ regulationText, summary, impacts, variant = "r
 
   if (status === "error") {
     return (
-      <div className="brio-card p-6">
-        <p className="flex items-center gap-2 text-sm font-semibold text-[#D9391E]">
-          <span className="inline-block h-2 w-2 rounded-full bg-[#D9391E]" />
+      <div className="rounded-[24px] border border-[#DEDBD1] bg-[#F4E5C3] p-6">
+        <p className="flex items-center gap-2 text-sm font-medium text-[#082738]">
+          <span className="inline-block h-2 w-2 rounded-full bg-[#082738]" />
           {error}
         </p>
         <button
           onClick={onGenerate}
-          className="mt-4 brio-btn-secondary px-4 py-2 text-xs min-h-[44px]"
+          className="coastal-pill-outline mt-4 min-h-[44px] px-5 text-sm"
         >
           Retry &rarr;
         </button>
@@ -224,16 +223,16 @@ export function ActionPlanPanel({ regulationText, summary, impacts, variant = "r
   if (!plan) return null;
 
   return (
-    <div className="brio-card p-5 sm:p-6 flex flex-col gap-6">
-      <header className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[#111111] pb-4">
+    <div className="flex flex-col gap-6 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8 text-[#082738]">
+      <header className="flex flex-wrap items-start justify-between gap-4 border-b border-[#DEDBD1] pb-5">
         <div>
-          <span className="brio-sticker bg-[#8FE3B8] text-[#111111]">
-            <ClipboardList className="h-3.5 w-3.5 mr-1 inline" /> Action Plan
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C7E3DE] px-3 py-1 text-xs font-medium text-[#082738]">
+            <ClipboardList className="h-3.5 w-3.5" /> Action plan
           </span>
-          <h3 className="mt-2 font-display text-2xl sm:text-3xl uppercase tracking-tight text-[#111111]">
-            Draft Remediation
+          <h3 className="font-editorial mt-3 text-2xl sm:text-3xl text-[#082738]">
+            Draft remediation
           </h3>
-          <p className="mt-1 font-mono text-[11px] text-[#4A4A4A]">
+          <p className="mt-1 font-mono text-xs text-[#082738]/65">
             {new Date().toLocaleString()}
             {plan.fallback && " · demo fallback"}
           </p>
@@ -241,25 +240,25 @@ export function ActionPlanPanel({ regulationText, summary, impacts, variant = "r
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             onClick={onCopy}
-            className="brio-btn-secondary px-4 py-2 text-xs min-h-[44px]"
+            className="coastal-pill-outline min-h-[44px] px-4 text-sm"
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-[#0B7A4B]" strokeWidth={2.5} />
+                <Check className="h-4 w-4" strokeWidth={2} />
                 Copied
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5" strokeWidth={2} />
+                <Copy className="h-4 w-4" strokeWidth={1.75} />
                 Copy
               </>
             )}
           </button>
           <button
             onClick={() => exportPdf(plan, regulationText)}
-            className="brio-btn-green px-4 py-2 text-xs min-h-[44px]"
+            className="coastal-pill-btn min-h-[44px] px-5 text-sm"
           >
-            <FileDown className="h-3.5 w-3.5" strokeWidth={2} />
+            <FileDown className="h-4 w-4" strokeWidth={1.75} />
             Export PDF
           </button>
         </div>
@@ -270,53 +269,53 @@ export function ActionPlanPanel({ regulationText, summary, impacts, variant = "r
         <StaleCitationVerificationPanel verification={plan.citation_verification} />
       )}
 
-      <div className="rounded-[18px] border-2 border-[#111111] bg-[#FFF08A] p-4">
-        <p className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#111111]">
-          <ShieldAlert className="h-3.5 w-3.5" strokeWidth={2} />
+      <div className="rounded-[20px] bg-[#F4E5C3] p-4">
+        <p className="flex items-center gap-1.5 text-xs font-medium text-[#082738]">
+          <ShieldAlert className="h-4 w-4" strokeWidth={1.75} />
           Draft output — for legal review
         </p>
-        <p className="mt-1.5 text-xs leading-[1.6] text-[#111111]/85">
+        <p className="mt-1 text-xs leading-relaxed text-[#082738]/80">
           Every amendment below is a suggestion. Nothing here is a final legal position;
           route through counsel before adopting.
         </p>
       </div>
 
       <section>
-        <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#4A4A4A] mb-2">
+        <p className="mb-2 text-xs font-medium text-[#082738]/70">
           Updated policy draft
         </p>
-        <div className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-4 text-sm leading-[1.7] text-[#111111]">
+        <div className="rounded-[20px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 text-sm leading-7 text-[#082738]">
           {plan.policy_draft}
         </div>
       </section>
 
       <section>
-        <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#4A4A4A] mb-3">
+        <p className="mb-3 text-xs font-medium text-[#082738]/70">
           Contract amendments
         </p>
         <ul className="flex flex-col gap-3">
           {plan.amendments.map((a, idx) => (
             <li
               key={`${a.contract_id}-${idx}`}
-              className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-4"
+              className="rounded-[20px] border border-[#DEDBD1] bg-[#FDF8EC] p-4"
             >
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <div className="min-w-0 flex flex-wrap items-center gap-2">
-                  <span className="rounded-full border border-[#111111] bg-[#FFFFFF] px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-[#0B7A4B]">
+                  <span className="rounded-full bg-[#C4E0EB] px-2.5 py-0.5 font-mono text-xs font-medium text-[#082738]">
                     {a.contract_id}
                   </span>
-                  <span className="text-sm font-bold text-[#111111]">{a.contract_name}</span>
+                  <span className="text-sm font-medium text-[#082738]">{a.contract_name}</span>
                 </div>
-                <span className="rounded-full border border-[#111111] bg-[#FFF08A] px-2.5 py-0.5 font-mono text-[9px] font-bold uppercase tracking-[0.14em] text-[#111111]">
+                <span className="rounded-full bg-[#F4E5C3] px-3 py-0.5 text-xs font-medium text-[#082738]">
                   For legal review
                 </span>
               </div>
-              <p className="mt-2.5 text-xs leading-[1.65] text-[#111111]">
+              <p className="mt-2.5 text-sm leading-6 text-[#082738]">
                 {a.suggestion}
               </p>
               {a.rationale && (
-                <p className="mt-2 text-xs leading-[1.55] text-[#4A4A4A]">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111111] mr-1.5">
+                <p className="mt-2 text-xs leading-relaxed text-[#082738]/75">
+                  <span className="mr-1.5 font-medium text-[#082738]">
                     Why:
                   </span>
                   {a.rationale}
@@ -328,7 +327,7 @@ export function ActionPlanPanel({ regulationText, summary, impacts, variant = "r
       </section>
 
       <section>
-        <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#4A4A4A] mb-3">
+        <p className="mb-3 text-xs font-medium text-[#082738]/70">
           Technical fix checklist
         </p>
         <ul className="flex flex-col gap-2.5">
@@ -338,7 +337,7 @@ export function ActionPlanPanel({ regulationText, summary, impacts, variant = "r
             return (
               <li
                 key={key}
-                className={`rounded-[18px] border-2 border-[#111111] bg-[#FFFFFF] p-3.5 flex items-start gap-3 transition-opacity ${
+                className={`flex items-start gap-3 rounded-[20px] border border-[#DEDBD1] bg-[#FDF8EC] p-4 transition-opacity ${
                   done ? "opacity-60" : ""
                 }`}
               >
@@ -353,23 +352,23 @@ export function ActionPlanPanel({ regulationText, summary, impacts, variant = "r
                       return next;
                     })
                   }
-                  className="mt-0.5 h-5 w-5 accent-[#0B7A4B] cursor-pointer shrink-0"
+                  className="mt-0.5 h-5 w-5 accent-[#082738] cursor-pointer shrink-0"
                   aria-label={`Mark ${t.title} done`}
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className={`h-2 w-2 rounded-full border border-[#111111] ${PRIORITY_DOT[t.priority]}`} />
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#0B7A4B]">
+                    <span className={`h-2 w-2 rounded-full ${PRIORITY_DOT[t.priority]}`} />
+                    <span className="font-mono text-xs font-medium text-[#082738]">
                       {t.priority}
                     </span>
                     <span
-                      className={`text-sm font-bold text-[#111111] ${done ? "line-through" : ""}`}
+                      className={`text-sm font-medium text-[#082738] ${done ? "line-through" : ""}`}
                     >
                       {t.title}
                     </span>
                   </div>
                   {t.detail && (
-                    <p className="mt-1 text-xs leading-[1.55] text-[#4A4A4A]">
+                    <p className="mt-1 text-xs leading-relaxed text-[#082738]/75">
                       {t.detail}
                     </p>
                   )}

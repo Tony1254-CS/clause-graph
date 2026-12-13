@@ -274,7 +274,7 @@ function Dashboard() {
       }
     });
 
-    const palette = ["#0B7A4B", "#7EC8F5", "#FFF08A", "#D9B8F5", "#8FE3B8", "#FFD1E3", "#D9391E", "#111111"];
+    const palette = ["#082738", "#BDE1F5", "#C7E3DE", "#F4E5C3", "#C4E0EB", "#EEEBE5"];
     const sorted = Array.from(regExposureMap.entries())
       .map(([id, data]) => ({
         id,
@@ -391,7 +391,7 @@ function Dashboard() {
 
       // Realistic target benchmark curve
       const benchmarkTarget = Math.min(85, Math.max(10, Math.round(riskExposurePct * 1.15 + (idx % 2 === 0 ? 5 : -4))));
-      const barColor = riskExposurePct > 35 ? "#D9391E" : riskExposurePct > 20 ? "#FFF08A" : "#0B7A4B";
+      const barColor = riskExposurePct > 35 ? "#082738" : riskExposurePct > 20 ? "#F4E5C3" : "#C7E3DE";
 
       return {
         name: cat.name,
@@ -422,23 +422,15 @@ function Dashboard() {
     <AppShell>
       <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16">
         {/* ── Top Executive Header ── */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b-2 border-[#111111]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#DEDBD1]">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#111111] bg-[#8FE3B8] px-3 py-1">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#111111]">
-                Enterprise Command Center &middot; Live Governance
-              </span>
-            </div>
-            <h1 className="mt-3 text-3xl sm:text-4xl font-display uppercase tracking-tight text-[#111111]">
+            <p className="text-sm text-[#082738]/70">Mission control</p>
+            <h1 className="font-editorial mt-1 text-3xl sm:text-4xl text-[#082738]">
               Portfolio Intelligence &amp; Exposure Radar
             </h1>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#4A4A4A] max-w-2xl">
-              Cross-jurisdictional contract topology, predictive compliance telemetry, and automated remediation pipelines.
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            {/* 1-Click Shock Simulator Trigger */}
             <button
               type="button"
               onClick={() => {
@@ -446,14 +438,13 @@ function Dashboard() {
                   window.dispatchEvent(new CustomEvent("clausegraph:open_shock_modal"));
                 }
               }}
-              className="brio-btn-secondary !bg-[#FFF08A] hover:!bg-[#FFFFFF] inline-flex items-center gap-1.5 text-xs cursor-pointer"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#F4E5C3] px-4 text-sm font-medium text-[#082738] hover:opacity-85 transition-opacity cursor-pointer"
               title="Simulate live overnight statutory amendment"
             >
-              <Zap className="h-3.5 w-3.5 text-[#111111]" />
-              Simulate Live Shock
+              <Zap className="h-4 w-4" />
+              Simulate live shock
             </button>
 
-            {/* Board Dossier PDF Export */}
             <button
               type="button"
               onClick={() => {
@@ -461,21 +452,21 @@ function Dashboard() {
                   window.dispatchEvent(new CustomEvent("clausegraph:export_dossier"));
                 }
               }}
-              className="brio-btn-secondary inline-flex items-center gap-1.5 text-xs cursor-pointer"
+              className="coastal-pill-outline min-h-[44px] px-4 text-sm"
               title="Export cryptographic compliance audit dossier (PDF)"
             >
-              <FileText className="h-3.5 w-3.5 text-[#0B7A4B]" />
-              Board Dossier PDF
+              <FileText className="h-4 w-4" />
+              Board dossier PDF
             </button>
 
             <Link
               to="/review-queue"
-              className="brio-btn-secondary inline-flex items-center gap-2 text-xs"
+              className="coastal-pill-outline min-h-[44px] px-4 text-sm"
             >
-              <UserCheck className="h-3.5 w-3.5 text-[#111111]" />
-              Review Queue
+              <UserCheck className="h-4 w-4" />
+              Review queue
               {reviewStats.pending > 0 && (
-                <span className="ml-0.5 rounded-full bg-[#FFF08A] text-[#111111] px-2 py-0.5 text-[10px] font-mono font-bold border border-[#111111]">
+                <span className="ml-0.5 rounded-full bg-[#F4E5C3] px-2 py-0.5 text-xs font-medium text-[#082738]">
                   {reviewStats.pending}
                 </span>
               )}
@@ -483,10 +474,10 @@ function Dashboard() {
 
             <Link
               to="/simulate"
-              className="brio-btn-green inline-flex items-center gap-2 text-xs"
+              className="coastal-pill-btn min-h-[44px] px-5 text-sm"
             >
-              <Zap className="h-3.5 w-3.5" />
-              Launch Neural Simulation
+              <Zap className="h-4 w-4" />
+              Launch simulation
             </Link>
           </div>
         </div>
@@ -517,26 +508,26 @@ function Dashboard() {
                   frameworks: complianceProfile?.active_framework_ids,
                 },
               })}
-              className="brio-card p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5"
+              className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col md:flex-row md:items-center justify-between gap-5"
             >
               <div className="flex items-start sm:items-center gap-4">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border-2 border-[#111111] bg-[#0B7A4B] text-white">
+                <div className="on-navy grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#082738] text-[#FDF8EC]">
                   <ShieldCheck className="h-6 w-6" />
                 </div>
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#0B7A4B] font-bold">
-                      Organization Scope Active
+                    <span className="text-xs font-medium text-[#082738]/70">
+                      Organization scope active
                     </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border-2 border-[#111111] bg-[#8FE3B8] text-[#111111]">
-                      {complianceProfile?.active_framework_ids?.length ?? 0} Statutory Frameworks In-Scope
+                    <span className="inline-flex items-center gap-1 text-xs font-medium px-3 py-0.5 rounded-full bg-[#C7E3DE] text-[#082738]">
+                      {complianceProfile?.active_framework_ids?.length ?? 0} statutory frameworks in-scope
                     </span>
                   </div>
-                  <h2 className="text-2xl font-display uppercase text-[#111111]">
+                  <h2 className="font-editorial text-2xl text-[#082738]">
                     {complianceProfile?.entity_name || "Enterprise Workspace"}
                   </h2>
-                  <p className="text-xs text-[#4A4A4A]">
-                    Sector: <span className="font-bold text-[#111111] uppercase">{complianceProfile?.industry_vertical || "General SaaS"}</span> &middot; Domicile: <span className="font-bold text-[#111111] uppercase">{complianceProfile?.headquarters_country || "BD"}</span> &middot; Cloud: <span className="font-mono font-bold text-[#111111]">{complianceProfile?.cloud_providers?.join(", ").toUpperCase() || "AWS"}</span>
+                  <p className="text-xs text-[#082738]/75">
+                    Sector: <span className="font-medium text-[#082738] uppercase">{complianceProfile?.industry_vertical || "General SaaS"}</span> &middot; Domicile: <span className="font-medium text-[#082738] uppercase">{complianceProfile?.headquarters_country || "BD"}</span> &middot; Cloud: <span className="font-mono font-medium text-[#082738]">{complianceProfile?.cloud_providers?.join(", ").toUpperCase() || "AWS"}</span>
                   </p>
                 </div>
               </div>
@@ -544,10 +535,10 @@ function Dashboard() {
               <div className="flex items-center gap-2 shrink-0">
                 <Link
                   to="/settings/compliance-profile"
-                  className="brio-btn-secondary inline-flex items-center gap-2 text-xs"
+                  className="coastal-pill-outline min-h-[44px] px-5 text-sm"
                 >
-                  <SettingsIcon className="h-3.5 w-3.5 text-[#0B7A4B]" />
-                  Edit Scope Profile
+                  <SettingsIcon className="h-4 w-4" />
+                  Edit scope profile
                 </Link>
               </div>
             </div>
@@ -562,15 +553,15 @@ function Dashboard() {
                   title: "Step 1: Statutory Compliance Scope",
                   content: `Organization profile configured. Current scope encompasses ${complianceProfile?.active_framework_ids?.length || 0} regulatory frameworks mapped to ${complianceProfile?.headquarters_country || "primary"} jurisdiction.`,
                 })}
-                className="brio-card bg-[#FBF6E6] p-6 flex flex-col justify-between space-y-4"
+                className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#0B7A4B] font-bold">Step 1 &middot; Active</span>
-                    <CheckCircle2 className="h-5 w-5 text-[#0B7A4B]" />
+                    <span className="text-xs font-medium text-[#082738]/70">Step 1 · Active</span>
+                    <CheckCircle2 className="h-5 w-5 text-[#082738]" />
                   </div>
-                  <h3 className="font-display text-lg uppercase text-[#111111]">Compliance Scope Defined</h3>
-                  <p className="text-xs text-[#4A4A4A] leading-relaxed">
+                  <h3 className="font-editorial text-xl text-[#082738]">Compliance Scope Defined</h3>
+                  <p className="text-sm text-[#082738]/75 leading-relaxed">
                     Your legal profile is configured. Applicable regulations across data privacy, payments, and AI are indexed for your organization.
                   </p>
                 </div>
@@ -578,9 +569,9 @@ function Dashboard() {
                   <button
                     type="button"
                     onClick={() => setShowOnboarding(true)}
-                    className="brio-btn-secondary w-full inline-flex items-center justify-center gap-1.5 text-xs cursor-pointer"
+                    className="coastal-pill-outline w-full min-h-[44px] text-sm"
                   >
-                    <Sparkles className="h-3.5 w-3.5 text-[#0B7A4B]" /> Reconfigure Profile
+                    <Sparkles className="h-4 w-4" /> Reconfigure profile
                   </button>
                 </div>
               </div>
@@ -593,24 +584,24 @@ function Dashboard() {
                   title: "Step 2: Agreement Upload & Clause Parsing",
                   content: "Primary onboarding pipeline step: Upload customer or vendor agreements to extract indemnity, audit, and termination covenants with Gemini AI parsing.",
                 })}
-                className="brio-card bg-[#FFF08A] p-6 flex flex-col justify-between space-y-4 shadow-[4px_4px_0_#111111]"
+                className="rounded-[24px] bg-[#F4E5C3] p-6 flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#111111] font-bold">Step 2 &middot; Action Required</span>
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#0B7A4B] border border-[#111111]" />
+                    <span className="text-xs font-medium text-[#082738]">Step 2 · Action required</span>
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#082738]" />
                   </div>
-                  <h3 className="font-display text-lg uppercase text-[#111111]">Upload Your First Agreement</h3>
-                  <p className="text-xs text-[#111111] leading-relaxed">
-                    Upload a vendor contract, customer MSA, or DPA (PDF). Gemini AI will extract clauses and cross-reference against your active frameworks.
+                  <h3 className="font-editorial text-xl text-[#082738]">Upload Your First Agreement</h3>
+                  <p className="text-sm text-[#082738]/80 leading-relaxed">
+                    Upload a vendor contract, customer MSA, or DPA. AI will extract clauses and cross-reference against your active frameworks.
                   </p>
                 </div>
                 <div className="pt-2">
                   <Link
                     to="/contracts"
-                    className="brio-btn-green inline-flex w-full items-center justify-center gap-2 text-xs"
+                    className="coastal-pill-btn w-full min-h-[44px] text-sm"
                   >
-                    <Upload className="h-4 w-4" /> Upload Agreement PDF
+                    <Upload className="h-4 w-4" /> Upload agreement
                   </Link>
                 </div>
               </div>
@@ -623,45 +614,45 @@ function Dashboard() {
                   title: "Step 3: What-If Regulatory Simulation",
                   content: "Neural blast radius calculation: Predict indirect exposure and clause conflicts against proposed statutory reforms before regulatory enactment.",
                 })}
-                className="brio-card p-6 flex flex-col justify-between space-y-4"
+                className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#4A4A4A] font-bold">Step 3 &middot; Next</span>
-                    <Radar className="h-5 w-5 text-[#111111]" />
+                    <span className="text-xs font-medium text-[#082738]/70">Step 3 · Next</span>
+                    <Radar className="h-5 w-5 text-[#082738]" />
                   </div>
-                  <h3 className="font-display text-lg uppercase text-[#111111]">Simulate Blast Radius</h3>
-                  <p className="text-xs text-[#4A4A4A] leading-relaxed">
+                  <h3 className="font-editorial text-xl text-[#082738]">Simulate Blast Radius</h3>
+                  <p className="text-sm text-[#082738]/75 leading-relaxed">
                     Once agreements are added, test draft statutes or what-if scenarios to calculate exact financial exposure across your portfolio.
                   </p>
                 </div>
                 <div className="pt-2">
                   <Link
                     to="/simulate"
-                    className="brio-btn-secondary inline-flex w-full items-center justify-center gap-1.5 text-xs"
+                    className="coastal-pill-outline w-full min-h-[44px] text-sm"
                   >
-                    Explore Simulation Engine <ArrowRight className="h-3.5 w-3.5" />
+                    Explore simulation engine <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               </div>
             </div>
 
             {/* In-Scope Frameworks Preview */}
-            <div className="brio-card p-5 sm:p-6 space-y-4">
+            <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="space-y-0.5">
-                  <h3 className="font-display text-lg uppercase text-[#111111]">
+                  <h3 className="font-editorial text-xl text-[#082738]">
                     Active Regulatory Frameworks for this Workspace
                   </h3>
-                  <p className="text-xs text-[#4A4A4A]">
+                  <p className="text-xs text-[#082738]/70">
                     Contracts uploaded to this workspace will be automatically verified against these statutes:
                   </p>
                 </div>
                 <Link
                   to="/feed"
-                  className="text-xs font-mono font-bold text-[#0B7A4B] hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-medium text-[#082738] underline underline-offset-4 inline-flex items-center gap-1"
                 >
-                  View Full Feed <ArrowRight className="h-3.5 w-3.5" />
+                  View full feed <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
 
@@ -683,16 +674,16 @@ function Dashboard() {
                           title: reg.title,
                         },
                       })}
-                      className="rounded-2xl border-2 border-[#111111] bg-[#FBF6E6] p-4 space-y-1.5"
+                      className="rounded-[20px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 space-y-1.5"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[10px] uppercase font-bold text-[#111111] bg-[#8FE3B8] px-2 py-0.5 rounded-full border border-[#111111]">
+                        <span className="text-xs font-medium text-[#082738] bg-[#C7E3DE] px-2.5 py-0.5 rounded-full">
                           {reg.jurisdiction}
                         </span>
-                        <CheckCircle2 className="h-4 w-4 text-[#0B7A4B]" />
+                        <CheckCircle2 className="h-4 w-4 text-[#082738]" />
                       </div>
-                      <h4 className="text-xs font-bold text-[#111111] line-clamp-1">{reg.title}</h4>
-                      <p className="text-[11px] text-[#4A4A4A] line-clamp-2 leading-relaxed">{reg.summary}</p>
+                      <h4 className="text-sm font-medium text-[#082738] line-clamp-1">{reg.title}</h4>
+                      <p className="text-xs text-[#082738]/70 line-clamp-2 leading-relaxed">{reg.summary}</p>
                     </div>
                   ))}
               </div>
@@ -713,29 +704,29 @@ function Dashboard() {
                   totalExposure: totalExposureSurfaced,
                 },
               })}
-              className="brio-card bg-[#FFF08A] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
+              className="rounded-[24px] bg-[#F4E5C3] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
             >
               <div className="flex items-start sm:items-center gap-3.5">
-                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border-2 border-[#111111] bg-[#FFFFFF] text-[#111111]">
+                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#FDF8EC] text-[#082738]">
                   <AlertTriangle className="h-5 w-5" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-bold text-xs text-[#111111]">
-                      Governance Surveillance Status:
+                    <span className="text-sm font-medium text-[#082738]">
+                      Governance surveillance status
                     </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border-2 border-[#111111] bg-[#8FE3B8] text-[#111111]">
-                      <CheckCircle2 className="h-3 w-3" />
-                      Health Score: {healthScore}% Optimal
+                    <span className="inline-flex items-center gap-1 text-xs font-medium px-3 py-0.5 rounded-full bg-[#C7E3DE] text-[#082738]">
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      Health score: {healthScore}% optimal
                     </span>
                     {reviewStats.pending > 0 && (
-                      <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-bold px-2.5 py-0.5 rounded-full border-2 border-[#111111] bg-[#FFD1E3] text-[#111111]">
-                        <Clock className="h-3 w-3" />
-                        {reviewStats.pending} Pending Human Reviews
+                      <span className="on-navy inline-flex items-center gap-1 text-xs font-medium px-3 py-0.5 rounded-full bg-[#082738] text-[#FDF8EC]">
+                        <Clock className="h-3.5 w-3.5" />
+                        {reviewStats.pending} pending reviews
                       </span>
                     )}
                   </div>
-                  <p className="mt-1 text-xs text-[#111111] leading-relaxed">
+                  <p className="mt-1 text-xs text-[#082738]/80 leading-relaxed">
                     {reviewStats.pending > 0
                       ? `There are ${reviewStats.pending} flagged clauses requiring human verification before legal audit closure.`
                       : "All statutory cross-references verified. Continuous neural monitoring active across SEC, EU GDPR, and DORA."}
@@ -746,9 +737,9 @@ function Dashboard() {
               <div className="flex items-center gap-2 shrink-0">
                 <Link
                   to="/review-queue"
-                  className="brio-btn-secondary !bg-[#FFFFFF] inline-flex items-center gap-1.5 text-xs"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#FDF8EC] px-5 text-sm font-medium text-[#082738] hover:opacity-85 transition-opacity"
                 >
-                  Resolve Items <ArrowRight className="h-3.5 w-3.5" />
+                  Resolve items <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </div>
@@ -764,22 +755,22 @@ function Dashboard() {
                   content: `Total active portfolio value is ${formatUSD(totalPortfolioValue)} across ${contracts.length} active enterprise agreements.`,
                   metadata: { totalPortfolioValue, contractCount: contracts.length },
                 })}
-                className="brio-card-interactive p-5"
+                className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5"
               >
-                <div className="flex items-center justify-between text-[#4A4A4A]">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider">
-                    Total Portfolio Valuation
+                <div className="flex items-center justify-between text-[#082738]/70">
+                  <span className="text-xs font-medium">
+                    Portfolio valuation
                   </span>
-                  <div className="grid h-9 w-9 place-items-center rounded-xl border-2 border-[#111111] bg-[#8FE3B8] text-[#111111]">
+                  <div className="grid h-9 w-9 place-items-center rounded-full bg-[#C7E3DE] text-[#082738]">
                     <FileText className="h-4 w-4" />
                   </div>
                 </div>
                 <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="text-2xl font-display tracking-tight text-[#111111] tabular-nums">
+                  <span className="stat-number !text-2xl">
                     {formatUSD(totalPortfolioValue)}
                   </span>
-                  <span className="text-[10px] font-mono font-bold text-[#111111] border-2 border-[#111111] bg-[#8FE3B8] px-2.5 py-0.5 rounded-full">
-                    {contracts.length} Active Contracts
+                  <span className="text-xs font-medium text-[#082738] bg-[#C7E3DE] px-2.5 py-0.5 rounded-full">
+                    {contracts.length} contracts
                   </span>
                 </div>
               </div>
@@ -793,22 +784,22 @@ function Dashboard() {
                   content: `Total exposure surfaced through forensic stress-testing is ${formatUSD(totalExposureSurfaced)}. Impacted contracts represent direct and tier-1 vendor liabilities.`,
                   metadata: { totalExposureSurfaced },
                 })}
-                className="brio-card-interactive bg-[#FFD1E3] p-5"
+                className="rounded-[24px] bg-[#F4E5C3] p-5"
               >
-                <div className="flex items-center justify-between text-[#111111]">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider">
-                    Total Exposure Surfaced
+                <div className="flex items-center justify-between text-[#082738]/80">
+                  <span className="text-xs font-medium">
+                    Exposure surfaced
                   </span>
-                  <div className="grid h-9 w-9 place-items-center rounded-xl border-2 border-[#111111] bg-[#FFFFFF] text-[#D9391E]">
+                  <div className="on-navy grid h-9 w-9 place-items-center rounded-full bg-[#082738] text-[#FDF8EC]">
                     <ShieldAlert className="h-4 w-4" />
                   </div>
                 </div>
                 <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="text-2xl font-display tracking-tight text-[#D9391E] tabular-nums">
+                  <span className="stat-number !text-2xl">
                     {formatUSD(totalExposureSurfaced)}
                   </span>
-                  <span className="text-[10px] font-mono font-bold text-[#111111] border-2 border-[#111111] bg-[#FFFFFF] px-2.5 py-0.5 rounded-full">
-                    Stress Tested
+                  <span className="text-xs font-medium text-[#082738] bg-[#FDF8EC] px-2.5 py-0.5 rounded-full">
+                    Stress tested
                   </span>
                 </div>
               </div>
@@ -822,22 +813,22 @@ function Dashboard() {
                   content: `Actively indexing ${regulations.length} regulatory frameworks spanning US Federal, European Union, and UK jurisdictions.`,
                   metadata: { count: regulations.length },
                 })}
-                className="brio-card-interactive p-5"
+                className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5"
               >
-                <div className="flex items-center justify-between text-[#4A4A4A]">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider">
-                    Monitored Regulations
+                <div className="flex items-center justify-between text-[#082738]/70">
+                  <span className="text-xs font-medium">
+                    Monitored regulations
                   </span>
-                  <div className="grid h-9 w-9 place-items-center rounded-xl border-2 border-[#111111] bg-[#7EC8F5] text-[#111111]">
+                  <div className="grid h-9 w-9 place-items-center rounded-full bg-[#C4E0EB] text-[#082738]">
                     <Landmark className="h-4 w-4" />
                   </div>
                 </div>
                 <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="text-2xl font-display tracking-tight text-[#111111] tabular-nums">
-                    {regulations.length} Frameworks
+                  <span className="stat-number !text-2xl">
+                    {regulations.length}
                   </span>
-                  <span className="text-[10px] font-mono font-bold text-[#111111] border-2 border-[#111111] bg-[#7EC8F5] px-2.5 py-0.5 rounded-full">
-                    US &middot; EU &middot; UK
+                  <span className="text-xs font-medium text-[#082738] bg-[#C4E0EB] px-2.5 py-0.5 rounded-full">
+                    US · EU · UK
                   </span>
                 </div>
               </div>
@@ -851,22 +842,22 @@ function Dashboard() {
                   content: `Human review queue contains ${reviewStats.pending} pending items. Total completed forensic audits: ${runs.length}.`,
                   metadata: { pending: reviewStats.pending, auditsRun: runs.length },
                 })}
-                className="brio-card-interactive p-5"
+                className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5"
               >
-                <div className="flex items-center justify-between text-[#4A4A4A]">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider">
-                    Review &amp; Audit Queue
+                <div className="flex items-center justify-between text-[#082738]/70">
+                  <span className="text-xs font-medium">
+                    Review &amp; audit queue
                   </span>
-                  <div className="grid h-9 w-9 place-items-center rounded-xl border-2 border-[#111111] bg-[#FFF08A] text-[#111111]">
+                  <div className="grid h-9 w-9 place-items-center rounded-full bg-[#BDE1F5] text-[#082738]">
                     <UserCheck className="h-4 w-4" />
                   </div>
                 </div>
                 <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="text-2xl font-display tracking-tight text-[#111111] tabular-nums">
-                    {reviewStats.pending} Pending
+                  <span className="stat-number !text-2xl">
+                    {reviewStats.pending} pending
                   </span>
-                  <span className="text-[10px] font-mono font-bold text-[#111111] border-2 border-[#111111] bg-[#FFF08A] px-2.5 py-0.5 rounded-full">
-                    {runs.length} Audits Run
+                  <span className="text-xs font-medium text-[#082738] bg-[#EEEBE5] px-2.5 py-0.5 rounded-full">
+                    {runs.length} audits
                   </span>
                 </div>
               </div>
@@ -875,25 +866,25 @@ function Dashboard() {
             {/* ── Main Dual Workbench: Topology Graph (Left) & Risk Watchlist (Right) ── */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               {/* Left: Interactive Topological Graph Medallion */}
-              <div className="lg:col-span-7 brio-card p-5 sm:p-6 flex flex-col justify-between">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#111111] pb-4">
+              <div className="lg:col-span-7 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DEDBD1] pb-4">
                   <div>
                     <div className="flex items-center gap-2">
-                      <Activity className="h-4 w-4 text-[#0B7A4B]" />
-                      <h2 className="font-display text-lg uppercase text-[#111111]">
+                      <Activity className="h-4 w-4 text-[#082738]" />
+                      <h2 className="font-editorial text-xl text-[#082738]">
                         Regulatory-Contract Portfolio Topology
                       </h2>
                     </div>
-                    <p className="text-xs text-[#4A4A4A] mt-0.5">
+                    <p className="text-xs text-[#082738]/70 mt-1">
                       Live citation linkages between indexed contracts (inner ring) and statutory frameworks (outer ring).
                     </p>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#111111] border-2 border-[#111111] bg-[#8FE3B8] px-3 py-1 rounded-full">
-                    <Sparkles className="h-3 w-3" /> Live Dynamic Graph
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#082738] bg-[#C7E3DE] px-3 py-1 rounded-full">
+                    <Sparkles className="h-3.5 w-3.5" /> Live graph
                   </span>
                 </div>
 
-                <div className="py-2 sm:py-4 flex items-center justify-center min-h-[300px] sm:min-h-[420px] overflow-hidden">
+                <div className="py-4 flex items-center justify-center min-h-[300px] sm:min-h-[420px] overflow-hidden">
                   <GraphMedallion
                     contracts={contracts}
                     regulations={regulations}
@@ -903,22 +894,22 @@ function Dashboard() {
               </div>
 
               {/* Right: Portfolio Exposure Watchlist */}
-              <div className="lg:col-span-5 brio-card p-5 sm:p-6 flex flex-col justify-between space-y-5">
-                <div className="flex items-center justify-between gap-2 border-b-2 border-[#111111] pb-4">
+              <div className="lg:col-span-5 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col justify-between space-y-5">
+                <div className="flex items-center justify-between gap-2 border-b border-[#DEDBD1] pb-4">
                   <div>
                     <div className="flex items-center gap-2">
-                      <ShieldAlert className="h-4 w-4 text-[#D9391E]" />
-                      <h2 className="font-display text-lg uppercase text-[#111111]">
-                        Top High-Valuation Watchlist
+                      <ShieldAlert className="h-4 w-4 text-[#082738]" />
+                      <h2 className="font-editorial text-xl text-[#082738]">
+                        High-Valuation Watchlist
                       </h2>
                     </div>
-                    <p className="text-xs text-[#4A4A4A] mt-0.5">
+                    <p className="text-xs text-[#082738]/70 mt-1">
                       Key commercial agreements requiring regulatory surveillance.
                     </p>
                   </div>
                   <Link
                     to="/contracts"
-                    className="text-xs font-mono font-bold uppercase tracking-wider text-[#0B7A4B] hover:underline flex items-center gap-1 shrink-0"
+                    className="text-xs font-medium text-[#082738] hover:underline underline-offset-4 flex items-center gap-1 shrink-0"
                   >
                     All ({contracts.length}) <ChevronRight className="h-3.5 w-3.5" />
                   </Link>
@@ -934,45 +925,45 @@ function Dashboard() {
                         key={c.id}
                         to="/contracts/$contractId"
                         params={{ contractId: c.id }}
-                        className="group flex flex-col justify-between rounded-2xl border-2 border-[#111111] bg-[#FBF6E6] hover:bg-[#FFF08A] p-4 transition-colors space-y-3"
+                        className="group flex flex-col justify-between rounded-[20px] border border-[#DEDBD1] bg-[#EEEBE5]/40 hover:bg-[#C4E0EB]/40 p-4 transition-colors space-y-3"
                       >
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
-                              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#111111] border border-[#111111] bg-[#FFFFFF] px-2 py-0.5 rounded-full">
+                              <span className="font-mono text-[10px] text-[#082738]/75 bg-[#FDF8EC] px-2 py-0.5 rounded-full">
                                 {c.id.slice(0, 8)}
                               </span>
-                              <span className="text-sm font-bold text-[#111111] flex items-center gap-1.5 truncate">
+                              <span className="text-sm font-medium text-[#082738] flex items-center gap-1.5 truncate">
                                 <span className="truncate">{c.name}</span>
                                 <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                               </span>
                             </div>
-                            <p className="text-xs text-[#4A4A4A] truncate mt-1">
-                              Counterparty: <strong className="text-[#111111] font-semibold">{c.counterparty}</strong>
+                            <p className="text-xs text-[#082738]/70 truncate mt-1">
+                              Counterparty: <strong className="text-[#082738] font-medium">{c.counterparty}</strong>
                             </p>
                           </div>
 
                           <div className="text-right shrink-0">
-                            <span className="font-mono text-xs font-bold text-[#0B7A4B] block">
+                            <span className="font-mono text-xs font-medium text-[#082738] block">
                               {formatUSD(c.value)}
                             </span>
-                            <span className="font-mono text-[10px] text-[#4A4A4A]">
-                              {c.clauses?.length ?? 0} Clauses
+                            <span className="text-[11px] text-[#082738]/65">
+                              {c.clauses?.length ?? 0} clauses
                             </span>
                           </div>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#111111]/20 text-[11px] font-mono text-[#111111]">
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#DEDBD1] text-xs text-[#082738]">
                           <div className="flex items-center gap-1.5">
-                            <span className="h-2 w-2 rounded-full bg-[#0B7A4B]" />
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#082738]" />
                             <span>Ready</span>
                             {uniqueRegs.length > 0 && (
-                              <span className="ml-1 rounded-full border border-[#111111] bg-[#FFFFFF] px-2 py-0.5 text-[9.5px] font-bold">
-                                {uniqueRegs.length} Regs Mapped
+                              <span className="ml-1 rounded-full bg-[#FDF8EC] px-2.5 py-0.5 text-[11px]">
+                                {uniqueRegs.length} regs mapped
                               </span>
                             )}
                           </div>
-                          <span className="text-xs font-bold text-[#0B7A4B] flex items-center gap-1">
+                          <span className="text-xs font-medium text-[#082738] flex items-center gap-1 group-hover:underline underline-offset-4">
                             Inspect <ChevronRight className="h-3.5 w-3.5" />
                           </span>
                         </div>
@@ -981,9 +972,9 @@ function Dashboard() {
                   })}
                 </div>
 
-                <div className="p-3.5 rounded-2xl border-2 border-[#111111] bg-[#FBF6E6] flex items-center justify-between text-xs">
-                  <span className="text-[#4A4A4A] font-medium">Total Indexed Capital:</span>
-                  <strong className="font-mono text-[#111111] font-bold">
+                <div className="p-3.5 rounded-2xl bg-[#EEEBE5] flex items-center justify-between text-xs">
+                  <span className="text-[#082738]/75">Total indexed capital</span>
+                  <strong className="font-mono text-[#082738] font-medium">
                     {formatUSD(totalPortfolioValue)}
                   </strong>
                 </div>
@@ -993,24 +984,23 @@ function Dashboard() {
             {/* ── Interactive Risk Analytics & Exposure Charts (recharts) ── */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               {/* Left Chart: Jurisdiction & Framework Exposure Breakdown */}
-              <div className="lg:col-span-6 brio-card p-5 sm:p-6 space-y-5 flex flex-col justify-between">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#111111] pb-3.5">
+              <div className="lg:col-span-6 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 space-y-5 flex flex-col justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DEDBD1] pb-4">
                   <div>
-                    <h3 className="font-display text-lg uppercase text-[#111111] flex items-center gap-2">
-                      <Landmark className="h-4 w-4 text-[#0B7A4B]" />
-                      Regulatory Framework Exposure Breakdown
+                    <h3 className="font-editorial text-xl text-[#082738] flex items-center gap-2">
+                      <Landmark className="h-4 w-4 text-[#082738]" />
+                      Regulatory Framework Breakdown
                     </h3>
-                    <p className="text-xs text-[#4A4A4A] mt-0.5">
+                    <p className="text-xs text-[#082738]/70 mt-1">
                       Portfolio capital distribution across monitored compliance jurisdictions.
                     </p>
                   </div>
-                  <span className="font-mono text-[10px] font-bold text-[#111111] bg-[#7EC8F5] border-2 border-[#111111] px-2.5 py-0.5 rounded-full">
-                    Framework Capital
+                  <span className="text-xs font-medium text-[#082738] bg-[#C4E0EB] px-3 py-1 rounded-full">
+                    Framework capital
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-center flex-1">
-                  {/* Recharts Pie Chart */}
                   <div className="sm:col-span-6 h-48 sm:h-52 flex items-center justify-center relative">
                     <ResponsiveContainer width="100%" height="100%">
                       <PieChart>
@@ -1020,13 +1010,13 @@ function Dashboard() {
                             if (active && payload && payload.length && payload[0]?.payload) {
                               const data = payload[0].payload;
                               return (
-                                <div className="rounded-2xl border-2 border-[#111111] bg-[#FFFFFF] p-3.5 shadow-[4px_4px_0_#111111] text-xs font-mono select-none">
-                                  <p className="font-bold text-[#111111] text-[12px]">{data.name}</p>
-                                  <p className="text-[#0B7A4B] mt-1 font-bold">
+                                <div className="rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC] p-3.5 text-xs select-none">
+                                  <p className="font-medium text-[#082738]">{data.name}</p>
+                                  <p className="text-[#082738] mt-1 font-mono">
                                     Value: {data.val} ({data.pct})
                                   </p>
-                                  <p className="text-[#4A4A4A] text-[10px]">
-                                    {data.contracts} Linked Contracts
+                                  <p className="text-[#082738]/70 text-[11px]">
+                                    {data.contracts} linked contracts
                                   </p>
                                 </div>
                               );
@@ -1043,7 +1033,7 @@ function Dashboard() {
                           innerRadius={46}
                           outerRadius={78}
                           paddingAngle={3}
-                          stroke="#111111"
+                          stroke="#FDF8EC"
                           strokeWidth={2}
                           onMouseEnter={(_, index) => setActiveDonutIdx(index)}
                           onMouseLeave={() => setActiveDonutIdx(null)}
@@ -1056,39 +1046,38 @@ function Dashboard() {
                     </ResponsiveContainer>
 
                     <div className={`absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center transition-opacity duration-200 ${activeDonutIdx !== null ? "opacity-0" : "opacity-100"}`}>
-                      <span className="font-mono text-[9px] font-bold uppercase tracking-wider text-[#4A4A4A]">
+                      <span className="text-[10px] text-[#082738]/65">
                         Monitored
                       </span>
-                      <span className="font-mono text-xl font-bold text-[#111111]">
+                      <span className="stat-number !text-xl !leading-tight">
                         {regulations.length}
                       </span>
-                      <span className="font-mono text-[9px] text-[#4A4A4A]">
+                      <span className="text-[10px] text-[#082738]/65">
                         Frameworks
                       </span>
                     </div>
                   </div>
 
-                  {/* Legend Callout Breakdown */}
                   <div className="sm:col-span-6 space-y-2">
                     {frameworkSegments.map((item) => (
                       <div
                         key={item.name}
-                        className="flex items-center justify-between p-2.5 rounded-xl border-2 border-[#111111] bg-[#FBF6E6]"
+                        className="flex items-center justify-between p-3 rounded-2xl border border-[#DEDBD1] bg-[#EEEBE5]/50"
                       >
                         <div className="flex items-center gap-2 min-w-0">
                           <span
-                            className="h-3 w-3 rounded-full border border-[#111111] shrink-0"
+                            className="h-3 w-3 rounded-full border border-[#DEDBD1] shrink-0"
                             style={{ backgroundColor: item.color }}
                           />
-                          <span className="text-xs text-[#111111] font-bold truncate">
+                          <span className="text-xs text-[#082738] font-medium truncate">
                             {item.name}
                           </span>
                         </div>
                         <div className="font-mono text-right shrink-0 pl-2">
-                          <span className="text-xs text-[#111111] font-bold block">
+                          <span className="text-xs text-[#082738] font-medium block">
                             {item.val}
                           </span>
-                          <span className="text-[10px] text-[#4A4A4A] block">
+                          <span className="text-[10px] text-[#082738]/65 block">
                             {item.pct}
                           </span>
                         </div>
@@ -1097,47 +1086,46 @@ function Dashboard() {
                   </div>
                 </div>
 
-                <div className="p-3 rounded-2xl border-2 border-[#111111] bg-[#FBF6E6] flex items-center justify-between text-xs font-mono text-[#4A4A4A]">
-                  <span>Jurisdictions covered:</span>
-                  <span className="text-[#111111] font-bold">{coveredJurisdictions}</span>
+                <div className="p-3.5 rounded-2xl bg-[#EEEBE5] flex items-center justify-between text-xs text-[#082738]/75">
+                  <span>Jurisdictions covered</span>
+                  <span className="text-[#082738] font-medium">{coveredJurisdictions}</span>
                 </div>
               </div>
 
               {/* Right Chart: Severity Risk Exposure & Provision Health */}
-              <div className="lg:col-span-6 brio-card p-5 sm:p-6 space-y-5 flex flex-col justify-between">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b-2 border-[#111111] pb-3.5">
+              <div className="lg:col-span-6 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 space-y-5 flex flex-col justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DEDBD1] pb-4">
                   <div>
-                    <h3 className="font-display text-lg uppercase text-[#111111] flex items-center gap-2">
-                      <ShieldAlert className="h-4 w-4 text-[#D9391E]" />
-                      Portfolio Risk Concentration &amp; Health Trend
+                    <h3 className="font-editorial text-xl text-[#082738] flex items-center gap-2">
+                      <ShieldAlert className="h-4 w-4 text-[#082738]" />
+                      Portfolio Risk Concentration
                     </h3>
-                    <p className="text-xs text-[#4A4A4A] mt-0.5">
-                      Severity tier distribution across all stress-tested provisions with trend trajectory.
+                    <p className="text-xs text-[#082738]/70 mt-1">
+                      Severity tier distribution across stress-tested provisions with trend trajectory.
                     </p>
                   </div>
-                  <span className="font-mono text-[10px] font-bold text-[#111111] bg-[#FFD1E3] border-2 border-[#111111] px-2.5 py-0.5 rounded-full">
-                    Risk Distribution
+                  <span className="text-xs font-medium text-[#082738] bg-[#F4E5C3] px-3 py-1 rounded-full">
+                    Risk distribution
                   </span>
                 </div>
 
-                {/* Recharts Composed Bar + Line Graph */}
                 <div className="h-48 sm:h-56 w-full pt-2">
                   <ResponsiveContainer width="100%" height="100%">
                     <ComposedChart
                       data={riskTrendData}
                       margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
                     >
-                      <CartesianGrid strokeDasharray="3 3" stroke="rgba(17,17,17,0.12)" />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#DEDBD1" />
                       <XAxis
                         dataKey="name"
-                        stroke="#111111"
-                        fontSize={10}
+                        stroke="#082738"
+                        fontSize={11}
                         tickLine={false}
                         axisLine={false}
                       />
                       <YAxis
-                        stroke="#111111"
-                        fontSize={10}
+                        stroke="#082738"
+                        fontSize={11}
                         tickLine={false}
                         axisLine={false}
                         tickFormatter={(v: number | string) => `${v}%`}
@@ -1147,13 +1135,13 @@ function Dashboard() {
                         content={({ active, payload, label }: { active?: boolean; payload?: ReadonlyArray<{ value?: number | string }>; label?: string | number }) => {
                           if (active && payload && payload.length) {
                             return (
-                              <div className="rounded-2xl border-2 border-[#111111] bg-[#FFFFFF] p-3 shadow-[4px_4px_0_#111111] text-xs font-mono">
-                                <p className="font-bold text-[#111111] text-[12px]">{label}</p>
-                                <p className="text-[#D9391E] mt-1 font-bold">
+                              <div className="rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC] p-3 text-xs">
+                                <p className="font-medium text-[#082738]">{label}</p>
+                                <p className="text-[#082738] mt-1 font-mono">
                                   Exposure: {payload[0]?.value}%
                                 </p>
-                                <p className="text-[#0B7A4B] font-bold">
-                                  Stress Benchmark: {payload[1]?.value}%
+                                <p className="text-[#082738]/70 font-mono">
+                                  Stress benchmark: {payload[1]?.value}%
                                 </p>
                               </div>
                             );
@@ -1161,7 +1149,7 @@ function Dashboard() {
                           return null;
                         }}
                       />
-                      <Bar dataKey="risk" stroke="#111111" strokeWidth={1.5} radius={[6, 6, 0, 0]}>
+                      <Bar dataKey="risk" stroke="#082738" strokeWidth={1} radius={[8, 8, 0, 0]}>
                         {riskTrendData.map((entry, index) => (
                           <Cell key={`bar-${index}`} fill={entry.fill} />
                         ))}
@@ -1169,37 +1157,36 @@ function Dashboard() {
                       <Line
                         type="monotone"
                         dataKey="target"
-                        stroke="#0B7A4B"
-                        strokeWidth={2.5}
-                        dot={{ r: 3.5, fill: "#0B7A4B", stroke: "#111111", strokeWidth: 1.5 }}
+                        stroke="#082738"
+                        strokeWidth={2}
+                        dot={{ r: 3.5, fill: "#BDE1F5", stroke: "#082738", strokeWidth: 1.5 }}
                         activeDot={{ r: 5 }}
                       />
                     </ComposedChart>
                   </ResponsiveContainer>
                 </div>
 
-                {/* Bottom Key Metric Indicators */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                  <div className="rounded-2xl border-2 border-[#111111] bg-[#FFD1E3] p-3.5 space-y-1">
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#111111] block">
-                      High Risk Exposure
+                  <div className="rounded-2xl bg-[#F4E5C3] p-4 space-y-1">
+                    <span className="text-xs font-medium text-[#082738]/75 block">
+                      High risk exposure
                     </span>
-                    <span className="font-mono text-base font-bold text-[#D9391E]">
+                    <span className="font-mono text-base font-medium text-[#082738]">
                       {formatUSD(totalExposureSurfaced > 0 ? totalExposureSurfaced * 0.42 : totalPortfolioValue * 0.15)}
                     </span>
-                    <span className="text-[11px] text-[#111111] block">
+                    <span className="text-xs text-[#082738]/75 block">
                       {highRiskContractsCount} priority {highRiskContractsCount === 1 ? "contract" : "contracts"} flagged
                     </span>
                   </div>
 
-                  <div className="rounded-2xl border-2 border-[#111111] bg-[#8FE3B8] p-3.5 space-y-1">
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#111111] block">
-                      Autonomous Remediation
+                  <div className="rounded-2xl bg-[#C7E3DE] p-4 space-y-1">
+                    <span className="text-xs font-medium text-[#082738]/75 block">
+                      Autonomous remediation
                     </span>
-                    <span className="font-mono text-base font-bold text-[#0B7A4B]">
-                      {autonomousRemediationRate} Success
+                    <span className="font-mono text-base font-medium text-[#082738]">
+                      {autonomousRemediationRate} success
                     </span>
-                    <span className="text-[11px] text-[#111111] block">
+                    <span className="text-xs text-[#082738]/75 block">
                       Neural clause diff pass rate
                     </span>
                   </div>
@@ -1208,32 +1195,32 @@ function Dashboard() {
             </div>
 
             {/* ── Quick-Launch Command Palette ── */}
-            <div className="space-y-3">
+            <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-[#111111] font-bold">
-                  Mission Control Intelligence Engines
+                <span className="text-sm font-medium text-[#082738]">
+                  Intelligence engines
                 </span>
-                <span className="font-mono text-[11px] font-bold text-[#0B7A4B]">
-                  Direct Pipeline Execution
+                <span className="text-xs text-[#082738]/70">
+                  Direct pipeline execution
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <Link
                   to="/simulate"
-                  className="brio-card-interactive p-5 flex flex-col justify-between space-y-4"
+                  className="group rounded-[24px] bg-[#C7E3DE] p-6 flex flex-col justify-between space-y-4"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="h-10 w-10 rounded-xl bg-[#8FE3B8] border-2 border-[#111111] grid place-items-center text-[#111111]">
+                    <div className="on-navy h-11 w-11 rounded-full bg-[#082738] grid place-items-center text-[#FDF8EC]">
                       <Zap className="h-5 w-5" />
                     </div>
-                    <ArrowUpRight className="h-4 w-4 text-[#111111]" />
+                    <ArrowUpRight className="h-5 w-5 text-[#082738] transition-transform duration-200 group-hover:rotate-45" />
                   </div>
                   <div>
-                    <h3 className="font-display text-base uppercase text-[#111111]">
+                    <h3 className="font-editorial text-xl text-[#082738]">
                       Impact Blast-Radius
                     </h3>
-                    <p className="text-xs text-[#4A4A4A] mt-1 leading-relaxed">
+                    <p className="text-xs text-[#082738]/80 mt-1.5 leading-relaxed">
                       Stress-test draft regulatory mandates against all contracts with automated clause diffing.
                     </p>
                   </div>
@@ -1241,19 +1228,19 @@ function Dashboard() {
 
                 <Link
                   to="/predictive"
-                  className="brio-card-interactive p-5 flex flex-col justify-between space-y-4"
+                  className="group rounded-[24px] bg-[#BDE1F5] p-6 flex flex-col justify-between space-y-4"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="h-10 w-10 rounded-xl bg-[#7EC8F5] border-2 border-[#111111] grid place-items-center text-[#111111]">
+                    <div className="on-navy h-11 w-11 rounded-full bg-[#082738] grid place-items-center text-[#FDF8EC]">
                       <Radar className="h-5 w-5" />
                     </div>
-                    <ArrowUpRight className="h-4 w-4 text-[#111111]" />
+                    <ArrowUpRight className="h-5 w-5 text-[#082738] transition-transform duration-200 group-hover:rotate-45" />
                   </div>
                   <div>
-                    <h3 className="font-display text-base uppercase text-[#111111]">
-                      Predictive Horizon Radar
+                    <h3 className="font-editorial text-xl text-[#082738]">
+                      Predictive Radar
                     </h3>
-                    <p className="text-xs text-[#4A4A4A] mt-1 leading-relaxed">
+                    <p className="text-xs text-[#082738]/80 mt-1.5 leading-relaxed">
                       Forensic timeline forecasting upcoming compliance obligations and amendment deadlines.
                     </p>
                   </div>
@@ -1262,39 +1249,39 @@ function Dashboard() {
                 <Link
                   to="/simulate"
                   search={{ tab: "what-if" }}
-                  className="brio-card-interactive p-5 flex flex-col justify-between space-y-4"
+                  className="group rounded-[24px] bg-[#F4E5C3] p-6 flex flex-col justify-between space-y-4"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="h-10 w-10 rounded-xl bg-[#FFF08A] border-2 border-[#111111] grid place-items-center text-[#111111]">
+                    <div className="on-navy h-11 w-11 rounded-full bg-[#082738] grid place-items-center text-[#FDF8EC]">
                       <FlaskConical className="h-5 w-5" />
                     </div>
-                    <ArrowUpRight className="h-4 w-4 text-[#111111]" />
+                    <ArrowUpRight className="h-5 w-5 text-[#082738] transition-transform duration-200 group-hover:rotate-45" />
                   </div>
                   <div>
-                    <h3 className="font-display text-base uppercase text-[#111111]">
+                    <h3 className="font-editorial text-xl text-[#082738]">
                       What-If Sandbox Lab
                     </h3>
-                    <p className="text-xs text-[#4A4A4A] mt-1 leading-relaxed">
-                      Synthesize zero-consequence regulatory amendments and inspect downstream balance-sheet exposure.
+                    <p className="text-xs text-[#082738]/80 mt-1.5 leading-relaxed">
+                      Synthesize zero-consequence regulatory amendments and inspect downstream exposure.
                     </p>
                   </div>
                 </Link>
 
                 <Link
                   to="/supply-chain"
-                  className="brio-card-interactive p-5 flex flex-col justify-between space-y-4"
+                  className="group rounded-[24px] bg-[#C4E0EB] p-6 flex flex-col justify-between space-y-4"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="h-10 w-10 rounded-xl bg-[#D9B8F5] border-2 border-[#111111] grid place-items-center text-[#111111]">
+                    <div className="on-navy h-11 w-11 rounded-full bg-[#082738] grid place-items-center text-[#FDF8EC]">
                       <Network className="h-5 w-5" />
                     </div>
-                    <ArrowUpRight className="h-4 w-4 text-[#111111]" />
+                    <ArrowUpRight className="h-5 w-5 text-[#082738] transition-transform duration-200 group-hover:rotate-45" />
                   </div>
                   <div>
-                    <h3 className="font-display text-base uppercase text-[#111111]">
+                    <h3 className="font-editorial text-xl text-[#082738]">
                       Supply Chain Contagion
                     </h3>
-                    <p className="text-xs text-[#4A4A4A] mt-1 leading-relaxed">
+                    <p className="text-xs text-[#082738]/80 mt-1.5 leading-relaxed">
                       Multi-hop cascading breach analysis across Tier-1 and Tier-2 vendor sub-processors.
                     </p>
                   </div>
@@ -1305,98 +1292,98 @@ function Dashboard() {
             {/* ── Twin Columns: Federal Register Live Radar (Left) & Audit Trail Ledger (Right) ── */}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
               {/* Left: Federal Register Live Feed */}
-              <div className="brio-card p-5 sm:p-6 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#111111] pb-3.5">
+              <div className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DEDBD1] pb-4">
                   <div className="flex items-center gap-2">
-                    <Globe className="h-4 w-4 text-[#0B7A4B]" />
-                    <h3 className="font-display text-lg uppercase text-[#111111]">
+                    <Globe className="h-4 w-4 text-[#082738]" />
+                    <h3 className="font-editorial text-xl text-[#082738]">
                       Federal Register Live Feed
                     </h3>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3">
-                    <div className="inline-flex items-center rounded-full border-2 border-[#111111] bg-[#FBF6E6] p-0.5">
+                    <div className="inline-flex items-center rounded-full bg-[#EEEBE5] p-1">
                       <button
                         type="button"
                         onClick={() => setFedViewMode("table")}
-                        className={`flex items-center gap-1 px-3 py-1 min-h-[32px] rounded-full text-[11px] font-mono font-bold transition-colors cursor-pointer ${
+                        className={`flex items-center gap-1 px-3 py-1 min-h-[34px] rounded-full text-xs font-medium transition-colors cursor-pointer ${
                           fedViewMode === "table"
-                            ? "bg-[#0B7A4B] text-white"
-                            : "text-[#111111] hover:bg-[#FFFFFF]"
+                            ? "bg-[#082738] text-[#FDF8EC]"
+                            : "text-[#082738] hover:bg-[#FDF8EC]"
                         }`}
                         title="Compact Table View"
                       >
-                        <TableIcon className="h-3 w-3" />
+                        <TableIcon className="h-3.5 w-3.5" />
                         Table
                       </button>
                       <button
                         type="button"
                         onClick={() => setFedViewMode("feed")}
-                        className={`flex items-center gap-1 px-3 py-1 min-h-[32px] rounded-full text-[11px] font-mono font-bold transition-colors cursor-pointer ${
+                        className={`flex items-center gap-1 px-3 py-1 min-h-[34px] rounded-full text-xs font-medium transition-colors cursor-pointer ${
                           fedViewMode === "feed"
-                            ? "bg-[#0B7A4B] text-white"
-                            : "text-[#111111] hover:bg-[#FFFFFF]"
+                            ? "bg-[#082738] text-[#FDF8EC]"
+                            : "text-[#082738] hover:bg-[#FDF8EC]"
                         }`}
                         title="Feed Card View"
                       >
-                        <LayoutList className="h-3 w-3" />
+                        <LayoutList className="h-3.5 w-3.5" />
                         Cards
                       </button>
                     </div>
 
                     <Link
                       to="/feed"
-                      className="text-xs font-mono font-bold text-[#0B7A4B] hover:underline flex items-center gap-1"
+                      className="text-xs font-medium text-[#082738] hover:underline underline-offset-4 flex items-center gap-1"
                     >
-                      Full Feed <ChevronRight className="h-3.5 w-3.5" />
+                      Full feed <ChevronRight className="h-3.5 w-3.5" />
                     </Link>
                   </div>
                 </div>
 
                 {fedData.results.length === 0 ? (
-                  <div className="p-8 text-center text-xs text-[#4A4A4A]">
+                  <div className="p-8 text-center text-sm text-[#082738]/70">
                     No active federal register items detected at this moment.
                   </div>
                 ) : fedViewMode === "table" ? (
-                  <div className="overflow-x-auto rounded-2xl border-2 border-[#111111] bg-[#FFFFFF]">
+                  <div className="overflow-x-auto rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC]">
                     <table className="w-full text-left text-xs">
                       <thead>
-                        <tr className="border-b-2 border-[#111111] bg-[#FBF6E6] text-[10px] font-mono font-bold uppercase tracking-wider text-[#111111]">
-                          <th className="px-3.5 py-2.5">Document Title &amp; Agency</th>
-                          <th className="px-3 py-2.5">Type</th>
-                          <th className="px-3 py-2.5">Published</th>
-                          <th className="px-3.5 py-2.5 text-right">Stress Test</th>
+                        <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5] text-xs font-medium text-[#082738]">
+                          <th className="px-4 py-3">Document &amp; Agency</th>
+                          <th className="px-3 py-3">Type</th>
+                          <th className="px-3 py-3">Published</th>
+                          <th className="px-4 py-3 text-right">Test</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y-2 divide-[#111111] text-[12px]">
+                      <tbody className="divide-y divide-[#DEDBD1] text-xs">
                         {fedData.results.slice(0, 5).map((doc) => (
                           <tr
                             key={doc.document_number}
-                            className="group hover:bg-[#FBF6E6] transition-colors"
+                            className="group hover:bg-[#EEEBE5]/50 transition-colors"
                           >
-                            <td className="px-3.5 py-2.5 max-w-[220px]">
-                              <span className="font-semibold text-[#111111] group-hover:text-[#0B7A4B] truncate block leading-snug">
+                            <td className="px-4 py-3 max-w-[220px]">
+                              <span className="font-medium text-[#082738] truncate block leading-snug">
                                 {doc.title}
                               </span>
-                              <span className="text-[11px] text-[#4A4A4A] block truncate mt-0.5">
-                                {doc.agencies?.[0]?.name ?? "Federal Agency"} &middot; <span className="font-mono text-[10px]">{doc.document_number}</span>
+                              <span className="text-[11px] text-[#082738]/65 block truncate mt-0.5">
+                                {doc.agencies?.[0]?.name ?? "Federal Agency"} &middot; <span className="font-mono">{doc.document_number}</span>
                               </span>
                             </td>
 
-                            <td className="px-3 py-2.5 whitespace-nowrap">
-                              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border border-[#111111] bg-[#8FE3B8] text-[#111111]">
+                            <td className="px-3 py-3 whitespace-nowrap">
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#C7E3DE] text-[#082738]">
                                 {doc.type ?? "RULE"}
                               </span>
                             </td>
 
-                            <td className="px-3 py-2.5 whitespace-nowrap text-[#4A4A4A] text-[11px] font-mono">
+                            <td className="px-3 py-3 whitespace-nowrap text-[#082738]/70 font-mono text-[11px]">
                               {doc.publication_date}
                             </td>
 
-                            <td className="px-3.5 py-2.5 whitespace-nowrap text-right">
+                            <td className="px-4 py-3 whitespace-nowrap text-right">
                               <Link
                                 to="/simulate"
-                                className="brio-btn-secondary !py-1 !px-2.5 !text-[11px] inline-flex items-center gap-1"
+                                className="coastal-pill-outline min-h-[34px] px-3 text-xs inline-flex items-center gap-1"
                               >
                                 Test
                                 <ArrowUpRight className="h-3 w-3" />
@@ -1412,28 +1399,28 @@ function Dashboard() {
                     {fedData.results.slice(0, 4).map((doc) => (
                       <div
                         key={doc.document_number}
-                        className="rounded-2xl border-2 border-[#111111] bg-[#FBF6E6] p-3.5 space-y-2"
+                        className="rounded-2xl border border-[#DEDBD1] bg-[#EEEBE5]/50 p-4 space-y-2"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-[10px] font-mono font-bold text-[#111111] border border-[#111111] bg-[#8FE3B8] px-2 py-0.5 rounded-full">
+                          <span className="text-[11px] font-medium text-[#082738] bg-[#C7E3DE] px-2.5 py-0.5 rounded-full">
                             {doc.type ?? "RULE"}
                           </span>
-                          <span className="font-mono text-[10px] text-[#4A4A4A]">
+                          <span className="font-mono text-[11px] text-[#082738]/65">
                             {doc.publication_date}
                           </span>
                         </div>
-                        <h4 className="text-xs font-semibold text-[#111111] line-clamp-2 leading-relaxed">
+                        <h4 className="text-sm font-medium text-[#082738] line-clamp-2 leading-relaxed">
                           {doc.title}
                         </h4>
                         <div className="flex items-center justify-between pt-1">
-                          <span className="text-[11px] text-[#4A4A4A] truncate max-w-[200px]">
+                          <span className="text-xs text-[#082738]/70 truncate max-w-[200px]">
                             {doc.agencies?.[0]?.name ?? "Federal Agency"}
                           </span>
                           <Link
                             to="/simulate"
-                            className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0B7A4B] hover:underline"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-[#082738] hover:underline underline-offset-4"
                           >
-                            Test On Portfolio <ArrowUpRight className="h-3 w-3" />
+                            Test on portfolio <ArrowUpRight className="h-3.5 w-3.5" />
                           </Link>
                         </div>
                       </div>
@@ -1443,48 +1430,48 @@ function Dashboard() {
               </div>
 
               {/* Right: Recent Forensic Audit Runs */}
-              <div className="brio-card p-5 sm:p-6 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#111111] pb-3.5">
+              <div className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DEDBD1] pb-4">
                   <div className="flex items-center gap-2">
-                    <ListChecks className="h-4 w-4 text-[#0B7A4B]" />
-                    <h3 className="font-display text-lg uppercase text-[#111111]">
+                    <ListChecks className="h-4 w-4 text-[#082738]" />
+                    <h3 className="font-editorial text-xl text-[#082738]">
                       Recent Forensic Action Plans
                     </h3>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3">
-                    <div className="inline-flex items-center rounded-full border-2 border-[#111111] bg-[#FBF6E6] p-0.5">
+                    <div className="inline-flex items-center rounded-full bg-[#EEEBE5] p-1">
                       <button
                         type="button"
                         onClick={() => setRunsViewMode("table")}
-                        className={`flex items-center gap-1 px-3 py-1 min-h-[32px] rounded-full text-[11px] font-mono font-bold transition-colors cursor-pointer ${
+                        className={`flex items-center gap-1 px-3 py-1 min-h-[34px] rounded-full text-xs font-medium transition-colors cursor-pointer ${
                           runsViewMode === "table"
-                            ? "bg-[#0B7A4B] text-white"
-                            : "text-[#111111] hover:bg-[#FFFFFF]"
+                            ? "bg-[#082738] text-[#FDF8EC]"
+                            : "text-[#082738] hover:bg-[#FDF8EC]"
                         }`}
                         title="Compact Table View"
                       >
-                        <TableIcon className="h-3 w-3" />
+                        <TableIcon className="h-3.5 w-3.5" />
                         Table
                       </button>
                       <button
                         type="button"
                         onClick={() => setRunsViewMode("feed")}
-                        className={`flex items-center gap-1 px-3 py-1 min-h-[32px] rounded-full text-[11px] font-mono font-bold transition-colors cursor-pointer ${
+                        className={`flex items-center gap-1 px-3 py-1 min-h-[34px] rounded-full text-xs font-medium transition-colors cursor-pointer ${
                           runsViewMode === "feed"
-                            ? "bg-[#0B7A4B] text-white"
-                            : "text-[#111111] hover:bg-[#FFFFFF]"
+                            ? "bg-[#082738] text-[#FDF8EC]"
+                            : "text-[#082738] hover:bg-[#FDF8EC]"
                         }`}
                         title="Feed Card View"
                       >
-                        <LayoutList className="h-3 w-3" />
+                        <LayoutList className="h-3.5 w-3.5" />
                         Cards
                       </button>
                     </div>
 
                     <Link
                       to="/actions"
-                      className="text-xs font-mono font-bold text-[#0B7A4B] hover:underline flex items-center gap-1"
+                      className="text-xs font-medium text-[#082738] hover:underline underline-offset-4 flex items-center gap-1"
                     >
                       All ({runs.length}) <ChevronRight className="h-3.5 w-3.5" />
                     </Link>
@@ -1492,22 +1479,22 @@ function Dashboard() {
                 </div>
 
                 {recentRuns.length === 0 ? (
-                  <div className="p-8 text-center text-xs text-[#4A4A4A]">
+                  <div className="p-8 text-center text-sm text-[#082738]/70">
                     No simulations executed yet. Run your first simulation to generate an immutable forensic record.
                   </div>
                 ) : runsViewMode === "table" ? (
-                  <div className="overflow-x-auto rounded-2xl border-2 border-[#111111] bg-[#FFFFFF]">
+                  <div className="overflow-x-auto rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC]">
                     <table className="w-full text-left text-xs">
                       <thead>
-                        <tr className="border-b-2 border-[#111111] bg-[#FBF6E6] text-[10px] font-mono font-bold uppercase tracking-wider text-[#111111]">
-                          <th className="px-3.5 py-2.5">Execution &amp; Trigger</th>
-                          <th className="px-3 py-2.5">Mode</th>
-                          <th className="px-3 py-2.5">Impacted</th>
-                          <th className="px-3 py-2.5">Exposure</th>
-                          <th className="px-3.5 py-2.5 text-right">Inspect</th>
+                        <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5] text-xs font-medium text-[#082738]">
+                          <th className="px-4 py-3">Execution &amp; Trigger</th>
+                          <th className="px-3 py-3">Mode</th>
+                          <th className="px-3 py-3">Impacted</th>
+                          <th className="px-3 py-3">Exposure</th>
+                          <th className="px-4 py-3 text-right">Inspect</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y-2 divide-[#111111] text-[12px]">
+                      <tbody className="divide-y divide-[#DEDBD1] text-xs">
                         {recentRuns.map((r) => {
                           const impactCount = (r.result.impacts ?? []).length;
                           let exposure = 0;
@@ -1523,41 +1510,39 @@ function Dashboard() {
                             <tr
                               key={r.id}
                               onClick={() => setSelectedRunForModal(r)}
-                              className="group hover:bg-[#FBF6E6] transition-colors cursor-pointer"
+                              className="group hover:bg-[#EEEBE5]/50 transition-colors cursor-pointer"
                             >
-                              <td className="px-3.5 py-2.5 max-w-[200px]">
-                                <span className="font-semibold text-[#111111] group-hover:text-[#0B7A4B] truncate block leading-snug">
+                              <td className="px-4 py-3 max-w-[200px]">
+                                <span className="font-medium text-[#082738] truncate block leading-snug">
                                   {r.result.summary || r.input_regulation_text || "Simulation Run"}
                                 </span>
-                                <span className="text-[11px] text-[#4A4A4A] block truncate mt-0.5">
-                                  ID: <span className="font-mono text-[10px]">{r.id.slice(0, 8)}</span> &middot; {new Date(r.created_at).toLocaleDateString()}
+                                <span className="text-[11px] text-[#082738]/65 block truncate mt-0.5">
+                                  ID: <span className="font-mono">{r.id.slice(0, 8)}</span> &middot; {new Date(r.created_at).toLocaleDateString()}
                                 </span>
                               </td>
 
-                              <td className="px-3 py-2.5 whitespace-nowrap">
-                                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold border border-[#111111] bg-[#FFF08A] text-[#111111]">
+                              <td className="px-3 py-3 whitespace-nowrap">
+                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#F4E5C3] text-[#082738]">
                                   {r.run_type.replace('_', ' ')}
                                 </span>
                               </td>
 
-                              <td className="px-3 py-2.5 whitespace-nowrap text-[#111111] font-semibold">
+                              <td className="px-3 py-3 whitespace-nowrap text-[#082738] font-medium">
                                 {impactCount} inst.
                               </td>
 
-                              <td className="px-3 py-2.5 whitespace-nowrap font-mono font-bold">
-                                <span className={exposure > 0 ? "text-[#D9391E]" : "text-[#4A4A4A]"}>
-                                  {formatUSD(exposure)}
-                                </span>
+                              <td className="px-3 py-3 whitespace-nowrap font-mono font-medium text-[#082738]">
+                                {formatUSD(exposure)}
                               </td>
 
-                              <td className="px-3.5 py-2.5 whitespace-nowrap text-right">
+                              <td className="px-4 py-3 whitespace-nowrap text-right">
                                 <button
                                   type="button"
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     setSelectedRunForModal(r);
                                   }}
-                                  className="brio-btn-secondary !py-1 !px-2.5 !text-[11px] inline-flex items-center gap-1 cursor-pointer"
+                                  className="coastal-pill-outline min-h-[34px] px-3 text-xs inline-flex items-center gap-1 cursor-pointer"
                                 >
                                   Inspect
                                   <ArrowRight className="h-3 w-3" />
@@ -1586,25 +1571,25 @@ function Dashboard() {
                         <div
                           key={r.id}
                           onClick={() => setSelectedRunForModal(r)}
-                          className="rounded-2xl border-2 border-[#111111] bg-[#FBF6E6] hover:bg-[#FFF08A] p-3.5 space-y-2 transition-colors cursor-pointer"
+                          className="rounded-2xl border border-[#DEDBD1] bg-[#EEEBE5]/50 hover:bg-[#C4E0EB]/40 p-4 space-y-2 transition-colors cursor-pointer"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="text-[10px] font-mono font-bold text-[#111111] border border-[#111111] bg-[#FFFFFF] px-2 py-0.5 rounded-full">
-                              {r.run_type.toUpperCase().replace('_', ' ')}
+                            <span className="text-[11px] font-medium text-[#082738] bg-[#FDF8EC] px-2.5 py-0.5 rounded-full">
+                              {r.run_type.replace('_', ' ')}
                             </span>
-                            <span className="font-mono text-[10px] text-[#4A4A4A]">
+                            <span className="font-mono text-[11px] text-[#082738]/65">
                               {new Date(r.created_at).toLocaleDateString()}
                             </span>
                           </div>
-                          <p className="text-xs text-[#111111] font-semibold line-clamp-2 leading-relaxed">
+                          <p className="text-sm text-[#082738] font-medium line-clamp-2 leading-relaxed">
                             {r.result.summary || r.input_regulation_text || "Simulation execution"}
                           </p>
-                          <div className="flex items-center justify-between pt-1 text-[11px] font-mono">
-                            <span className="text-[#D9391E] font-bold">
-                              {impactCount} Contracts &middot; {formatUSD(exposure)}
+                          <div className="flex items-center justify-between pt-1 text-xs">
+                            <span className="font-mono font-medium text-[#082738]">
+                              {impactCount} contracts &middot; {formatUSD(exposure)}
                             </span>
-                            <span className="text-[#0B7A4B] font-bold flex items-center gap-1 hover:underline">
-                              Inspect Run <ArrowRight className="h-3 w-3" />
+                            <span className="text-[#082738] font-medium flex items-center gap-1 hover:underline underline-offset-4">
+                              Inspect run <ArrowRight className="h-3.5 w-3.5" />
                             </span>
                           </div>
                         </div>
@@ -1620,52 +1605,52 @@ function Dashboard() {
         {/* ── Inspection Modal (via React Portal) ── */}
         {selectedRunForModal && typeof document !== "undefined" && createPortal(
           <div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#111111]/60"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/40"
             onClick={() => setSelectedRunForModal(null)}
             role="dialog"
             aria-modal="true"
           >
             <div
-              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[24px] border-2 border-[#111111] bg-[#FFFFFF] p-5 sm:p-8 shadow-[6px_6px_0_#111111] space-y-5"
+              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8 space-y-5"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 type="button"
                 onClick={() => setSelectedRunForModal(null)}
-                className="brio-btn-secondary !py-1.5 !px-3.5 !text-xs absolute top-4 right-4 sm:top-5 sm:right-5 z-20 flex items-center gap-1.5 cursor-pointer"
+                className="coastal-pill-outline min-h-[40px] px-4 text-xs absolute top-5 right-5 z-20 flex items-center gap-1.5 cursor-pointer"
                 aria-label="Close run inspection"
                 title="Close (or press Esc)"
               >
-                <span className="hidden sm:inline font-semibold">Close</span>
+                <span className="hidden sm:inline font-medium">Close</span>
                 <X className="h-4 w-4" />
               </button>
 
               {/* Modal Header */}
-              <div className="border-b-2 border-[#111111] pb-4 pr-20">
+              <div className="border-b border-[#DEDBD1] pb-5 pr-20">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full border-2 border-[#111111] px-2.5 py-0.5 font-mono text-[10px] uppercase font-bold tracking-wider bg-[#FFF08A] text-[#111111]">
-                    {selectedRunForModal.run_type.toUpperCase()}
+                  <span className="rounded-full bg-[#F4E5C3] px-3 py-0.5 text-xs font-medium text-[#082738]">
+                    {selectedRunForModal.run_type}
                   </span>
-                  <span className="font-mono text-xs text-[#4A4A4A]">
+                  <span className="font-mono text-xs text-[#082738]/65">
                     Logged: {new Date(selectedRunForModal.created_at).toLocaleString()}
                   </span>
                 </div>
-                <h2 className="mt-2.5 text-2xl font-display uppercase tracking-tight text-[#111111]">
+                <h2 className="font-editorial mt-3 text-2xl text-[#082738]">
                   {selectedRunForModal.result.summary || "Simulation Impact Report"}
                 </h2>
-                <div className="mt-1 font-mono text-xs text-[#4A4A4A]">
+                <div className="mt-1 font-mono text-xs text-[#082738]/65">
                   ID: {selectedRunForModal.id}
                 </div>
               </div>
 
               {/* Modal Body */}
-              <div className="space-y-4 text-xs font-mono">
+              <div className="space-y-4 text-sm">
                 {selectedRunForModal.input_regulation_text && (
                   <div>
-                    <span className="text-[10px] uppercase tracking-wider text-[#4A4A4A] font-bold block mb-1.5">
-                      Trigger Mandate
+                    <span className="text-xs font-medium text-[#082738]/70 block mb-1.5">
+                      Trigger mandate
                     </span>
-                    <div className="rounded-2xl border-2 border-[#111111] bg-[#FBF6E6] p-3.5 leading-relaxed text-[#111111] whitespace-pre-wrap max-h-36 overflow-y-auto">
+                    <div className="rounded-2xl bg-[#EEEBE5] p-4 font-mono text-xs leading-relaxed text-[#082738] whitespace-pre-wrap max-h-36 overflow-y-auto">
                       {selectedRunForModal.input_regulation_text}
                     </div>
                   </div>
@@ -1673,13 +1658,13 @@ function Dashboard() {
 
                 {(selectedRunForModal.result.remediation ?? []).length > 0 && (
                   <div>
-                    <span className="text-[10px] uppercase tracking-wider text-[#0B7A4B] font-bold block mb-1.5">
-                      Sequential Action Plan
+                    <span className="text-xs font-medium text-[#082738]/70 block mb-1.5">
+                      Sequential action plan
                     </span>
-                    <div className="space-y-2 rounded-2xl border-2 border-[#111111] bg-[#FBF6E6] p-3.5 text-xs font-sans">
+                    <div className="space-y-2.5 rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC] p-4 text-xs">
                       {(selectedRunForModal.result.remediation ?? []).map((step, idx) => (
-                        <div key={idx} className="flex items-start gap-2.5 text-[#111111]">
-                          <span className="font-mono text-[10.5px] font-bold text-[#111111] bg-[#FFF08A] px-2 py-0.5 rounded-full border border-[#111111] shrink-0">
+                        <div key={idx} className="flex items-start gap-2.5 text-[#082738]">
+                          <span className="font-mono text-[11px] font-medium text-[#082738] bg-[#C4E0EB] px-2.5 py-0.5 rounded-full shrink-0">
                             {String(idx + 1).padStart(2, "0")}
                           </span>
                           <span className="leading-relaxed pt-0.5">{step}</span>
@@ -1692,10 +1677,10 @@ function Dashboard() {
                 <div className="flex justify-end pt-2">
                   <Link
                     to="/actions"
-                    className="brio-btn-green inline-flex items-center gap-2 font-mono text-xs"
+                    className="coastal-pill-btn text-sm"
                   >
-                    View in Full Audit Trail
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    View in full audit trail
+                    <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               </div>

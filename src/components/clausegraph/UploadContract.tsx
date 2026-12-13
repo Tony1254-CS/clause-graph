@@ -18,7 +18,7 @@ export function UploadContract({ onClose }: Props) {
   const fileRef = useRef<HTMLInputElement>(null);
   const start = useServerFn(startContractExtraction);
   const qc = useQueryClient();
-  const { data: profile } = useQuery(profileQuery);
+  useQuery(profileQuery);
 
   const mutation = useMutation({
     mutationFn: async () => {
@@ -62,47 +62,50 @@ export function UploadContract({ onClose }: Props) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#082738]/40 p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[24px] border-2 border-[#111111] bg-[#FFFFFF] p-5 sm:p-6 shadow-[6px_6px_0_#111111]"
+        className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8 text-[#082738]"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mb-5 border-b-2 border-[#111111] pb-4">
-          <span className="brio-sticker bg-[#8FE3B8] text-[#111111]">New Document</span>
-          <h2 className="mt-2 font-display text-2xl uppercase text-[#111111]">Upload Contract</h2>
-          <p className="mt-1 text-sm text-[#4A4A4A]">
+        <div className="mb-6 border-b border-[#DEDBD1] pb-5">
+          <span className="inline-block rounded-full bg-[#C7E3DE] px-3 py-1 text-xs font-medium text-[#082738]">
+            New document
+          </span>
+          <h2 className="font-editorial mt-3 text-2xl text-[#082738]">Upload Contract</h2>
+          <p className="mt-1 text-sm text-[#082738]/75">
             AI will segment clauses and link them to regulations in your ontology.
           </p>
         </div>
 
         <div className="space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <label className="block">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111]">Name</span>
+              <span className="text-sm font-medium text-[#082738]">Contract name</span>
               <input
-                className="mt-1.5 brio-input"
+                className="coastal-input mt-1.5 w-full"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Q3 2026 Services Agreement"
               />
             </label>
             <label className="block">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111]">Counterparty</span>
+              <span className="text-sm font-medium text-[#082738]">Counterparty</span>
               <input
-                className="mt-1.5 brio-input"
+                className="coastal-input mt-1.5 w-full"
                 value={counterparty}
                 onChange={(e) => setCounterparty(e.target.value)}
                 placeholder="Acme Corp."
               />
             </label>
           </div>
+
           <label className="block">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111]">Contract value (USD)</span>
+            <span className="text-sm font-medium text-[#082738]">Contract value (USD)</span>
             <input
               type="number"
-              className="mt-1.5 brio-input font-mono"
+              className="coastal-input mt-1.5 w-full font-mono"
               value={value}
               onChange={(e) => setValue(e.target.value)}
               placeholder="2500000"
@@ -110,30 +113,30 @@ export function UploadContract({ onClose }: Props) {
           </label>
 
           <div>
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111]">Source file</span>
+            <span className="text-sm font-medium text-[#082738]">Source file</span>
             <div className="mt-1.5 flex flex-wrap items-center gap-3">
               <input
                 ref={fileRef}
                 type="file"
                 accept=".txt,.md,text/plain"
                 onChange={onFileChange}
-                className="text-xs font-medium text-[#111111] file:mr-3 file:rounded-full file:border-2 file:border-[#111111] file:bg-[#FFF08A] file:px-3.5 file:py-1.5 file:font-mono file:text-xs file:font-bold file:text-[#111111] hover:file:bg-[#8FE3B8]"
+                className="text-xs font-medium text-[#082738] file:mr-3 file:rounded-full file:border-0 file:bg-[#C4E0EB] file:px-4 file:py-2 file:text-xs file:font-medium file:text-[#082738] hover:file:bg-[#BDE1F5] cursor-pointer"
               />
               {fileName ? (
-                <span className="rounded-full border border-[#111111] bg-[#FBF6E6] px-2.5 py-0.5 font-mono text-xs font-bold text-[#0B7A4B]">
+                <span className="rounded-full bg-[#C7E3DE] px-3 py-1 font-mono text-xs text-[#082738]">
                   {fileName}
                 </span>
               ) : null}
             </div>
-            <p className="text-xs text-[#4A4A4A] mt-1.5">
-              .txt / .md supported now. PDF &amp; DOCX support planned.
+            <p className="mt-1.5 text-xs text-[#082738]/65">
+              .txt and .md supported now. PDF &amp; DOCX support planned.
             </p>
           </div>
 
           <label className="block">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#111111]">Contract text</span>
+            <span className="text-sm font-medium text-[#082738]">Contract text</span>
             <textarea
-              className="mt-1.5 brio-input min-h-[180px] rounded-[18px] py-3 font-mono text-xs"
+              className="coastal-input mt-1.5 min-h-[180px] w-full py-3 font-mono text-xs"
               value={rawText}
               onChange={(e) => setRawText(e.target.value)}
               placeholder="Paste the raw contract text here..."
@@ -141,15 +144,15 @@ export function UploadContract({ onClose }: Props) {
           </label>
 
           {error ? (
-            <p className="rounded-xl border-2 border-[#111111] bg-[#FFD1E3] px-3 py-2 text-xs font-bold text-[#D9391E]">
+            <p className="rounded-2xl bg-[#F4E5C3] px-4 py-3 text-sm text-[#082738]">
               {error}
             </p>
           ) : null}
 
-          <div className="flex flex-wrap justify-end gap-3 border-t-2 border-[#111111] pt-4">
+          <div className="flex flex-wrap justify-end gap-3 border-t border-[#DEDBD1] pt-5">
             <button
               type="button"
-              className="brio-btn-secondary px-5 py-2.5 text-xs min-h-[44px]"
+              className="coastal-pill-outline min-h-[44px] px-5 text-sm"
               onClick={onClose}
               disabled={mutation.isPending}
             >
@@ -157,11 +160,11 @@ export function UploadContract({ onClose }: Props) {
             </button>
             <button
               type="button"
-              className="brio-btn-green px-6 py-2.5 text-xs min-h-[44px] disabled:opacity-50"
+              className="coastal-pill-btn min-h-[44px] px-6 text-sm"
               onClick={() => mutation.mutate()}
               disabled={mutation.isPending || !name || !counterparty || !value || rawText.length < 40}
             >
-              {mutation.isPending ? "Uploading..." : "Analyze Contract"}
+              {mutation.isPending ? "Uploading..." : "Analyze contract"}
             </button>
           </div>
         </div>

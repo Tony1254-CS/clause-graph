@@ -42,19 +42,19 @@ function CodeBlock({ code, language, animate }: { code: string; language: string
   const { out, done, skip } = useTyping(code, animate && !reducedMotion);
   return (
     <div className="relative">
-      <pre className="max-h-[420px] overflow-auto rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-4 font-mono text-xs leading-[1.6] text-[#111111] whitespace-pre">
+      <pre className="max-h-[420px] overflow-auto rounded-[20px] border border-[#DEDBD1] bg-[#EEEBE5] p-5 font-mono text-xs leading-[1.6] text-[#082738] whitespace-pre">
         <code>{out}</code>
-        {!done && <span className="ml-0.5 inline-block h-4 w-2 translate-y-[3px] bg-[#0B7A4B]" />}
+        {!done && <span className="ml-0.5 inline-block h-4 w-2 translate-y-[3px] bg-[#082738]" />}
       </pre>
       {!done && (
         <button
           onClick={skip}
-          className="absolute right-3 top-3 rounded-full border-2 border-[#111111] bg-[#FFFFFF] px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-[#111111] hover:bg-[#FFF08A] cursor-pointer"
+          className="absolute right-3 top-3 rounded-full bg-[#FDF8EC] px-3 py-1 text-xs font-medium text-[#082738] hover:bg-[#C4E0EB] cursor-pointer"
         >
           Skip &rarr;
         </button>
       )}
-      <span className="absolute bottom-3 right-3 rounded-full border border-[#111111] bg-[#FFFFFF] px-2 py-0.5 font-mono text-[9px] font-bold uppercase tracking-wider text-[#111111]">
+      <span className="absolute bottom-3 right-3 rounded-full bg-[#FDF8EC] px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#082738]">
         {language}
       </span>
     </div>
@@ -111,26 +111,26 @@ export function ComplianceCodePanel({ regulationText, gap, regulationId, simulat
 
   if (status === "idle") {
     return (
-      <div className={`glass-panel p-5 flex flex-wrap items-center justify-between gap-4 ${className ?? ""}`}>
+      <div className={`flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 ${className ?? ""}`}>
         <div className="min-w-0">
-          <p className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#0B7A4B]">
-            <Terminal className="h-3.5 w-3.5" strokeWidth={2} /> Compliance-as-Code
+          <p className="flex items-center gap-1.5 text-xs font-medium text-[#082738]/70">
+            <Terminal className="h-3.5 w-3.5" strokeWidth={1.75} /> Compliance-as-Code
           </p>
-          <p className="mt-1 text-sm font-bold text-[#111111]">
+          <p className="mt-1 text-sm font-medium text-[#082738]">
             Generate an executable audit + IaC remediation for this gap.
           </p>
-          <p className="mt-0.5 text-xs text-[#4A4A4A] truncate">Gap: {gap}</p>
+          <p className="mt-0.5 text-xs text-[#082738]/70 truncate">Gap: {gap}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          <div role="tablist" className="flex rounded-full border-2 border-[#111111] bg-[#FBF6E6] p-1">
+          <div role="tablist" className="flex rounded-full bg-[#EEEBE5] p-1">
             {(["aws", "gcp", "azure"] as const).map((s) => (
               <button
                 key={s}
                 role="tab"
                 aria-selected={stack === s}
                 onClick={() => setStack(s)}
-                className={`min-h-[34px] rounded-full px-3.5 py-1 font-mono text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-                  stack === s ? "bg-[#0B7A4B] text-white" : "text-[#111111] hover:bg-[#FFF08A]"
+                className={`min-h-[36px] rounded-full px-3.5 py-1 font-mono text-xs font-medium uppercase transition-colors cursor-pointer ${
+                  stack === s ? "bg-[#082738] text-[#FDF8EC]" : "text-[#082738] hover:bg-[#C4E0EB]"
                 }`}
               >
                 {s}
@@ -139,9 +139,9 @@ export function ComplianceCodePanel({ regulationText, gap, regulationId, simulat
           </div>
           <button
             onClick={onGenerate}
-            className="brio-btn-green px-4 py-2 text-xs min-h-[44px]"
+            className="coastal-pill-btn min-h-[44px] px-5 text-sm"
           >
-            <PlayCircle className="h-4 w-4" strokeWidth={2} />
+            <PlayCircle className="h-4 w-4" strokeWidth={1.75} />
             Generate
           </button>
         </div>
@@ -151,20 +151,20 @@ export function ComplianceCodePanel({ regulationText, gap, regulationId, simulat
 
   if (status === "loading") {
     return (
-      <div className={`brio-card p-6 flex items-center gap-3 ${className ?? ""}`}>
-        <Loader2 className="h-4 w-4 animate-spin text-[#0B7A4B]" strokeWidth={2.5} />
-        <p className="text-sm font-medium text-[#4A4A4A]">Compiling audit script and remediation IaC...</p>
+      <div className={`flex items-center gap-3 rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 ${className ?? ""}`}>
+        <Loader2 className="h-4 w-4 animate-spin text-[#082738]" strokeWidth={2} />
+        <p className="text-sm text-[#082738]/75">Compiling audit script and remediation IaC...</p>
       </div>
     );
   }
 
   if (status === "error") {
     return (
-      <div className={`brio-card p-6 ${className ?? ""}`}>
-        <p className="text-sm font-semibold text-[#D9391E]">{error}</p>
+      <div className={`rounded-[24px] border border-[#DEDBD1] bg-[#F4E5C3] p-6 ${className ?? ""}`}>
+        <p className="text-sm font-medium text-[#082738]">{error}</p>
         <button
           onClick={onGenerate}
-          className="mt-3 brio-btn-secondary px-4 py-2 text-xs min-h-[44px]"
+          className="coastal-pill-outline mt-3 min-h-[44px] px-4 text-sm"
         >
           Retry &rarr;
         </button>
@@ -175,16 +175,16 @@ export function ComplianceCodePanel({ regulationText, gap, regulationId, simulat
   if (!artifact) return null;
 
   return (
-    <div className={`brio-card p-5 sm:p-6 flex flex-col gap-5 ${className ?? ""}`}>
-      <header className="flex items-start justify-between gap-4 flex-wrap border-b-2 border-[#111111] pb-4">
+    <div className={`flex flex-col gap-5 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8 ${className ?? ""}`}>
+      <header className="flex items-start justify-between gap-4 flex-wrap border-b border-[#DEDBD1] pb-5">
         <div>
-          <span className="brio-sticker bg-[#7EC8F5] text-[#111111]">
-            <FileCode className="h-3 w-3 mr-1 inline" strokeWidth={2} /> Compliance-as-Code &middot; {stack.toUpperCase()}
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C4E0EB] px-3 py-1 text-xs font-medium text-[#082738]">
+            <FileCode className="h-3.5 w-3.5" strokeWidth={1.75} /> Compliance-as-Code &middot; {stack.toUpperCase()}
           </span>
-          <h3 className="mt-2 font-display text-2xl uppercase tracking-tight text-[#111111]">
-            Executable Remediation
+          <h3 className="font-editorial mt-3 text-2xl text-[#082738]">
+            Executable remediation
           </h3>
-          <p className="mt-1 font-mono text-[11px] text-[#4A4A4A]">
+          <p className="mt-1 font-mono text-xs text-[#082738]/65">
             {new Date().toLocaleString()}
             {artifact.fallback && " · demo fallback"}
           </p>
@@ -192,36 +192,36 @@ export function ComplianceCodePanel({ regulationText, gap, regulationId, simulat
         <div className="flex flex-wrap items-center gap-2">
           <button
             onClick={onCopy}
-            className="brio-btn-secondary px-4 py-2 text-xs min-h-[44px]"
+            className="coastal-pill-outline min-h-[44px] px-4 text-sm"
           >
             {copied ? (
               <>
-                <Check className="h-3.5 w-3.5 text-[#0B7A4B]" strokeWidth={2.5} /> Copied
+                <Check className="h-4 w-4" strokeWidth={2} /> Copied
               </>
             ) : (
               <>
-                <Copy className="h-3.5 w-3.5" strokeWidth={2} /> Copy
+                <Copy className="h-4 w-4" strokeWidth={1.75} /> Copy
               </>
             )}
           </button>
           <button
             onClick={onDownload}
-            className="brio-btn-green px-4 py-2 text-xs min-h-[44px]"
+            className="coastal-pill-btn min-h-[44px] px-5 text-sm"
           >
-            <Download className="h-3.5 w-3.5" strokeWidth={2} /> Download
+            <Download className="h-4 w-4" strokeWidth={1.75} /> Download
           </button>
         </div>
       </header>
 
-      <div role="tablist" className="flex rounded-full border-2 border-[#111111] bg-[#FBF6E6] p-1 self-start">
+      <div role="tablist" className="flex rounded-full bg-[#EEEBE5] p-1 self-start">
         {(["audit", "remediation"] as const).map((k) => (
           <button
             key={k}
             role="tab"
             aria-selected={tab === k}
             onClick={() => setTab(k)}
-            className={`min-h-[36px] rounded-full px-4 py-1 font-mono text-[11px] font-bold uppercase tracking-wider transition-colors cursor-pointer ${
-              tab === k ? "bg-[#0B7A4B] text-white" : "text-[#111111] hover:bg-[#FFF08A]"
+            className={`min-h-[38px] rounded-full px-4 py-1 text-xs font-medium capitalize transition-colors cursor-pointer ${
+              tab === k ? "bg-[#082738] text-[#FDF8EC]" : "text-[#082738] hover:bg-[#C4E0EB]"
             }`}
           >
             {k}
@@ -231,20 +231,20 @@ export function ComplianceCodePanel({ regulationText, gap, regulationId, simulat
 
       {active && (
         <>
-          <p className="text-xs leading-[1.6] text-[#4A4A4A]">{active.description}</p>
+          <p className="text-sm leading-6 text-[#082738]/75">{active.description}</p>
           <CodeBlock code={active.code} language={active.language} animate={status === "done"} />
         </>
       )}
 
       {artifact.test_cases.length > 0 && (
         <section>
-          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#4A4A4A] mb-2">
+          <p className="mb-2 text-xs font-medium text-[#082738]/70">
             Test cases
           </p>
           <ul className="flex flex-col gap-2">
             {artifact.test_cases.map((t, i) => (
-              <li key={i} className="flex items-start gap-2.5 text-xs text-[#111111]">
-                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full border border-[#111111] bg-[#8FE3B8]" />
+              <li key={i} className="flex items-start gap-2.5 text-sm text-[#082738]">
+                <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-[#082738]" />
                 <span>{t}</span>
               </li>
             ))}

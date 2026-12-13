@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { z } from "zod";
-import { ArrowRight, Loader2, Scale, Zap } from "lucide-react";
+import { ArrowUpRight, Loader2, Sparkles } from "lucide-react";
 import {
   getToken,
   signInWithPassword,
@@ -45,6 +45,20 @@ function safeRedirect(raw?: string): string {
   } catch {
     return "/dashboard";
   }
+}
+
+function CoastalLogoMark() {
+  return (
+    <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <rect x="4" y="8" width="10" height="20" rx="2" fill="#082738" />
+      <rect x="16" y="4" width="12" height="24" rx="2" fill="#082738" fillOpacity="0.8" />
+      <rect x="7" y="12" width="4" height="3" rx="0.5" fill="#FDF8EC" />
+      <rect x="7" y="18" width="4" height="3" rx="0.5" fill="#FDF8EC" />
+      <rect x="20" y="9" width="4" height="3" rx="0.5" fill="#FDF8EC" />
+      <rect x="20" y="15" width="4" height="3" rx="0.5" fill="#FDF8EC" />
+      <rect x="20" y="21" width="4" height="3" rx="0.5" fill="#FDF8EC" />
+    </svg>
+  );
 }
 
 function AuthPage() {
@@ -102,57 +116,71 @@ function AuthPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#FBF6E6] px-6 py-10 text-[#111111] md:py-16">
-      <div className="mx-auto max-w-[460px]">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2.5 rounded-full border-2 border-[#111111] bg-white px-4 py-2 shadow-[2px_2px_0_#111111] transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#111111]"
-        >
-          <span className="grid h-7 w-7 place-items-center rounded-full border-2 border-[#111111] bg-[#8FE3B8]">
-            <Scale className="h-3.5 w-3.5 text-[#111111]" strokeWidth={2.2} />
-          </span>
-          <span className="font-display text-[18px] uppercase tracking-wide text-[#111111]">
-            ClauseGraph
-          </span>
-        </Link>
-
-        <div className="relative mt-8 rounded-[24px] border-2 border-[#111111] bg-white p-6 shadow-[6px_6px_0_#111111] sm:p-8">
-          <span
-            aria-hidden="true"
-            className="brio-sticker bg-[#FFF08A] mb-3"
-            style={{ ["--sticker-rot" as string]: "-2deg" }}
+    <div className="min-h-screen bg-[#FDF8EC] text-[#082738]">
+      {/* Top coastal sky band */}
+      <div className="bg-[#BDE1F5] px-4 pt-6 pb-20 sm:px-8 lg:px-20">
+        <div className="mx-auto flex max-w-[1280px] items-center justify-between">
+          <Link
+            to="/"
+            className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full px-2 py-1 text-[#082738]"
           >
+            <CoastalLogoMark />
+            <span className="font-editorial text-xl tracking-tight text-[#082738]">
+              ClauseGraph
+            </span>
+          </Link>
+
+          <Link
+            to="/"
+            className="inline-flex min-h-[48px] items-center rounded-full bg-[#FDF8EC] px-6 text-sm font-medium text-[#082738] transition-opacity hover:opacity-85"
+          >
+            Back to overview
+          </Link>
+        </div>
+      </div>
+
+      {/* Overlapping auth card */}
+      <main className="-mt-12 px-4 pb-16 sm:px-8">
+        <div className="mx-auto max-w-[464px] rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-10">
+          <span className="inline-block rounded-full bg-[#C4E0EB] px-3 py-1 text-xs font-medium text-[#082738]">
             {mode === "signup"
-              ? "NEW WORKSPACE"
+              ? "New workspace"
               : mode === "forgot"
-                ? "PASSWORD RECOVERY"
-                : "WORKSPACE ACCESS"}
+                ? "Password recovery"
+                : "Workspace access"}
           </span>
 
-          <h1 className="font-display-md text-[#111111]">
+          <h1 className="font-editorial mt-4 text-[32px] leading-[1.2] text-[#082738]">
             {mode === "signup"
               ? "Start a new workspace"
               : mode === "forgot"
                 ? "Recover your account"
                 : "Welcome back"}
           </h1>
+          <p className="mt-2 text-sm leading-6 text-[#082738]/70">
+            {mode === "signup"
+              ? "Set up your legal compliance workspace in seconds."
+              : mode === "forgot"
+                ? "Enter your workspace email to request recovery instructions."
+                : "Sign in to review contracts, simulations, and statutory updates."}
+          </p>
 
           {mode !== "forgot" && (
-            <div className="mt-6 mb-5">
+            <div className="mt-6">
               <button
                 type="button"
                 onClick={handleDemoAccess}
                 disabled={busy}
-                className="brio-btn-green w-full disabled:opacity-50"
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#C7E3DE] px-6 py-3 text-sm font-medium text-[#082738] cursor-pointer transition-colors hover:bg-[#BDE1F5] disabled:opacity-50"
               >
-                <Zap className="h-4 w-4" />
-                <span>Instant Hackathon Demo (1-Click Access)</span>
+                <Sparkles className="h-4 w-4" />
+                <span>Instant Evaluation Demo (1-Click Access)</span>
               </button>
 
-              <div className="mt-5 flex items-center gap-3">
-                <div className="h-[2px] flex-1 bg-[#111111]/15" />
-                <span className="type-label text-[#4A4A4A]">or with email</span>
-                <div className="h-[2px] flex-1 bg-[#111111]/15" />
+              <div className="my-6 flex items-center gap-3">
+                <div className="h-px flex-1 bg-[#DEDBD1]" />
+                <span className="text-xs text-[#082738]/60">or continue with email</span>
+                <div className="h-px flex-1 bg-[#DEDBD1]" />
               </div>
             </div>
           )}
@@ -160,49 +188,52 @@ function AuthPage() {
           <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-4">
             {mode === "signup" && (
               <label className="flex flex-col gap-1.5">
-                <span className="type-label text-[#4A4A4A]">Full name</span>
+                <span className="text-sm font-medium text-[#082738]">Full name</span>
                 <input
                   type="text"
                   autoComplete="name"
+                  placeholder="Alex Rivera"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="glass-input w-full"
+                  className="coastal-input w-full"
                 />
               </label>
             )}
             <label className="flex flex-col gap-1.5">
-              <span className="type-label text-[#4A4A4A]">Email</span>
+              <span className="text-sm font-medium text-[#082738]">Work email</span>
               <input
                 type="email"
                 required
                 autoComplete="email"
+                placeholder="counsel@company.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="glass-input w-full"
+                className="coastal-input w-full"
               />
             </label>
             {mode !== "forgot" && (
               <label className="flex flex-col gap-1.5">
-                <span className="type-label text-[#4A4A4A]">Password</span>
+                <span className="text-sm font-medium text-[#082738]">Password</span>
                 <input
                   type="password"
                   required
                   autoComplete={mode === "signup" ? "new-password" : "current-password"}
+                  placeholder="Minimum 8 characters"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   minLength={8}
-                  className="glass-input w-full"
+                  className="coastal-input w-full"
                 />
               </label>
             )}
 
             {error && (
-              <p className="rounded-xl border-2 border-[#111111] bg-[#FFD1E3] px-3 py-2 text-[13px] font-semibold text-[#111111]">
+              <p className="rounded-2xl bg-[#F4E5C3] px-4 py-3 text-sm text-[#082738]">
                 {error}
               </p>
             )}
             {notice && (
-              <p className="rounded-xl border-2 border-[#111111] bg-[#8FE3B8] px-3 py-2 text-[13px] font-semibold text-[#111111]">
+              <p className="rounded-2xl bg-[#C7E3DE] px-4 py-3 text-sm text-[#082738]">
                 {notice}
               </p>
             )}
@@ -210,28 +241,27 @@ function AuthPage() {
             <button
               type="submit"
               disabled={busy}
-              className="brio-btn-primary mt-1 w-full disabled:opacity-50"
+              className="coastal-pill-btn mt-2 w-full justify-between px-6"
             >
-              {busy ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Working…
-                </>
-              ) : (
-                <>
-                  {mode === "signup"
+              <span>
+                {busy
+                  ? "Working..."
+                  : mode === "signup"
                     ? "Create workspace"
                     : mode === "forgot"
                       ? "Send reset instructions"
                       : "Sign in"}
-                  <ArrowRight className="h-4 w-4" strokeWidth={2.2} />
-                </>
+              </span>
+              {busy ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <ArrowUpRight className="h-4 w-4" />
               )}
             </button>
           </form>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t-2 border-[#111111]/15 pt-4 text-[13px] font-semibold text-[#4A4A4A]">
-            {mode === "signin" && (
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-[#DEDBD1] pt-5 text-sm text-[#082738]/75">
+            {mode === "signin" ? (
               <>
                 <button
                   type="button"
@@ -240,7 +270,7 @@ function AuthPage() {
                     setError(null);
                     setNotice(null);
                   }}
-                  className="min-h-[36px] hover:text-[#111111] underline underline-offset-4 cursor-pointer"
+                  className="min-h-[44px] cursor-pointer underline underline-offset-4 hover:text-[#082738]"
                 >
                   Create a workspace
                 </button>
@@ -251,13 +281,12 @@ function AuthPage() {
                     setError(null);
                     setNotice(null);
                   }}
-                  className="min-h-[36px] hover:text-[#111111] underline underline-offset-4 cursor-pointer"
+                  className="min-h-[44px] cursor-pointer underline underline-offset-4 hover:text-[#082738]"
                 >
                   Forgot password?
                 </button>
               </>
-            )}
-            {mode !== "signin" && (
+            ) : (
               <button
                 type="button"
                 onClick={() => {
@@ -265,7 +294,7 @@ function AuthPage() {
                   setError(null);
                   setNotice(null);
                 }}
-                className="min-h-[36px] hover:text-[#111111] underline underline-offset-4 cursor-pointer"
+                className="min-h-[44px] cursor-pointer underline underline-offset-4 hover:text-[#082738]"
               >
                 ← Back to sign in
               </button>
@@ -273,12 +302,18 @@ function AuthPage() {
           </div>
         </div>
 
-        <footer className="mt-8 flex flex-wrap items-center justify-center gap-5 text-[13px] font-semibold text-[#4A4A4A]">
-          <Link to="/terms" className="hover:text-[#111111] hover:underline">Terms</Link>
-          <Link to="/privacy" className="hover:text-[#111111] hover:underline">Privacy</Link>
-          <Link to="/refund" className="hover:text-[#111111] hover:underline">Refunds</Link>
+        <footer className="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm text-[#082738]/70">
+          <Link to="/terms" className="hover:text-[#082738] hover:underline underline-offset-4">
+            Terms
+          </Link>
+          <Link to="/privacy" className="hover:text-[#082738] hover:underline underline-offset-4">
+            Privacy
+          </Link>
+          <Link to="/refund" className="hover:text-[#082738] hover:underline underline-offset-4">
+            Refunds
+          </Link>
         </footer>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }

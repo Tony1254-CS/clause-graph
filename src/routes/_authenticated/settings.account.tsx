@@ -93,19 +93,18 @@ function AccountPage() {
 
   return (
     <AppShell>
-      <div className="w-full max-w-[900px] flex flex-col gap-7 pb-12">
-        <header className="border-b-2 border-[#111111] pb-5">
-          <span className="brio-sticker bg-[#FFF08A] text-[#111111]">Account</span>
-          <h1 className="mt-3 font-display text-3xl sm:text-4xl uppercase leading-tight text-[#111111]">
-            Account &amp; Workspace
+      <div className="w-full max-w-[900px] flex flex-col gap-6 pb-12">
+        <header className="border-b border-[#DEDBD1] pb-5">
+          <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
+            Account &amp; workspace
           </h1>
-          <p className="mt-2 text-sm text-[#4A4A4A] max-w-[62ch]">
-            Your profile, sign-out, and workspace controls. Only admins can delete a workspace.
+          <p className="mt-1.5 text-[14px] text-[#082738]/70">
+            Manage your personal sign-in, active workspace details, and organization lifecycle.
           </p>
         </header>
 
-        <section className="brio-card p-6">
-          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#0B7A4B]">
+        <section className="coastal-card p-6">
+          <p className="text-[12px] font-semibold text-[#082738]/75">
             Profile
           </p>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -114,12 +113,12 @@ function AccountPage() {
             <Field label="Workspace" value={profile.data?.org?.name ?? "—"} />
             <Field label="Plan" value={(usage.data?.plan ?? "free").toUpperCase()} mono />
           </div>
-          <div className="mt-6 flex flex-wrap gap-3 border-t-2 border-[#111111] pt-5">
+          <div className="mt-6 flex flex-wrap gap-3 border-t border-[#DEDBD1] pt-5">
             <button
               type="button"
               onClick={handleSignOut}
               disabled={busy === "signout"}
-              className="brio-btn-secondary px-5 py-2.5 text-xs min-h-[44px] disabled:opacity-60"
+              className="coastal-pill-outline px-5 py-2.5 text-[13px] font-medium min-h-[44px] inline-flex items-center gap-2 disabled:opacity-60 cursor-pointer"
             >
               {busy === "signout" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
               Sign out
@@ -128,17 +127,17 @@ function AccountPage() {
         </section>
 
         {isAdmin ? (
-          <section className="brio-card bg-[#FFD1E3] p-6">
+          <section className="rounded-[12px] border border-[#082738]/25 bg-[#F4E5C3] p-6">
             <div className="flex items-start gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border-2 border-[#111111] bg-[#FFFFFF] text-[#D9391E]">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738]">
                 <AlertTriangle className="h-4 w-4" />
               </div>
               <div>
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#D9391E]">
-                  Danger Zone
+                <p className="text-[11px] font-semibold text-[#082738]/75">
+                  Danger zone
                 </p>
-                <h2 className="mt-1 font-display text-2xl uppercase text-[#111111]">Delete workspace</h2>
-                <p className="mt-2 text-xs leading-relaxed text-[#111111]/85 max-w-[62ch]">
+                <h2 className="mt-1 font-editorial text-[22px] text-[#082738]">Delete workspace</h2>
+                <p className="mt-2 text-[13px] leading-relaxed text-[#082738]/80 max-w-[62ch]">
                   This permanently removes the {orgName} workspace, all contracts, simulation
                   results, action plans, and teammates. Any active subscription will be canceled at
                   the end of the current billing period. Deletion is scheduled for 30 days from
@@ -148,29 +147,29 @@ function AccountPage() {
             </div>
 
             {scheduledAt ? (
-              <div className="mt-5 rounded-[18px] border-2 border-[#111111] bg-[#FFFFFF] p-4">
-                <p className="text-xs font-medium text-[#111111]">
+              <div className="mt-5 rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] p-4">
+                <p className="text-[13px] font-medium text-[#082738]">
                   Deletion is scheduled for{" "}
-                  <span className="font-mono font-bold">{fmtDate(scheduledAt)}</span>.
+                  <span className="font-mono font-semibold">{fmtDate(scheduledAt)}</span>.
                 </p>
                 <button
                   type="button"
                   onClick={handleCancel}
                   disabled={busy === "cancel"}
-                  className="mt-3 brio-btn-green px-5 py-2.5 text-xs min-h-[44px] disabled:opacity-60"
+                  className="mt-3 coastal-pill-btn px-5 py-2.5 text-[13px] font-medium min-h-[44px] inline-flex items-center gap-2 disabled:opacity-60 cursor-pointer"
                 >
                   {busy === "cancel" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                   Cancel deletion
                 </button>
               </div>
             ) : (
-              <div className="mt-5 rounded-[18px] border-2 border-[#111111] bg-[#FFFFFF] p-4 sm:p-5">
-                <label className="block text-xs font-medium text-[#111111]">
+              <div className="mt-5 rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] p-4 sm:p-5">
+                <label className="block text-[13px] font-medium text-[#082738]">
                   Type{" "}
-                  <span className="font-mono font-bold">{orgName}</span> to confirm
+                  <span className="font-mono font-semibold">{orgName}</span> to confirm
                 </label>
                 <input
-                  className="mt-2 brio-input"
+                  className="mt-2 coastal-input w-full"
                   value={confirm}
                   onChange={(e) => setConfirm(e.target.value)}
                   placeholder={orgName}
@@ -179,7 +178,7 @@ function AccountPage() {
                   type="button"
                   onClick={handleDelete}
                   disabled={!canConfirm || busy === "delete"}
-                  className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full border-2 border-[#111111] bg-[#D9391E] px-5 py-2.5 text-xs font-bold text-white hover:opacity-90 transition-opacity disabled:opacity-40 cursor-pointer"
+                  className="on-navy mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#082738] bg-[#082738] px-5 py-2.5 text-[13px] font-medium text-[#FDF8EC] hover:opacity-90 transition-opacity disabled:opacity-40 cursor-pointer"
                 >
                   {busy === "delete" ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
                   Delete workspace
@@ -188,7 +187,7 @@ function AccountPage() {
             )}
 
             {error ? (
-              <p className="mt-3 rounded-xl border-2 border-[#111111] bg-[#FFFFFF] p-3 text-xs font-bold text-[#D9391E]">{error}</p>
+              <p className="mt-3 rounded-[10px] border border-[#082738]/25 bg-[#FDF8EC] p-3 text-[12px] font-medium text-[#082738]">{error}</p>
             ) : null}
           </section>
         ) : null}
@@ -207,11 +206,11 @@ function Field({
   mono?: boolean;
 }) {
   return (
-    <div className="rounded-[16px] border-2 border-[#111111] bg-[#FBF6E6] p-4">
-      <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#4A4A4A]">
+    <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4">
+      <p className="text-[11px] font-medium text-[#082738]/65">
         {label}
       </p>
-      <p className={`mt-1.5 text-sm font-bold text-[#111111] ${mono ? "font-mono" : ""}`}>{value}</p>
+      <p className={`mt-1.5 text-[14px] font-semibold text-[#082738] ${mono ? "font-mono" : ""}`}>{value}</p>
     </div>
   );
 }

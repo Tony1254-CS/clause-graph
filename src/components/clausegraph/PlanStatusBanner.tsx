@@ -117,11 +117,11 @@ function Banner({
   icon: React.ReactNode;
   children: React.ReactNode;
 }) {
-  const cls = tone === "risk" ? "bg-[#FFD1E3] text-[#111111]" : "bg-[#FFF08A] text-[#111111]";
+  const cls = tone === "risk" ? "bg-[#F4E5C3] text-[#082738]" : "bg-[#C4E0EB] text-[#082738]";
   return (
     <div
       role="status"
-      className={`flex w-full items-center justify-center gap-2 border-b-2 border-[#111111] px-4 py-2.5 text-center text-[13px] font-medium ${cls}`}
+      className={`flex w-full items-center justify-center gap-2 border-b border-[#DEDBD1] px-4 py-2.5 text-center text-sm ${cls}`}
     >
       <span className="shrink-0">{icon}</span>
       <span>{children}</span>

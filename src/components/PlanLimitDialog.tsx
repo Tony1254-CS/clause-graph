@@ -70,22 +70,24 @@ export function PlanLimitDialog() {
       aria-modal="true"
     >
       <div
-        className="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-[24px] border-2 border-[#111111] bg-[#FFFFFF] p-6 sm:p-8 shadow-[6px_6px_0_#111111]"
+        className="w-full max-w-3xl max-h-[92vh] overflow-y-auto rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <span className="brio-sticker bg-[#FFF08A] text-[#111111]">Upgrade</span>
-            <h2 className="mt-3 font-display text-[28px] leading-tight uppercase text-[#111111]">
+            <span className="inline-block rounded-full bg-[#F4E5C3] px-3 py-1 text-xs font-medium text-[#082738]">
+              Upgrade
+            </span>
+            <h2 className="font-editorial mt-3 text-2xl leading-snug text-[#082738]">
               {copy.title}
             </h2>
-            <p className="mt-2 text-sm text-[#4A4A4A] max-w-[62ch]">{copy.body}</p>
+            <p className="mt-2 max-w-[62ch] text-sm leading-6 text-[#082738]/75">{copy.body}</p>
           </div>
           <button
             type="button"
             aria-label="Close"
             onClick={() => setReason(null)}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-[#111111] bg-[#FBF6E6] text-[#111111] hover:bg-[#FFD1E3] transition-colors cursor-pointer"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#EEEBE5] text-[#082738] hover:bg-[#C4E0EB] transition-colors cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
@@ -97,18 +99,18 @@ export function PlanLimitDialog() {
           ))}
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t-2 border-[#111111] pt-5">
+        <div className="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-[#DEDBD1] pt-5">
           <button
             type="button"
             onClick={() => setReason(null)}
-            className="brio-btn-secondary px-5 py-2.5 text-xs min-h-[44px]"
+            className="coastal-pill-outline px-5 text-sm"
           >
             Not now
           </button>
           <Link
             to="/settings/billing"
             onClick={() => setReason(null)}
-            className="brio-btn-green px-5 py-2.5 text-xs min-h-[44px]"
+            className="coastal-pill-btn px-5 text-sm"
           >
             View plans <ArrowUpRight className="h-4 w-4" />
           </Link>
@@ -123,35 +125,35 @@ function PlanMini({ planId }: { planId: PlanId }) {
   const featured = planId === "pro";
   return (
     <div
-      className={`rounded-[20px] border-2 border-[#111111] p-4 flex flex-col gap-3 ${
+      className={`rounded-[24px] p-5 flex flex-col gap-3 ${
         featured
-          ? "bg-[#0B7A4B] text-white shadow-[4px_4px_0_#111111]"
-          : "bg-[#FBF6E6] text-[#111111]"
+          ? "on-navy bg-[#082738] text-[#FDF8EC]"
+          : "border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738]"
       }`}
     >
       <div className="flex items-center justify-between gap-2">
-        <p className="font-display text-xl uppercase">{p.name}</p>
+        <p className="font-editorial text-xl">{p.name}</p>
         {featured && (
-          <span className="rounded-full border-2 border-[#111111] bg-[#FFF08A] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#111111]">
+          <span className="rounded-full bg-[#BDE1F5] px-2.5 py-0.5 text-xs font-medium text-[#082738]">
             Popular
           </span>
         )}
       </div>
       <div>
-        <span className="font-display text-3xl">${p.priceUsd}</span>
-        <span className={`ml-1 font-mono text-xs ${featured ? "text-white/80" : "text-[#4A4A4A]"}`}>/ mo</span>
+        <span className="stat-number !text-inherit">${p.priceUsd}</span>
+        <span className={`ml-1 text-xs ${featured ? "text-[#FDF8EC]/75" : "text-[#082738]/70"}`}>/ mo</span>
       </div>
-      <ul className={`flex flex-col gap-2 text-xs font-medium ${featured ? "text-white/95" : "text-[#111111]"}`}>
+      <ul className={`flex flex-col gap-2 text-xs ${featured ? "text-[#FDF8EC]/90" : "text-[#082738]"}`}>
         <li className="flex items-start gap-2">
-          <Check className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${featured ? "text-[#8FE3B8]" : "text-[#0B7A4B]"}`} strokeWidth={2.5} />
+          <Check className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${featured ? "text-[#BDE1F5]" : "text-[#082738]"}`} strokeWidth={2} />
           {formatLimit(p.contracts)} contracts
         </li>
         <li className="flex items-start gap-2">
-          <Check className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${featured ? "text-[#8FE3B8]" : "text-[#0B7A4B]"}`} strokeWidth={2.5} />
+          <Check className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${featured ? "text-[#BDE1F5]" : "text-[#082738]"}`} strokeWidth={2} />
           {formatLimit(p.simulationsPerMonth)} simulations / mo
         </li>
         <li className="flex items-start gap-2">
-          <Check className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${featured ? "text-[#8FE3B8]" : "text-[#0B7A4B]"}`} strokeWidth={2.5} />
+          <Check className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${featured ? "text-[#C7E3DE]" : "text-[#082738]"}`} strokeWidth={2.25} />
           {formatLimit(p.seats)} seats
         </li>
       </ul>

@@ -14,13 +14,13 @@ export function RouteError({
   const router = useRouter();
   return (
     <AppShell>
-      <div className="mx-auto max-w-lg rounded-[24px] border-2 border-[#111111] bg-white p-8 shadow-[4px_4px_0_#111111]">
-        <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#111111] bg-[#FFD1E3] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-[#111111]">
-          <AlertTriangle className="h-3.5 w-3.5 text-[#D9391E]" />
+      <div className="mx-auto max-w-lg rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-8">
+        <div className="inline-flex items-center gap-2 rounded-full bg-[#F4E5C3] px-3 py-1 text-xs font-medium text-[#082738]">
+          <AlertTriangle className="h-3.5 w-3.5" />
           Error
         </div>
-        <h1 className="font-display-md mt-4 text-[#111111]">{title}</h1>
-        <p className="mt-2 text-[15px] leading-[1.6] text-[#4A4A4A]">
+        <h1 className="font-editorial mt-4 text-2xl text-[#082738]">{title}</h1>
+        <p className="mt-2 text-base leading-6 text-[#082738]/75">
           {error?.message || "An unexpected error occurred."}
         </p>
         <button
@@ -29,7 +29,7 @@ export function RouteError({
             router.invalidate();
             reset();
           }}
-          className="brio-btn-primary mt-6"
+          className="coastal-pill-btn mt-6"
         >
           <RotateCcw className="h-4 w-4" />
           Try again

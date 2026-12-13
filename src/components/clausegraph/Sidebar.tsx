@@ -116,6 +116,18 @@ const SETTINGS_GROUP: NavGroup = {
   ],
 };
 
+function CoastalRailMark() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+      <rect x="4" y="8" width="10" height="20" rx="2" fill="#FDF8EC" />
+      <rect x="16" y="4" width="12" height="24" rx="2" fill="#BDE1F5" />
+      <rect x="7" y="13" width="4" height="3" rx="0.5" fill="#082738" />
+      <rect x="20" y="10" width="4" height="3" rx="0.5" fill="#082738" />
+      <rect x="20" y="16" width="4" height="3" rx="0.5" fill="#082738" />
+    </svg>
+  );
+}
+
 function isItemActive(pathname: string, item: NavItem): boolean {
   const cleanPath = pathname.replace(/\/+$/, "") || "/";
   const base = (item.match ?? item.to).replace(/\/+$/, "");
@@ -149,19 +161,19 @@ function RailLink({
       onClick={onNavigate}
       aria-label={item.label}
       title={item.label}
-      className={`group relative grid min-w-0 items-center rounded-full border-2 transition-all duration-150 ${
-        compact ? "min-h-[40px] grid-cols-[36px_minmax(0,1fr)]" : "min-h-[44px] grid-cols-[40px_minmax(0,1fr)]"
+      className={`group relative grid min-w-0 items-center rounded-full transition-colors duration-150 ${
+        compact ? "min-h-[42px] grid-cols-[38px_minmax(0,1fr)]" : "min-h-[44px] grid-cols-[42px_minmax(0,1fr)]"
       } ${
         isActive
-          ? "border-[#111111] bg-[#0B7A4B] text-white shadow-[2px_2px_0_#111111]"
-          : "border-transparent text-[#111111] hover:border-[#111111] hover:bg-[#FFF08A]"
+          ? "on-navy bg-[#082738] text-[#FDF8EC]"
+          : "text-[#082738] hover:bg-[#C4E0EB]"
       }`}
     >
-      <span className={`grid shrink-0 place-items-center ${compact ? "h-9 w-9" : "h-10 w-10"}`}>
-        <Icon className="h-[18px] w-[18px]" strokeWidth={2} />
+      <span className={`grid shrink-0 place-items-center ${compact ? "h-[38px] w-[38px]" : "h-[42px] w-[42px]"}`}>
+        <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
       </span>
       <span
-        className={`min-w-0 truncate pr-3 text-[13.5px] font-semibold transition-opacity duration-150 ${
+        className={`min-w-0 truncate pr-3 text-sm font-medium transition-opacity duration-150 ${
           expanded ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
@@ -197,19 +209,19 @@ function CollapsibleNavSection({
         aria-expanded={isOpen}
         aria-label={group.title}
         title={group.title}
-        className={`group relative grid min-h-[44px] w-full min-w-0 grid-cols-[40px_minmax(0,1fr)] items-center rounded-full border-2 transition-all duration-150 cursor-pointer ${
+        className={`group relative grid min-h-[44px] w-full min-w-0 grid-cols-[42px_minmax(0,1fr)] items-center rounded-full transition-colors duration-150 cursor-pointer ${
           highlightParent
-            ? "border-[#111111] bg-[#8FE3B8] text-[#111111] shadow-[2px_2px_0_#111111]"
+            ? "bg-[#C7E3DE] text-[#082738]"
             : isOpen && expanded
-              ? "border-[#111111] bg-[#FBF6E6] text-[#111111]"
-              : "border-transparent text-[#111111] hover:border-[#111111] hover:bg-[#FFF08A]"
+              ? "bg-[#EEEBE5] text-[#082738]"
+              : "text-[#082738] hover:bg-[#C4E0EB]"
         }`}
       >
-        <span className="grid h-10 w-10 shrink-0 place-items-center">
-          <GroupIcon className="h-[18px] w-[18px]" strokeWidth={2} />
+        <span className="grid h-[42px] w-[42px] shrink-0 place-items-center">
+          <GroupIcon className="h-[18px] w-[18px]" strokeWidth={1.75} />
         </span>
         <span
-          className={`flex min-w-0 items-center justify-between gap-2 pr-3 text-[13.5px] font-semibold transition-opacity duration-150 ${
+          className={`flex min-w-0 items-center justify-between gap-2 pr-3 text-sm font-medium transition-opacity duration-150 ${
             expanded ? "opacity-100" : "pointer-events-none opacity-0"
           }`}
         >
@@ -218,13 +230,13 @@ function CollapsibleNavSection({
             className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
               isOpen ? "rotate-180" : "rotate-0"
             }`}
-            strokeWidth={2.2}
+            strokeWidth={1.75}
           />
         </span>
       </button>
 
       {expanded && isOpen && (
-        <div className="mt-1.5 flex flex-col gap-1 rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-1.5">
+        <div className="mt-1 flex flex-col gap-1 rounded-[20px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-1.5">
           {group.items.map((item) => (
             <RailLink
               key={item.to}
@@ -268,20 +280,20 @@ export function Sidebar() {
         onMouseLeave={() => setExpanded(false)}
         onFocus={() => setExpanded(true)}
         onBlur={onBlur}
-        className={`fixed inset-y-0 left-0 z-30 flex flex-col border-r-2 border-[#111111] bg-white px-3 py-4 transition-[width] duration-200 ease-out ${
-          expanded ? "w-[256px] shadow-[4px_0_0_#111111]" : "w-[68px]"
+        className={`fixed inset-y-0 left-0 z-30 flex flex-col border-r border-[#DEDBD1] bg-[#FDF8EC] px-3 py-4 transition-[width] duration-200 ease-out ${
+          expanded ? "w-[256px]" : "w-[68px]"
         }`}
       >
         <Link
           to="/dashboard"
           aria-label="ClauseGraph home"
-          className="mb-4 grid h-11 min-w-0 grid-cols-[40px_minmax(0,1fr)] items-center text-[#111111]"
+          className="mb-5 grid h-11 min-w-0 grid-cols-[42px_minmax(0,1fr)] items-center text-[#082738]"
         >
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-[#111111] bg-[#0B7A4B] text-white">
-            <Scale className="h-4 w-4" strokeWidth={2.2} />
+          <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-[#082738]">
+            <CoastalRailMark />
           </span>
           <span
-            className={`min-w-0 truncate pl-2.5 font-display text-[20px] uppercase tracking-wide transition-opacity duration-150 ${
+            className={`font-editorial min-w-0 truncate pl-2.5 text-xl transition-opacity duration-150 ${
               expanded ? "opacity-100" : "pointer-events-none opacity-0"
             }`}
           >
@@ -289,7 +301,7 @@ export function Sidebar() {
           </span>
         </Link>
 
-        <nav className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto no-scrollbar py-1">
+        <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto no-scrollbar py-1">
           <RailLink item={DASHBOARD_ITEM} expanded={expanded} />
 
           {NAV_GROUPS.map((group) => (
@@ -302,12 +314,12 @@ export function Sidebar() {
             />
           ))}
 
-          <div className="mt-1 border-t-2 border-[#111111]/15 pt-1.5">
+          <div className="mt-2 border-t border-[#DEDBD1] pt-2">
             <RailLink item={ACTION_PLANS_ITEM} expanded={expanded} />
           </div>
         </nav>
 
-        <div className="mt-auto shrink-0 border-t-2 border-[#111111] pt-2">
+        <div className="mt-auto shrink-0 border-t border-[#DEDBD1] pt-2">
           <CollapsibleNavSection
             group={SETTINGS_GROUP}
             expanded={expanded}
@@ -345,29 +357,32 @@ export function MobileSidebarDrawer({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex md:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
-      <div className="fixed inset-0 bg-[#111111]/60" onClick={onClose} />
-      <aside className="relative z-10 flex h-full w-[min(300px,85vw)] flex-col border-r-2 border-[#111111] bg-white px-4 py-4 shadow-[4px_0_0_#111111]">
-        <div className="mb-4 flex items-center justify-between border-b-2 border-[#111111] pb-3">
+    <div
+      className="fixed inset-0 z-50 flex md:hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Navigation menu"
+    >
+      <div className="fixed inset-0 bg-[#082738]/40" onClick={onClose} />
+      <aside className="relative z-10 flex h-full w-[min(300px,85vw)] flex-col border-r border-[#DEDBD1] bg-[#FDF8EC] px-4 py-4">
+        <div className="mb-4 flex items-center justify-between border-b border-[#DEDBD1] pb-3">
           <Link to="/dashboard" onClick={onClose} className="flex items-center gap-2.5">
-            <span className="grid h-9 w-9 place-items-center rounded-full border-2 border-[#111111] bg-[#0B7A4B] text-white">
-              <Scale className="h-4 w-4" strokeWidth={2.2} />
+            <span className="grid h-10 w-10 place-items-center rounded-full bg-[#082738]">
+              <CoastalRailMark />
             </span>
-            <span className="font-display text-[20px] uppercase tracking-wide text-[#111111]">
-              ClauseGraph
-            </span>
+            <span className="font-editorial text-xl text-[#082738]">ClauseGraph</span>
           </Link>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close navigation menu"
-            className="grid h-11 w-11 place-items-center rounded-full border-2 border-[#111111] bg-[#FBF6E6] text-[#111111] cursor-pointer"
+            className="grid h-12 w-12 place-items-center rounded-full bg-[#EEEBE5] text-[#082738] cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        <nav className="flex min-h-0 flex-1 flex-col gap-1.5 overflow-y-auto py-1">
+        <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto py-1">
           <RailLink item={DASHBOARD_ITEM} expanded onNavigate={onClose} />
 
           {NAV_GROUPS.map((group) => (
@@ -381,12 +396,12 @@ export function MobileSidebarDrawer({
             />
           ))}
 
-          <div className="mt-1 border-t-2 border-[#111111]/15 pt-1.5">
+          <div className="mt-2 border-t border-[#DEDBD1] pt-2">
             <RailLink item={ACTION_PLANS_ITEM} expanded onNavigate={onClose} />
           </div>
         </nav>
 
-        <div className="mt-auto shrink-0 border-t-2 border-[#111111] pt-2">
+        <div className="mt-auto shrink-0 border-t border-[#DEDBD1] pt-2">
           <CollapsibleNavSection
             group={SETTINGS_GROUP}
             expanded

@@ -31,7 +31,7 @@ export function InspectLensOverlay() {
           }
         }
       } else {
-        const card = target.closest(".brio-card, .glass-panel, .glass-card, [role='region'], article, section") as HTMLElement | null;
+        const card = target.closest("[role='region'], article, section") as HTMLElement | null;
         if (card) {
           const heading = card.querySelector("h1, h2, h3, h4, [class*='title']")?.textContent?.trim() || "Inspected Component";
           openWithContext({
@@ -53,17 +53,17 @@ export function InspectLensOverlay() {
     <>
       <div
         id="copilot-lens-banner"
-        className="fixed top-4 left-1/2 z-[100] flex w-[calc(100vw-2rem)] max-w-xl -translate-x-1/2 items-center justify-between gap-3 rounded-full border-2 border-[#111111] bg-[#FFF08A] px-4 py-2 text-[#111111] shadow-[4px_4px_0_#111111]"
+        className="fixed top-4 left-1/2 z-[100] flex w-[calc(100vw-2rem)] max-w-xl -translate-x-1/2 items-center justify-between gap-3 rounded-full border border-[#DEDBD1] bg-[#C4E0EB] px-4 py-2 text-[#082738]"
       >
         <div className="flex min-w-0 items-center gap-2.5">
-          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-[#111111] bg-[#0B7A4B] text-white">
+          <div className="on-navy flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#082738] text-[#FDF8EC]">
             <Target className="h-4 w-4" />
           </div>
           <div className="min-w-0">
-            <span className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#0B7A4B]">
+            <span className="flex items-center gap-1.5 text-xs font-medium text-[#082738]">
               <Sparkles className="h-3 w-3" /> AI Context Lens Active
             </span>
-            <p className="truncate text-xs font-semibold text-[#111111]">
+            <p className="truncate text-xs text-[#082738]/75">
               Click any card, contract, or badge to analyze with Copilot
             </p>
           </div>
@@ -71,7 +71,7 @@ export function InspectLensOverlay() {
         <button
           type="button"
           onClick={() => setInspectModeActive(false)}
-          className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#FFFFFF] px-3 py-1 font-mono text-[11px] font-bold text-[#111111] hover:bg-[#FFD1E3] transition-colors cursor-pointer"
+          className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-full bg-[#FDF8EC] px-3.5 py-1 text-xs font-medium text-[#082738] hover:opacity-85 transition-opacity cursor-pointer"
         >
           <X className="h-3.5 w-3.5" />
           <span>Exit (Esc)</span>
@@ -82,12 +82,12 @@ export function InspectLensOverlay() {
         body {
           cursor: crosshair !important;
         }
-        [data-copilot-context], .brio-card, .glass-panel, .glass-card {
+        [data-copilot-context] {
           transition: outline 0.15s ease !important;
         }
-        [data-copilot-context]:hover, .brio-card:hover, .glass-panel:hover, .glass-card:hover {
-          outline: 3px solid #0B7A4B !important;
-          outline-offset: 3px !important;
+        [data-copilot-context]:hover {
+          outline: 2px solid #082738 !important;
+          outline-offset: 2px !important;
           position: relative;
         }
       `}</style>

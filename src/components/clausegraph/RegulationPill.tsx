@@ -11,11 +11,11 @@ export function RegulationPill({ regId }: { regId: string }) {
     <Link
       to="/regulations/$regId"
       params={{ regId }}
-      className="group inline-flex min-h-[36px] items-center gap-2 rounded-full border-2 border-[#111111] bg-[#FBF6E6] px-3 py-1 text-[12px] font-semibold text-[#111111] transition-transform duration-150 hover:-translate-y-0.5 hover:bg-[#8FE3B8] hover:shadow-[2px_2px_0_#111111]"
+      className="group inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[#DEDBD1] bg-[#EEEBE5] px-3.5 py-1 text-xs font-medium text-[#082738] transition-colors hover:border-[#082738] hover:bg-[#C4E0EB]"
     >
-      <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#0B7A4B]" strokeWidth={2.2} />
-      <span className="font-mono text-[11px] font-bold text-[#0B7A4B]">{regId}</span>
-      <span className="h-3 w-[2px] bg-[#111111]/20" />
+      <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-[#082738]" strokeWidth={1.75} />
+      <span className="font-mono text-[11px] font-medium text-[#082738]">{regId}</span>
+      <span className="h-3 w-px bg-[#DEDBD1]" />
       <span className="truncate max-w-[28ch]">{title}</span>
     </Link>
   );

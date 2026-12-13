@@ -120,31 +120,31 @@ export function LiveShockSimulatorModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-xl max-h-[calc(100vh-2rem)] flex flex-col overflow-hidden rounded-[24px] border-2 border-[#111111] bg-[#FFFFFF] p-0 shadow-[6px_6px_0_#111111]">
+      <DialogContent className="max-w-xl max-h-[calc(100vh-2rem)] flex flex-col overflow-hidden rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-0">
         {/* Header */}
-        <div className="border-b-2 border-[#111111] bg-[#FFF08A] px-5 pt-5 pb-4 sm:px-6 shrink-0">
+        <div className="border-b border-[#DEDBD1] bg-[#BDE1F5] px-6 pt-6 pb-5 shrink-0">
           <DialogHeader className="space-y-2 text-left">
-            <div className="flex items-center gap-3 pr-8">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-[#111111] bg-[#FFFFFF] text-[#111111]">
-                <Zap className="h-5 w-5 fill-[#FFF08A]" />
+            <div className="flex items-center gap-3 pr-10">
+              <div className="on-navy flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#082738] text-[#FDF8EC]">
+                <Zap className="h-5 w-5" />
               </div>
               <div>
-                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-[#4A4A4A]">
-                  Live Demonstration Engine
+                <span className="text-xs font-medium text-[#082738]/75">
+                  Live demonstration engine
                 </span>
-                <DialogTitle className="font-display text-xl tracking-wide text-[#111111] uppercase sm:text-2xl">
-                  Simulate Live Statutory Shock
+                <DialogTitle className="font-editorial text-2xl text-[#082738]">
+                  Simulate live statutory shock
                 </DialogTitle>
               </div>
             </div>
-            <DialogDescription className="text-xs leading-relaxed text-[#111111]/85">
+            <DialogDescription className="text-sm leading-relaxed text-[#082738]/80">
               Select an overnight regulatory gazette to inject into the live portfolio. Demonstrates real-time autonomous detection, blast radius recalculation, notification dispatch, and voice advisory.
             </DialogDescription>
           </DialogHeader>
         </div>
 
         {/* Body */}
-        <div className="flex-1 min-h-0 overflow-y-auto px-5 py-4 sm:px-6 space-y-4 bg-[#FFFFFF]">
+        <div className="flex-1 min-h-0 overflow-y-auto px-6 py-5 space-y-4 bg-[#FDF8EC]">
           <div className="space-y-2.5">
             {PRESET_SHOCK_SCENARIOS.map((scenario) => {
               const isSelected = scenario.id === selectedId;
@@ -153,29 +153,29 @@ export function LiveShockSimulatorModal({
                   key={scenario.id}
                   type="button"
                   onClick={() => setSelectedId(scenario.id)}
-                  className={`w-full min-h-[48px] text-left rounded-[18px] border-2 border-[#111111] p-3.5 transition-all cursor-pointer ${
+                  className={`w-full min-h-[48px] text-left rounded-[24px] border p-4 transition-colors cursor-pointer ${
                     isSelected
-                      ? "bg-[#FFD1E3] shadow-[4px_4px_0_#111111]"
-                      : "bg-[#FBF6E6] hover:bg-[#FFFFFF]"
+                      ? "border-[#082738] bg-[#F4E5C3]"
+                      : "border-[#DEDBD1] bg-[#FDF8EC] hover:bg-[#EEEBE5]"
                   }`}
                 >
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
                     <div className="flex items-start gap-2.5 min-w-0">
                       <span className="text-lg shrink-0" aria-hidden="true">{scenario.flag}</span>
                       <div className="min-w-0">
-                        <h4 className="text-xs font-bold text-[#111111] leading-snug">
+                        <h4 className="text-sm font-medium text-[#082738] leading-snug">
                           {scenario.title}
                         </h4>
-                        <p className="font-mono text-[10px] text-[#4A4A4A] truncate mt-0.5">
+                        <p className="font-mono text-xs text-[#082738]/65 truncate mt-0.5">
                           {scenario.statutoryInstrument}
                         </p>
                       </div>
                     </div>
                     <div className="shrink-0 sm:text-right flex items-center justify-between sm:block">
-                      <span className="inline-block rounded-full border-2 border-[#111111] bg-[#D9391E] px-2.5 py-0.5 font-mono text-[11px] font-bold text-white">
+                      <span className="on-navy inline-block rounded-full bg-[#082738] px-3 py-0.5 font-mono text-xs font-medium text-[#FDF8EC]">
                         {scenario.exposureDelta}
                       </span>
-                      <p className="font-mono text-[10px] font-semibold text-[#4A4A4A] sm:mt-1">
+                      <p className="text-xs text-[#082738]/70 sm:mt-1">
                         {scenario.affectedContracts} contracts
                       </p>
                     </div>
@@ -185,27 +185,27 @@ export function LiveShockSimulatorModal({
             })}
           </div>
 
-          <div className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-4 space-y-2">
+          <div className="rounded-[20px] bg-[#EEEBE5] p-4 space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#111111] flex items-center gap-1.5">
-                <ShieldAlert className="h-4 w-4 text-[#D9391E]" /> Expected Cascade Reaction
+              <span className="text-xs font-medium text-[#082738] flex items-center gap-1.5">
+                <ShieldAlert className="h-4 w-4 text-[#082738]" /> Expected cascade reaction
               </span>
-              <span className="inline-flex items-center gap-1 rounded-full border-2 border-[#111111] bg-[#8FE3B8] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#111111]">
-                <Volume2 className="h-3 w-3" /> Voice Narration Active
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#C7E3DE] px-3 py-0.5 text-xs font-medium text-[#082738]">
+                <Volume2 className="h-3.5 w-3.5" /> Voice narration active
               </span>
             </div>
-            <p className="text-xs text-[#4A4A4A] leading-relaxed">
+            <p className="text-xs text-[#082738]/80 leading-relaxed">
               {selectedScenario.summary}
             </p>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="px-5 py-4 sm:px-6 border-t-2 border-[#111111] bg-[#FBF6E6] flex flex-wrap items-center justify-end gap-3 shrink-0">
+        <div className="px-6 py-4 border-t border-[#DEDBD1] bg-[#FDF8EC] flex flex-wrap items-center justify-end gap-3 shrink-0">
           <button
             type="button"
             onClick={() => onOpenChange(false)}
-            className="brio-btn-secondary px-4 py-2 text-xs min-h-[44px]"
+            className="coastal-pill-outline min-h-[44px] px-5 text-sm"
           >
             Cancel
           </button>
@@ -213,15 +213,15 @@ export function LiveShockSimulatorModal({
             type="button"
             disabled={injecting}
             onClick={handleExecuteShock}
-            className="brio-btn-primary px-5 py-2 text-xs min-h-[44px] disabled:opacity-50"
+            className="coastal-pill-btn min-h-[44px] px-5 text-sm"
           >
             {injecting ? (
-              <>Injecting Telemetry...</>
+              <>Injecting telemetry...</>
             ) : (
               <>
-                <Zap className="h-3.5 w-3.5 fill-current" />
-                Execute Live Shock
-                <ArrowRight className="h-3.5 w-3.5" />
+                <Zap className="h-4 w-4" />
+                Execute live shock
+                <ArrowRight className="h-4 w-4" />
               </>
             )}
           </button>

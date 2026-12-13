@@ -3,35 +3,34 @@
 @import "tw-animate-css";
 
 /*
- * ClauseGraph — DESIGN.md Single Source of Truth
- * Flat pastel color blocks, condensed uppercase Anton display headlines,
- * crisp 2px #111111 borders, 8-pt spacing, hard offset shadows on hover,
- * zero gradients, zero glassmorphism, zero blurred shadows.
+ * ClauseGraph — Calm Coastal Editorial Design System (DESIGN (1).md)
+ * Ratio 60-30-10: cream 60, pastels 30, navy 10.
+ * Zero gradients, zero pure black/white, zero shadows, zero glassmorphism.
+ * Young Serif display + Inter body/UI, 8-point spacing scale.
  */
 
 @theme inline {
-  --radius-sm: 12px;
-  --radius-md: 16px;
+  --radius-sm: 16px;
+  --radius-md: 24px;
   --radius-lg: 24px;
-  --radius-xl: 24px;
+  --radius-xl: 32px;
   --radius-2xl: 32px;
   --radius-3xl: 32px;
 
-  --font-display: "Anton", Impact, sans-serif;
+  --font-display: "Young Serif", Georgia, serif;
+  --font-serif: "Young Serif", Georgia, serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-body: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
+  --color-sky: var(--sky);
   --color-cream: var(--cream);
-  --color-white: var(--white);
-  --color-ink: var(--ink);
-  --color-green-deep: var(--green-deep);
-  --color-green-mint: var(--green-mint);
-  --color-pink: var(--pink);
-  --color-yellow: var(--yellow);
-  --color-blue: var(--blue);
-  --color-purple: var(--purple);
-  --color-red: var(--red);
+  --color-navy: var(--navy);
+  --color-sand: var(--sand);
+  --color-mint: var(--mint);
+  --color-mist: var(--mist);
+  --color-field: var(--field);
+  --color-line: var(--line);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -54,457 +53,242 @@
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
 
-  /* Compatibility aliases mapped strictly to DESIGN.md tokens */
-  --color-brass: var(--green-deep);
-  --color-risk: var(--red);
-  --color-risk-red: var(--red);
-  --color-ink-base: var(--cream);
-  --color-text-primary: var(--text);
-  --color-text-muted: var(--text-muted);
-  --color-surface-raised: var(--white);
-  --color-surface-glass: var(--white);
-  --color-sidebar: var(--white);
-  --color-sidebar-foreground: var(--ink);
-  --color-sidebar-primary: var(--green-deep);
-  --color-sidebar-primary-foreground: var(--text-on-dark);
-  --color-sidebar-accent: var(--yellow);
-  --color-sidebar-accent-foreground: var(--ink);
-  --color-sidebar-border: var(--ink);
-  --color-sidebar-ring: var(--ink);
+  --color-sidebar: var(--cream);
+  --color-sidebar-foreground: var(--navy);
+  --color-sidebar-primary: var(--navy);
+  --color-sidebar-primary-foreground: var(--cream);
+  --color-sidebar-accent: var(--mist);
+  --color-sidebar-accent-foreground: var(--navy);
+  --color-sidebar-border: var(--line);
+  --color-sidebar-ring: var(--navy);
 }
 
 :root {
-  /* DESIGN.md Color Tokens */
-  --cream: #FBF6E6;
-  --white: #FFFFFF;
-  --ink: #111111;
-
-  --green-deep: #0B7A4B;
-  --green-mint: #8FE3B8;
-
-  --pink: #FFD1E3;
-  --yellow: #FFF08A;
-  --blue: #7EC8F5;
-  --purple: #D9B8F5;
-
-  --red: #D9391E;
-
-  --text: #111111;
-  --text-muted: #4A4A4A;
-  --text-on-dark: #FFFFFF;
+  /* Core Coastal Tokens */
+  --sky: #BDE1F5;      /* header band */
+  --cream: #FDF8EC;    /* page background */
+  --navy: #082738;     /* text, nav pill, circular buttons */
+  --sand: #F4E5C3;     /* card 1 / warm pastel */
+  --mint: #C7E3DE;     /* card 2 / sage mint */
+  --mist: #C4E0EB;     /* card 3 / coastal mist */
+  --field: #EEEBE5;    /* search & input field */
+  --line: #DEDBD1;     /* borders, dividers */
 
   /* 8-point Spacing Scale */
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
   --space-4: 32px;
-  --space-5: 40px;
   --space-6: 48px;
   --space-8: 64px;
   --space-10: 80px;
   --space-12: 96px;
-  --space-16: 128px;
 
   /* Motion Tokens */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --dur-fast: 150ms;
-  --dur-base: 300ms;
-  --dur-slow: 700ms;
+  --ease-coastal: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 240ms;
+  --dur-card: 320ms;
+  --dur-hero: 560ms;
+  --dur-stack: 800ms;
 
   /* Radius */
   --radius: 24px;
 
-  /* Semantic Mappings (flat, solid surfaces) */
+  /* Semantic Mappings */
   --background: var(--cream);
-  --foreground: var(--text);
-  --card: var(--white);
-  --card-foreground: var(--text);
-  --popover: var(--white);
-  --popover-foreground: var(--text);
-  --primary: var(--ink);
-  --primary-foreground: var(--white);
-  --secondary: #F3ECD6;
-  --secondary-foreground: var(--ink);
-  --muted: #F3ECD6;
-  --muted-foreground: var(--text-muted);
-  --accent: var(--green-deep);
-  --accent-foreground: var(--text-on-dark);
-  --destructive: var(--red);
-  --destructive-foreground: var(--white);
-  --border: rgba(17, 17, 17, 0.18);
-  --input: var(--ink);
-  --ring: var(--ink);
-
-  /* Legacy variable bridges mapped to flat DESIGN.md system */
-  --page-bg: var(--cream);
-  --shell-bg: var(--cream);
-  --shell-secondary: var(--white);
-  --ink-soft: #2B2B2B;
-  --text-primary: var(--text);
-  --paper: var(--white);
-  --paper-soft: #F3ECD6;
-  --brass: var(--green-deep);
-  --brass-strong: #085E39;
-  --aura: var(--green-deep);
-  --surface-raised: var(--white);
-  --surface-glass: var(--white);
-  --surface-glass-strong: var(--white);
-  --hairline: rgba(17, 17, 17, 0.16);
-  --hairline-strong: var(--ink);
-  --shadow-soft: 0 0 0 0 transparent;
-  --shadow-lift: 4px 4px 0 var(--ink);
-  --glow-brass: 2px 2px 0 var(--ink);
-  --risk: var(--red);
-  --success: var(--green-deep);
-  --sidebar: var(--white);
+  --foreground: var(--navy);
+  --card: var(--cream);
+  --card-foreground: var(--navy);
+  --popover: var(--cream);
+  --popover-foreground: var(--navy);
+  --primary: var(--navy);
+  --primary-foreground: var(--cream);
+  --secondary: var(--sand);
+  --secondary-foreground: var(--navy);
+  --muted: var(--field);
+  --muted-foreground: rgba(8, 39, 56, 0.72);
+  --accent: var(--mist);
+  --accent-foreground: var(--navy);
+  --destructive: var(--navy);
+  --destructive-foreground: var(--cream);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--navy);
 }
 
-/* Optional DESIGN.md Alternate Theme: Light Calm */
-[data-theme="calm"] {
-  --cream: #FBF6EF;
-  --paper-soft: #EAD7C3;
-  --muted: #EAD7C3;
-  --secondary: #DCE0D9;
-}
+/* ── Editorial Typography Primitives ───────────────────────────── */
 
-/* ── DESIGN.md Typography & Surface Primitives ─────────────────── */
-
-.font-display-xl {
+.font-editorial {
   font-family: var(--font-display);
-  font-size: clamp(44px, 8.5vw, 112px);
-  line-height: 0.95;
-  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.hero-line-sans {
+  font-family: var(--font-sans);
+  font-size: clamp(36px, 4.2vw, 48px);
+  line-height: 1.167;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+
+.hero-line-serif {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.2vw, 48px);
+  line-height: 1.333;
+  font-weight: 400;
   letter-spacing: -0.01em;
+  color: var(--navy);
 }
 
-.font-display-lg {
+.card-title-serif {
   font-family: var(--font-display);
-  font-size: clamp(32px, 5vw, 60px);
-  line-height: 1;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-}
-
-.font-display-md {
-  font-family: var(--font-display);
-  font-size: clamp(24px, 3vw, 32px);
-  line-height: 1.05;
-  text-transform: uppercase;
-}
-
-.type-label {
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 24px;
   line-height: 1.2;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-weight: 400;
+  color: var(--navy);
 }
 
-/* Flat bold cards — 24px radius, 2px solid --ink, hard offset shadow on hover */
-@utility brio-card {
-  background-color: var(--white);
-  color: var(--ink);
-  border: 2px solid var(--ink);
-  border-radius: 24px;
-  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+.stat-number {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--navy);
 }
 
-@utility brio-card-interactive {
-  background-color: var(--white);
-  color: var(--ink);
-  border: 2px solid var(--ink);
-  border-radius: 24px;
-  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 4px 4px 0 var(--ink);
-  }
-  &:active {
-    transform: translateY(0);
-    box-shadow: none;
-  }
-}
+/* ── Minimal Surface & Control Primitives ──────────────────────── */
 
-/* Replace glass-panel aliases cleanly with flat DESIGN.md cards (zero blur, zero gradient) */
-@utility glass-panel {
-  background-color: var(--white);
-  color: var(--ink);
-  border: 2px solid var(--ink);
+@utility coastal-card {
+  background-color: var(--cream);
+  color: var(--navy);
+  border: 1px solid var(--line);
   border-radius: 24px;
 }
 
-@utility glass-panel-sm {
-  background-color: var(--white);
-  color: var(--ink);
-  border: 2px solid var(--ink);
+@utility coastal-card-lg {
+  background-color: var(--cream);
+  color: var(--navy);
+  border: 1px solid var(--line);
+  border-radius: 32px;
+}
+
+@utility coastal-input {
+  background-color: var(--field);
+  color: var(--navy);
+  border: 1px solid transparent;
   border-radius: 16px;
-}
-
-@utility glass-pill {
-  background-color: var(--white);
-  color: var(--ink);
-  border: 2px solid var(--ink);
-  border-radius: 999px;
-}
-
-@utility glass-input {
-  background-color: var(--white);
-  border: 2px solid var(--ink);
-  border-radius: 14px;
-  padding: 10px 14px;
-  min-height: 44px;
-  color: var(--ink);
-  font-size: 15px;
-  outline: none;
-  transition: box-shadow var(--dur-fast) var(--ease-out);
+  min-height: 48px;
+  padding: 12px 16px;
+  font-size: 16px;
+  line-height: 24px;
+  transition: border-color var(--dur-fast) var(--ease-coastal), background-color var(--dur-fast) var(--ease-coastal);
+  &::placeholder {
+    color: rgba(8, 39, 56, 0.56);
+  }
   &:focus {
-    box-shadow: 3px 3px 0 var(--ink);
+    border-color: var(--navy);
+    outline: none;
   }
 }
 
-@utility switcher-track {
-  background-color: var(--cream);
-  border: 2px solid var(--ink);
-}
-
-.search-input-theme {
-  background-color: var(--white);
-  border: 2px solid var(--ink);
-  color: var(--ink);
-}
-
-.search-input-theme::placeholder {
-  color: var(--text-muted);
-}
-
-.scenario-card {
-  background-color: var(--white);
-  border: 2px solid var(--ink);
-}
-.scenario-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.scenario-card-recommended {
-  background-color: var(--yellow);
-  border: 2px solid var(--ink);
-}
-.scenario-card-recommended:hover {
-  transform: translateY(-2px);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.scenario-card-selected {
-  background-color: var(--green-mint);
-  border: 2px solid var(--ink);
-  box-shadow: 4px 4px 0 var(--ink);
-}
-
-.char-counter-pill {
-  background-color: var(--cream);
-  color: var(--ink);
-  border: 1.5px solid var(--ink);
-}
-
-.inspect-code-box {
-  background-color: var(--cream);
-  border: 2px solid var(--ink);
-  color: var(--ink);
-}
-
-/* Buttons matching DESIGN.md 5.1 */
-@utility brio-btn-primary {
+@utility coastal-pill-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 10px 24px;
+  min-height: 48px;
+  padding: 0 24px;
   border-radius: 999px;
-  background-color: var(--ink);
-  color: var(--white);
-  border: 2px solid var(--ink);
-  font-weight: 600;
-  font-size: 14px;
+  background-color: var(--navy);
+  color: var(--cream);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
   cursor: pointer;
-  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  transition: opacity var(--dur-fast) var(--ease-coastal), transform var(--dur-fast) var(--ease-coastal);
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 4px 4px 0 var(--green-deep);
+    opacity: 0.9;
   }
-  &:active {
-    transform: translateY(0);
-    box-shadow: none;
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
   }
 }
 
-@utility brio-btn-secondary {
+@utility coastal-pill-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 10px 24px;
+  min-height: 48px;
+  padding: 0 24px;
   border-radius: 999px;
-  background-color: var(--white);
-  color: var(--ink);
-  border: 2px solid var(--ink);
-  font-weight: 600;
-  font-size: 14px;
+  background-color: transparent;
+  color: var(--navy);
+  border: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
   cursor: pointer;
-  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  transition: background-color var(--dur-fast) var(--ease-coastal), border-color var(--dur-fast) var(--ease-coastal);
   &:hover {
-    transform: translateY(-2px);
-    box-shadow: 4px 4px 0 var(--ink);
+    background-color: var(--field);
+    border-color: var(--navy);
   }
-  &:active {
-    transform: translateY(0);
-    box-shadow: none;
-  }
-}
-
-@utility brio-btn-green {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 24px;
-  border-radius: 999px;
-  background-color: var(--green-deep);
-  color: var(--text-on-dark);
-  border: 2px solid var(--ink);
-  font-weight: 600;
-  font-size: 14px;
-  cursor: pointer;
-  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 4px 4px 0 var(--ink);
-  }
-  &:active {
-    transform: translateY(0);
-    box-shadow: none;
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
   }
 }
 
-/* Tilted Sticker Tag (DESIGN.md 5.2) */
-@utility brio-sticker {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  border: 2px solid var(--ink);
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  line-height: 1.2;
-  color: var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
-}
+/* ── Section 8 Orchestrated Motion ─────────────────────────────── */
 
-@utility hairline-b {
-  border-bottom: 2px solid var(--ink);
-}
-
-/* ── DESIGN.md Motion Primitives ───────────────────────────────── */
-
-@keyframes fade-up {
-  from { opacity: 0; transform: translate3d(0, 16px, 0); }
-  to   { opacity: 1; transform: translate3d(0, 0, 0); }
-}
-
-@keyframes pop-in {
-  0%   { opacity: 0; transform: scale(0.85) rotate(-4deg); }
-  100% { opacity: 1; transform: scale(1) rotate(var(--sticker-rot, -3deg)); }
-}
-
-@keyframes sticker-wobble {
-  0%, 100% { transform: rotate(calc(var(--sticker-rot, -3deg) - 2deg)); }
-  50%      { transform: rotate(calc(var(--sticker-rot, -3deg) + 2deg)); }
-}
-
-@keyframes mascot-float {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-8px); }
-}
-
-@keyframes badge-spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 @keyframes nav-progress {
-  0%   { transform: translateX(-100%); }
-  50%  { transform: translateX(0%); }
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(0%); }
   100% { transform: translateX(100%); }
 }
 
-@utility transition-ui {
-  transition: color var(--dur-fast) var(--ease-out),
-              background-color var(--dur-fast) var(--ease-out),
-              border-color var(--dur-fast) var(--ease-out),
-              box-shadow var(--dur-fast) var(--ease-out),
-              transform var(--dur-fast) var(--ease-out);
+@keyframes radar-orbit {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
-@utility animate-fade-up {
-  animation: fade-up var(--dur-base) var(--ease-out) both;
+.radar-sweep-orbit {
+  transform-origin: 0px 0px;
+  animation: radar-orbit 11s linear infinite;
 }
 
-@utility animate-pop-in {
-  animation: pop-in 380ms var(--ease-pop) both;
+.hero-rise-line {
+  animation: hero-rise var(--dur-hero) var(--ease-coastal) both;
 }
 
-@utility animate-wobble {
-  animation: sticker-wobble 3s ease-in-out infinite;
-}
-
-@utility animate-float {
-  animation: mascot-float 4s ease-in-out infinite;
-}
-
-@utility animate-spin-slow {
-  animation: badge-spin 20s linear infinite;
-}
-
-@utility hover-lift {
-  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
-  &:hover {
-    transform: translateY(-2px);
-    box-shadow: 4px 4px 0 var(--ink);
-  }
-}
-
-@utility press {
-  &:active {
-    transform: translateY(0);
-    box-shadow: none;
-  }
-}
-
-@utility route-transition {
-  animation: fade-up 280ms var(--ease-out) both;
-}
-
-@utility stagger-item {
-  animation: fade-up 380ms var(--ease-out) both;
-  animation-delay: calc(var(--i, 0) * 60ms);
-}
+.hero-rise-delay-1 { animation-delay: 80ms; }
+.hero-rise-delay-2 { animation-delay: 160ms; }
+.hero-rise-delay-3 { animation-delay: 240ms; }
+.hero-rise-delay-4 { animation-delay: 320ms; }
 
 @layer base {
   * {
-    border-color: var(--hairline);
+    border-color: var(--line);
   }
 
   html {
     background-color: var(--cream);
-    color: var(--ink);
+    color: var(--navy);
     color-scheme: light;
     scroll-behavior: smooth;
   }
@@ -512,16 +296,17 @@
   html,
   body {
     background-color: var(--cream);
-    color: var(--ink);
-    font-family: var(--font-body);
+    color: var(--navy);
+    font-family: var(--font-sans);
     font-size: 16px;
-    line-height: 1.6;
+    line-height: 24px;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     min-height: 100dvh;
     overflow-x: hidden;
   }
 
+  /* Section 10: Visible 2px navy focus ring on every control (cream on navy surfaces) */
   a:focus-visible,
   button:focus-visible,
   [role="button"]:focus-visible,
@@ -530,8 +315,16 @@
   select:focus-visible,
   summary:focus-visible,
   [tabindex]:not([tabindex="-1"]):focus-visible {
-    outline: 3px solid var(--ink);
-    outline-offset: 3px;
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+  }
+
+  .on-navy a:focus-visible,
+  .on-navy button:focus-visible,
+  .on-navy [role="button"]:focus-visible,
+  .on-navy input:focus-visible {
+    outline: 2px solid var(--cream);
+    outline-offset: 2px;
   }
 }
 
@@ -545,12 +338,16 @@
 }
 
 tbody tr:hover:not([data-no-hover="true"]) {
-  background-color: rgba(11, 122, 75, 0.06);
+  background-color: rgba(196, 224, 235, 0.28);
 }
 
+.coastal-scrollbar::-webkit-scrollbar,
 .premium-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
-.premium-scrollbar::-webkit-scrollbar-thumb { background: rgba(17, 17, 17, 0.25); border-radius: 9999px; }
+.coastal-scrollbar::-webkit-scrollbar-thumb,
+.premium-scrollbar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 999px; }
+.coastal-scrollbar::-webkit-scrollbar-track,
 .premium-scrollbar::-webkit-scrollbar-track { background: transparent; }
-.premium-scrollbar { scrollbar-width: thin; scrollbar-color: rgba(17, 17, 17, 0.25) transparent; }
+.coastal-scrollbar,
+.premium-scrollbar { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { scrollbar-width: none; }

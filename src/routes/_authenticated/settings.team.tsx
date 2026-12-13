@@ -98,27 +98,23 @@ function TeamPage() {
 
   return (
     <AppShell>
-      <div className="w-full max-w-[1200px] mx-auto space-y-7 pb-16">
+      <div className="w-full max-w-[1160px] mx-auto space-y-6 pb-16">
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b-2 border-[#111111]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#DEDBD1]">
           <div>
-            <span className="brio-sticker bg-[#8FE3B8] text-[#111111]">
-              {profile?.org?.name ?? "Enterprise Workspace"} &middot; Governance
-            </span>
-            <h1 className="mt-3 text-3xl sm:text-4xl font-display uppercase tracking-tight text-[#111111]">
-              Team &amp; Access Controls
+            <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
+              Team &amp; access controls
             </h1>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#4A4A4A] max-w-2xl">
-              Collaborative workspace seats for legal counsel, compliance engineers, and risk officers.
-              Manage roles, dispatch invites, and maintain audit-trail permissions.
+            <p className="mt-1.5 text-[14px] text-[#082738]/70">
+              Manage workspace teammates, administrative seats, and operational invitations.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-full border-2 border-[#111111] bg-[#FFFFFF] px-3.5 py-1.5 font-mono text-xs font-bold text-[#111111]">
+            <span className="rounded-full border border-[#DEDBD1] bg-[#FDF8EC] px-3.5 py-1.5 font-mono text-[12px] font-medium text-[#082738]">
               Total Seats: {members.length}
             </span>
-            <span className="rounded-full border-2 border-[#111111] bg-[#FFF08A] px-3.5 py-1.5 font-mono text-xs font-bold text-[#111111]">
+            <span className="rounded-full border border-[#DEDBD1] bg-[#F4E5C3] px-3.5 py-1.5 font-mono text-[12px] font-medium text-[#082738]">
               {isAdmin ? "Admin Authority" : "Member View"}
             </span>
           </div>
@@ -126,52 +122,52 @@ function TeamPage() {
 
         {/* KPI Stats Banner */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="brio-card p-5">
+          <div className="coastal-card p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#4A4A4A]">
-                Active Teammates
+              <span className="text-[12px] font-medium text-[#082738]/70">
+                Active teammates
               </span>
-              <Users className="h-4 w-4 text-[#111111]" />
+              <Users className="h-4 w-4 text-[#082738]/70" />
             </div>
             <div className="mt-2.5 flex items-baseline justify-between gap-2">
-              <span className="text-3xl font-bold tracking-tight text-[#111111] font-mono">
+              <span className="stat-number text-[28px] text-[#082738]">
                 {members.length}
               </span>
-              <span className="text-[10px] font-mono font-bold text-[#111111] border border-[#111111] bg-[#8FE3B8] px-2.5 py-0.5 rounded-full">
+              <span className="text-[11px] font-mono font-medium text-[#082738] border border-[#DEDBD1] bg-[#C7E3DE] px-2.5 py-0.5 rounded-full">
                 Early Access Unlimited
               </span>
             </div>
           </div>
 
-          <div className="brio-card p-5">
+          <div className="coastal-card p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#4A4A4A]">
-                Organization Admins
+              <span className="text-[12px] font-medium text-[#082738]/70">
+                Organization admins
               </span>
-              <ShieldCheck className="h-4 w-4 text-[#0B7A4B]" />
+              <ShieldCheck className="h-4 w-4 text-[#082738]/70" />
             </div>
             <div className="mt-2.5 flex items-baseline justify-between gap-2">
-              <span className="text-3xl font-bold tracking-tight text-[#0B7A4B] font-mono">
+              <span className="stat-number text-[28px] text-[#082738]">
                 {adminCount}
               </span>
-              <span className="text-[11px] font-mono text-[#4A4A4A]">
+              <span className="text-[11px] font-mono text-[#082738]/65">
                 Full Write &amp; Billing
               </span>
             </div>
           </div>
 
-          <div className="brio-card p-5">
+          <div className="coastal-card p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#4A4A4A]">
-                Standard Analysts
+              <span className="text-[12px] font-medium text-[#082738]/70">
+                Standard analysts
               </span>
-              <Shield className="h-4 w-4 text-[#111111]" />
+              <Shield className="h-4 w-4 text-[#082738]/70" />
             </div>
             <div className="mt-2.5 flex items-baseline justify-between gap-2">
-              <span className="text-3xl font-bold tracking-tight text-[#111111] font-mono">
+              <span className="stat-number text-[28px] text-[#082738]">
                 {standardCount}
               </span>
-              <span className="text-[10px] font-mono font-bold text-[#111111] border border-[#111111] bg-[#7EC8F5] px-2.5 py-0.5 rounded-full">
+              <span className="text-[11px] font-mono font-medium text-[#082738] border border-[#DEDBD1] bg-[#C4E0EB] px-2.5 py-0.5 rounded-full">
                 Simulate &amp; Review
               </span>
             </div>
@@ -180,53 +176,53 @@ function TeamPage() {
 
         {/* Invite Teammate Card (Admin Only) */}
         {isAdmin && (
-          <div className="brio-card bg-[#FFF08A] p-6 space-y-4">
+          <div className="rounded-[14px] border border-[#DEDBD1] bg-[#F4E5C3] p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-xl bg-[#FFFFFF] border-2 border-[#111111] grid place-items-center text-[#0B7A4B]">
+                <div className="h-10 w-10 rounded-full bg-[#FDF8EC] border border-[#DEDBD1] grid place-items-center text-[#082738]">
                   <UserPlus className="h-4 w-4" />
                 </div>
                 <div>
-                  <h3 className="font-display text-lg uppercase text-[#111111]">
-                    Invite New Teammate
+                  <h3 className="font-editorial text-[20px] text-[#082738]">
+                    Invite new teammate
                   </h3>
-                  <p className="text-xs text-[#111111]/80">
+                  <p className="text-[12px] text-[#082738]/75">
                     Invited members receive instant access to execute simulations and view compliance artifacts.
                   </p>
                 </div>
               </div>
-              <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#111111] border border-[#111111] bg-[#FFFFFF] px-3 py-1 rounded-full">
-                <Sparkles className="h-3 w-3 text-[#0B7A4B]" /> Zero-friction onboarding
+              <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#082738] border border-[#DEDBD1] bg-[#FDF8EC] px-3 py-1 rounded-full">
+                <Sparkles className="h-3 w-3 text-[#082738]" /> Zero-friction onboarding
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr_auto] gap-3 items-end pt-2">
               <label className="block space-y-1.5">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#111111]">
-                  Work Email Address <span className="text-[#D9391E]">*</span>
+                <span className="text-[12px] font-medium text-[#082738]">
+                  Work email address *
                 </span>
                 <div className="relative">
-                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4A4A4A]" />
+                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#082738]/55" />
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="colleague@organization.com"
-                    className="brio-input pl-10 pr-3 text-xs"
+                    className="coastal-input w-full pl-10 pr-3 text-[13px] bg-[#FDF8EC]"
                   />
                 </div>
               </label>
 
               <label className="block space-y-1.5">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#111111]">
-                  Full Name (Optional)
+                <span className="text-[12px] font-medium text-[#082738]">
+                  Full name (optional)
                 </span>
                 <input
                   type="text"
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
                   placeholder="e.g. Elena Rostova"
-                  className="brio-input text-xs"
+                  className="coastal-input w-full text-[13px] bg-[#FDF8EC]"
                 />
               </label>
 
@@ -234,7 +230,7 @@ function TeamPage() {
                 type="button"
                 onClick={() => inviteMut.mutate()}
                 disabled={inviteMut.isPending || !email}
-                className="brio-btn-green min-h-[44px] px-5 text-xs disabled:opacity-50 disabled:cursor-not-allowed"
+                className="coastal-pill-btn min-h-[44px] px-5 text-[13px] font-medium inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 <Mail className="h-3.5 w-3.5" />
                 {inviteMut.isPending ? "Sending Invite..." : "Send Invitation"}
@@ -242,15 +238,15 @@ function TeamPage() {
             </div>
 
             {error && (
-              <div className="flex items-center gap-2 rounded-xl bg-[#FFD1E3] border-2 border-[#111111] p-3 text-xs font-bold text-[#D9391E]">
+              <div className="flex items-center gap-2 rounded-[10px] bg-[#FDF8EC] border border-[#082738]/25 p-3 text-[12px] font-medium text-[#082738]">
                 <AlertCircle className="h-4 w-4 shrink-0" />
                 <span>{error}</span>
               </div>
             )}
 
             {notice && (
-              <div className="flex items-center gap-2 rounded-xl bg-[#8FE3B8] border-2 border-[#111111] p-3 text-xs font-bold text-[#111111]">
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0B7A4B]" />
+              <div className="flex items-center gap-2 rounded-[10px] bg-[#C7E3DE] border border-[#DEDBD1] p-3 text-[12px] font-medium text-[#082738]">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#082738]" />
                 <span>{notice}</span>
               </div>
             )}
@@ -258,22 +254,22 @@ function TeamPage() {
         )}
 
         {/* Members List */}
-        <div className="brio-card overflow-hidden">
-          <div className="flex flex-wrap items-center justify-between gap-2 p-5 border-b-2 border-[#111111] bg-[#FBF6E6]">
+        <div className="coastal-card overflow-hidden p-0">
+          <div className="flex flex-wrap items-center justify-between gap-2 p-5 border-b border-[#DEDBD1] bg-[#EEEBE5]/60">
             <div>
-              <h2 className="font-display text-lg uppercase text-[#111111]">
-                Organization Roster ({members.length})
+              <h2 className="font-editorial text-[20px] text-[#082738]">
+                Organization roster ({members.length})
               </h2>
-              <p className="text-xs text-[#4A4A4A]">
+              <p className="text-[12px] text-[#082738]/65">
                 Current users with authenticated access to this workspace.
               </p>
             </div>
-            <span className="font-mono text-[10px] font-bold uppercase text-[#4A4A4A]">
-              Role Permission Model
+            <span className="font-mono text-[11px] font-medium text-[#082738]/65">
+              Role permission model
             </span>
           </div>
 
-          <div className="divide-y-2 divide-[#111111]/15">
+          <div className="divide-y divide-[#DEDBD1]">
             {members.map((m) => {
               const initials = getInitials(m.full_name ?? undefined, m.email);
               const isLeadAdmin = m.role === "admin";
@@ -281,24 +277,24 @@ function TeamPage() {
               return (
                 <div
                   key={m.id}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 transition-colors hover:bg-[#FBF6E6]"
+                  className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-5 transition-colors hover:bg-[#F4E5C3]/20"
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="h-10 w-10 shrink-0 rounded-xl border-2 border-[#111111] bg-[#8FE3B8] grid place-items-center font-mono text-xs font-bold text-[#111111]">
+                    <div className="h-10 w-10 shrink-0 rounded-full border border-[#DEDBD1] bg-[#C7E3DE] grid place-items-center font-mono text-[12px] font-semibold text-[#082738]">
                       {initials}
                     </div>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-bold text-[#111111] truncate">
+                        <span className="text-[14px] font-semibold text-[#082738] truncate">
                           {m.full_name || m.email || "Unnamed Teammate"}
                         </span>
                         {m.is_self && (
-                          <span className="rounded-full bg-[#FFF08A] border border-[#111111] px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-[#111111] font-bold">
+                          <span className="rounded-full bg-[#F4E5C3] border border-[#DEDBD1] px-2 py-0.5 font-mono text-[10px] text-[#082738] font-medium">
                             You
                           </span>
                         )}
                       </div>
-                      <p className="font-mono text-xs text-[#4A4A4A] truncate mt-0.5">
+                      <p className="font-mono text-[12px] text-[#082738]/65 truncate mt-0.5">
                         {m.email}
                       </p>
                     </div>
@@ -306,16 +302,16 @@ function TeamPage() {
 
                   <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
                     <span
-                      className={`inline-flex items-center gap-1.5 rounded-full border-2 border-[#111111] px-3 py-1 font-mono text-[10px] uppercase tracking-wider font-bold ${
+                      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-medium capitalize ${
                         isLeadAdmin
-                          ? "bg-[#8FE3B8] text-[#111111]"
-                          : "bg-[#FBF6E6] text-[#111111]"
+                          ? "bg-[#C7E3DE] text-[#082738] border-[#DEDBD1]"
+                          : "bg-[#EEEBE5] text-[#082738] border-[#DEDBD1]"
                       }`}
                     >
                       {isLeadAdmin ? (
-                        <ShieldCheck className="h-3.5 w-3.5 text-[#0B7A4B]" strokeWidth={2} />
+                        <ShieldCheck className="h-3.5 w-3.5 text-[#082738]" strokeWidth={1.75} />
                       ) : (
-                        <Shield className="h-3.5 w-3.5 text-[#4A4A4A]" strokeWidth={2} />
+                        <Shield className="h-3.5 w-3.5 text-[#082738]/65" strokeWidth={1.75} />
                       )}
                       {m.role ?? "Member"}
                     </span>
@@ -328,11 +324,11 @@ function TeamPage() {
                             removeMut.mutate(m.id);
                           }
                         }}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#111111] bg-[#FFFFFF] text-[#111111] hover:bg-[#FFD1E3] hover:text-[#D9391E] transition-colors cursor-pointer"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] hover:bg-[#F4E5C3] transition-colors cursor-pointer"
                         aria-label={`Remove ${m.email}`}
                         title="Remove Teammate"
                       >
-                        <UserMinus className="h-4 w-4" strokeWidth={2} />
+                        <UserMinus className="h-4 w-4" strokeWidth={1.75} />
                       </button>
                     )}
                   </div>
