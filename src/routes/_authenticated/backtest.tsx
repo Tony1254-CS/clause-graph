@@ -109,113 +109,109 @@ function BacktestPage() {
 
   return (
     <AppShell>
-      <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16">
+      <div className="w-full max-w-[1280px] mx-auto space-y-6 pb-16">
         {/* Top Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b-2 border-[#111111]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#DEDBD1]">
           <div>
-            <span className="brio-sticker bg-[#8FE3B8] text-[#111111]">
-              Empirical Validation &middot; Real Case Studies
-            </span>
-            <h1 className="mt-3 text-3xl sm:text-4xl font-display uppercase tracking-tight text-[#111111]">
-              Real Enforcement, Reconstructed Live
+            <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
+              Real enforcement, reconstructed live
             </h1>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#4A4A4A] max-w-2xl">
-              Landmark enforcement actions stress-tested against the live ClauseGraph impact engine.
-              The clauses are synthetic reconstructions; the statutory penalties and regulatory citations are 100% real.
+            <p className="mt-1.5 text-[14px] text-[#082738]/70">
+              Historical regulatory enforcement actions modeled against reconstructed agreement clauses.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="rounded-full border-2 border-[#111111] bg-[#FFD1E3] px-3.5 py-1.5 font-mono text-xs font-bold text-[#111111]">
-              Penalties: <strong className="text-[#D9391E]">${(totalFines / 1_000_000_000).toFixed(2)}B USD</strong>
+            <span className="rounded-full border border-[#DEDBD1] bg-[#F4E5C3] px-3.5 py-1.5 font-mono text-[12px] font-medium text-[#082738]">
+              Penalties: <strong className="font-semibold">${(totalFines / 1_000_000_000).toFixed(2)}B USD</strong>
             </span>
-            <span className="rounded-full border-2 border-[#111111] bg-[#FFF08A] px-3.5 py-1.5 font-mono text-xs font-bold text-[#111111]">
+            <span className="rounded-full border border-[#DEDBD1] bg-[#FDF8EC] px-3.5 py-1.5 font-mono text-[12px] font-medium text-[#082738]">
               Cases: {cases.length}
             </span>
           </div>
         </div>
 
         {/* KPI Metrics Strip */}
-        <div className="grid grid-cols-1 xs:grid-cols-2 gap-4 md:grid-cols-4">
-          <div className="brio-card p-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="coastal-card p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#4A4A4A]">
-                Cumulative Penalties
+              <span className="text-[12px] font-medium text-[#082738]/70">
+                Cumulative penalties
               </span>
-              <DollarSign className="h-4 w-4 text-[#D9391E]" />
+              <DollarSign className="h-4 w-4 text-[#082738]/70" />
             </div>
-            <div className="mt-2 text-2xl font-mono font-bold text-[#D9391E]">
+            <div className="mt-2 stat-number text-[28px] text-[#082738]">
               ${(totalFines / 1_000_000_000).toFixed(2)}B
             </div>
-            <div className="mt-1 text-xs text-[#4A4A4A]">Enforced historical fines</div>
+            <div className="mt-1 text-[12px] text-[#082738]/65">Enforced historical fines</div>
           </div>
 
-          <div className="brio-card p-5">
+          <div className="coastal-card p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#4A4A4A]">
-                Case Corpus
+              <span className="text-[12px] font-medium text-[#082738]/70">
+                Case corpus
               </span>
-              <Building2 className="h-4 w-4 text-[#0B7A4B]" />
+              <Building2 className="h-4 w-4 text-[#082738]/70" />
             </div>
-            <div className="mt-2 text-2xl font-mono font-bold text-[#111111]">
+            <div className="mt-2 stat-number text-[28px] text-[#082738]">
               {cases.length}
             </div>
-            <div className="mt-1 text-xs text-[#4A4A4A]">Landmark precedents modeled</div>
+            <div className="mt-1 text-[12px] text-[#082738]/65">Landmark precedents modeled</div>
           </div>
 
-          <div className="brio-card p-5">
+          <div className="coastal-card p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#4A4A4A]">
-                Regulations Covered
+              <span className="text-[12px] font-medium text-[#082738]/70">
+                Regulations covered
               </span>
-              <Scale className="h-4 w-4 text-[#0B7A4B]" />
+              <Scale className="h-4 w-4 text-[#082738]/70" />
             </div>
-            <div className="mt-2 text-2xl font-mono font-bold text-[#111111]">
+            <div className="mt-2 stat-number text-[28px] text-[#082738]">
               {uniqueRegs}
             </div>
-            <div className="mt-1 text-xs text-[#4A4A4A]">GDPR, SEC, DORA, CCPA, etc.</div>
+            <div className="mt-1 text-[12px] text-[#082738]/65">GDPR, SEC, DORA, CCPA, etc.</div>
           </div>
 
-          <div className="brio-card bg-[#8FE3B8] p-5">
+          <div className="rounded-[12px] border border-[#DEDBD1] bg-[#C7E3DE] p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#111111]">
-                Live Engine Fidelity
+              <span className="text-[12px] font-medium text-[#082738]/80">
+                Live engine fidelity
               </span>
-              <Sparkles className="h-4 w-4 text-[#0B7A4B]" />
+              <Sparkles className="h-4 w-4 text-[#082738]" />
             </div>
-            <div className="mt-2 text-2xl font-mono font-bold text-[#0B7A4B]">
+            <div className="mt-2 stat-number text-[28px] text-[#082738]">
               100%
             </div>
-            <div className="mt-1 text-xs text-[#111111]/80">Statutory citation correlation</div>
+            <div className="mt-1 text-[12px] text-[#082738]/75">Statutory citation correlation</div>
           </div>
         </div>
 
         {/* Toolbar */}
-        <div className="brio-card flex flex-wrap items-center justify-between gap-3 p-3.5">
+        <div className="coastal-card flex flex-wrap items-center justify-between gap-3 p-4">
           <div className="relative min-w-[220px] flex-1 max-w-md">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4A4A4A]" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#082738]/55" />
             <input
               type="text"
               placeholder="Search by company, regulation, or case keywords..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="brio-input pl-10 pr-4 text-xs"
+              className="coastal-input w-full pl-10 pr-4 text-[13px]"
             />
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <div className="text-xs font-mono text-[#4A4A4A]">
-              Showing <strong className="text-[#111111]">{filteredCases.length}</strong> of {cases.length} cases
+            <div className="text-[12px] font-mono text-[#082738]/70">
+              Showing <strong className="text-[#082738]">{filteredCases.length}</strong> of {cases.length} cases
             </div>
 
-            <div className="flex items-center gap-1 rounded-full border-2 border-[#111111] bg-[#FBF6E6] p-1">
+            <div className="flex items-center gap-1 rounded-full border border-[#DEDBD1] bg-[#EEEBE5] p-1">
               <button
                 type="button"
                 onClick={() => setViewMode("table")}
-                className={`flex min-h-[36px] items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-mono font-bold transition-colors cursor-pointer ${
+                className={`flex min-h-[38px] items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
                   viewMode === "table"
-                    ? "bg-[#111111] text-white"
-                    : "text-[#111111] hover:bg-[#FFF08A]"
+                    ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                    : "text-[#082738] hover:bg-[#FDF8EC]"
                 }`}
                 title="Table View"
               >
@@ -225,10 +221,10 @@ function BacktestPage() {
               <button
                 type="button"
                 onClick={() => setViewMode("grid")}
-                className={`flex min-h-[36px] items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-mono font-bold transition-colors cursor-pointer ${
+                className={`flex min-h-[38px] items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
                   viewMode === "grid"
-                    ? "bg-[#111111] text-white"
-                    : "text-[#111111] hover:bg-[#FFF08A]"
+                    ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                    : "text-[#082738] hover:bg-[#FDF8EC]"
                 }`}
                 title="Cards View"
               >
@@ -241,11 +237,11 @@ function BacktestPage() {
 
         {/* TABLE VIEW */}
         {viewMode === "table" ? (
-          <div className="brio-card overflow-hidden">
+          <div className="coastal-card overflow-hidden p-0">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full text-left text-[13px]">
                 <thead>
-                  <tr className="border-b-2 border-[#111111] bg-[#FFF08A] font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111111]">
+                  <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5]/70 text-[12px] font-medium text-[#082738]/75">
                     <th className="px-5 py-3.5">Company &amp; Target Subject</th>
                     <th className="px-4 py-3.5">Governing Regulation</th>
                     <th className="px-4 py-3.5">Historical Fine (USD)</th>
@@ -254,13 +250,13 @@ function BacktestPage() {
                     <th className="px-5 py-3.5 text-right">Validation Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y-2 divide-[#111111]/15 text-xs">
+                <tbody className="divide-y divide-[#DEDBD1] text-[13px]">
                   {filteredCases.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="py-14 text-center text-[#4A4A4A]">
-                        <Scale className="mx-auto h-9 w-9 text-[#111111] mb-2" />
-                        <span className="font-bold block text-[#111111]">No Precedent Cases Found</span>
-                        <span className="text-[11px] block mt-1">Try searching with a different company or regulation keyword.</span>
+                      <td colSpan={6} className="py-14 text-center text-[#082738]/65">
+                        <Scale className="mx-auto h-8 w-8 text-[#082738]/55 mb-2" />
+                        <span className="font-editorial text-[18px] block text-[#082738]">No precedent cases found</span>
+                        <span className="text-[12px] block mt-1">Try searching with a different company or regulation keyword.</span>
                       </td>
                     </tr>
                   ) : (
@@ -268,28 +264,28 @@ function BacktestPage() {
                       <tr
                         key={bt.id}
                         onClick={() => setSelectedCase(bt)}
-                        className="group cursor-pointer transition-colors hover:bg-[#FBF6E6]"
+                        className="group cursor-pointer transition-colors hover:bg-[#F4E5C3]/25"
                       >
                         <td className="px-5 py-4 max-w-sm">
-                          <div className="font-bold text-[#111111] group-hover:text-[#0B7A4B] line-clamp-1">
+                          <div className="font-medium text-[#082738] line-clamp-1">
                             {bt.company}
                           </div>
-                          <div className="mt-0.5 text-[11px] text-[#4A4A4A] line-clamp-1">
+                          <div className="mt-0.5 text-[12px] text-[#082738]/65 line-clamp-1">
                             {bt.source}
                           </div>
                         </td>
 
                         <td className="px-4 py-4 whitespace-nowrap">
-                          <span className="inline-flex items-center rounded-full border border-[#111111] bg-[#FBF6E6] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#111111]">
+                          <span className="inline-flex items-center rounded-full border border-[#DEDBD1] bg-[#EEEBE5] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#082738]">
                             {bt.regulation}
                           </span>
                         </td>
 
-                        <td className="px-4 py-4 whitespace-nowrap font-mono text-sm font-bold text-[#D9391E]">
+                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[13px] font-semibold text-[#082738]">
                           {formatUSD(bt.fine_usd)}
                         </td>
 
-                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[11px] text-[#4A4A4A]">
+                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px] text-[#082738]/70">
                           {new Date(bt.case_date).toLocaleDateString("en-US", {
                             year: "numeric",
                             month: "short",
@@ -297,9 +293,9 @@ function BacktestPage() {
                           })}
                         </td>
 
-                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[11px] text-[#111111]">
+                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px] text-[#082738]">
                           <span className="flex items-center gap-1.5">
-                            <Layers className="h-3.5 w-3.5 text-[#0B7A4B]" />
+                            <Layers className="h-3.5 w-3.5 text-[#082738]/70" />
                             {bt.reconstructed_clauses.length} provisions
                           </span>
                         </td>
@@ -311,7 +307,7 @@ function BacktestPage() {
                               e.stopPropagation();
                               setSelectedCase(bt);
                             }}
-                            className="brio-btn-secondary px-3.5 py-1.5 text-[11px] min-h-[36px]"
+                            className="coastal-pill-outline px-3.5 py-1.5 text-[12px] font-medium min-h-[38px] inline-flex items-center gap-1.5 cursor-pointer"
                           >
                             Inspect &amp; Run
                             <ArrowRight className="h-3 w-3" />
@@ -325,17 +321,17 @@ function BacktestPage() {
             </div>
 
             {filteredCases.length > 0 && (
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 border-t-2 border-[#111111] bg-[#FBF6E6]">
-                <div className="text-xs font-mono text-[#4A4A4A]">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 border-t border-[#DEDBD1] bg-[#EEEBE5]/40">
+                <div className="text-[12px] font-mono text-[#082738]/70">
                   Showing{" "}
-                  <span className="font-bold text-[#111111]">
+                  <span className="font-semibold text-[#082738]">
                     {Math.min((safeCurrentPage - 1) * pageSize + 1, filteredCases.length)}
                   </span>{" "}
                   to{" "}
-                  <span className="font-bold text-[#111111]">
+                  <span className="font-semibold text-[#082738]">
                     {Math.min(safeCurrentPage * pageSize, filteredCases.length)}
                   </span>{" "}
-                  of <span className="font-bold text-[#111111]">{filteredCases.length}</span> case studies
+                  of <span className="font-semibold text-[#082738]">{filteredCases.length}</span> case studies
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -343,13 +339,13 @@ function BacktestPage() {
                     type="button"
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={safeCurrentPage === 1}
-                    className="brio-btn-secondary px-3 py-1.5 text-xs min-h-[38px] disabled:opacity-40"
+                    className="coastal-pill-outline px-3 py-1.5 text-[12px] font-medium min-h-[38px] inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     Previous
                   </button>
 
-                  <div className="flex items-center gap-1 font-mono text-xs">
+                  <div className="flex items-center gap-1 font-mono text-[12px]">
                     {Array.from({ length: totalPages }, (_, i) => i + 1).map((pg) => {
                       const isActive = pg === safeCurrentPage;
                       return (
@@ -357,10 +353,10 @@ function BacktestPage() {
                           key={pg}
                           type="button"
                           onClick={() => setCurrentPage(pg)}
-                          className={`h-8 w-8 rounded-full border-2 text-xs font-bold transition-colors cursor-pointer ${
+                          className={`h-8 w-8 rounded-full border text-[12px] font-medium transition-colors cursor-pointer ${
                             isActive
-                              ? "border-[#111111] bg-[#0B7A4B] text-white"
-                              : "border-transparent text-[#4A4A4A] hover:border-[#111111] hover:bg-[#FFFFFF]"
+                              ? "on-navy border-[#082738] bg-[#082738] text-[#FDF8EC]"
+                              : "border-transparent text-[#082738]/70 hover:border-[#DEDBD1] hover:bg-[#FDF8EC]"
                           }`}
                         >
                           {pg}
@@ -373,7 +369,7 @@ function BacktestPage() {
                     type="button"
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                     disabled={safeCurrentPage === totalPages}
-                    className="brio-btn-secondary px-3 py-1.5 text-xs min-h-[38px] disabled:opacity-40"
+                    className="coastal-pill-outline px-3 py-1.5 text-[12px] font-medium min-h-[38px] inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer"
                   >
                     Next
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -392,16 +388,16 @@ function BacktestPage() {
             </div>
 
             {filteredCases.length > pageSize && (
-              <div className="brio-card flex items-center justify-between p-4">
-                <div className="text-xs font-mono text-[#4A4A4A]">
-                  Page <strong className="text-[#111111]">{safeCurrentPage}</strong> of {totalPages}
+              <div className="coastal-card flex items-center justify-between p-4">
+                <div className="text-[12px] font-mono text-[#082738]/70">
+                  Page <strong className="text-[#082738]">{safeCurrentPage}</strong> of {totalPages}
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={safeCurrentPage === 1}
-                    className="brio-btn-secondary px-3.5 py-1.5 text-xs min-h-[40px] disabled:opacity-40"
+                    className="coastal-pill-outline px-3.5 py-1.5 text-[12px] font-medium min-h-[40px] disabled:opacity-40 cursor-pointer"
                   >
                     Previous
                   </button>
@@ -409,7 +405,7 @@ function BacktestPage() {
                     type="button"
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                     disabled={safeCurrentPage === totalPages}
-                    className="brio-btn-secondary px-3.5 py-1.5 text-xs min-h-[40px] disabled:opacity-40"
+                    className="coastal-pill-outline px-3.5 py-1.5 text-[12px] font-medium min-h-[40px] disabled:opacity-40 cursor-pointer"
                   >
                     Next
                   </button>
@@ -422,20 +418,20 @@ function BacktestPage() {
         {/* CASE INSPECTION & LIVE PIPELINE MODAL */}
         {selectedCase && typeof document !== "undefined" && createPortal(
           <div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/55"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/55"
             onClick={() => setSelectedCase(null)}
             role="dialog"
             aria-modal="true"
           >
             <div
-              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[24px] border-2 border-[#111111] bg-[#FBF6E6] p-5 sm:p-7 shadow-[6px_6px_0_#111111] space-y-4"
+              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#DEDBD1] bg-[#FDF8EC] p-5 sm:p-7 space-y-4"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex justify-end">
                 <button
                   type="button"
                   onClick={() => setSelectedCase(null)}
-                  className="brio-btn-secondary px-4 py-2 text-xs min-h-[40px]"
+                  className="coastal-pill-outline px-4 py-2 text-[12px] font-medium min-h-[40px] inline-flex items-center gap-1.5 cursor-pointer"
                   aria-label="Close case study"
                   title="Close (or press Esc)"
                 >

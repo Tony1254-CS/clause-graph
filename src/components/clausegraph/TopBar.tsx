@@ -92,15 +92,15 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
 
   return (
     <>
-      <header className="sticky top-0 z-20 flex min-h-[64px] items-center justify-between gap-2 border-b-2 border-[#111111] bg-white px-3 py-2.5 sm:px-6 lg:px-10">
+      <header className="sticky top-0 z-20 flex min-h-[72px] items-center justify-between gap-2 bg-[#BDE1F5] px-4 py-3 sm:px-6 lg:px-10">
         {/* Left: Mobile Menu + Brand/Org */}
-        <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           {onOpenMobileNav && (
             <button
               type="button"
               onClick={onOpenMobileNav}
               aria-label="Open navigation menu"
-              className="grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-[#111111] bg-[#FBF6E6] text-[#111111] md:hidden cursor-pointer"
+              className="on-navy grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#082738] text-[#FDF8EC] md:hidden cursor-pointer"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -108,21 +108,21 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
 
           <Link
             to="/dashboard"
-            className="truncate font-display text-[20px] uppercase tracking-wide text-[#111111] sm:text-[22px]"
+            className="font-editorial truncate text-xl text-[#082738] sm:text-2xl"
           >
             ClauseGraph
           </Link>
 
-          <span className="hidden h-5 w-[2px] bg-[#111111]/20 sm:block" />
+          <span className="hidden h-5 w-px bg-[#082738]/20 sm:block" />
 
-          <span className="hidden max-w-[20ch] truncate text-[12px] font-bold uppercase tracking-[0.06em] text-[#4A4A4A] md:inline">
+          <span className="hidden max-w-[20ch] truncate text-sm font-medium text-[#082738]/75 md:inline">
             {orgName}
           </span>
 
           {effectivePlan && (
             <Link
               to="/settings/billing"
-              className="hidden rounded-full border-2 border-[#111111] bg-[#8FE3B8] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#111111] lg:inline-flex"
+              className="hidden rounded-full bg-[#FDF8EC] px-3 py-1 text-xs font-medium capitalize text-[#082738] lg:inline-flex"
             >
               {effectivePlan}
             </Link>
@@ -131,8 +131,8 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
 
         {/* Right: Actions */}
         <div className="flex shrink-0 items-center gap-2">
-          <span className="hidden items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#FBF6E6] px-3 py-1.5 text-[12px] font-bold text-[#111111] xl:inline-flex tabular-nums">
-            <span className="h-2 w-2 rounded-full bg-[#0B7A4B]" />
+          <span className="hidden items-center gap-2 rounded-full bg-[#FDF8EC] px-3.5 py-2 text-xs font-medium text-[#082738] xl:inline-flex tabular-nums">
+            <span className="h-2 w-2 rounded-full bg-[#082738]" />
             {contractCount} monitored
           </span>
 
@@ -140,10 +140,10 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
             type="button"
             onClick={() => setShockModalOpen(true)}
             title="Simulate Live Statutory Shock"
-            className="hidden sm:inline-flex min-h-[44px] items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#FFF08A] px-3.5 py-2 text-[12.5px] font-bold text-[#111111] transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#111111] cursor-pointer"
+            className="hidden sm:inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#FDF8EC] px-4 py-2 text-sm font-medium text-[#082738] transition-opacity hover:opacity-85 cursor-pointer"
           >
-            <Zap className="h-4 w-4" strokeWidth={2.2} />
-            <span>Live Shock</span>
+            <Zap className="h-4 w-4" strokeWidth={1.75} />
+            <span>Live shock</span>
           </button>
 
           <button
@@ -153,9 +153,9 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
               generateExecutiveComplianceDossier({ orgName, contractCount });
             }}
             title="Export Board Compliance Dossier (PDF)"
-            className="hidden lg:inline-flex min-h-[44px] items-center gap-1.5 rounded-full border-2 border-[#111111] bg-white px-3.5 py-2 text-[12.5px] font-bold text-[#111111] transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#111111] cursor-pointer"
+            className="hidden lg:inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#FDF8EC] px-4 py-2 text-sm font-medium text-[#082738] transition-opacity hover:opacity-85 cursor-pointer"
           >
-            <FileText className="h-4 w-4" strokeWidth={2} />
+            <FileText className="h-4 w-4" strokeWidth={1.75} />
             <span>Dossier PDF</span>
           </button>
 
@@ -163,23 +163,24 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
             type="button"
             onClick={toggleInspectMode}
             title={isInspectModeActive ? "Exit Inspect Mode (Esc)" : "Inspect & Ask AI Lens"}
+            aria-label={isInspectModeActive ? "Exit Inspect Mode" : "Inspect & Ask AI Lens"}
             aria-pressed={isInspectModeActive}
-            className={`grid h-11 w-11 shrink-0 place-items-center rounded-full border-2 border-[#111111] transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer ${
+            className={`grid h-12 w-12 shrink-0 place-items-center rounded-full transition-opacity hover:opacity-85 cursor-pointer ${
               isInspectModeActive
-                ? "bg-[#0B7A4B] text-white shadow-[3px_3px_0_#111111]"
-                : "bg-white text-[#111111] hover:bg-[#FFD1E3]"
+                ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                : "bg-[#FDF8EC] text-[#082738]"
             }`}
           >
-            <Crosshair className="h-4 w-4" strokeWidth={2.2} />
+            <Crosshair className="h-5 w-5" strokeWidth={1.75} />
           </button>
 
           <NotificationBell />
 
           <Link
             to="/simulate"
-            className="hidden md:inline-flex min-h-[44px] items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#0B7A4B] px-4 py-2 text-[13px] font-bold text-white transition-transform duration-150 hover:-translate-y-0.5 hover:shadow-[3px_3px_0_#111111]"
+            className="on-navy hidden md:inline-flex min-h-[48px] items-center gap-1.5 rounded-full bg-[#082738] px-5 py-2 text-sm font-medium text-[#FDF8EC] transition-opacity hover:opacity-90"
           >
-            <Zap className="h-4 w-4" strokeWidth={2.2} />
+            <Zap className="h-4 w-4" strokeWidth={1.75} />
             <span>Simulate</span>
           </Link>
 
@@ -190,28 +191,28 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
               aria-haspopup="menu"
               aria-expanded={menuOpen}
               aria-label="Account menu"
-              className="flex min-h-[44px] items-center gap-1.5 rounded-full border-2 border-[#111111] bg-[#FBF6E6] pl-1.5 pr-2.5 text-[#111111] transition-transform duration-150 hover:-translate-y-0.5 cursor-pointer"
+              className="flex min-h-[48px] items-center gap-1.5 rounded-full bg-[#FDF8EC] pl-1.5 pr-3 text-[#082738] transition-opacity hover:opacity-85 cursor-pointer"
             >
-              <span className="grid h-8 w-8 place-items-center rounded-full border-2 border-[#111111] bg-[#7EC8F5] text-[12px] font-bold">
+              <span className="on-navy grid h-9 w-9 place-items-center rounded-full bg-[#082738] text-xs font-medium text-[#FDF8EC]">
                 {initial}
               </span>
-              <ChevronDown className="h-4 w-4" strokeWidth={2} />
+              <ChevronDown className="h-4 w-4" strokeWidth={1.75} />
             </button>
 
             {menuOpen && (
               <div
                 role="menu"
-                className="absolute right-0 top-[calc(100%+8px)] z-50 w-64 rounded-[20px] border-2 border-[#111111] bg-white p-2.5 shadow-[4px_4px_0_#111111]"
+                className="absolute right-0 top-[calc(100%+8px)] z-50 w-64 rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-2.5"
               >
-                <div className="rounded-[14px] border-2 border-[#111111] bg-[#FBF6E6] px-3 py-2.5">
+                <div className="rounded-2xl bg-[#EEEBE5] px-3.5 py-2.5">
                   <div className="flex items-center gap-2">
-                    <UserIcon className="h-4 w-4 shrink-0 text-[#0B7A4B]" strokeWidth={2.2} />
-                    <span className="truncate text-[13.5px] font-bold text-[#111111]">
+                    <UserIcon className="h-4 w-4 shrink-0 text-[#082738]" strokeWidth={1.75} />
+                    <span className="truncate text-sm font-medium text-[#082738]">
                       {profile?.full_name || profile?.email || "Workspace Member"}
                     </span>
                   </div>
                   {profile?.email && (
-                    <p className="mt-0.5 truncate pl-6 text-[12px] text-[#4A4A4A]">
+                    <p className="mt-0.5 truncate pl-6 text-xs text-[#082738]/70">
                       {profile.email}
                     </p>
                   )}
@@ -224,20 +225,20 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
                     setShockModalOpen(true);
                   }}
                   role="menuitem"
-                  className="mt-2 flex min-h-[42px] w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-[13px] font-bold text-[#111111] hover:bg-[#FFF08A] sm:hidden cursor-pointer"
+                  className="mt-2 flex min-h-[44px] w-full items-center gap-2 rounded-2xl px-3 py-2 text-left text-sm font-medium text-[#082738] hover:bg-[#C4E0EB] sm:hidden cursor-pointer"
                 >
                   <Zap className="h-4 w-4" />
-                  <span>Live Shock Simulator</span>
+                  <span>Live shock simulator</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleSignOut}
                   role="menuitem"
-                  className="mt-2 flex min-h-[42px] w-full items-center justify-between rounded-xl border-2 border-transparent px-3 py-2 text-left text-[13px] font-bold text-[#D9391E] hover:border-[#111111] hover:bg-[#FFD1E3] hover:text-[#111111] cursor-pointer"
+                  className="mt-1 flex min-h-[44px] w-full items-center justify-between rounded-2xl px-3 py-2 text-left text-sm font-medium text-[#082738] hover:bg-[#F4E5C3] cursor-pointer"
                 >
                   <span className="flex items-center gap-2">
-                    <LogOut className="h-4 w-4" strokeWidth={2.2} />
+                    <LogOut className="h-4 w-4" strokeWidth={1.75} />
                     <span>Sign out</span>
                   </span>
                 </button>

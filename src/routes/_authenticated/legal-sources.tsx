@@ -236,25 +236,22 @@ function LegalSourcesAndBackupsPage() {
 
   return (
     <AppShell>
-      <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16">
+      <div className="w-full max-w-[1280px] mx-auto space-y-6 pb-16">
         {/* Top Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b-2 border-[#111111]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#DEDBD1]">
           <div>
-            <span className="brio-sticker bg-[#8FE3B8] text-[#111111]">
-              Authoritative Legal Registry &middot; Verification
-            </span>
-            <h1 className="mt-3 text-3xl sm:text-4xl font-display uppercase tracking-tight text-[#111111]">
-              Legal Sources &amp; System Backups
+            <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
+              Legal sources &amp; system backups
             </h1>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#4A4A4A] max-w-2xl">
-              Autonomous discovery of official gazette updates, human-in-the-loop candidate approvals, and ACID backup restoration tests.
+            <p className="mt-1.5 text-[14px] text-[#082738]/70">
+              Authoritative regulatory connectors, candidate amendment diffs, and ACID restore verification.
             </p>
           </div>
 
           <button
             onClick={() => backupMutation.mutate()}
             disabled={backupMutation.isPending}
-            className="brio-btn-green px-5 py-2.5 text-xs min-h-[44px] self-start md:self-auto disabled:opacity-50"
+            className="coastal-pill-btn px-5 py-2.5 text-[13px] font-medium min-h-[44px] self-start md:self-auto inline-flex items-center gap-2 disabled:opacity-50 cursor-pointer"
           >
             {backupMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Archive className="h-4 w-4" />}
             Run ACID System Backup
@@ -264,23 +261,23 @@ function LegalSourcesAndBackupsPage() {
         {/* Feedback Banner */}
         {feedbackMsg && (
           <div
-            className={`p-4 rounded-[18px] text-xs flex items-center justify-between gap-3 border-2 border-[#111111] ${
+            className={`p-4 rounded-[12px] text-[13px] flex items-center justify-between gap-3 border ${
               feedbackMsg.type === "success"
-                ? "bg-[#8FE3B8] text-[#111111]"
-                : "bg-[#FFD1E3] text-[#D9391E]"
+                ? "border-[#DEDBD1] bg-[#C7E3DE] text-[#082738]"
+                : "border-[#082738]/25 bg-[#F4E5C3] text-[#082738]"
             }`}
           >
             <div className="flex items-center gap-2">
               {feedbackMsg.type === "success" ? (
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0B7A4B]" />
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#082738]" />
               ) : (
-                <AlertTriangle className="h-4 w-4 shrink-0 text-[#D9391E]" />
+                <AlertTriangle className="h-4 w-4 shrink-0 text-[#082738]" />
               )}
-              <span className="font-mono font-bold">{feedbackMsg.text}</span>
+              <span className="font-medium">{feedbackMsg.text}</span>
             </div>
             <button
               onClick={() => setFeedbackMsg(null)}
-              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#111111] bg-[#FFFFFF] text-[#111111] hover:bg-[#FFF08A] transition-colors cursor-pointer shrink-0"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] hover:bg-[#EEEBE5] transition-colors cursor-pointer shrink-0"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -288,83 +285,71 @@ function LegalSourcesAndBackupsPage() {
         )}
 
         {/* KPI Metrics Strip */}
-        <div className="grid grid-cols-1 xs:grid-cols-2 gap-4 md:grid-cols-4">
-          <div className="brio-card p-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="coastal-card p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#4A4A4A]">
-                Active Sources
+              <span className="text-[12px] font-medium text-[#082738]/70">
+                Active sources
               </span>
-              <Database className="h-4 w-4 text-[#0B7A4B]" />
+              <Database className="h-4 w-4 text-[#082738]/70" />
             </div>
-            <div className="mt-2 text-2xl font-mono font-bold text-[#111111]">
+            <div className="mt-2 stat-number text-[26px] text-[#082738]">
               {rawSources.length}
             </div>
-            <div className="mt-1 text-xs text-[#4A4A4A]">
-              <span className="text-[#0B7A4B] font-mono font-bold">100%</span> authoritative connectors
-            </div>
           </div>
 
-          <div className="brio-card bg-[#FFF08A] p-5">
+          <div className="rounded-[12px] border border-[#DEDBD1] bg-[#F4E5C3] p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#111111]">
-                Pending Updates
+              <span className="text-[12px] font-medium text-[#082738]/80">
+                Pending updates
               </span>
-              <GitCompare className="h-4 w-4 text-[#111111]" />
+              <GitCompare className="h-4 w-4 text-[#082738]" />
             </div>
-            <div className="mt-2 text-2xl font-mono font-bold text-[#111111]">
+            <div className="mt-2 stat-number text-[26px] text-[#082738]">
               {rawCandidates.length}
             </div>
-            <div className="mt-1 text-xs text-[#111111]/80">
-              Awaiting human verification
-            </div>
           </div>
 
-          <div className="brio-card p-5">
+          <div className="coastal-card p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#4A4A4A]">
-                ACID Backups
+              <span className="text-[12px] font-medium text-[#082738]/70">
+                ACID backups
               </span>
-              <Archive className="h-4 w-4 text-[#0B7A4B]" />
+              <Archive className="h-4 w-4 text-[#082738]/70" />
             </div>
-            <div className="mt-2 text-2xl font-mono font-bold text-[#111111]">
+            <div className="mt-2 stat-number text-[26px] text-[#082738]">
               {rawBackups.length}
             </div>
-            <div className="mt-1 text-xs text-[#4A4A4A]">
-              Recoverable snapshots
-            </div>
           </div>
 
-          <div className="brio-card bg-[#8FE3B8] p-5">
+          <div className="rounded-[12px] border border-[#DEDBD1] bg-[#C7E3DE] p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[#111111]">
-                Restore Health
+              <span className="text-[12px] font-medium text-[#082738]/80">
+                Restore health
               </span>
-              <ShieldCheck className="h-4 w-4 text-[#0B7A4B]" />
+              <ShieldCheck className="h-4 w-4 text-[#082738]" />
             </div>
-            <div className="mt-2 text-2xl font-mono font-bold text-[#0B7A4B]">
+            <div className="mt-2 stat-number text-[26px] text-[#082738]">
               Verified
-            </div>
-            <div className="mt-1 text-xs text-[#111111]/80">
-              Automated test pass
             </div>
           </div>
         </div>
 
         {/* Toolbar */}
-        <div className="brio-card flex flex-col md:flex-row md:items-center justify-between gap-4 p-3.5">
-          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-full border-2 border-[#111111] bg-[#FBF6E6]">
+        <div className="coastal-card flex flex-col md:flex-row md:items-center justify-between gap-4 p-4">
+          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-full border border-[#DEDBD1] bg-[#EEEBE5]">
             <button
               type="button"
               onClick={() => setActiveTab("sources")}
-              className={`flex min-h-[38px] items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+              className={`flex min-h-[38px] items-center gap-2 px-4 py-1.5 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
                 activeTab === "sources"
-                  ? "bg-[#111111] text-white"
-                  : "text-[#111111] hover:bg-[#FFF08A]"
+                  ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                  : "text-[#082738] hover:bg-[#FDF8EC]"
               }`}
             >
               <Database className="h-3.5 w-3.5" />
               <span>Sources</span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#111111] bg-[#FFFFFF] text-[#111111]">
+              <span className="font-mono text-[11px] px-2 py-0.5 rounded-full border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738]">
                 {rawSources.length}
               </span>
             </button>
@@ -372,15 +357,15 @@ function LegalSourcesAndBackupsPage() {
             <button
               type="button"
               onClick={() => setActiveTab("candidates")}
-              className={`flex min-h-[38px] items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+              className={`flex min-h-[38px] items-center gap-2 px-4 py-1.5 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
                 activeTab === "candidates"
-                  ? "bg-[#111111] text-white"
-                  : "text-[#111111] hover:bg-[#FFF08A]"
+                  ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                  : "text-[#082738] hover:bg-[#FDF8EC]"
               }`}
             >
               <GitCompare className="h-3.5 w-3.5" />
               <span>Candidate Updates</span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#111111] bg-[#FFF08A] text-[#111111]">
+              <span className="font-mono text-[11px] px-2 py-0.5 rounded-full border border-[#DEDBD1] bg-[#F4E5C3] text-[#082738]">
                 {rawCandidates.length}
               </span>
             </button>
@@ -388,40 +373,40 @@ function LegalSourcesAndBackupsPage() {
             <button
               type="button"
               onClick={() => setActiveTab("backups")}
-              className={`flex min-h-[38px] items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+              className={`flex min-h-[38px] items-center gap-2 px-4 py-1.5 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
                 activeTab === "backups"
-                  ? "bg-[#111111] text-white"
-                  : "text-[#111111] hover:bg-[#FFF08A]"
+                  ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                  : "text-[#082738] hover:bg-[#FDF8EC]"
               }`}
             >
               <ShieldCheck className="h-3.5 w-3.5" />
               <span>Backups &amp; Restore</span>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#111111] bg-[#8FE3B8] text-[#111111]">
+              <span className="font-mono text-[11px] px-2 py-0.5 rounded-full border border-[#DEDBD1] bg-[#C7E3DE] text-[#082738]">
                 {rawBackups.length}
               </span>
             </button>
           </div>
 
           <div className="relative w-full md:w-auto md:min-w-[260px]">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4A4A4A]" />
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#082738]/55" />
             <input
               type="text"
               placeholder={`Search ${activeTab}...`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="brio-input pl-10 pr-4 text-xs"
+              className="coastal-input w-full pl-10 pr-4 text-[13px]"
             />
           </div>
         </div>
 
         {/* TAB 1: AUTHORITATIVE SOURCES */}
         {activeTab === "sources" && (
-          <div className="brio-card overflow-hidden">
+          <div className="coastal-card overflow-hidden p-0">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full text-left text-[13px]">
                 <thead>
-                  <tr className="border-b-2 border-[#111111] bg-[#FFF08A] font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111111]">
-                    <th className="px-5 py-3.5">Source Name &amp; Category</th>
+                  <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5]/70 text-[12px] font-medium text-[#082738]/75">
+                    <th className="px-5 py-3.5">Source Name</th>
                     <th className="px-4 py-3.5">Jurisdiction</th>
                     <th className="px-4 py-3.5">Verification Status</th>
                     <th className="px-4 py-3.5">Method &amp; Cadence</th>
@@ -429,20 +414,20 @@ function LegalSourcesAndBackupsPage() {
                     <th className="px-5 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y-2 divide-[#111111]/15 text-xs">
+                <tbody className="divide-y divide-[#DEDBD1] text-[13px]">
                   {loadingSources ? (
                     <tr>
-                      <td colSpan={6} className="py-14 text-center text-[#4A4A4A]">
-                        <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#0B7A4B]" />
-                        <span className="mt-2 block font-mono text-xs font-bold">Loading authoritative registries...</span>
+                      <td colSpan={6} className="py-14 text-center text-[#082738]/65">
+                        <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#082738]" />
+                        <span className="mt-2 block font-mono text-[12px]">Loading authoritative registries...</span>
                       </td>
                     </tr>
                   ) : filteredSources.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="py-14 text-center text-[#4A4A4A]">
-                        <Database className="mx-auto h-9 w-9 text-[#111111] mb-2" />
-                        <span className="font-bold block text-[#111111]">No Sources Found</span>
-                        <span className="text-[11px] block mt-1">Try adjusting your search criteria.</span>
+                      <td colSpan={6} className="py-14 text-center text-[#082738]/65">
+                        <Database className="mx-auto h-8 w-8 text-[#082738]/55 mb-2" />
+                        <span className="font-editorial text-[18px] block text-[#082738]">No sources found</span>
+                        <span className="text-[12px] block mt-1">Try adjusting your search criteria.</span>
                       </td>
                     </tr>
                   ) : (
@@ -450,36 +435,36 @@ function LegalSourcesAndBackupsPage() {
                       <tr
                         key={src.id}
                         onClick={() => setSelectedSource(src)}
-                        className="group cursor-pointer transition-colors hover:bg-[#FBF6E6]"
+                        className="group cursor-pointer transition-colors hover:bg-[#F4E5C3]/25"
                       >
                         <td className="px-5 py-4">
-                          <div className="font-bold text-[#111111] group-hover:text-[#0B7A4B]">
+                          <div className="font-medium text-[#082738]">
                             {src.source_name}
                           </div>
-                          <div className="mt-1 text-[11px] text-[#4A4A4A] flex flex-wrap items-center gap-1.5">
-                            <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#111111] text-[#111111]">
+                          <div className="mt-1 text-[11px] text-[#082738]/65 flex flex-wrap items-center gap-1.5">
+                            <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-[#EEEBE5] border border-[#DEDBD1] text-[#082738]">
                               {src.document_category}
                             </span>
                             {src.last_discovered_version && (
-                              <span className="font-mono text-[10px] font-bold text-[#0B7A4B]">
+                              <span className="font-mono text-[11px] font-medium text-[#082738]">
                                 Tag: {src.last_discovered_version}
                               </span>
                             )}
                           </div>
                         </td>
 
-                        <td className="px-4 py-4 whitespace-nowrap font-mono text-xs font-bold text-[#111111]">
+                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px] font-medium text-[#082738]">
                           {src.jurisdiction}
                         </td>
 
                         <td className="px-4 py-4 whitespace-nowrap">
                           <span
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold border border-[#111111] uppercase tracking-wider ${
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium border ${
                               src.verification_status === "VERIFIED"
-                                ? "bg-[#8FE3B8] text-[#111111]"
+                                ? "bg-[#C7E3DE] text-[#082738] border-[#DEDBD1]"
                                 : src.verification_status === "RATE_LIMITED"
-                                ? "bg-[#FFF08A] text-[#111111]"
-                                : "bg-[#D9391E] text-white"
+                                ? "bg-[#F4E5C3] text-[#082738] border-[#DEDBD1]"
+                                : "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
                             }`}
                           >
                             <span className="h-1.5 w-1.5 rounded-full bg-current" />
@@ -487,11 +472,11 @@ function LegalSourcesAndBackupsPage() {
                           </span>
                         </td>
 
-                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[11px] text-[#4A4A4A]">
+                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px] text-[#082738]/70">
                           {src.retrieval_method} &middot; {src.update_frequency}
                         </td>
 
-                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[11px] text-[#4A4A4A]">
+                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px] text-[#082738]/70">
                           {src.last_successful_check ? new Date(src.last_successful_check).toLocaleDateString() : "Never"}
                         </td>
 
@@ -501,7 +486,7 @@ function LegalSourcesAndBackupsPage() {
                               type="button"
                               onClick={() => checkSourceMutation.mutate(src.id)}
                               disabled={checkSourceMutation.isPending}
-                              className="brio-btn-secondary px-3 py-1 text-[11px] min-h-[36px]"
+                              className="coastal-pill-outline px-3 py-1.5 text-[12px] font-medium min-h-[36px] inline-flex items-center gap-1.5 cursor-pointer"
                             >
                               <RefreshCw className="h-3 w-3" />
                               Check Now
@@ -509,7 +494,7 @@ function LegalSourcesAndBackupsPage() {
                             <button
                               type="button"
                               onClick={() => setSelectedSource(src)}
-                              className="brio-btn-secondary px-3 py-1 text-[11px] min-h-[36px]"
+                              className="coastal-pill-outline px-3 py-1.5 text-[12px] font-medium min-h-[36px] inline-flex items-center gap-1 cursor-pointer"
                             >
                               Details
                               <ArrowRight className="h-3 w-3" />
@@ -524,17 +509,16 @@ function LegalSourcesAndBackupsPage() {
             </div>
 
             {filteredSources.length > 0 && (
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 border-t-2 border-[#111111] bg-[#FBF6E6]">
-                <div className="text-xs font-mono text-[#4A4A4A]">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 border-t border-[#DEDBD1] bg-[#EEEBE5]/40">
+                <div className="text-[12px] font-mono text-[#082738]/70">
                   Showing{" "}
-                  <span className="font-bold text-[#111111]">
+                  <span className="font-semibold text-[#082738]">
                     {Math.min((sourcesPage - 1) * pageSize + 1, filteredSources.length)}
                   </span>{" "}
                   to{" "}
-                  <span className="font-bold text-[#111111]">
+                  <span className="font-semibold text-[#082738]">
                     {Math.min(sourcesPage * pageSize, filteredSources.length)}
-                  </span>{" "}
-                  of <span className="font-bold text-[#111111]">{filteredSources.length}</span> sources
+                  </span>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -542,13 +526,13 @@ function LegalSourcesAndBackupsPage() {
                     type="button"
                     onClick={() => setSourcesPage((p) => Math.max(1, p - 1))}
                     disabled={sourcesPage === 1}
-                    className="brio-btn-secondary px-3 py-1.5 text-xs min-h-[38px] disabled:opacity-40"
+                    className="coastal-pill-outline px-3 py-1.5 text-[12px] font-medium min-h-[38px] inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     Previous
                   </button>
 
-                  <div className="flex items-center gap-1 font-mono text-xs">
+                  <div className="flex items-center gap-1 font-mono text-[12px]">
                     {Array.from({ length: totalSourcesPages }, (_, i) => i + 1).map((pg) => {
                       const isActive = pg === sourcesPage;
                       return (
@@ -556,10 +540,10 @@ function LegalSourcesAndBackupsPage() {
                           key={pg}
                           type="button"
                           onClick={() => setSourcesPage(pg)}
-                          className={`h-8 w-8 rounded-full border-2 text-xs font-bold transition-colors cursor-pointer ${
+                          className={`h-8 w-8 rounded-full border text-[12px] font-medium transition-colors cursor-pointer ${
                             isActive
-                              ? "border-[#111111] bg-[#0B7A4B] text-white"
-                              : "border-transparent text-[#4A4A4A] hover:border-[#111111] hover:bg-[#FFFFFF]"
+                              ? "on-navy border-[#082738] bg-[#082738] text-[#FDF8EC]"
+                              : "border-transparent text-[#082738]/70 hover:border-[#DEDBD1] hover:bg-[#FDF8EC]"
                           }`}
                         >
                           {pg}
@@ -572,7 +556,7 @@ function LegalSourcesAndBackupsPage() {
                     type="button"
                     onClick={() => setSourcesPage((p) => Math.min(totalSourcesPages, p + 1))}
                     disabled={sourcesPage === totalSourcesPages}
-                    className="brio-btn-secondary px-3 py-1.5 text-xs min-h-[38px] disabled:opacity-40"
+                    className="coastal-pill-outline px-3 py-1.5 text-[12px] font-medium min-h-[38px] inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer"
                   >
                     Next
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -585,11 +569,11 @@ function LegalSourcesAndBackupsPage() {
 
         {/* TAB 2: CANDIDATE DOCUMENT UPDATES */}
         {activeTab === "candidates" && (
-          <div className="brio-card overflow-hidden">
+          <div className="coastal-card overflow-hidden p-0">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full text-left text-[13px]">
                 <thead>
-                  <tr className="border-b-2 border-[#111111] bg-[#FFF08A] font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111111]">
+                  <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5]/70 text-[12px] font-medium text-[#082738]/75">
                     <th className="px-5 py-3.5">Regulation &amp; Title</th>
                     <th className="px-4 py-3.5">Version Tag</th>
                     <th className="px-4 py-3.5">Status</th>
@@ -598,20 +582,20 @@ function LegalSourcesAndBackupsPage() {
                     <th className="px-5 py-3.5 text-right">Approval Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y-2 divide-[#111111]/15 text-xs">
+                <tbody className="divide-y divide-[#DEDBD1] text-[13px]">
                   {loadingCandidates ? (
                     <tr>
-                      <td colSpan={6} className="py-14 text-center text-[#4A4A4A]">
-                        <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#0B7A4B]" />
-                        <span className="mt-2 block font-mono text-xs font-bold">Scanning candidate gazette versions...</span>
+                      <td colSpan={6} className="py-14 text-center text-[#082738]/65">
+                        <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#082738]" />
+                        <span className="mt-2 block font-mono text-[12px]">Scanning candidate gazette versions...</span>
                       </td>
                     </tr>
                   ) : filteredCandidates.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="py-14 text-center text-[#4A4A4A]">
-                        <FileCheck2 className="mx-auto h-9 w-9 text-[#0B7A4B] mb-2" />
-                        <span className="font-bold block text-[#111111]">All Regulations Synchronized</span>
-                        <span className="text-[11px] block mt-1">No candidate document updates require counsel sign-off.</span>
+                      <td colSpan={6} className="py-14 text-center text-[#082738]/65">
+                        <FileCheck2 className="mx-auto h-8 w-8 text-[#082738] mb-2" />
+                        <span className="font-editorial text-[18px] block text-[#082738]">All regulations synchronized</span>
+                        <span className="text-[12px] block mt-1">No candidate document updates require counsel sign-off.</span>
                       </td>
                     </tr>
                   ) : (
@@ -622,33 +606,33 @@ function LegalSourcesAndBackupsPage() {
                           setSelectedCandidate(c);
                           setReviewNotes("");
                         }}
-                        className="group cursor-pointer transition-colors hover:bg-[#FBF6E6]"
+                        className="group cursor-pointer transition-colors hover:bg-[#F4E5C3]/25"
                       >
                         <td className="px-5 py-4">
-                          <div className="font-bold text-[#111111] group-hover:text-[#0B7A4B] line-clamp-1">
+                          <div className="font-medium text-[#082738] line-clamp-1">
                             {c.title}
                           </div>
-                          <div className="mt-0.5 text-[11px] text-[#4A4A4A] font-mono">
+                          <div className="mt-0.5 text-[11px] text-[#082738]/65 font-mono">
                             {c.regulation_id}
                           </div>
                         </td>
 
-                        <td className="px-4 py-4 whitespace-nowrap font-mono text-xs font-bold text-[#0B7A4B]">
+                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px] font-semibold text-[#082738]">
                           {c.version_tag}
                         </td>
 
                         <td className="px-4 py-4 whitespace-nowrap">
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold border border-[#111111] uppercase tracking-wider bg-[#FFF08A] text-[#111111]">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#111111]" />
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium border border-[#DEDBD1] bg-[#F4E5C3] text-[#082738]">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#082738]" />
                             {c.status}
                           </span>
                         </td>
 
-                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[11px] text-[#4A4A4A]" title={c.content_hash}>
+                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px] text-[#082738]/65" title={c.content_hash}>
                           {c.content_hash.slice(0, 12)}...
                         </td>
 
-                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[11px] text-[#4A4A4A]">
+                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px] text-[#082738]/65">
                           {new Date(c.created_at).toLocaleDateString()}
                         </td>
 
@@ -660,7 +644,7 @@ function LegalSourcesAndBackupsPage() {
                               setSelectedCandidate(c);
                               setReviewNotes("");
                             }}
-                            className="brio-btn-secondary px-3.5 py-1.5 text-[11px] min-h-[36px]"
+                            className="coastal-pill-outline px-3.5 py-1.5 text-[12px] font-medium min-h-[38px] inline-flex items-center gap-1.5 cursor-pointer"
                           >
                             Inspect &amp; Act
                             <ArrowRight className="h-3 w-3" />
@@ -674,17 +658,16 @@ function LegalSourcesAndBackupsPage() {
             </div>
 
             {filteredCandidates.length > 0 && (
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 border-t-2 border-[#111111] bg-[#FBF6E6]">
-                <div className="text-xs font-mono text-[#4A4A4A]">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 border-t border-[#DEDBD1] bg-[#EEEBE5]/40">
+                <div className="text-[12px] font-mono text-[#082738]/70">
                   Showing{" "}
-                  <span className="font-bold text-[#111111]">
+                  <span className="font-semibold text-[#082738]">
                     {Math.min((candidatesPage - 1) * pageSize + 1, filteredCandidates.length)}
                   </span>{" "}
                   to{" "}
-                  <span className="font-bold text-[#111111]">
+                  <span className="font-semibold text-[#082738]">
                     {Math.min(candidatesPage * pageSize, filteredCandidates.length)}
-                  </span>{" "}
-                  of <span className="font-bold text-[#111111]">{filteredCandidates.length}</span> updates
+                  </span>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -692,13 +675,13 @@ function LegalSourcesAndBackupsPage() {
                     type="button"
                     onClick={() => setCandidatesPage((p) => Math.max(1, p - 1))}
                     disabled={candidatesPage === 1}
-                    className="brio-btn-secondary px-3 py-1.5 text-xs min-h-[38px] disabled:opacity-40"
+                    className="coastal-pill-outline px-3 py-1.5 text-[12px] font-medium min-h-[38px] inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     Previous
                   </button>
 
-                  <div className="flex items-center gap-1 font-mono text-xs">
+                  <div className="flex items-center gap-1 font-mono text-[12px]">
                     {Array.from({ length: totalCandidatesPages }, (_, i) => i + 1).map((pg) => {
                       const isActive = pg === candidatesPage;
                       return (
@@ -706,10 +689,10 @@ function LegalSourcesAndBackupsPage() {
                           key={pg}
                           type="button"
                           onClick={() => setCandidatesPage(pg)}
-                          className={`h-8 w-8 rounded-full border-2 text-xs font-bold transition-colors cursor-pointer ${
+                          className={`h-8 w-8 rounded-full border text-[12px] font-medium transition-colors cursor-pointer ${
                             isActive
-                              ? "border-[#111111] bg-[#0B7A4B] text-white"
-                              : "border-transparent text-[#4A4A4A] hover:border-[#111111] hover:bg-[#FFFFFF]"
+                              ? "on-navy border-[#082738] bg-[#082738] text-[#FDF8EC]"
+                              : "border-transparent text-[#082738]/70 hover:border-[#DEDBD1] hover:bg-[#FDF8EC]"
                           }`}
                         >
                           {pg}
@@ -722,7 +705,7 @@ function LegalSourcesAndBackupsPage() {
                     type="button"
                     onClick={() => setCandidatesPage((p) => Math.min(totalCandidatesPages, p + 1))}
                     disabled={candidatesPage === totalCandidatesPages}
-                    className="brio-btn-secondary px-3 py-1.5 text-xs min-h-[38px] disabled:opacity-40"
+                    className="coastal-pill-outline px-3 py-1.5 text-[12px] font-medium min-h-[38px] inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer"
                   >
                     Next
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -735,11 +718,11 @@ function LegalSourcesAndBackupsPage() {
 
         {/* TAB 3: SYSTEM BACKUPS & RESTORE VERIFICATION */}
         {activeTab === "backups" && (
-          <div className="brio-card overflow-hidden">
+          <div className="coastal-card overflow-hidden p-0">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full text-left text-[13px]">
                 <thead>
-                  <tr className="border-b-2 border-[#111111] bg-[#8FE3B8] font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111111]">
+                  <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5]/70 text-[12px] font-medium text-[#082738]/75">
                     <th className="px-5 py-3.5">Created Time</th>
                     <th className="px-4 py-3.5">Backup Type</th>
                     <th className="px-4 py-3.5">Status</th>
@@ -749,43 +732,43 @@ function LegalSourcesAndBackupsPage() {
                     <th className="px-5 py-3.5 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y-2 divide-[#111111]/15 text-xs">
+                <tbody className="divide-y divide-[#DEDBD1] text-[13px]">
                   {loadingBackups ? (
                     <tr>
-                      <td colSpan={7} className="py-14 text-center text-[#4A4A4A]">
-                        <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#0B7A4B]" />
-                        <span className="mt-2 block font-mono text-xs font-bold">Loading ACID backup snapshots...</span>
+                      <td colSpan={7} className="py-14 text-center text-[#082738]/65">
+                        <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#082738]" />
+                        <span className="mt-2 block font-mono text-[12px]">Loading ACID backup snapshots...</span>
                       </td>
                     </tr>
                   ) : filteredBackups.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="py-14 text-center text-[#4A4A4A]">
-                        <Archive className="mx-auto h-9 w-9 text-[#111111] mb-2" />
-                        <span className="font-bold block text-[#111111]">No Backups Found</span>
-                        <span className="text-[11px] block mt-1">Run an ACID system backup above.</span>
+                      <td colSpan={7} className="py-14 text-center text-[#082738]/65">
+                        <Archive className="mx-auto h-8 w-8 text-[#082738]/55 mb-2" />
+                        <span className="font-editorial text-[18px] block text-[#082738]">No backups found</span>
+                        <span className="text-[12px] block mt-1">Run an ACID system backup above.</span>
                       </td>
                     </tr>
                   ) : (
                     paginatedBackups.map((b) => (
-                      <tr key={b.id} className="hover:bg-[#FBF6E6] transition-colors">
-                        <td className="px-5 py-4 font-mono text-[11px] font-bold text-[#111111]">
+                      <tr key={b.id} className="hover:bg-[#F4E5C3]/25 transition-colors">
+                        <td className="px-5 py-4 font-mono text-[12px] font-medium text-[#082738]">
                           {new Date(b.created_at).toLocaleString([], { dateStyle: 'short', timeStyle: 'medium' })}
                         </td>
 
                         <td className="px-4 py-4 whitespace-nowrap">
-                          <span className="px-2.5 py-0.5 rounded-full bg-[#FFFFFF] border border-[#111111] font-mono text-[10px] font-bold text-[#111111]">
+                          <span className="px-2.5 py-0.5 rounded-full bg-[#EEEBE5] border border-[#DEDBD1] font-mono text-[11px] font-medium text-[#082738]">
                             {b.backup_type}
                           </span>
                         </td>
 
                         <td className="px-4 py-4 whitespace-nowrap">
                           <span
-                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold border border-[#111111] uppercase tracking-wider ${
+                            className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium border ${
                               b.status === "RESTORE_VERIFIED"
-                                ? "bg-[#8FE3B8] text-[#111111]"
+                                ? "bg-[#C7E3DE] text-[#082738] border-[#DEDBD1]"
                                 : b.status === "COMPLETED"
-                                ? "bg-[#7EC8F5] text-[#111111]"
-                                : "bg-[#D9391E] text-white"
+                                ? "bg-[#C4E0EB] text-[#082738] border-[#DEDBD1]"
+                                : "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
                             }`}
                           >
                             <span className="h-1.5 w-1.5 rounded-full bg-current" />
@@ -793,22 +776,22 @@ function LegalSourcesAndBackupsPage() {
                           </span>
                         </td>
 
-                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[11px] text-[#4A4A4A]">
+                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px] text-[#082738]/70">
                           {b.manifest?.recordCounts?.regulations || 0} regs &middot; {b.manifest?.recordCounts?.amendments || 0} ams &middot; {b.manifest?.recordCounts?.contracts || 0} contracts
                         </td>
 
-                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[11px] text-[#4A4A4A]" title={b.sha256_checksum}>
+                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px] text-[#082738]/65" title={b.sha256_checksum}>
                           {b.sha256_checksum.slice(0, 14)}...
                         </td>
 
-                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[11px]">
+                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px]">
                           <span
-                            className={`inline-flex items-center gap-1 font-bold ${
+                            className={`inline-flex items-center gap-1 font-semibold ${
                               b.restore_test_status === "SUCCESS"
-                                ? "text-[#0B7A4B]"
+                                ? "text-[#082738]"
                                 : b.restore_test_status === "FAILED"
-                                ? "text-[#D9391E]"
-                                : "text-[#4A4A4A]"
+                                ? "text-[#082738]"
+                                : "text-[#082738]/60"
                             }`}
                           >
                             {b.restore_test_status === "SUCCESS" && <Check className="h-3.5 w-3.5" />}
@@ -821,7 +804,7 @@ function LegalSourcesAndBackupsPage() {
                             type="button"
                             onClick={() => restoreTestMutation.mutate(b.id)}
                             disabled={restoreTestMutation.isPending}
-                            className="brio-btn-secondary px-3.5 py-1.5 text-[11px] min-h-[36px] disabled:opacity-40"
+                            className="coastal-pill-outline px-3.5 py-1.5 text-[12px] font-medium min-h-[38px] inline-flex items-center gap-1.5 disabled:opacity-40 cursor-pointer"
                           >
                             {restoreTestMutation.isPending ? (
                               <Loader2 className="h-3 w-3 animate-spin" />
@@ -839,17 +822,16 @@ function LegalSourcesAndBackupsPage() {
             </div>
 
             {filteredBackups.length > 0 && (
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 border-t-2 border-[#111111] bg-[#FBF6E6]">
-                <div className="text-xs font-mono text-[#4A4A4A]">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-5 py-3.5 border-t border-[#DEDBD1] bg-[#EEEBE5]/40">
+                <div className="text-[12px] font-mono text-[#082738]/70">
                   Showing{" "}
-                  <span className="font-bold text-[#111111]">
+                  <span className="font-semibold text-[#082738]">
                     {Math.min((backupsPage - 1) * pageSize + 1, filteredBackups.length)}
                   </span>{" "}
                   to{" "}
-                  <span className="font-bold text-[#111111]">
+                  <span className="font-semibold text-[#082738]">
                     {Math.min(backupsPage * pageSize, filteredBackups.length)}
-                  </span>{" "}
-                  of <span className="font-bold text-[#111111]">{filteredBackups.length}</span> snapshots
+                  </span>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -857,13 +839,13 @@ function LegalSourcesAndBackupsPage() {
                     type="button"
                     onClick={() => setBackupsPage((p) => Math.max(1, p - 1))}
                     disabled={backupsPage === 1}
-                    className="brio-btn-secondary px-3 py-1.5 text-xs min-h-[38px] disabled:opacity-40"
+                    className="coastal-pill-outline px-3 py-1.5 text-[12px] font-medium min-h-[38px] inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     Previous
                   </button>
 
-                  <div className="flex items-center gap-1 font-mono text-xs">
+                  <div className="flex items-center gap-1 font-mono text-[12px]">
                     {Array.from({ length: totalBackupsPages }, (_, i) => i + 1).map((pg) => {
                       const isActive = pg === backupsPage;
                       return (
@@ -871,10 +853,10 @@ function LegalSourcesAndBackupsPage() {
                           key={pg}
                           type="button"
                           onClick={() => setBackupsPage(pg)}
-                          className={`h-8 w-8 rounded-full border-2 text-xs font-bold transition-colors cursor-pointer ${
+                          className={`h-8 w-8 rounded-full border text-[12px] font-medium transition-colors cursor-pointer ${
                             isActive
-                              ? "border-[#111111] bg-[#0B7A4B] text-white"
-                              : "border-transparent text-[#4A4A4A] hover:border-[#111111] hover:bg-[#FFFFFF]"
+                              ? "on-navy border-[#082738] bg-[#082738] text-[#FDF8EC]"
+                              : "border-transparent text-[#082738]/70 hover:border-[#DEDBD1] hover:bg-[#FDF8EC]"
                           }`}
                         >
                           {pg}
@@ -887,7 +869,7 @@ function LegalSourcesAndBackupsPage() {
                     type="button"
                     onClick={() => setBackupsPage((p) => Math.min(totalBackupsPages, p + 1))}
                     disabled={backupsPage === totalBackupsPages}
-                    className="brio-btn-secondary px-3 py-1.5 text-xs min-h-[38px] disabled:opacity-40"
+                    className="coastal-pill-outline px-3 py-1.5 text-[12px] font-medium min-h-[38px] inline-flex items-center gap-1 disabled:opacity-40 cursor-pointer"
                   >
                     Next
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -901,19 +883,19 @@ function LegalSourcesAndBackupsPage() {
         {/* CANDIDATE APPROVAL MODAL */}
         {selectedCandidate && typeof document !== "undefined" && createPortal(
           <div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/55"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/55"
             onClick={() => setSelectedCandidate(null)}
             role="dialog"
             aria-modal="true"
           >
             <div
-              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[24px] border-2 border-[#111111] bg-[#FFFFFF] p-6 sm:p-8 shadow-[6px_6px_0_#111111] space-y-6"
+              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8 space-y-6"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 type="button"
                 onClick={() => setSelectedCandidate(null)}
-                className="brio-btn-secondary absolute top-5 right-5 z-20 px-3.5 py-1.5 text-xs min-h-[40px]"
+                className="coastal-pill-outline absolute top-5 right-5 z-20 px-3.5 py-1.5 text-[12px] font-medium min-h-[40px] inline-flex items-center gap-1.5 cursor-pointer"
                 aria-label="Close candidate review"
                 title="Close (or press Esc)"
               >
@@ -921,43 +903,43 @@ function LegalSourcesAndBackupsPage() {
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="border-b-2 border-[#111111] pb-5 pr-20">
+              <div className="border-b border-[#DEDBD1] pb-5 pr-20">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold border border-[#111111] uppercase tracking-wider bg-[#FFF08A] text-[#111111]">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium border border-[#DEDBD1] bg-[#F4E5C3] text-[#082738]">
                     {selectedCandidate.status}
                   </span>
-                  <span className="font-mono text-xs text-[#0B7A4B] font-bold">
+                  <span className="font-mono text-[12px] text-[#082738] font-semibold">
                     {selectedCandidate.regulation_id} &middot; {selectedCandidate.version_tag}
                   </span>
                 </div>
-                <h2 className="mt-2 text-2xl font-display uppercase text-[#111111]">
+                <h2 className="mt-2 font-editorial text-[24px] sm:text-[28px] leading-[1.15] text-[#082738]">
                   {selectedCandidate.title}
                 </h2>
-                <div className="mt-1 text-xs text-[#4A4A4A] flex flex-wrap items-center gap-3 font-mono">
+                <div className="mt-1 text-[12px] text-[#082738]/65 flex flex-wrap items-center gap-3 font-mono">
                   <span>Publication: {selectedCandidate.publication_date || "N/A"}</span>
                   <span>&middot;</span>
                   <span>Effective: {selectedCandidate.effective_date || "Immediate"}</span>
                 </div>
               </div>
 
-              <div className="space-y-4 text-xs">
-                <div className="rounded-[20px] border-2 border-[#111111] bg-[#FBF6E6] p-4 sm:p-5 space-y-3">
-                  <h3 className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0B7A4B]">
-                    Structured Version Diff
+              <div className="space-y-4 text-[13px]">
+                <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 sm:p-5 space-y-3">
+                  <h3 className="text-[12px] font-semibold text-[#082738]">
+                    Structured version diff
                   </h3>
                   <div className="space-y-2">
-                    <p className="text-[#111111]">
-                      <strong className="text-[#4A4A4A]">Summary Changes:</strong>{" "}
+                    <p className="text-[#082738]">
+                      <strong className="text-[#082738]/70">Summary changes:</strong>{" "}
                       {selectedCandidate.diff_summary?.summaryChanges || "Executive summary updated."}
                     </p>
-                    <p className="text-[#111111]">
-                      <strong className="text-[#4A4A4A]">Amendment Relationship:</strong>{" "}
+                    <p className="text-[#082738]">
+                      <strong className="text-[#082738]/70">Amendment relationship:</strong>{" "}
                       {selectedCandidate.amendment_relationship || "Statutory clarification"}
                     </p>
                     {selectedCandidate.diff_summary?.addedObligations?.length > 0 && (
-                      <div className="pt-2 rounded-xl border border-[#111111] bg-[#8FE3B8] p-3">
-                        <span className="text-[#111111] font-bold">+ Added Obligations:</span>
-                        <ul className="list-disc list-inside text-[#111111] pl-2 mt-1 space-y-0.5 font-mono text-[11px]">
+                      <div className="pt-2 rounded-[10px] border border-[#DEDBD1] bg-[#C7E3DE] p-3">
+                        <span className="text-[#082738] font-semibold">+ Added Obligations:</span>
+                        <ul className="list-disc list-inside text-[#082738] pl-2 mt-1 space-y-0.5 font-mono text-[12px]">
                           {selectedCandidate.diff_summary.addedObligations.map((o: string, idx: number) => (
                             <li key={idx}>{o}</li>
                           ))}
@@ -965,9 +947,9 @@ function LegalSourcesAndBackupsPage() {
                       </div>
                     )}
                     {selectedCandidate.diff_summary?.removedObligations?.length > 0 && (
-                      <div className="pt-2 rounded-xl border border-[#111111] bg-[#FFD1E3] p-3">
-                        <span className="text-[#D9391E] font-bold">- Removed Obligations:</span>
-                        <ul className="list-disc list-inside text-[#111111] pl-2 mt-1 space-y-0.5 font-mono text-[11px]">
+                      <div className="pt-2 rounded-[10px] border border-[#082738]/25 bg-[#F4E5C3] p-3">
+                        <span className="text-[#082738] font-semibold">- Removed Obligations:</span>
+                        <ul className="list-disc list-inside text-[#082738] pl-2 mt-1 space-y-0.5 font-mono text-[12px]">
                           {selectedCandidate.diff_summary.removedObligations.map((o: string, idx: number) => (
                             <li key={idx}>{o}</li>
                           ))}
@@ -977,30 +959,30 @@ function LegalSourcesAndBackupsPage() {
                   </div>
                 </div>
 
-                <div className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-4 space-y-1.5 font-mono text-[11px]">
-                  <h4 className="text-[10px] uppercase tracking-wider text-[#4A4A4A] font-bold">
-                    Cryptographic Provenance
+                <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 space-y-1.5 font-mono text-[12px]">
+                  <h4 className="text-[11px] text-[#082738]/70 font-semibold">
+                    Cryptographic provenance
                   </h4>
-                  <p className="text-[#111111] truncate">
-                    Source: <a href={selectedCandidate.provenance_evidence?.sourceUrl || selectedCandidate.raw_document_url} target="_blank" rel="noreferrer" className="text-[#0B7A4B] font-bold hover:underline">{selectedCandidate.provenance_evidence?.sourceUrl || selectedCandidate.raw_document_url}</a>
+                  <p className="text-[#082738] truncate">
+                    Source: <a href={selectedCandidate.provenance_evidence?.sourceUrl || selectedCandidate.raw_document_url} target="_blank" rel="noreferrer" className="text-[#082738] font-semibold underline">{selectedCandidate.provenance_evidence?.sourceUrl || selectedCandidate.raw_document_url}</a>
                   </p>
-                  <p className="text-[#4A4A4A]">
+                  <p className="text-[#082738]/70">
                     Content-Length: {selectedCandidate.provenance_evidence?.contentLength || 0} bytes
                   </p>
-                  <p className="text-[#4A4A4A] truncate" title={selectedCandidate.content_hash}>
+                  <p className="text-[#082738]/70 truncate" title={selectedCandidate.content_hash}>
                     SHA-256 Hash: {selectedCandidate.content_hash}
                   </p>
                 </div>
 
-                <div className="space-y-3 pt-4 border-t-2 border-[#111111]">
-                  <label className="block text-xs font-bold text-[#111111]">
-                    Review Notes / Counsel Approval Rationale
+                <div className="space-y-3 pt-4 border-t border-[#DEDBD1]">
+                  <label className="block text-[13px] font-medium text-[#082738]">
+                    Review notes / counsel approval rationale
                   </label>
                   <textarea
                     value={reviewNotes}
                     onChange={(e) => setReviewNotes(e.target.value)}
                     placeholder="State why this candidate version is approved or rejected (required for counsel audit trail)..."
-                    className="brio-input h-24 rounded-[18px] py-3 text-xs"
+                    className="coastal-input w-full h-24 rounded-[12px] p-3 text-[13px]"
                   />
 
                   <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
@@ -1013,7 +995,7 @@ function LegalSourcesAndBackupsPage() {
                         })
                       }
                       disabled={rejectMutation.isPending || approveMutation.isPending}
-                      className="min-h-[44px] px-5 py-2 bg-[#FFD1E3] hover:bg-[#D9391E] hover:text-white border-2 border-[#111111] text-[#D9391E] rounded-full text-xs font-mono font-bold transition-colors cursor-pointer"
+                      className="min-h-[44px] px-5 py-2 bg-[#F4E5C3] hover:bg-[#082738] hover:text-[#FDF8EC] border border-[#DEDBD1] text-[#082738] rounded-full text-[13px] font-medium transition-colors cursor-pointer"
                     >
                       Reject Candidate
                     </button>
@@ -1027,7 +1009,7 @@ function LegalSourcesAndBackupsPage() {
                         })
                       }
                       disabled={approveMutation.isPending || rejectMutation.isPending}
-                      className="brio-btn-green px-6 py-2 text-xs min-h-[44px]"
+                      className="coastal-pill-btn px-6 py-2 text-[13px] font-medium min-h-[44px] inline-flex items-center gap-2 cursor-pointer"
                     >
                       {approveMutation.isPending && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                       Approve &amp; Synchronize Ontology
@@ -1043,19 +1025,19 @@ function LegalSourcesAndBackupsPage() {
         {/* SOURCE DETAILS MODAL */}
         {selectedSource && typeof document !== "undefined" && createPortal(
           <div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/55"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/55"
             onClick={() => setSelectedSource(null)}
             role="dialog"
             aria-modal="true"
           >
             <div
-              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[24px] border-2 border-[#111111] bg-[#FFFFFF] p-6 sm:p-8 shadow-[6px_6px_0_#111111] space-y-6"
+              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8 space-y-6"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 type="button"
                 onClick={() => setSelectedSource(null)}
-                className="brio-btn-secondary absolute top-5 right-5 z-20 px-3.5 py-1.5 text-xs min-h-[40px]"
+                className="coastal-pill-outline absolute top-5 right-5 z-20 px-3.5 py-1.5 text-[12px] font-medium min-h-[40px] inline-flex items-center gap-1.5 cursor-pointer"
                 aria-label="Close source details"
                 title="Close (or press Esc)"
               >
@@ -1063,48 +1045,48 @@ function LegalSourcesAndBackupsPage() {
                 <X className="h-4 w-4" />
               </button>
 
-              <div className="border-b-2 border-[#111111] pb-4 pr-20">
-                <span className="brio-sticker bg-[#FFF08A] text-[#111111]">
+              <div className="border-b border-[#DEDBD1] pb-4 pr-20">
+                <span className="inline-block rounded-full border border-[#DEDBD1] bg-[#F4E5C3] px-3 py-1 font-mono text-[11px] font-medium text-[#082738]">
                   {selectedSource.jurisdiction} &middot; {selectedSource.document_category}
                 </span>
-                <h2 className="mt-2.5 text-2xl font-display uppercase text-[#111111]">
+                <h2 className="mt-2.5 font-editorial text-[24px] text-[#082738]">
                   {selectedSource.source_name}
                 </h2>
               </div>
 
-              <div className="space-y-4 text-xs font-mono">
-                <div className="rounded-[18px] border-2 border-[#111111] bg-[#FBF6E6] p-4 space-y-2">
-                  <div className="text-[#4A4A4A] font-bold">Official Connector Endpoint:</div>
+              <div className="space-y-4 text-[13px] font-mono">
+                <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 space-y-2">
+                  <div className="text-[#082738]/70 font-semibold">Official Connector Endpoint:</div>
                   <a
                     href={selectedSource.official_url}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[#0B7A4B] font-bold hover:underline break-all block"
+                    className="text-[#082738] font-medium underline break-all block"
                   >
                     {selectedSource.official_url}
                   </a>
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-[16px] border-2 border-[#111111] bg-[#FBF6E6] p-3.5">
-                    <span className="text-[#4A4A4A] block text-[10px] font-bold uppercase">Retrieval Method</span>
-                    <span className="font-bold text-[#111111]">{selectedSource.retrieval_method}</span>
+                  <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3.5">
+                    <span className="text-[#082738]/65 block text-[11px]">Retrieval Method</span>
+                    <span className="font-semibold text-[#082738]">{selectedSource.retrieval_method}</span>
                   </div>
-                  <div className="rounded-[16px] border-2 border-[#111111] bg-[#FBF6E6] p-3.5">
-                    <span className="text-[#4A4A4A] block text-[10px] font-bold uppercase">Cadence</span>
-                    <span className="font-bold text-[#111111]">{selectedSource.update_frequency}</span>
+                  <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3.5">
+                    <span className="text-[#082738]/65 block text-[11px]">Cadence</span>
+                    <span className="font-semibold text-[#082738]">{selectedSource.update_frequency}</span>
                   </div>
-                  <div className="rounded-[16px] border-2 border-[#111111] bg-[#FBF6E6] p-3.5">
-                    <span className="text-[#4A4A4A] block text-[10px] font-bold uppercase">Failures</span>
-                    <span className="font-bold text-[#111111]">{selectedSource.consecutive_failures}</span>
+                  <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3.5">
+                    <span className="text-[#082738]/65 block text-[11px]">Failures</span>
+                    <span className="font-semibold text-[#082738]">{selectedSource.consecutive_failures}</span>
                   </div>
-                  <div className="rounded-[16px] border-2 border-[#111111] bg-[#FBF6E6] p-3.5">
-                    <span className="text-[#4A4A4A] block text-[10px] font-bold uppercase">Latest Tag</span>
-                    <span className="font-bold text-[#111111]">{selectedSource.last_discovered_version || "None"}</span>
+                  <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3.5">
+                    <span className="text-[#082738]/65 block text-[11px]">Latest Tag</span>
+                    <span className="font-semibold text-[#082738]">{selectedSource.last_discovered_version || "None"}</span>
                   </div>
                 </div>
 
-                <div className="flex justify-end gap-3 pt-4 border-t-2 border-[#111111]">
+                <div className="flex justify-end gap-3 pt-4 border-t border-[#DEDBD1]">
                   <button
                     type="button"
                     onClick={() => {
@@ -1112,7 +1094,7 @@ function LegalSourcesAndBackupsPage() {
                       setSelectedSource(null);
                     }}
                     disabled={checkSourceMutation.isPending}
-                    className="brio-btn-green px-5 py-2.5 text-xs min-h-[44px]"
+                    className="coastal-pill-btn px-5 py-2.5 text-[13px] font-medium font-sans min-h-[44px] inline-flex items-center gap-2 cursor-pointer"
                   >
                     <RefreshCw className="h-3.5 w-3.5" />
                     Trigger Source Verification Job

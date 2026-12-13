@@ -45,55 +45,51 @@ function ParkedBillingPage() {
 
   return (
     <AppShell>
-      <div className="w-full max-w-[1200px] mx-auto space-y-7 pb-16">
+      <div className="w-full max-w-[1160px] mx-auto space-y-6 pb-16">
         {/* Top Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b-2 border-[#111111]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#DEDBD1]">
           <div>
-            <span className="brio-sticker bg-[#8FE3B8] text-[#111111]">
-              Subscription &amp; Capacity Ledger
-            </span>
-            <h1 className="mt-3 text-3xl sm:text-4xl font-display uppercase tracking-tight text-[#111111]">
-              Enterprise Plan &amp; Quota
+            <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
+              Enterprise plan &amp; quota
             </h1>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#4A4A4A] max-w-2xl">
-              Every workspace currently operates under unrestricted <strong className="text-[#111111]">Pro Early Access</strong>.
-              Enjoy limitless neural simulations, unlimited contractual parsing, and automated compliance pipelines.
+            <p className="mt-1.5 text-[14px] text-[#082738]/70">
+              Live workspace consumption and active early-access entitlements.
             </p>
           </div>
 
-          <span className="rounded-full border-2 border-[#111111] bg-[#8FE3B8] px-4 py-1.5 font-mono text-xs font-bold text-[#111111] self-start md:self-auto">
+          <span className="rounded-full border border-[#DEDBD1] bg-[#C7E3DE] px-4 py-1.5 font-mono text-[12px] font-medium text-[#082738] self-start md:self-auto">
             Active Tier: Pro (Complimentary)
           </span>
         </div>
 
         {/* Early Access Showcase Banner */}
-        <div className="brio-card bg-[#0B7A4B] text-white p-6 sm:p-8 shadow-[4px_4px_0_#111111]">
+        <div className="on-navy rounded-[14px] border border-[#082738] bg-[#082738] text-[#FDF8EC] p-6 sm:p-8">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div className="space-y-2.5 max-w-2xl">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full border-2 border-[#111111] bg-[#FFF08A] px-3 py-0.5 font-mono text-[10px] uppercase tracking-wider font-bold text-[#111111]">
+                <span className="rounded-full border border-[#DEDBD1]/30 bg-[#F4E5C3] px-3 py-0.5 font-mono text-[11px] font-semibold text-[#082738]">
                   Founder Tier &middot; Early Access
                 </span>
-                <span className="font-mono text-xs font-bold text-[#8FE3B8]">
-                  Zero Financial Obligation
+                <span className="font-mono text-[12px] font-medium text-[#C7E3DE]">
+                  Zero financial obligation
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-display uppercase tracking-tight text-white">
-                All Systems Fully Unlocked For Your Team
+              <h2 className="font-editorial text-[24px] sm:text-[28px] leading-[1.15] tracking-tight text-[#FDF8EC]">
+                All systems fully unlocked for your team
               </h2>
-              <p className="text-xs sm:text-sm leading-relaxed text-white/90">
+              <p className="text-[13px] sm:text-[14px] leading-relaxed text-[#FDF8EC]/85">
                 Payment infrastructure is integrated into our architecture. Prior to commercial launch, you will receive advance notification with complete transition details. No credit card or surprise charges will ever occur.
               </p>
             </div>
 
-            <div className="shrink-0 flex flex-col items-start md:items-end gap-1.5 p-4 rounded-[18px] border-2 border-[#111111] bg-[#FFFFFF] text-[#111111]">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#4A4A4A]">
-                Billing Cadence
+            <div className="shrink-0 flex flex-col items-start md:items-end gap-1.5 p-4 rounded-[12px] border border-[#DEDBD1]/25 bg-[#FDF8EC] text-[#082738]">
+              <span className="text-[11px] font-medium text-[#082738]/65">
+                Billing cadence
               </span>
-              <span className="text-2xl font-bold font-mono text-[#0B7A4B]">
-                $0.00 <span className="text-xs text-[#4A4A4A] font-normal">/ month</span>
+              <span className="stat-number text-[26px] text-[#082738]">
+                $0.00 <span className="text-[12px] text-[#082738]/65 font-normal">/ month</span>
               </span>
-              <span className="font-mono text-[10px] font-bold text-[#111111]">
+              <span className="font-mono text-[11px] font-medium text-[#082738]/80">
                 Guaranteed through Early Access
               </span>
             </div>
@@ -103,74 +99,74 @@ function ParkedBillingPage() {
         {/* Monthly Quota Consumption Meters */}
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#111111]">
-              Live Workspace Metering (Current Cycle)
+            <span className="text-[13px] font-semibold text-[#082738]">
+              Live workspace metering (current cycle)
             </span>
-            <span className="font-mono text-xs font-bold text-[#0B7A4B]">
+            <span className="font-mono text-[12px] font-medium text-[#082738]">
               Limits: Uncapped (&infin;)
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="brio-card p-5 space-y-2.5">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#4A4A4A]">
-                Indexed Contracts
+            <div className="coastal-card p-5 space-y-2.5">
+              <span className="text-[12px] font-medium text-[#082738]/70">
+                Indexed contracts
               </span>
               <div className="flex items-baseline justify-between">
-                <span className="text-3xl font-bold font-mono text-[#111111]">
+                <span className="stat-number text-[30px] text-[#082738]">
                   {usage.data?.contracts ?? 0}
                 </span>
-                <span className="font-mono text-xs font-bold text-[#4A4A4A]">/ Unlimited</span>
+                <span className="font-mono text-[12px] text-[#082738]/65">/ Unlimited</span>
               </div>
-              <div className="h-2.5 w-full rounded-full border border-[#111111] bg-[#FBF6E6] overflow-hidden">
-                <div className="h-full bg-[#0B7A4B] w-full" />
+              <div className="h-2 w-full rounded-full border border-[#DEDBD1] bg-[#EEEBE5] overflow-hidden">
+                <div className="h-full bg-[#082738] w-full" />
               </div>
             </div>
 
-            <div className="brio-card p-5 space-y-2.5">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#4A4A4A]">
-                Executed Simulations
+            <div className="coastal-card p-5 space-y-2.5">
+              <span className="text-[12px] font-medium text-[#082738]/70">
+                Executed simulations
               </span>
               <div className="flex items-baseline justify-between">
-                <span className="text-3xl font-bold font-mono text-[#111111]">
+                <span className="stat-number text-[30px] text-[#082738]">
                   {usage.data?.simulations ?? 0}
                 </span>
-                <span className="font-mono text-xs font-bold text-[#4A4A4A]">/ Unlimited</span>
+                <span className="font-mono text-[12px] text-[#082738]/65">/ Unlimited</span>
               </div>
-              <div className="h-2.5 w-full rounded-full border border-[#111111] bg-[#FBF6E6] overflow-hidden">
-                <div className="h-full bg-[#7EC8F5] w-full" />
+              <div className="h-2 w-full rounded-full border border-[#DEDBD1] bg-[#EEEBE5] overflow-hidden">
+                <div className="h-full bg-[#BDE1F5] w-full" />
               </div>
             </div>
 
-            <div className="brio-card p-5 space-y-2.5">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#4A4A4A]">
-                Active Organization Seats
+            <div className="coastal-card p-5 space-y-2.5">
+              <span className="text-[12px] font-medium text-[#082738]/70">
+                Active organization seats
               </span>
               <div className="flex items-baseline justify-between">
-                <span className="text-3xl font-bold font-mono text-[#111111]">
+                <span className="stat-number text-[30px] text-[#082738]">
                   {usage.data?.members ?? 0}
                 </span>
-                <span className="font-mono text-xs font-bold text-[#4A4A4A]">/ Unlimited</span>
+                <span className="font-mono text-[12px] text-[#082738]/65">/ Unlimited</span>
               </div>
-              <div className="h-2.5 w-full rounded-full border border-[#111111] bg-[#FBF6E6] overflow-hidden">
-                <div className="h-full bg-[#FFF08A] w-full" />
+              <div className="h-2 w-full rounded-full border border-[#DEDBD1] bg-[#EEEBE5] overflow-hidden">
+                <div className="h-full bg-[#C7E3DE] w-full" />
               </div>
             </div>
           </div>
         </div>
 
         {/* Included Capabilities Feature Matrix */}
-        <div className="brio-card p-6 sm:p-7 space-y-5">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-[#111111] pb-4">
+        <div className="coastal-card p-6 sm:p-7 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#DEDBD1] pb-4">
             <div>
-              <h2 className="font-display text-xl uppercase text-[#111111]">
-                Enterprise Feature Suite Included
+              <h2 className="font-editorial text-[22px] text-[#082738]">
+                Enterprise feature suite included
               </h2>
-              <p className="text-xs text-[#4A4A4A]">
+              <p className="text-[13px] text-[#082738]/70">
                 All production-grade intelligence engines are currently available to your workspace.
               </p>
             </div>
-            <span className="brio-sticker bg-[#8FE3B8] text-[#111111]">
+            <span className="rounded-full border border-[#DEDBD1] bg-[#C7E3DE] px-3 py-1 text-[12px] font-medium text-[#082738] self-start sm:self-auto">
               Full Suite Active
             </span>
           </div>
@@ -188,10 +184,10 @@ function ParkedBillingPage() {
             ].map((feat, idx) => (
               <div
                 key={idx}
-                className="flex items-center gap-3 rounded-[16px] border-2 border-[#111111] bg-[#FBF6E6] p-3.5 text-xs font-semibold text-[#111111]"
+                className="flex items-center gap-3 rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3.5 text-[13px] font-medium text-[#082738]"
               >
-                <div className="h-6 w-6 rounded-full bg-[#8FE3B8] border border-[#111111] grid place-items-center shrink-0">
-                  <Check className="h-3.5 w-3.5 text-[#0B7A4B]" strokeWidth={2.5} />
+                <div className="h-6 w-6 rounded-full bg-[#C7E3DE] border border-[#DEDBD1] grid place-items-center shrink-0">
+                  <Check className="h-3.5 w-3.5 text-[#082738]" strokeWidth={2.25} />
                 </div>
                 <span>{feat}</span>
               </div>
@@ -312,24 +308,19 @@ function PaidBillingPage() {
 
   return (
     <AppShell>
-      <div className="w-full max-w-[1100px] flex flex-col gap-7 pb-12">
-        <header className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[#111111] pb-5">
+      <div className="w-full max-w-[1100px] flex flex-col gap-6 pb-12">
+        <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[#DEDBD1] pb-5">
           <div>
-            <span className="brio-sticker bg-[#FFF08A] text-[#111111]">Billing</span>
-            <h1 className="mt-3 font-display text-3xl sm:text-4xl uppercase leading-tight text-[#111111]">
-              Plan &amp; Usage
+            <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
+              Plan &amp; usage
             </h1>
-            <p className="mt-2 text-sm text-[#4A4A4A] max-w-[60ch]">
-              Manage your subscription, monitor quota, and download invoices. Billing runs through
-              our merchant of record — receipts show Paddle alongside ClauseGraph.
-            </p>
           </div>
           {hasSubscription && (
             <button
               type="button"
               onClick={handleManage}
               disabled={portalLoading}
-              className="brio-btn-secondary px-5 py-2.5 text-xs min-h-[44px] disabled:opacity-60"
+              className="coastal-pill-outline px-5 py-2.5 text-[12px] font-medium min-h-[44px] inline-flex items-center gap-2 disabled:opacity-60 cursor-pointer"
             >
               {portalLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ExternalLink className="h-4 w-4" />}
               Manage subscription
@@ -338,17 +329,17 @@ function PaidBillingPage() {
         </header>
 
         {error && (
-          <div className="rounded-[18px] border-2 border-[#111111] bg-[#FFD1E3] text-[#D9391E] p-4 text-xs font-bold">{error}</div>
+          <div className="rounded-[12px] border border-[#082738]/25 bg-[#F4E5C3] text-[#082738] p-4 text-[13px] font-medium">{error}</div>
         )}
         {notice && (
-          <div className="rounded-[18px] border-2 border-[#111111] bg-[#8FE3B8] p-4 text-xs font-bold text-[#111111] flex items-center gap-2">
-            {polling && <Loader2 className="h-4 w-4 animate-spin text-[#0B7A4B]" />}
+          <div className="rounded-[12px] border border-[#DEDBD1] bg-[#C7E3DE] p-4 text-[13px] font-medium text-[#082738] flex items-center gap-2">
+            {polling && <Loader2 className="h-4 w-4 animate-spin text-[#082738]" />}
             {notice}
           </div>
         )}
 
-        <section className="brio-card p-6">
-          <p className="font-mono text-[11px] font-bold uppercase tracking-[0.16em] text-[#4A4A4A]">
+        <section className="coastal-card p-6">
+          <p className="text-[12px] font-semibold text-[#082738]/70">
             This month
           </p>
           <div className="mt-4 grid gap-6 sm:grid-cols-3">
@@ -371,7 +362,7 @@ function PaidBillingPage() {
         </section>
 
         {onTrial && (
-          <p className="font-mono text-xs font-bold text-[#111111] bg-[#FFF08A] border-2 border-[#111111] rounded-full px-4 py-2 inline-block self-start">
+          <p className="font-mono text-[12px] font-medium text-[#082738] bg-[#F4E5C3] border border-[#DEDBD1] rounded-full px-4 py-2 inline-block self-start">
             You&apos;re on a Pro trial
             {usage.data?.trial_days_left != null
               ? ` — ${usage.data.trial_days_left} day${usage.data.trial_days_left === 1 ? "" : "s"} left`
@@ -395,7 +386,7 @@ function PaidBillingPage() {
           ))}
         </section>
 
-        <p className="text-center font-mono text-xs text-[#4A4A4A]">
+        <p className="text-center font-mono text-[12px] text-[#082738]/65">
           Payments are processed by Paddle, our merchant of record. Cancel anytime from the
           subscription portal.
         </p>
@@ -408,17 +399,17 @@ function UsageStat({ label, value, limit }: { label: string; value: number; limi
   const unlimited = limit >= UNLIMITED;
   const pct = unlimited ? 0 : Math.max(0, Math.min(100, limit > 0 ? Math.round((value / limit) * 100) : 0));
   return (
-    <div className="rounded-[16px] border-2 border-[#111111] bg-[#FBF6E6] p-4">
-      <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#4A4A4A]">
+    <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4">
+      <p className="text-[11px] font-medium text-[#082738]/65">
         {label}
       </p>
-      <p className="mt-2 font-display text-3xl text-[#111111]">
+      <p className="mt-2 stat-number text-[28px] text-[#082738]">
         {value}
-        <span className="ml-1 font-mono text-xs text-[#4A4A4A]">/ {formatLimit(limit)}</span>
+        <span className="ml-1 font-mono text-[12px] font-normal text-[#082738]/65">/ {formatLimit(limit)}</span>
       </p>
       {!unlimited && (
-        <div className="mt-2.5 h-2 rounded-full border border-[#111111] bg-[#FFFFFF] overflow-hidden">
-          <div className="h-full bg-[#0B7A4B]" style={{ width: `${pct}%` }} />
+        <div className="mt-2.5 h-2 rounded-full border border-[#DEDBD1] bg-[#FDF8EC] overflow-hidden">
+          <div className="h-full bg-[#082738]" style={{ width: `${pct}%` }} />
         </div>
       )}
     </div>
@@ -457,31 +448,31 @@ function PlanCard({
 
   return (
     <div
-      className={`rounded-[24px] border-2 border-[#111111] p-6 flex flex-col gap-4 ${
+      className={`rounded-[14px] border p-6 flex flex-col gap-4 ${
         current
-          ? "bg-[#0B7A4B] text-white shadow-[4px_4px_0_#111111]"
-          : "bg-[#FFFFFF] text-[#111111]"
+          ? "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
+          : "bg-[#FDF8EC] text-[#082738] border-[#DEDBD1]"
       }`}
     >
       <div>
         <div className="flex items-center justify-between gap-2">
-          <h3 className="font-display text-2xl uppercase">{plan.name}</h3>
+          <h3 className="font-editorial text-[24px]">{plan.name}</h3>
           {current && (
-            <span className="rounded-full border-2 border-[#111111] bg-[#FFF08A] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#111111]">
+            <span className="rounded-full border border-[#DEDBD1]/30 bg-[#F4E5C3] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#082738]">
               {trialing ? "Trial" : "Current"}
             </span>
           )}
         </div>
-        <p className={`mt-1 text-xs ${current ? "text-white/85" : "text-[#4A4A4A]"}`}>{plan.tagline}</p>
+        <p className={`mt-1 text-[13px] ${current ? "text-[#FDF8EC]/80" : "text-[#082738]/70"}`}>{plan.tagline}</p>
       </div>
       <div>
-        <span className="font-display text-4xl">${plan.priceUsd}</span>
-        <span className={`ml-1 font-mono text-xs ${current ? "text-white/80" : "text-[#4A4A4A]"}`}>/ month</span>
+        <span className="stat-number text-[34px]">${plan.priceUsd}</span>
+        <span className={`ml-1 font-mono text-[12px] ${current ? "text-[#FDF8EC]/75" : "text-[#082738]/65"}`}>/ month</span>
       </div>
       <ul className="flex flex-col gap-2">
         {plan.features.map((f) => (
-          <li key={f} className="flex items-start gap-2 text-xs font-medium">
-            <Check className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${current ? "text-[#8FE3B8]" : "text-[#0B7A4B]"}`} strokeWidth={2.5} />
+          <li key={f} className="flex items-start gap-2 text-[13px]">
+            <Check className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${current ? "text-[#C7E3DE]" : "text-[#082738]"}`} strokeWidth={2} />
             {f}
           </li>
         ))}
@@ -490,12 +481,12 @@ function PlanCard({
         type="button"
         onClick={onSelect}
         disabled={locked || disabled}
-        className={`mt-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#111111] px-4 py-2 text-xs font-bold transition-transform cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
+        className={`mt-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full border px-4 py-2 text-[13px] font-medium transition-opacity cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
           current
-            ? "bg-[#FFF08A] text-[#111111] hover:-translate-y-0.5"
+            ? "bg-[#F4E5C3] text-[#082738] border-[#F4E5C3] hover:opacity-90"
             : plan.priceId
-              ? "bg-[#0B7A4B] text-white hover:-translate-y-0.5"
-              : "bg-[#FBF6E6] text-[#4A4A4A]"
+              ? "bg-[#082738] text-[#FDF8EC] border-[#082738] hover:opacity-90"
+              : "bg-[#EEEBE5] text-[#082738]/65 border-[#DEDBD1]"
         }`}
       >
         {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" />}

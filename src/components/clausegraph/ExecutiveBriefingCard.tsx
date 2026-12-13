@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Play, Pause, RotateCcw, Volume2, Sparkles, ChevronDown, ChevronUp, Radio } from "lucide-react";
+import { Play, Pause, RotateCcw, Volume2, ChevronDown, ChevronUp, Radio } from "lucide-react";
 import { useVoice } from "@/lib/voice.context";
 
 interface ExecutiveBriefingProps {
@@ -12,9 +12,7 @@ interface ExecutiveBriefingProps {
 
 export function ExecutiveBriefingCard({
   contractCount = 9,
-  totalValuationUsd = 66970001,
   criticalIssuesCount = 1,
-  exposureUsd = 450000,
   healthScore = 95,
 }: ExecutiveBriefingProps) {
   const { speak, stop, pause, resume, playbackState, activeSpeechId } = useVoice();
@@ -55,11 +53,11 @@ export function ExecutiveBriefingCard({
   };
 
   return (
-    <div className="rounded-[24px] border-2 border-[#111111] bg-[#8FE3B8] p-4 sm:p-5 text-[#111111] shadow-[4px_4px_0_#111111]">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div className="rounded-[32px] bg-[#C7E3DE] p-6 text-[#082738]">
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         {/* Left: Radio Badge & Info */}
-        <div className="flex items-start gap-3.5 min-w-0">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-[#111111] bg-[#0B7A4B] text-white">
+        <div className="flex items-start gap-4 min-w-0">
+          <div className="on-navy flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#082738] text-[#FDF8EC]">
             {isPlayingThis ? (
               <Radio className="h-5 w-5" />
             ) : (
@@ -69,18 +67,18 @@ export function ExecutiveBriefingCard({
 
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#111111] bg-[#FFF08A] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-[#111111]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#0B7A4B]" />
-                Live Voice Intelligence
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FDF8EC] px-3 py-0.5 text-xs font-medium text-[#082738]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[#082738]" />
+                Live voice intelligence
               </span>
-              <span className="font-mono text-[11px] font-bold text-[#111111]/80">45s Audio Briefing</span>
+              <span className="text-xs text-[#082738]/75">45s audio briefing</span>
             </div>
 
-            <h3 className="mt-1 font-display text-lg uppercase tracking-wide text-[#111111]">
+            <h3 className="font-editorial mt-2 text-xl leading-snug text-[#082738]">
               Executive Compliance Morning Briefing
             </h3>
-            <p className="mt-0.5 text-xs text-[#111111]/85 line-clamp-1">
-              AI General Counsel portfolio overview: Statutory shocks, exposure triage, and health score.
+            <p className="mt-1 text-sm text-[#082738]/75 line-clamp-1">
+              AI General Counsel portfolio overview: statutory shocks, exposure triage, and health score.
             </p>
           </div>
         </div>
@@ -90,26 +88,26 @@ export function ExecutiveBriefingCard({
           <button
             type="button"
             onClick={handlePlayToggle}
-            className={`min-h-[44px] inline-flex items-center gap-2 rounded-full border-2 border-[#111111] px-4 py-2 text-xs font-bold tracking-wide transition-colors cursor-pointer ${
+            className={`min-h-[48px] inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-opacity hover:opacity-90 cursor-pointer ${
               isPlayingThis
-                ? "bg-[#0B7A4B] text-white"
-                : "bg-[#FFFFFF] text-[#111111] hover:bg-[#FFF08A]"
+                ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                : "bg-[#FDF8EC] text-[#082738]"
             }`}
           >
             {isPlayingThis ? (
               <>
-                <Pause className="h-3.5 w-3.5 fill-current" />
-                Pause Briefing
+                <Pause className="h-4 w-4 fill-current" />
+                Pause briefing
               </>
             ) : isPausedThis ? (
               <>
-                <Play className="h-3.5 w-3.5 fill-current" />
-                Resume Briefing
+                <Play className="h-4 w-4 fill-current" />
+                Resume briefing
               </>
             ) : (
               <>
-                <Play className="h-3.5 w-3.5 fill-current" />
-                Listen to Briefing
+                <Play className="h-4 w-4 fill-current" />
+                Listen to briefing
               </>
             )}
           </button>
@@ -119,7 +117,8 @@ export function ExecutiveBriefingCard({
               type="button"
               onClick={handleReplay}
               title="Replay from start"
-              className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#111111] bg-[#FFFFFF] text-[#111111] hover:bg-[#FFF08A] transition-colors cursor-pointer"
+              aria-label="Replay briefing from start"
+              className="flex h-12 w-12 items-center justify-center rounded-full bg-[#FDF8EC] text-[#082738] hover:opacity-85 transition-opacity cursor-pointer"
             >
               <RotateCcw className="h-4 w-4" />
             </button>
@@ -129,19 +128,19 @@ export function ExecutiveBriefingCard({
             type="button"
             onClick={() => setShowTranscript((prev) => !prev)}
             title={showTranscript ? "Hide transcript" : "View transcript"}
-            className="min-h-[44px] rounded-full border-2 border-[#111111] bg-[#FFFFFF] px-3.5 py-2 text-xs font-bold text-[#111111] hover:bg-[#FBF6E6] transition-colors inline-flex items-center gap-1 cursor-pointer"
+            className="min-h-[48px] rounded-full bg-[#FDF8EC] px-4 py-2 text-sm font-medium text-[#082738] hover:opacity-85 transition-opacity inline-flex items-center gap-1.5 cursor-pointer"
           >
             Transcript
-            {showTranscript ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+            {showTranscript ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
       {/* Expandable Transcript */}
       {showTranscript && (
-        <div className="mt-4 border-t-2 border-[#111111] pt-3 text-xs leading-relaxed text-[#111111] bg-[#FFFFFF] rounded-[16px] border-2 p-3.5 font-mono">
-          <p className="text-[11px] text-[#0B7A4B] font-sans font-bold mb-1 uppercase tracking-wider">
-            Synthesized Narration Transcript
+        <div className="mt-5 rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5 text-sm leading-relaxed text-[#082738]">
+          <p className="mb-1.5 text-xs font-medium text-[#082738]/70">
+            Synthesized narration transcript
           </p>
           {briefingText}
         </div>

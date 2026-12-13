@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { FileText, Building2, ChevronRight, Layers } from "lucide-react";
+import { FileText, Building2, ArrowUpRight, Layers } from "lucide-react";
 import type { Contract } from "@/data/types";
 import { formatUSD } from "@/data/queries";
 
@@ -25,76 +25,41 @@ export function ContractCard({ contract }: { contract: Contract }) {
           linked_regs: uniqueRegs,
         },
       })}
-      className="brio-card-interactive group flex flex-col justify-between p-6"
+      className="group flex flex-col justify-between rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 text-[#082738] transition-colors hover:border-[#082738]"
     >
       <div>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="rounded-full border border-[#111111] bg-[#FBF6E6] px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#111111]">
-              {contract.id.slice(0, 8)}
-            </span>
-            {contract.is_sample && (
-              <span className="rounded-full border border-[#111111] bg-[#FFF08A] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#111111]">
-                Sample
-              </span>
-            )}
-          </div>
+          <StatusBadge contract={contract} />
 
-          <span className="inline-flex items-center gap-1 rounded-full border border-[#111111] bg-[#7EC8F5] px-2.5 py-0.5 text-[11px] font-bold text-[#111111]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#C4E0EB] px-3 py-1 text-xs font-medium text-[#082738]">
             <Layers className="h-3 w-3" />
             {contract.clauses.length} clause{contract.clauses.length === 1 ? "" : "s"}
           </span>
         </div>
 
-        <div className="mt-4 flex items-start gap-3">
-          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border-2 border-[#111111] bg-[#FFD1E3] text-[#111111]">
-            <FileText className="h-4 w-4" strokeWidth={2} />
+        <div className="mt-5 flex items-start gap-3">
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#F4E5C3] text-[#082738]">
+            <FileText className="h-4 w-4" strokeWidth={1.75} />
           </div>
           <div className="min-w-0 flex-1">
-            <h3 className="font-display text-[20px] leading-[1.15] uppercase text-[#111111] group-hover:text-[#0B7A4B]">
+            <h3 className="font-editorial text-xl leading-snug text-[#082738] group-hover:underline underline-offset-4">
               {contract.name}
             </h3>
-            <p className="mt-1 flex items-center gap-1.5 text-[13.5px] font-medium text-[#4A4A4A]">
+            <p className="mt-1 flex items-center gap-1.5 text-sm text-[#082738]/70">
               <Building2 className="h-3.5 w-3.5 shrink-0" />
               <span className="truncate">{contract.counterparty}</span>
             </p>
           </div>
         </div>
-
-        <div className="mt-3">
-          <StatusBadge contract={contract} />
-        </div>
-
-        {uniqueRegs.length > 0 && (
-          <div className="mt-3 flex flex-wrap items-center gap-1.5">
-            {uniqueRegs.slice(0, 2).map((regId) => (
-              <span
-                key={regId}
-                className="rounded-full border border-[#111111] bg-[#FBF6E6] px-2 py-0.5 font-mono text-[10px] font-bold text-[#111111]"
-              >
-                {regId}
-              </span>
-            ))}
-            {uniqueRegs.length > 2 && (
-              <span className="font-mono text-[11px] font-bold text-[#0B7A4B]">
-                +{uniqueRegs.length - 2} more
-              </span>
-            )}
-          </div>
-        )}
       </div>
 
-      <div className="mt-5 flex items-end justify-between border-t-2 border-[#111111]/15 pt-4">
-        <div>
-          <span className="type-label text-[#4A4A4A]">Notional Value</span>
-          <div className="mt-0.5 font-display text-[24px] leading-none text-[#0B7A4B]">
-            {formatUSD(contract.value)}
-          </div>
+      <div className="mt-6 flex items-center justify-between border-t border-[#DEDBD1] pt-4">
+        <div className="stat-number !text-2xl !leading-none">
+          {formatUSD(contract.value)}
         </div>
 
-        <span className="inline-flex min-h-[36px] items-center gap-1 rounded-full border-2 border-[#111111] bg-[#FBF6E6] px-3 py-1 text-[12px] font-bold text-[#111111] group-hover:bg-[#111111] group-hover:text-white">
-          Inspect
-          <ChevronRight className="h-3.5 w-3.5" />
+        <span className="on-navy inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#082738] text-[#FDF8EC] transition-transform duration-200 group-hover:rotate-45">
+          <ArrowUpRight className="h-4 w-4" />
         </span>
       </div>
     </Link>
@@ -105,20 +70,20 @@ function StatusBadge({ contract }: { contract: Contract }) {
   const s = contract.extraction_status;
   if (s === "complete") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#111111] bg-[#8FE3B8] px-2.5 py-0.5 text-[11px] font-bold uppercase text-[#111111]">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#111111]" />
-        Active &amp; Indexed
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C7E3DE] px-3 py-1 text-xs font-medium text-[#082738]">
+        <span className="h-1.5 w-1.5 rounded-full bg-[#082738]" />
+        Active &amp; indexed
       </span>
     );
   }
   const map = {
-    processing: { label: "Extracting…", bg: "bg-[#FFF08A]" },
-    pending: { label: "Pending", bg: "bg-[#FBF6E6]" },
-    failed: { label: "Failed", bg: "bg-[#FFD1E3]" },
+    processing: { label: "Extracting...", bg: "bg-[#BDE1F5]" },
+    pending: { label: "Pending", bg: "bg-[#EEEBE5]" },
+    failed: { label: "Failed", bg: "bg-[#F4E5C3]" },
   } as const;
   const cfg = map[s];
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border border-[#111111] px-2.5 py-0.5 text-[11px] font-bold uppercase text-[#111111] ${cfg.bg}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-[#082738] ${cfg.bg}`}>
       {cfg.label}
     </span>
   );

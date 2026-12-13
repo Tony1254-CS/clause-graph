@@ -22,21 +22,21 @@ export function AppShell({ children }: { children: ReactNode }) {
     <VoiceProvider>
       <NotificationProvider>
         <CopilotProvider>
-          <div className="flex min-h-dvh w-full flex-col bg-[#FBF6E6] text-[#111111]">
+          <div className="flex min-h-dvh w-full flex-col bg-[#FDF8EC] text-[#082738]">
             {/* Route pending progress hairline */}
             <div
               aria-hidden="true"
-              className={`pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] overflow-hidden transition-opacity duration-150 ${
+              className={`pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] overflow-hidden transition-opacity duration-150 ${
                 isLoading ? "opacity-100" : "opacity-0"
               }`}
             >
               <div
-                className="h-full w-1/3 bg-[#0B7A4B]"
-                style={{ animation: "nav-progress 1s cubic-bezier(0.22, 1, 0.36, 1) infinite" }}
+                className="h-full w-1/3 bg-[#082738]"
+                style={{ animation: "nav-progress 1s cubic-bezier(0.2, 0.8, 0.2, 1) infinite" }}
               />
             </div>
 
-            <div className="flex flex-1 min-h-0">
+            <div className="flex min-h-0 flex-1">
               <Sidebar />
               <MobileSidebarDrawer
                 open={mobileNavOpen}
@@ -50,22 +50,22 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <main className="flex-1 px-4 py-6 sm:px-6 md:px-8 lg:px-10 lg:py-8">
                   <div
                     key={pathname}
-                    className="route-transition mx-auto w-full max-w-[1200px]"
+                    className="mx-auto w-full max-w-[1200px]"
                   >
                     {children}
                   </div>
                 </main>
 
-                <footer className="flex min-h-[48px] flex-wrap items-center justify-between gap-3 border-t-2 border-[#111111] bg-white px-4 py-3 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#4A4A4A] sm:px-6 lg:px-10">
+                <footer className="flex min-h-[48px] flex-wrap items-center justify-between gap-3 border-t border-[#DEDBD1] bg-[#FDF8EC] px-4 py-3 text-sm text-[#082738]/70 sm:px-6 lg:px-10">
                   <span>© {new Date().getFullYear()} ClauseGraph</span>
-                  <nav className="flex items-center gap-5">
-                    <Link to="/terms" className="hover:text-[#111111] hover:underline">
+                  <nav className="flex items-center gap-6">
+                    <Link to="/terms" className="hover:text-[#082738] hover:underline underline-offset-4">
                       Terms
                     </Link>
-                    <Link to="/privacy" className="hover:text-[#111111] hover:underline">
+                    <Link to="/privacy" className="hover:text-[#082738] hover:underline underline-offset-4">
                       Privacy
                     </Link>
-                    <Link to="/refund" className="hover:text-[#111111] hover:underline">
+                    <Link to="/refund" className="hover:text-[#082738] hover:underline underline-offset-4">
                       Refunds
                     </Link>
                   </nav>

@@ -16,30 +16,32 @@ export const Route = createFileRoute("/privacy")({
 
 function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-[#FBF6E6] px-6 py-12 text-[#111111] md:py-16">
-      <div className="mx-auto max-w-[820px]">
-        <Link to="/" className="brio-btn-secondary">
-          ← ClauseGraph
-        </Link>
+    <div className="min-h-screen bg-[#FDF8EC] text-[#082738]">
+      <div className="bg-[#BDE1F5] px-4 pt-6 pb-20 sm:px-8 lg:px-20">
+        <div className="mx-auto flex max-w-[820px] items-center justify-between">
+          <Link to="/" className="coastal-pill-outline bg-[#FDF8EC]">
+            ← ClauseGraph
+          </Link>
+        </div>
+      </div>
 
-        <article className="mt-8 rounded-[24px] border-2 border-[#111111] bg-white p-6 shadow-[4px_4px_0_#111111] sm:p-10">
-          <span
-            aria-hidden="true"
-            className="brio-sticker bg-[#8FE3B8]"
-            style={{ ["--sticker-rot" as string]: "-2deg" }}
-          >
-            LEGAL NOTICE
+      <main className="-mt-12 px-4 pb-16 sm:px-8">
+        <article className="mx-auto max-w-[820px] rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-10">
+          <span className="inline-block rounded-full bg-[#C7E3DE] px-3 py-1 text-xs font-medium text-[#082738]">
+            Legal notice
           </span>
-          <h1 className="font-display-lg mt-4 text-[#111111]">Privacy Notice</h1>
-          <p className="type-label mt-2 text-[#4A4A4A]">Last updated: 25 July 2026</p>
+          <h1 className="font-editorial mt-4 text-[36px] leading-[1.2] text-[#082738]">
+            Privacy Notice
+          </h1>
+          <p className="mt-2 text-sm text-[#082738]/70">Last updated: 25 July 2026</p>
 
-          <div className="mt-8 space-y-6 text-[15.5px] leading-[1.65] text-[#111111]">
+          <div className="mt-8 space-y-6 text-base leading-7 text-[#082738]/90">
             <p>
               ClauseGraph (&quot;we&quot;, &quot;us&quot;) is the data controller for the personal data we collect when
               you use the Service. This notice explains what we collect, why, and your rights.
             </p>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">1. Data we collect</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">1. Data we collect</h2>
             <ul className="list-disc pl-6 space-y-1.5">
               <li><strong>Account data:</strong> name, email, login credentials.</li>
               <li><strong>Workspace content:</strong> contracts and clauses you upload for analysis.</li>
@@ -51,7 +53,7 @@ function PrivacyPage() {
               </li>
             </ul>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">2. Why we use it</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">2. Why we use it</h2>
             <ul className="list-disc pl-6 space-y-1.5">
               <li>To provide the Service (contract performance).</li>
               <li>To secure the Service and prevent fraud (legitimate interests).</li>
@@ -60,7 +62,7 @@ function PrivacyPage() {
               <li>To comply with legal obligations (accounting, tax, response to authorities).</li>
             </ul>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">3. Who we share it with</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">3. Who we share it with</h2>
             <ul className="list-disc pl-6 space-y-1.5">
               <li>Hosting and infrastructure providers (subprocessors).</li>
               <li>
@@ -72,47 +74,47 @@ function PrivacyPage() {
               <li>Authorities where required by law.</li>
             </ul>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">4. Retention</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">4. Retention</h2>
             <p>
               We keep account and workspace data for as long as your account is active and for a
               reasonable period after closure to comply with legal obligations. After that we delete
               or anonymize the data.
             </p>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">5. International transfers</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">5. International transfers</h2>
             <p>
               We may transfer data outside your country to our subprocessors. Where required we use
               standard contractual clauses or rely on adequacy decisions to protect it.
             </p>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">6. Your rights</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">6. Your rights</h2>
             <p>
               Depending on your jurisdiction you may have the right to access, correct, delete,
               restrict, port, or object to processing of your personal data, and to withdraw
               consent. To exercise these rights email{" "}
-              <a href="mailto:privacy@clausegraph.app" className="font-semibold text-[#0B7A4B] underline">
+              <a href="mailto:privacy@clausegraph.app" className="font-medium text-[#082738] underline underline-offset-4">
                 privacy@clausegraph.app
               </a>
               . We respond within one month. You may also lodge a complaint with your supervisory
               authority.
             </p>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">7. Security</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">7. Security</h2>
             <p>
               We use appropriate technical and organisational measures — encryption in transit,
               access controls, and audit logging — to protect your data.
             </p>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">8. Cookies</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">8. Cookies</h2>
             <p>
               We use essential cookies for authentication and session management. We do not use
               third-party advertising cookies.
             </p>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">9. Contact</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">9. Contact</h2>
             <p>
               Questions:{" "}
-              <a href="mailto:privacy@clausegraph.app" className="font-semibold text-[#0B7A4B] underline">
+              <a href="mailto:privacy@clausegraph.app" className="font-medium text-[#082738] underline underline-offset-4">
                 privacy@clausegraph.app
               </a>
               .
@@ -120,12 +122,12 @@ function PrivacyPage() {
           </div>
         </article>
 
-        <div className="mt-8 flex flex-wrap gap-6 text-[14px] font-semibold text-[#4A4A4A]">
-          <Link to="/terms" className="hover:text-[#111111] hover:underline">Terms</Link>
-          <Link to="/refund" className="hover:text-[#111111] hover:underline">Refunds</Link>
-          <Link to="/" className="hover:text-[#111111] hover:underline">Home</Link>
+        <div className="mx-auto mt-8 flex max-w-[820px] flex-wrap gap-6 text-[14px] font-medium text-[#082738]/70">
+          <Link to="/terms" className="hover:text-[#082738] hover:underline">Terms</Link>
+          <Link to="/refund" className="hover:text-[#082738] hover:underline">Refunds</Link>
+          <Link to="/" className="hover:text-[#082738] hover:underline">Home</Link>
         </div>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }

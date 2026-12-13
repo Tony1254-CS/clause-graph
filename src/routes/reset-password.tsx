@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Loader2, Scale } from "lucide-react";
+import { ArrowUpRight, Loader2 } from "lucide-react";
 import { updatePasswordFn } from "@/lib/auth.functions";
 
 export const Route = createFileRoute("/reset-password")({
@@ -41,59 +41,60 @@ function ResetPassword() {
   }
 
   return (
-    <main className="min-h-screen bg-[#FBF6E6] px-6 py-12 text-[#111111]">
-      <div className="mx-auto max-w-[460px]">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-2.5 rounded-full border-2 border-[#111111] bg-white px-4 py-2 shadow-[2px_2px_0_#111111]"
-        >
-          <span className="grid h-7 w-7 place-items-center rounded-full border-2 border-[#111111] bg-[#8FE3B8]">
-            <Scale className="h-3.5 w-3.5 text-[#111111]" strokeWidth={2.2} />
-          </span>
-          <span className="font-display text-[18px] uppercase tracking-wide text-[#111111]">
+    <div className="min-h-screen bg-[#FDF8EC] text-[#082738]">
+      <div className="bg-[#BDE1F5] px-4 pt-6 pb-20 sm:px-8 lg:px-20">
+        <div className="mx-auto flex max-w-[1280px] items-center justify-between">
+          <Link to="/" className="font-editorial text-xl text-[#082738]">
             ClauseGraph
-          </span>
-        </Link>
-
-        <div className="mt-8 rounded-[24px] border-2 border-[#111111] bg-white p-6 shadow-[6px_6px_0_#111111] sm:p-8">
-          <span
-            aria-hidden="true"
-            className="brio-sticker bg-[#7EC8F5] mb-3"
-            style={{ ["--sticker-rot" as string]: "-2deg" }}
+          </Link>
+          <Link
+            to="/auth"
+            className="inline-flex min-h-[48px] items-center rounded-full bg-[#FDF8EC] px-6 text-sm font-medium text-[#082738]"
           >
-            SECURITY
+            Sign in
+          </Link>
+        </div>
+      </div>
+
+      <main className="-mt-12 px-4 pb-16 sm:px-8">
+        <div className="mx-auto max-w-[464px] rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-10">
+          <span className="inline-block rounded-full bg-[#C4E0EB] px-3 py-1 text-xs font-medium text-[#082738]">
+            Account security
           </span>
-          <h1 className="font-display-md text-[#111111]">Set a new password</h1>
+          <h1 className="font-editorial mt-4 text-[32px] leading-[1.2] text-[#082738]">
+            Set a new password
+          </h1>
 
           <form onSubmit={onSubmit} className="mt-6 flex flex-col gap-4">
             <label className="flex flex-col gap-1.5">
-              <span className="type-label text-[#4A4A4A]">New password</span>
+              <span className="text-sm font-medium text-[#082738]">New password</span>
               <input
                 type="password"
                 required
                 minLength={8}
                 autoComplete="new-password"
+                placeholder="Minimum 8 characters"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="glass-input w-full"
+                className="coastal-input w-full"
               />
             </label>
             {error && (
-              <p className="rounded-xl border-2 border-[#111111] bg-[#FFD1E3] px-3 py-2 text-[13px] font-semibold text-[#111111]">
+              <p className="rounded-2xl bg-[#F4E5C3] px-4 py-3 text-sm text-[#082738]">
                 {error}
               </p>
             )}
             <button
               type="submit"
               disabled={busy}
-              className="brio-btn-primary mt-1 w-full disabled:opacity-50"
+              className="coastal-pill-btn mt-2 w-full justify-between px-6"
             >
-              {busy && <Loader2 className="h-4 w-4 animate-spin" />}
-              Update password
+              <span>{busy ? "Updating..." : "Update password"}</span>
+              {busy ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowUpRight className="h-4 w-4" />}
             </button>
           </form>
         </div>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }

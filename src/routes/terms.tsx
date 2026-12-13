@@ -16,30 +16,32 @@ export const Route = createFileRoute("/terms")({
 
 function TermsPage() {
   return (
-    <main className="min-h-screen bg-[#FBF6E6] px-6 py-12 text-[#111111] md:py-16">
-      <div className="mx-auto max-w-[820px]">
-        <Link to="/" className="brio-btn-secondary">
-          ← ClauseGraph
-        </Link>
+    <div className="min-h-screen bg-[#FDF8EC] text-[#082738]">
+      <div className="bg-[#BDE1F5] px-4 pt-6 pb-20 sm:px-8 lg:px-20">
+        <div className="mx-auto flex max-w-[820px] items-center justify-between">
+          <Link to="/" className="coastal-pill-outline bg-[#FDF8EC]">
+            ← ClauseGraph
+          </Link>
+        </div>
+      </div>
 
-        <article className="mt-8 rounded-[24px] border-2 border-[#111111] bg-white p-6 shadow-[4px_4px_0_#111111] sm:p-10">
-          <span
-            aria-hidden="true"
-            className="brio-sticker bg-[#FFF08A]"
-            style={{ ["--sticker-rot" as string]: "-2deg" }}
-          >
-            AGREEMENT
+      <main className="-mt-12 px-4 pb-16 sm:px-8">
+        <article className="mx-auto max-w-[820px] rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-10">
+          <span className="inline-block rounded-full bg-[#F4E5C3] px-3 py-1 text-xs font-medium text-[#082738]">
+            Agreement
           </span>
-          <h1 className="font-display-lg mt-4 text-[#111111]">Terms of Service</h1>
-          <p className="type-label mt-2 text-[#4A4A4A]">Last updated: 25 July 2026</p>
+          <h1 className="font-editorial mt-4 text-[36px] leading-[1.2] text-[#082738]">
+            Terms of Service
+          </h1>
+          <p className="mt-2 text-sm text-[#082738]/70">Last updated: 25 July 2026</p>
 
-          <div className="mt-8 space-y-6 text-[15.5px] leading-[1.65] text-[#111111]">
+          <div className="mt-8 space-y-6 text-base leading-7 text-[#082738]/90">
             <p>
               These Terms govern your use of ClauseGraph (&quot;the Service&quot;), operated by ClauseGraph
               (&quot;we&quot;, &quot;us&quot;). By creating an account or using the Service you agree to these Terms.
             </p>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">1. The Service</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">1. The Service</h2>
             <p>
               ClauseGraph is a legal-technology tool that analyses contract portfolios against
               regulatory text. Output is informational only, is generated in part by automated
@@ -47,14 +49,14 @@ function TermsPage() {
               and must be reviewed by qualified counsel before use.
             </p>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">2. Your account</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">2. Your account</h2>
             <p>
               You must provide accurate account information, keep credentials confidential, and are
               responsible for activity under your account. You must have authority to bind your
               organization if you sign up on its behalf.
             </p>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">3. Acceptable use</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">3. Acceptable use</h2>
             <p>You must not:</p>
             <ul className="list-disc pl-6 space-y-1.5">
               <li>Use the Service unlawfully, fraudulently, or to send spam.</li>
@@ -63,7 +65,7 @@ function TermsPage() {
               <li>Reverse engineer, resell, or circumvent technical limits of the Service.</li>
             </ul>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">4. Payments &amp; subscriptions</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">4. Payments &amp; subscriptions</h2>
             <p>
               Our order process is conducted by our online reseller <strong>Paddle.com</strong>.
               Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer
@@ -73,14 +75,14 @@ function TermsPage() {
                 href="https://www.paddle.com/legal/checkout-buyer-terms"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-[#0B7A4B] underline"
+                className="font-medium text-[#082738] underline underline-offset-4"
               >
                 Paddle Buyer Terms
               </a>
               .
             </p>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">5. Intellectual property</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">5. Intellectual property</h2>
             <p>
               We retain all right, title, and interest in the Service, including software,
               documentation, and branding. We grant you a limited, non-exclusive, non-transferable
@@ -89,14 +91,14 @@ function TermsPage() {
               provide the Service.
             </p>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">6. Suspension &amp; termination</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">6. Suspension &amp; termination</h2>
             <p>
               We may suspend or terminate access for material breach of these Terms, non-payment,
               fraud or security risk, or repeated or serious policy violations. Upon termination
               you may export your data within 30 days; after that we will delete it.
             </p>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">7. Warranties &amp; liability</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">7. Warranties &amp; liability</h2>
             <p>
               The Service is provided &quot;as is&quot; without warranties of any kind to the fullest extent
               permitted by law. We do not guarantee uninterrupted or error-free performance. To the
@@ -105,7 +107,7 @@ function TermsPage() {
               or special damages. Nothing excludes liability that cannot be excluded by law.
             </p>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">8. AI outputs</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">8. AI outputs</h2>
             <p>
               The Service uses generative AI. Outputs may be inaccurate or incomplete and are not
               suitable for regulated professional advice without human oversight. You are
@@ -114,16 +116,16 @@ function TermsPage() {
               accounts for repeated violations.
             </p>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">9. Governing law</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">9. Governing law</h2>
             <p>
               These Terms are governed by the laws of the jurisdiction in which ClauseGraph is
               established. Disputes will be resolved in the courts of that jurisdiction.
             </p>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">10. Contact</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">10. Contact</h2>
             <p>
               Questions about these Terms:{" "}
-              <a href="mailto:legal@clausegraph.app" className="font-semibold text-[#0B7A4B] underline">
+              <a href="mailto:legal@clausegraph.app" className="font-medium text-[#082738] underline underline-offset-4">
                 legal@clausegraph.app
               </a>
               .
@@ -131,12 +133,12 @@ function TermsPage() {
           </div>
         </article>
 
-        <div className="mt-8 flex flex-wrap gap-6 text-[14px] font-semibold text-[#4A4A4A]">
-          <Link to="/privacy" className="hover:text-[#111111] hover:underline">Privacy</Link>
-          <Link to="/refund" className="hover:text-[#111111] hover:underline">Refunds</Link>
-          <Link to="/" className="hover:text-[#111111] hover:underline">Home</Link>
+        <div className="mx-auto mt-8 flex max-w-[820px] flex-wrap gap-6 text-[14px] font-medium text-[#082738]/70">
+          <Link to="/privacy" className="hover:text-[#082738] hover:underline">Privacy</Link>
+          <Link to="/refund" className="hover:text-[#082738] hover:underline">Refunds</Link>
+          <Link to="/" className="hover:text-[#082738] hover:underline">Home</Link>
         </div>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }

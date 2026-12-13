@@ -16,30 +16,32 @@ export const Route = createFileRoute("/refund")({
 
 function RefundPage() {
   return (
-    <main className="min-h-screen bg-[#FBF6E6] px-6 py-12 text-[#111111] md:py-16">
-      <div className="mx-auto max-w-[820px]">
-        <Link to="/" className="brio-btn-secondary">
-          ← ClauseGraph
-        </Link>
+    <div className="min-h-screen bg-[#FDF8EC] text-[#082738]">
+      <div className="bg-[#BDE1F5] px-4 pt-6 pb-20 sm:px-8 lg:px-20">
+        <div className="mx-auto flex max-w-[820px] items-center justify-between">
+          <Link to="/" className="coastal-pill-outline bg-[#FDF8EC]">
+            ← ClauseGraph
+          </Link>
+        </div>
+      </div>
 
-        <article className="mt-8 rounded-[24px] border-2 border-[#111111] bg-white p-6 shadow-[4px_4px_0_#111111] sm:p-10">
-          <span
-            aria-hidden="true"
-            className="brio-sticker bg-[#FFD1E3]"
-            style={{ ["--sticker-rot" as string]: "-2deg" }}
-          >
-            30-DAY GUARANTEE
+      <main className="-mt-12 px-4 pb-16 sm:px-8">
+        <article className="mx-auto max-w-[820px] rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-10">
+          <span className="inline-block rounded-full bg-[#C4E0EB] px-3 py-1 text-xs font-medium text-[#082738]">
+            30-day guarantee
           </span>
-          <h1 className="font-display-lg mt-4 text-[#111111]">Refund Policy</h1>
-          <p className="type-label mt-2 text-[#4A4A4A]">Last updated: 25 July 2026</p>
+          <h1 className="font-editorial mt-4 text-[36px] leading-[1.2] text-[#082738]">
+            Refund Policy
+          </h1>
+          <p className="mt-2 text-sm text-[#082738]/70">Last updated: 25 July 2026</p>
 
-          <div className="mt-8 space-y-6 text-[15.5px] leading-[1.65] text-[#111111]">
+          <div className="mt-8 space-y-6 text-base leading-7 text-[#082738]/90">
             <p>
               <strong>30-day money-back guarantee.</strong> If ClauseGraph isn&apos;t the right fit, you
               can request a full refund within 30 days of your order date. No questions asked.
             </p>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">How to request a refund</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">How to request a refund</h2>
             <p>
               Refunds are processed by our payment provider, <strong>Paddle</strong>, which is the
               merchant of record for all ClauseGraph subscriptions. You have two ways to request one:
@@ -51,7 +53,7 @@ function RefundPage() {
                   href="https://paddle.net"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-[#0B7A4B] underline"
+                  className="font-medium text-[#082738] underline underline-offset-4"
                 >
                   paddle.net
                 </a>{" "}
@@ -61,7 +63,7 @@ function RefundPage() {
                 Email us at{" "}
                 <a
                   href="mailto:support@clausegraph.app"
-                  className="font-semibold text-[#0B7A4B] underline"
+                  className="font-medium text-[#082738] underline underline-offset-4"
                 >
                   support@clausegraph.app
                 </a>{" "}
@@ -74,7 +76,7 @@ function RefundPage() {
               depending on your bank or card issuer.
             </p>
 
-            <h2 className="font-display text-[24px] uppercase text-[#111111]">After the refund window</h2>
+            <h2 className="font-editorial text-2xl text-[#082738]">After the refund window</h2>
             <p>
               Beyond 30 days you can cancel your subscription at any time from the billing portal
               — you will keep access until the end of the current billing period and won&apos;t be
@@ -83,12 +85,12 @@ function RefundPage() {
           </div>
         </article>
 
-        <div className="mt-8 flex flex-wrap gap-6 text-[14px] font-semibold text-[#4A4A4A]">
-          <Link to="/terms" className="hover:text-[#111111] hover:underline">Terms</Link>
-          <Link to="/privacy" className="hover:text-[#111111] hover:underline">Privacy</Link>
-          <Link to="/" className="hover:text-[#111111] hover:underline">Home</Link>
+        <div className="mx-auto mt-8 flex max-w-[820px] flex-wrap gap-6 text-sm text-[#082738]/70">
+          <Link to="/terms" className="hover:text-[#082738] hover:underline underline-offset-4">Terms</Link>
+          <Link to="/privacy" className="hover:text-[#082738] hover:underline underline-offset-4">Privacy</Link>
+          <Link to="/" className="hover:text-[#082738] hover:underline underline-offset-4">Home</Link>
         </div>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }

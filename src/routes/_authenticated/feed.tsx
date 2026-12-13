@@ -117,101 +117,96 @@ function FeedPage() {
     <AppShell>
       <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16">
         {/* Top Executive Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b-2 border-[#111111]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#DEDBD1]">
           <div>
-            <span className="brio-sticker bg-[#8FE3B8] text-[#111111]">
-              Statutory Ingestion &middot; Real-time Intake
-            </span>
-            <h1 className="mt-3 text-3xl sm:text-4xl font-display uppercase tracking-tight text-[#111111]">
+            <p className="text-sm text-[#082738]/70">Horizon monitoring</p>
+            <h1 className="font-editorial mt-1 text-3xl sm:text-4xl text-[#082738]">
               Regulatory Feed &amp; Horizon Radar
             </h1>
-            <p className="mt-1.5 text-sm leading-relaxed text-[#4A4A4A] max-w-2xl">
-              Cross-border indexed statutory mandates paired with real-time intake from the U.S. Federal Register.
-            </p>
           </div>
 
           <Link
             to="/simulate"
-            className="brio-btn-green px-5 py-2.5 text-xs min-h-[44px] self-start md:self-auto"
+            className="coastal-pill-btn min-h-[48px] px-6 text-sm self-start md:self-auto"
           >
-            <Zap className="h-3.5 w-3.5" />
-            Stress Test Feed on Portfolio
+            <Zap className="h-4 w-4" />
+            Stress test feed
           </Link>
         </div>
 
         {/* Executive Metric Ribbon */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="brio-card p-5">
-            <div className="flex items-center justify-between text-[#4A4A4A]">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider">
-                Indexed Frameworks
+          <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
+            <div className="flex items-center justify-between text-[#082738]/70">
+              <span className="text-xs font-medium">
+                Indexed frameworks
               </span>
-              <div className="grid h-8 w-8 place-items-center rounded-xl border-2 border-[#111111] bg-[#FFF08A] text-[#111111]">
+              <div className="grid h-9 w-9 place-items-center rounded-full bg-[#F4E5C3] text-[#082738]">
                 <Landmark className="h-4 w-4" />
               </div>
             </div>
             <div className="mt-3 flex items-baseline justify-between gap-2">
-              <span className="text-2xl font-bold tracking-tight text-[#111111] font-mono">
-                {regs.length} Active
+              <span className="stat-number !text-2xl">
+                {regs.length} active
               </span>
-              <span className="text-[10px] font-mono font-bold text-[#111111] border border-[#111111] bg-[#8FE3B8] px-2 py-0.5 rounded-full">
+              <span className="text-xs font-medium text-[#082738] bg-[#C7E3DE] px-2.5 py-0.5 rounded-full">
                 Ontology
               </span>
             </div>
           </div>
 
-          <div className="brio-card p-5">
-            <div className="flex items-center justify-between text-[#4A4A4A]">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider">
-                Tracked Obligations
+          <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
+            <div className="flex items-center justify-between text-[#082738]/70">
+              <span className="text-xs font-medium">
+                Tracked obligations
               </span>
-              <div className="grid h-8 w-8 place-items-center rounded-xl border-2 border-[#111111] bg-[#7EC8F5] text-[#111111]">
+              <div className="grid h-9 w-9 place-items-center rounded-full bg-[#BDE1F5] text-[#082738]">
                 <Scale className="h-4 w-4" />
               </div>
             </div>
             <div className="mt-3 flex items-baseline justify-between gap-2">
-              <span className="text-2xl font-bold tracking-tight text-[#111111] font-mono">
-                {totalObligations} Rules
+              <span className="stat-number !text-2xl">
+                {totalObligations} rules
               </span>
-              <span className="text-[10px] font-mono font-bold text-[#111111] border border-[#111111] bg-[#FBF6E6] px-2 py-0.5 rounded-full">
+              <span className="text-xs font-medium text-[#082738] bg-[#EEEBE5] px-2.5 py-0.5 rounded-full">
                 Graph
               </span>
             </div>
           </div>
 
-          <div className="brio-card p-5">
-            <div className="flex items-center justify-between text-[#4A4A4A]">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider">
-                Live Federal Filings
+          <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
+            <div className="flex items-center justify-between text-[#082738]/70">
+              <span className="text-xs font-medium">
+                Live federal filings
               </span>
-              <div className="grid h-8 w-8 place-items-center rounded-xl border-2 border-[#111111] bg-[#8FE3B8] text-[#111111]">
+              <div className="grid h-9 w-9 place-items-center rounded-full bg-[#C7E3DE] text-[#082738]">
                 <Globe className="h-4 w-4" />
               </div>
             </div>
             <div className="mt-3 flex items-baseline justify-between gap-2">
-              <span className="text-2xl font-bold tracking-tight text-[#111111] font-mono">
-                {fedData.results.length} Docs
+              <span className="stat-number !text-2xl">
+                {fedData.results.length} docs
               </span>
-              <span className="text-[10px] font-mono font-bold text-white border border-[#111111] bg-[#0B7A4B] px-2 py-0.5 rounded-full">
+              <span className="on-navy text-xs font-medium bg-[#082738] text-[#FDF8EC] px-2.5 py-0.5 rounded-full">
                 Live
               </span>
             </div>
           </div>
 
-          <div className="brio-card p-5">
-            <div className="flex items-center justify-between text-[#4A4A4A]">
-              <span className="font-mono text-[10px] font-bold uppercase tracking-wider">
-                Active Jurisdictions
+          <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
+            <div className="flex items-center justify-between text-[#082738]/70">
+              <span className="text-xs font-medium">
+                Active jurisdictions
               </span>
-              <div className="grid h-8 w-8 place-items-center rounded-xl border-2 border-[#111111] bg-[#D9B8F5] text-[#111111]">
+              <div className="grid h-9 w-9 place-items-center rounded-full bg-[#C4E0EB] text-[#082738]">
                 <FileText className="h-4 w-4" />
               </div>
             </div>
             <div className="mt-3 flex items-baseline justify-between gap-2">
-              <span className="text-2xl font-bold tracking-tight text-[#111111] font-mono">
-                {uniqueJurisdictions.length} Regions
+              <span className="stat-number !text-2xl">
+                {uniqueJurisdictions.length} regions
               </span>
-              <span className="text-[10px] font-mono font-bold text-[#111111] border border-[#111111] bg-[#FBF6E6] px-2 py-0.5 rounded-full">
+              <span className="text-xs font-medium text-[#082738] bg-[#EEEBE5] px-2.5 py-0.5 rounded-full">
                 Global
               </span>
             </div>
@@ -219,20 +214,20 @@ function FeedPage() {
         </div>
 
         {/* Main Stream Switcher */}
-        <div className="brio-card flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3">
-          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-full border-2 border-[#111111] bg-[#FBF6E6]">
+        <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-3">
+          <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-full bg-[#EEEBE5]">
             <button
               type="button"
               onClick={() => setActiveStream("curated")}
-              className={`flex min-h-[40px] items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+              className={`flex min-h-[40px] items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                 activeStream === "curated"
-                  ? "bg-[#111111] text-white"
-                  : "text-[#111111] hover:bg-[#FFF08A]"
+                  ? "bg-[#082738] text-[#FDF8EC]"
+                  : "text-[#082738] hover:bg-[#FDF8EC]"
               }`}
             >
               <Landmark className="h-3.5 w-3.5" />
-              <span>Curated Ontology Stream</span>
-              <span className="ml-1 text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#111111] bg-[#FFF08A] text-[#111111]">
+              <span>Curated ontology stream</span>
+              <span className="ml-1 text-xs font-medium px-2 py-0.5 rounded-full bg-[#F4E5C3] text-[#082738]">
                 {regs.length}
               </span>
             </button>
@@ -240,21 +235,21 @@ function FeedPage() {
             <button
               type="button"
               onClick={() => setActiveStream("federal")}
-              className={`flex min-h-[40px] items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+              className={`flex min-h-[40px] items-center gap-2 px-4 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                 activeStream === "federal"
-                  ? "bg-[#0B7A4B] text-white"
-                  : "text-[#111111] hover:bg-[#8FE3B8]"
+                  ? "bg-[#082738] text-[#FDF8EC]"
+                  : "text-[#082738] hover:bg-[#FDF8EC]"
               }`}
             >
               <Globe className="h-3.5 w-3.5" />
-              <span>U.S. Federal Register Live</span>
-              <span className="ml-1 text-[10px] font-bold px-2 py-0.5 rounded-full border border-[#111111] bg-[#8FE3B8] text-[#111111]">
-                LIVE
+              <span>U.S. Federal Register live</span>
+              <span className="ml-1 text-xs font-medium px-2 py-0.5 rounded-full bg-[#C7E3DE] text-[#082738]">
+                Live
               </span>
             </button>
           </div>
 
-          <div className="px-3 text-xs font-mono text-[#4A4A4A] hidden lg:block">
+          <div className="px-3 text-xs text-[#082738]/70 hidden lg:block">
             {activeStream === "curated"
               ? "Statutory obligations indexed against contract portfolio"
               : "Real-time government register intake with automated stress-testing"}
@@ -264,10 +259,10 @@ function FeedPage() {
         {/* STREAM 1: CURATED REGULATORY ONTOLOGY */}
         {activeStream === "curated" && (
           <div className="space-y-4">
-            <div className="brio-card flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4">
+            <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-mono font-bold text-[#111111] mr-1 flex items-center gap-1">
-                  <Filter className="h-3.5 w-3.5 text-[#0B7A4B]" />
+                <span className="text-xs font-medium text-[#082738] mr-1 flex items-center gap-1">
+                  <Filter className="h-3.5 w-3.5" />
                   Jurisdiction:
                 </span>
                 {["ALL", ...uniqueJurisdictions].map((jur) => {
@@ -277,13 +272,13 @@ function FeedPage() {
                       key={jur}
                       type="button"
                       onClick={() => setJurisdictionFilter(jur)}
-                      className={`min-h-[36px] px-3 py-1 rounded-full border-2 border-[#111111] font-mono text-xs font-bold transition-colors cursor-pointer ${
+                      className={`min-h-[38px] px-3.5 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                         isActive
-                          ? "bg-[#111111] text-white"
-                          : "bg-[#FBF6E6] text-[#111111] hover:bg-[#FFF08A]"
+                          ? "bg-[#082738] text-[#FDF8EC]"
+                          : "bg-[#EEEBE5] text-[#082738] hover:bg-[#C4E0EB]"
                       }`}
                     >
-                      {jur === "ALL" ? "All Jurisdictions" : jur}
+                      {jur === "ALL" ? "All jurisdictions" : jur}
                     </button>
                   );
                 })}
@@ -291,33 +286,33 @@ function FeedPage() {
 
               <div className="flex flex-wrap items-center gap-3">
                 <div className="relative flex-1 sm:flex-initial">
-                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4A4A4A] pointer-events-none" />
+                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#082738]/60 pointer-events-none" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Search regulation or mandate..."
-                    className="brio-input pl-10 pr-8 text-xs sm:w-64"
+                    className="coastal-input rounded-full pl-10 pr-8 text-sm sm:w-64"
                   />
                   {searchQuery && (
                     <button
                       type="button"
                       onClick={() => setSearchQuery("")}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#4A4A4A] hover:text-[#111111] text-sm font-bold cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#082738]/60 hover:text-[#082738] text-sm font-medium cursor-pointer"
                     >
                       &times;
                     </button>
                   )}
                 </div>
 
-                <div className="flex items-center gap-1 rounded-full border-2 border-[#111111] bg-[#FBF6E6] p-1">
+                <div className="flex items-center gap-1 rounded-full bg-[#EEEBE5] p-1">
                   <button
                     type="button"
                     onClick={() => setViewMode("table")}
-                    className={`flex min-h-[36px] items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                    className={`flex min-h-[36px] items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                       viewMode === "table"
-                        ? "bg-[#111111] text-white"
-                        : "text-[#111111] hover:bg-[#FFF08A]"
+                        ? "bg-[#082738] text-[#FDF8EC]"
+                        : "text-[#082738] hover:bg-[#FDF8EC]"
                     }`}
                     title="Dense Table View"
                   >
@@ -327,10 +322,10 @@ function FeedPage() {
                   <button
                     type="button"
                     onClick={() => setViewMode("grid")}
-                    className={`flex min-h-[36px] items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                    className={`flex min-h-[36px] items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                       viewMode === "grid"
-                        ? "bg-[#111111] text-white"
-                        : "text-[#111111] hover:bg-[#FFF08A]"
+                        ? "bg-[#082738] text-[#FDF8EC]"
+                        : "text-[#082738] hover:bg-[#FDF8EC]"
                     }`}
                     title="Grid Card View"
                   >
@@ -342,11 +337,11 @@ function FeedPage() {
             </div>
 
             {viewMode === "table" ? (
-              <div className="brio-card overflow-hidden">
+              <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] overflow-hidden">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
+                  <table className="w-full text-left text-sm">
                     <thead>
-                      <tr className="border-b-2 border-[#111111] bg-[#FFF08A] font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111111]">
+                      <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5] text-xs font-medium text-[#082738]">
                         <th className="px-5 py-3.5">Jurisdiction</th>
                         <th className="px-4 py-3.5">Statutory Act &amp; Title</th>
                         <th className="px-4 py-3.5">Ontology Summary</th>
@@ -354,25 +349,25 @@ function FeedPage() {
                         <th className="px-5 py-3.5 text-right">Action</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y-2 divide-[#111111]/15 text-xs">
+                    <tbody className="divide-y divide-[#DEDBD1] text-sm">
                       {filteredRegs.length === 0 ? (
                         <tr>
-                          <td colSpan={5} className="py-12 text-center text-[#4A4A4A]">
-                            <Landmark className="mx-auto h-8 w-8 text-[#111111] mb-2" />
-                            <span className="font-bold block text-[#111111]">No Matching Regulations Found</span>
-                            <span className="text-[11px] block mt-1">Adjust search keywords or jurisdiction filter.</span>
+                          <td colSpan={5} className="py-12 text-center text-[#082738]/70">
+                            <Landmark className="mx-auto h-8 w-8 text-[#082738]/60 mb-2" />
+                            <span className="font-medium block text-[#082738]">No matching regulations found</span>
+                            <span className="text-xs block mt-1">Adjust search keywords or jurisdiction filter.</span>
                           </td>
                         </tr>
                       ) : (
                         filteredRegs.map((r) => (
                           <tr
                             key={r.id}
-                            className="group hover:bg-[#FBF6E6] transition-colors"
+                            className="group hover:bg-[#EEEBE5]/40 transition-colors"
                           >
                             <td className="px-5 py-4 whitespace-nowrap">
                               <div className="flex items-center gap-2">
                                 <JurisdictionChip jurisdiction={r.jurisdiction} />
-                                <span className="font-mono text-[10px] font-bold text-[#4A4A4A] uppercase">
+                                <span className="font-mono text-xs text-[#082738]/65 uppercase">
                                   {r.id}
                                 </span>
                               </div>
@@ -382,22 +377,22 @@ function FeedPage() {
                               <Link
                                 to="/regulations/$regId"
                                 params={{ regId: r.id }}
-                                className="font-bold text-[#111111] group-hover:text-[#0B7A4B] block truncate"
+                                className="font-medium text-[#082738] group-hover:underline underline-offset-4 block truncate"
                               >
                                 {r.title}
                               </Link>
                             </td>
 
                             <td className="px-4 py-4 max-w-md">
-                              <p className="text-[#4A4A4A] line-clamp-2 leading-relaxed text-xs">
+                              <p className="text-[#082738]/75 line-clamp-2 leading-relaxed text-xs">
                                 {r.summary}
                               </p>
                             </td>
 
-                            <td className="px-4 py-4 whitespace-nowrap font-mono">
-                              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#111111] bg-[#8FE3B8] px-2.5 py-0.5 text-xs text-[#111111] font-bold">
-                                <Scale className="h-3 w-3" />
-                                {r.obligations?.length ?? 0} Mandates
+                            <td className="px-4 py-4 whitespace-nowrap">
+                              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C7E3DE] px-3 py-0.5 text-xs font-medium text-[#082738]">
+                                <Scale className="h-3.5 w-3.5" />
+                                {r.obligations?.length ?? 0} mandates
                               </span>
                             </td>
 
@@ -405,10 +400,10 @@ function FeedPage() {
                               <Link
                                 to="/regulations/$regId"
                                 params={{ regId: r.id }}
-                                className="brio-btn-secondary inline-flex px-3.5 py-1.5 text-[11px] min-h-[36px]"
+                                className="coastal-pill-outline inline-flex min-h-[38px] px-4 text-xs"
                               >
                                 Inspect
-                                <ArrowRight className="h-3 w-3" />
+                                <ArrowRight className="h-3.5 w-3.5" />
                               </Link>
                             </td>
                           </tr>
@@ -418,12 +413,12 @@ function FeedPage() {
                   </table>
                 </div>
 
-                <div className="px-5 py-3 border-t-2 border-[#111111] bg-[#FBF6E6] flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#4A4A4A]">
+                <div className="px-5 py-3.5 border-t border-[#DEDBD1] bg-[#EEEBE5]/50 flex flex-wrap items-center justify-between gap-2 text-xs text-[#082738]/75">
                   <span>
-                    Showing <strong className="text-[#111111]">{filteredRegs.length}</strong> of {regs.length} statutory frameworks
+                    Showing <strong className="text-[#082738]">{filteredRegs.length}</strong> of {regs.length} statutory frameworks
                   </span>
-                  <Link to="/simulate" className="font-bold text-[#0B7A4B] hover:underline flex items-center gap-1">
-                    Launch Multi-Regulation Stress Test <ArrowRight className="h-3 w-3" />
+                  <Link to="/simulate" className="font-medium text-[#082738] hover:underline underline-offset-4 flex items-center gap-1">
+                    Launch multi-regulation stress test <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </div>
@@ -434,32 +429,32 @@ function FeedPage() {
                     key={r.id}
                     to="/regulations/$regId"
                     params={{ regId: r.id }}
-                    className="brio-card-interactive p-5 flex flex-col justify-between space-y-4"
+                    className="group rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] hover:border-[#082738] p-6 flex flex-col justify-between space-y-4 transition-colors"
                   >
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
                           <JurisdictionChip jurisdiction={r.jurisdiction} />
-                          <span className="font-mono text-[10px] font-bold text-[#4A4A4A]">{r.id}</span>
+                          <span className="font-mono text-xs text-[#082738]/65">{r.id}</span>
                         </div>
-                        <span className="font-mono text-[10px] uppercase font-bold text-[#111111] bg-[#FFF08A] border border-[#111111] px-2.5 py-0.5 rounded-full">
-                          {r.obligations?.length ?? 0} Obligations
+                        <span className="text-xs font-medium text-[#082738] bg-[#C4E0EB] px-3 py-0.5 rounded-full">
+                          {r.obligations?.length ?? 0} obligations
                         </span>
                       </div>
 
-                      <h3 className="text-xl font-display uppercase text-[#111111]">
+                      <h3 className="font-editorial text-xl text-[#082738]">
                         {r.title}
                       </h3>
 
-                      <p className="text-xs text-[#4A4A4A] line-clamp-3 leading-relaxed">
+                      <p className="text-sm text-[#082738]/75 line-clamp-3 leading-relaxed">
                         {r.summary}
                       </p>
                     </div>
 
-                    <div className="flex items-center justify-between pt-3 border-t-2 border-[#111111]/20 text-xs font-mono text-[#4A4A4A]">
+                    <div className="flex items-center justify-between pt-3 border-t border-[#DEDBD1] text-xs text-[#082738]/70">
                       <span>Indexed against portfolio</span>
-                      <span className="text-[#0B7A4B] flex items-center gap-1 font-bold">
-                        Inspect Mandates <ArrowRight className="h-3 w-3" />
+                      <span className="text-[#082738] flex items-center gap-1 font-medium group-hover:underline underline-offset-4">
+                        Inspect mandates <ArrowRight className="h-3.5 w-3.5" />
                       </span>
                     </div>
                   </Link>
@@ -472,11 +467,11 @@ function FeedPage() {
         {/* STREAM 2: LIVE U.S. FEDERAL REGISTER FILINGS */}
         {activeStream === "federal" && (
           <div className="space-y-4">
-            <div className="brio-card flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4">
+            <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-mono font-bold text-[#111111] mr-1 flex items-center gap-1">
-                  <Filter className="h-3.5 w-3.5 text-[#0B7A4B]" />
-                  Document Type:
+                <span className="text-xs font-medium text-[#082738] mr-1 flex items-center gap-1">
+                  <Filter className="h-3.5 w-3.5" />
+                  Document type:
                 </span>
                 {["ALL", "RULE", "PROPOSED RULE", "NOTICE", "PRESIDENTIAL DOCUMENT"].map((type) => {
                   const isActive = fedTypeFilter === type;
@@ -485,10 +480,10 @@ function FeedPage() {
                       key={type}
                       type="button"
                       onClick={() => setFedTypeFilter(type)}
-                      className={`min-h-[36px] px-3 py-1 rounded-full border-2 border-[#111111] font-mono text-xs font-bold transition-colors cursor-pointer ${
+                      className={`min-h-[38px] px-3.5 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                         isActive
-                          ? "bg-[#0B7A4B] text-white"
-                          : "bg-[#FBF6E6] text-[#111111] hover:bg-[#8FE3B8]"
+                          ? "bg-[#082738] text-[#FDF8EC]"
+                          : "bg-[#EEEBE5] text-[#082738] hover:bg-[#C7E3DE]"
                       }`}
                     >
                       {type}
@@ -499,33 +494,33 @@ function FeedPage() {
 
               <div className="flex flex-wrap items-center gap-3">
                 <div className="relative flex-1 sm:flex-initial">
-                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#4A4A4A] pointer-events-none" />
+                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#082738]/60 pointer-events-none" />
                   <input
                     type="text"
                     value={fedSearch}
                     onChange={(e) => setFedSearch(e.target.value)}
                     placeholder="Search filing or agency..."
-                    className="brio-input pl-10 pr-8 text-xs sm:w-64"
+                    className="coastal-input rounded-full pl-10 pr-8 text-sm sm:w-64"
                   />
                   {fedSearch && (
                     <button
                       type="button"
                       onClick={() => setFedSearch("")}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#4A4A4A] hover:text-[#111111] text-sm font-bold cursor-pointer"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#082738]/60 hover:text-[#082738] text-sm font-medium cursor-pointer"
                     >
                       &times;
                     </button>
                   )}
                 </div>
 
-                <div className="flex items-center gap-1 rounded-full border-2 border-[#111111] bg-[#FBF6E6] p-1">
+                <div className="flex items-center gap-1 rounded-full bg-[#EEEBE5] p-1">
                   <button
                     type="button"
                     onClick={() => setFedViewMode("table")}
-                    className={`flex min-h-[36px] items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                    className={`flex min-h-[36px] items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                       fedViewMode === "table"
-                        ? "bg-[#0B7A4B] text-white"
-                        : "text-[#111111] hover:bg-[#8FE3B8]"
+                        ? "bg-[#082738] text-[#FDF8EC]"
+                        : "text-[#082738] hover:bg-[#FDF8EC]"
                     }`}
                     title="Dense Table View"
                   >
@@ -535,10 +530,10 @@ function FeedPage() {
                   <button
                     type="button"
                     onClick={() => setFedViewMode("grid")}
-                    className={`flex min-h-[36px] items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold transition-colors cursor-pointer ${
+                    className={`flex min-h-[36px] items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium transition-colors cursor-pointer ${
                       fedViewMode === "grid"
-                        ? "bg-[#0B7A4B] text-white"
-                        : "text-[#111111] hover:bg-[#8FE3B8]"
+                        ? "bg-[#082738] text-[#FDF8EC]"
+                        : "text-[#082738] hover:bg-[#FDF8EC]"
                     }`}
                     title="Grid Card View"
                   >
@@ -550,11 +545,11 @@ function FeedPage() {
             </div>
 
             {fedViewMode === "table" ? (
-              <div className="brio-card overflow-hidden">
+              <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] overflow-hidden">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
+                  <table className="w-full text-left text-sm">
                     <thead>
-                      <tr className="border-b-2 border-[#111111] bg-[#8FE3B8] font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-[#111111]">
+                      <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5] text-xs font-medium text-[#082738]">
                         <th className="px-5 py-3.5">Filing Title &amp; Doc Number</th>
                         <th className="px-4 py-3.5">Issuing Agency</th>
                         <th className="px-4 py-3.5">Doc Type</th>
@@ -562,48 +557,48 @@ function FeedPage() {
                         <th className="px-5 py-3.5 text-right">Portfolio Actions</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y-2 divide-[#111111]/15 text-xs">
+                    <tbody className="divide-y divide-[#DEDBD1] text-sm">
                       {filteredFedDocs.length === 0 ? (
                         <tr>
-                          <td colSpan={5} className="py-12 text-center text-[#4A4A4A]">
-                            <Globe className="mx-auto h-8 w-8 text-[#111111] mb-2" />
-                            <span className="font-bold block text-[#111111]">No Matching Filings Found</span>
-                            <span className="text-[11px] block mt-1">Adjust search keywords or document type.</span>
+                          <td colSpan={5} className="py-12 text-center text-[#082738]/70">
+                            <Globe className="mx-auto h-8 w-8 text-[#082738]/60 mb-2" />
+                            <span className="font-medium block text-[#082738]">No matching filings found</span>
+                            <span className="text-xs block mt-1">Adjust search keywords or document type.</span>
                           </td>
                         </tr>
                       ) : (
                         filteredFedDocs.map((doc) => (
                           <tr
                             key={doc.document_number}
-                            className="group hover:bg-[#FBF6E6] transition-colors"
+                            className="group hover:bg-[#EEEBE5]/40 transition-colors"
                           >
                             <td className="px-5 py-4 max-w-md">
                               <a
                                 href={doc.html_url}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="font-bold text-[#111111] group-hover:text-[#0B7A4B] block line-clamp-2 leading-relaxed"
+                                className="font-medium text-[#082738] group-hover:underline underline-offset-4 block line-clamp-2 leading-relaxed"
                               >
                                 {doc.title}
                               </a>
-                              <span className="mt-1 font-mono text-[10px] text-[#4A4A4A] block">
+                              <span className="mt-1 font-mono text-xs text-[#082738]/60 block">
                                 Doc #{doc.document_number}
                               </span>
                             </td>
 
                             <td className="px-4 py-4 max-w-xs">
-                              <span className="text-[#111111] font-mono text-[11px] block truncate">
+                              <span className="text-[#082738]/80 text-xs block truncate">
                                 {doc.agencies?.[0]?.name ?? "Federal Agency"}
                               </span>
                             </td>
 
                             <td className="px-4 py-4 whitespace-nowrap">
-                              <span className="px-2.5 py-0.5 rounded-full font-mono text-[10px] uppercase font-bold border border-[#111111] bg-[#8FE3B8] text-[#111111]">
+                              <span className="px-3 py-0.5 rounded-full text-xs font-medium bg-[#C7E3DE] text-[#082738]">
                                 {doc.type ?? "RULE"}
                               </span>
                             </td>
 
-                            <td className="px-4 py-4 whitespace-nowrap font-mono text-[#4A4A4A] text-[11px]">
+                            <td className="px-4 py-4 whitespace-nowrap font-mono text-[#082738]/70 text-xs">
                               {doc.publication_date}
                             </td>
 
@@ -611,10 +606,10 @@ function FeedPage() {
                               <div className="inline-flex items-center gap-2">
                                 <Link
                                   to="/simulate"
-                                  className="brio-btn-green px-3 py-1.5 text-[11px] min-h-[36px]"
+                                  className="coastal-pill-btn min-h-[38px] px-4 text-xs"
                                 >
-                                  Stress Test
-                                  <Zap className="h-3 w-3" />
+                                  Stress test
+                                  <Zap className="h-3.5 w-3.5" />
                                 </Link>
 
                                 <a
@@ -622,7 +617,7 @@ function FeedPage() {
                                   target="_blank"
                                   rel="noopener noreferrer"
                                   aria-label="Open filing"
-                                  className="brio-btn-secondary px-2.5 py-1.5 text-[11px] min-h-[36px]"
+                                  className="coastal-pill-outline min-h-[38px] px-3 text-xs"
                                 >
                                   <ExternalLink className="h-3.5 w-3.5" />
                                 </a>
@@ -635,7 +630,7 @@ function FeedPage() {
                   </table>
                 </div>
 
-                <div className="px-5 py-3 border-t-2 border-[#111111] bg-[#FBF6E6] flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#4A4A4A]">
+                <div className="px-5 py-3.5 border-t border-[#DEDBD1] bg-[#EEEBE5]/50 flex flex-wrap items-center justify-between gap-2 text-xs text-[#082738]/75">
                   <span>
                     Federal Register API v1 &middot; Active filings: {filteredFedDocs.length}
                   </span>
@@ -643,9 +638,9 @@ function FeedPage() {
                     href="https://www.federalregister.gov"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="font-bold text-[#0B7A4B] hover:underline flex items-center gap-1"
+                    className="font-medium text-[#082738] hover:underline underline-offset-4 flex items-center gap-1"
                   >
-                    Official Portal <ExternalLink className="h-3 w-3" />
+                    Official portal <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 </div>
               </div>
@@ -654,14 +649,14 @@ function FeedPage() {
                 {filteredFedDocs.map((doc) => (
                   <div
                     key={doc.document_number}
-                    className="brio-card p-5 flex flex-col justify-between space-y-4"
+                    className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col justify-between space-y-4"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[10px] uppercase font-bold border border-[#111111] bg-[#8FE3B8] text-[#111111] px-2.5 py-0.5 rounded-full">
+                        <span className="text-xs font-medium bg-[#C7E3DE] text-[#082738] px-3 py-0.5 rounded-full">
                           {doc.type ?? "RULE"}
                         </span>
-                        <span className="font-mono text-[11px] font-bold text-[#4A4A4A]">
+                        <span className="font-mono text-xs text-[#082738]/65">
                           {doc.publication_date}
                         </span>
                       </div>
@@ -670,31 +665,31 @@ function FeedPage() {
                         href={doc.html_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-sm font-bold text-[#111111] hover:text-[#0B7A4B] line-clamp-2 leading-relaxed block"
+                        className="font-editorial text-lg text-[#082738] hover:underline underline-offset-4 line-clamp-2 leading-snug block"
                       >
                         {doc.title}
                       </a>
 
-                      <p className="font-mono text-[11px] text-[#4A4A4A] truncate">
+                      <p className="text-xs text-[#082738]/70 truncate">
                         {doc.agencies?.[0]?.name ?? "Federal Agency"} &middot; #{doc.document_number}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t-2 border-[#111111]/20">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#DEDBD1]">
                       <a
                         href={doc.html_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs font-mono font-bold text-[#111111] hover:underline flex items-center gap-1"
+                        className="text-xs font-medium text-[#082738] hover:underline underline-offset-4 flex items-center gap-1"
                       >
-                        View Gazette <ExternalLink className="h-3 w-3" />
+                        View gazette <ExternalLink className="h-3.5 w-3.5" />
                       </a>
 
                       <Link
                         to="/simulate"
-                        className="brio-btn-green px-3.5 py-1.5 text-xs min-h-[38px]"
+                        className="coastal-pill-btn min-h-[38px] px-4 text-xs"
                       >
-                        Stress Test <Zap className="h-3 w-3" />
+                        Stress test <Zap className="h-3.5 w-3.5" />
                       </Link>
                     </div>
                   </div>
@@ -712,14 +707,14 @@ function FeedError({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
   return (
     <AppShell>
-      <div className="brio-card p-8 max-w-md mx-auto text-center space-y-4">
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#D9391E] font-bold">
-          Feed Stream Interrupted
+      <div className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-8 max-w-md mx-auto text-center space-y-4">
+        <p className="text-xs font-medium text-[#082738]/70">
+          Feed stream interrupted
         </p>
-        <h2 className="font-display text-2xl uppercase text-[#111111]">
+        <h2 className="font-editorial text-2xl text-[#082738]">
           Regulatory intake stream unavailable
         </h2>
-        <p className="text-xs text-[#4A4A4A] leading-relaxed">
+        <p className="text-sm text-[#082738]/75 leading-relaxed">
           {error.message || "An unexpected error occurred while connecting to regulatory services."}
         </p>
         <button
@@ -727,9 +722,9 @@ function FeedError({ error, reset }: { error: Error; reset: () => void }) {
             router.invalidate();
             reset();
           }}
-          className="brio-btn-green px-5 py-2.5 text-xs min-h-[44px]"
+          className="coastal-pill-btn min-h-[44px] px-6 text-sm"
         >
-          Retry Connection
+          Retry connection
         </button>
       </div>
     </AppShell>
