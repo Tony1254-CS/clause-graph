@@ -1,7 +1,16 @@
 import { Link } from "@tanstack/react-router";
-import { FileText, Building2, ArrowUpRight, Layers } from "lucide-react";
+import { Building2 } from "lucide-react";
 import type { Contract } from "@/data/types";
 import { formatUSD } from "@/data/queries";
+
+export function formatContractTitle(name: string): string {
+  const parts = name.split(/\s+[—–]\s+/);
+  if (parts.length < 2) return name;
+  const base = parts[0].trim();
+  const suffix = parts.slice(1).join(" — ");
+  const tagMatch = suffix.match(/(\([^)]+\))\s*$/);
+  return tagMatch ? `${base} ${tagMatch[1]}` : base;
+}
 
 export function ContractCard({ contract }: { contract: Contract }) {
   const uniqueRegs = Array.from(
@@ -27,40 +36,26 @@ export function ContractCard({ contract }: { contract: Contract }) {
       })}
       className="group flex flex-col justify-between rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 text-[#082738] transition-colors hover:border-[#082738]"
     >
-      <div>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <StatusBadge contract={contract} />
-
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#C4E0EB] px-3 py-1 text-xs font-medium text-[#082738]">
-            <Layers className="h-3 w-3" />
-            {contract.clauses.length} clause{contract.clauses.length === 1 ? "" : "s"}
-          </span>
-        </div>
-
-        <div className="mt-5 flex items-start gap-3">
-          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#F4E5C3] text-[#082738]">
-            <FileText className="h-4 w-4" strokeWidth={1.75} />
-          </div>
-          <div className="min-w-0 flex-1">
-            <h3 className="font-editorial text-xl leading-snug text-[#082738] group-hover:underline underline-offset-4">
-              {contract.name}
-            </h3>
-            <p className="mt-1 flex items-center gap-1.5 text-sm text-[#082738]/70">
-              <Building2 className="h-3.5 w-3.5 shrink-0" />
-              <span className="truncate">{contract.counterparty}</span>
-            </p>
-          </div>
-        </div>
+      <div className="min-w-0">
+        <h3
+          className="font-editorial text-xl leading-snug text-[#082738] group-hover:underline underline-offset-4"
+          title={contract.name}
+        >
+          {formatContractTitle(contract.name)}
+        </h3>
+        <p className="mt-2 min-w-0 flex items-center gap-1.5 text-sm text-[#082738]/70">
+          <Building2 className="h-3.5 w-3.5 shrink-0" />
+          <span className="truncate">{contract.counterparty}</span>
+        </p>
       </div>
 
-      <div className="mt-6 flex items-center justify-between border-t border-[#DEDBD1] pt-4">
+      <div className="mt-6 flex items-center justify-between gap-3 border-t border-[#DEDBD1] pt-4">
         <div className="stat-number !text-2xl !leading-none">
           {formatUSD(contract.value)}
         </div>
-
-        <span className="on-navy inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#082738] text-[#FDF8EC] transition-transform duration-200 group-hover:rotate-45">
-          <ArrowUpRight className="h-4 w-4" />
-        </span>
+        <div className="shrink-0">
+          <StatusBadge contract={contract} />
+        </div>
       </div>
     </Link>
   );
@@ -70,9 +65,8 @@ function StatusBadge({ contract }: { contract: Contract }) {
   const s = contract.extraction_status;
   if (s === "complete") {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C7E3DE] px-3 py-1 text-xs font-medium text-[#082738]">
-        <span className="h-1.5 w-1.5 rounded-full bg-[#082738]" />
-        Active &amp; indexed
+      <span className="inline-flex items-center rounded-full bg-[#C7E3DE] px-3 py-1 text-xs font-medium text-[#082738]">
+        Active
       </span>
     );
   }

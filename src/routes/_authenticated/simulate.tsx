@@ -7,7 +7,6 @@ import {
   Zap, 
   AlertTriangle, 
   Loader2, 
-  Sparkles, 
   LayoutList, 
   LayoutGrid, 
   ShieldAlert, 
@@ -461,7 +460,7 @@ function SimulatePage() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-[#DEDBD1]">
           <div>
             <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
-              Simulate regulatory propagation
+              Simulate Regulatory Propagation
             </h1>
           </div>
 
@@ -511,7 +510,6 @@ function SimulatePage() {
                   : "bg-[#EEEBE5] text-[#082738] border-[#DEDBD1] hover:bg-[#F4E5C3]/50"
               }`}
             >
-              <Zap className="h-3.5 w-3.5" />
               <span>Direct Portfolio</span>
               <span className="font-mono text-[11px] px-2 py-0.5 rounded-full border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738]">
                 {contracts.length}
@@ -557,12 +555,9 @@ function SimulatePage() {
         {/* Preset Stress Test Scenarios Bar */}
         <div className="coastal-card p-4 sm:p-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[#082738]" />
-              <span className="text-[13px] font-semibold text-[#082738]">
-                Pre-configured stress test scenarios
-              </span>
-            </div>
+            <span className="text-[13px] font-semibold text-[#082738]">
+              Pre-configured stress test scenarios
+            </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -596,8 +591,6 @@ function SimulatePage() {
                     </span>
                     {isSelected ? (
                       <CheckCircle2 className="h-4 w-4 text-[#082738] shrink-0" />
-                    ) : isRecommendedForCurrentTab ? (
-                      <span className="h-2 w-2 rounded-full bg-[#082738] shrink-0" title="Recommended for active mode" />
                     ) : null}
                   </div>
                   <h4 className="font-editorial text-[15px] text-[#082738] truncate">
@@ -1173,39 +1166,32 @@ function SimulatePage() {
             <div className="coastal-card flex flex-col items-center justify-center p-5 sm:p-8 overflow-hidden">
               {/* Cockpit Status Header */}
               <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#DEDBD1] pb-4 mb-4">
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-[#082738]" />
-                  <h2 className="font-editorial text-[20px] text-[#082738]">
-                    Simulated blast topology
-                  </h2>
-                </div>
+                <h2 className="font-editorial text-[20px] text-[#082738]">
+                  Simulated blast topology
+                </h2>
 
                 {/* Dynamic State Indicator */}
-                <div className="flex items-center gap-2 shrink-0">
-                  {portStatus === "loading" ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DEDBD1] bg-[#F4E5C3] px-3 py-1 font-mono text-[11px] font-medium text-[#082738]">
-                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                      Scanning topology...
-                    </span>
-                  ) : impactMap.size > 0 ? (
-                    <span className="on-navy inline-flex items-center gap-1.5 rounded-full bg-[#082738] px-3 py-1 font-mono text-[11px] font-medium text-[#FDF8EC]">
-                      <span className="h-2 w-2 rounded-full bg-[#F4E5C3]" />
-                      {impactMap.size} contracts in blast radius
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DEDBD1] bg-[#C7E3DE] px-3 py-1 font-mono text-[11px] font-medium text-[#082738]">
-                      <span className="h-2 w-2 rounded-full bg-[#082738]" />
-                      Topology baseline stable
-                    </span>
-                  )}
-                </div>
+                {(portStatus === "loading" || impactMap.size > 0) && (
+                  <div className="flex items-center gap-2 shrink-0">
+                    {portStatus === "loading" ? (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DEDBD1] bg-[#F4E5C3] px-3 py-1 font-mono text-[11px] font-medium text-[#082738]">
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        Scanning topology...
+                      </span>
+                    ) : (
+                      <span className="on-navy inline-flex items-center gap-1.5 rounded-full bg-[#082738] px-3 py-1 font-mono text-[11px] font-medium text-[#FDF8EC]">
+                        <span className="h-2 w-2 rounded-full bg-[#F4E5C3]" />
+                        {impactMap.size} contracts in blast radius
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Informational Guidance Chips */}
               <div className="w-full flex flex-wrap items-center justify-between gap-2 py-2.5 px-3.5 rounded-[10px] border border-[#DEDBD1] bg-[#EEEBE5]/60 text-[12px] font-mono text-[#082738] mb-4">
                 <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
-                  <span className="flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-[#082738]" />
+                  <span>
                     Inner Ring: <strong>{contracts.length} Contracts</strong>
                   </span>
                   <span className="flex items-center gap-1.5">
@@ -1221,13 +1207,14 @@ function SimulatePage() {
                 )}
               </div>
 
-              <div className="relative flex items-center justify-center w-full py-2 overflow-hidden">
+              <div className="relative flex items-center justify-center w-full py-2 overflow-x-hidden sm:overflow-visible">
                 <GraphMedallion
                   contracts={contracts}
                   regulations={regulations}
                   impacts={impactMap.size > 0 ? impactMap : undefined}
                   pulsing={portStatus === "loading"}
                   hideHeader={true}
+                  sizeClassName="max-w-[520px]"
                 />
               </div>
             </div>

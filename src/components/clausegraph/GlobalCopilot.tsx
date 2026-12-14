@@ -13,13 +13,10 @@ import {
   Loader2,
   ChevronDown,
   ChevronUp,
-  Key,
   RotateCcw,
-  Bot,
   User,
   CheckCircle2,
   Brain,
-  Sliders,
   Mic,
   Volume2,
   Pause,
@@ -34,9 +31,7 @@ export function GlobalCopilot() {
     setIsChatOpen,
     activeContext,
     clearContext,
-    toggleInspectMode,
     groqApiKey,
-    setGroqApiKey,
     pendingPrompt,
     setPendingPrompt,
   } = useCopilot();
@@ -72,7 +67,7 @@ export function GlobalCopilot() {
     {
       role: "assistant",
       content:
-        "Hello! I am your **ClauseGraph Legal Intelligence Copilot**, accelerated by **QUINTESSENCE MINUS INFINITY** inference.\n\nYou can ask me anything about your contract portfolio, simulate regulatory shocks, or click the **Inspect Lens (🎯)** to point at any card or contract on the screen to analyze it in depth.",
+        "Hello! I am your **ClauseGraph Copilot**.\n\nYou can ask me anything about your contract portfolio or simulate regulatory shocks.",
       suggested_actions: [
         "What is our maximum regulatory exposure right now?",
         "Simulate what happens if breach notice is shortened to 24h",
@@ -83,8 +78,6 @@ export function GlobalCopilot() {
 
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [showSettings, setShowSettings] = useState(false);
-  const [tempApiKey, setTempApiKey] = useState(groqApiKey);
   const [expandedThoughtIdx, setExpandedThoughtIdx] = useState<number | null>(null);
   const [isMounted, setIsMounted] = useState(false);
 
@@ -110,10 +103,6 @@ export function GlobalCopilot() {
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading]);
-
-  useEffect(() => {
-    setTempApiKey(groqApiKey);
-  }, [groqApiKey]);
 
   useEffect(() => {
     if (pendingPrompt && isChatOpen) {
@@ -190,12 +179,6 @@ export function GlobalCopilot() {
     }
   }
 
-  function handleSaveKey(e: React.FormEvent) {
-    e.preventDefault();
-    setGroqApiKey(tempApiKey);
-    setShowSettings(false);
-  }
-
   function handleClearHistory() {
     setMessages([
       {
@@ -253,50 +236,13 @@ export function GlobalCopilot() {
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[#DEDBD1] bg-[#BDE1F5] px-5 py-4 shrink-0">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="on-navy flex h-10 w-10 items-center justify-center rounded-full bg-[#082738] text-[#FDF8EC] shrink-0">
-                  <Sparkles className="h-4 w-4" />
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5 flex-wrap">
-                    <h3 className="font-editorial text-base text-[#082738] truncate">
-                      ClauseGraph Copilot
-                    </h3>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#FDF8EC] px-2 py-0.5 font-mono text-[10px] font-medium text-[#082738] shrink-0">
-                      <Zap className="h-2.5 w-2.5" /> QMI
-                    </span>
-                  </div>
-                  <p className="text-xs text-[#082738]/70 truncate">
-                    {groqApiKey ? "Llama 3.3 70B Versatile" : "Built-in Neural Legal Engine"}
-                  </p>
-                </div>
+              <div className="min-w-0">
+                <h3 className="font-editorial text-base text-[#082738] truncate">
+                  ClauseGraph Copilot
+                </h3>
               </div>
 
               <div className="flex items-center gap-1.5 shrink-0 ml-2">
-                <button
-                  type="button"
-                  onClick={toggleInspectMode}
-                  title="Activate Inspect Lens (Click any card to analyze)"
-                  aria-label="Activate Inspect Lens"
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FDF8EC] text-[#082738] hover:opacity-85 transition-opacity cursor-pointer"
-                >
-                  <Target className="h-4 w-4" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setShowSettings(!showSettings)}
-                  title="Configure Groq API Key"
-                  aria-label="Configure Groq API Key"
-                  className={`flex h-9 w-9 items-center justify-center rounded-full transition-colors cursor-pointer ${
-                    showSettings
-                      ? "on-navy bg-[#082738] text-[#FDF8EC]"
-                      : "bg-[#FDF8EC] text-[#082738] hover:opacity-85"
-                  }`}
-                >
-                  <Sliders className="h-4 w-4" />
-                </button>
-
                 <button
                   type="button"
                   onClick={handleClearHistory}
@@ -345,50 +291,6 @@ export function GlobalCopilot() {
               </div>
             )}
 
-            {/* Settings Drawer */}
-            {showSettings && (
-              <form onSubmit={handleSaveKey} className="border-b border-[#DEDBD1] bg-[#EEEBE5] p-4 space-y-3 shrink-0">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-xs font-medium text-[#082738]">
-                    <Key className="h-4 w-4 text-[#082738]" />
-                    <span>Custom Groq API Key</span>
-                  </div>
-                  <span className="rounded-full bg-[#C7E3DE] px-2.5 py-0.5 text-[10px] font-medium text-[#082738]">
-                    Fast Inference
-                  </span>
-                </div>
-                <p className="text-xs text-[#082738]/75 leading-relaxed">
-                  Provide your Groq API key (<code className="font-mono text-[#082738]">gsk_...</code>) from{" "}
-                  <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer" className="font-medium text-[#082738] underline underline-offset-4">
-                    console.groq.com
-                  </a>{" "}
-                  for low-latency inference.
-                </p>
-                <input
-                  type="password"
-                  placeholder="gsk_..."
-                  value={tempApiKey}
-                  onChange={(e) => setTempApiKey(e.target.value)}
-                  className="coastal-input w-full font-mono text-xs bg-[#FDF8EC]"
-                />
-                <div className="flex items-center justify-end gap-2 pt-1">
-                  <button
-                    type="button"
-                    onClick={() => setShowSettings(false)}
-                    className="coastal-pill-outline min-h-[38px] px-4 text-xs bg-[#FDF8EC]"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    className="coastal-pill-btn min-h-[38px] px-4 text-xs"
-                  >
-                    Save key
-                  </button>
-                </div>
-              </form>
-            )}
-
             {/* Chat Messages Scrollable Area */}
             <div className="flex-1 min-h-0 overflow-y-auto p-4 space-y-4 bg-[#FDF8EC]">
               {messages.map((m, idx) => (
@@ -400,24 +302,18 @@ export function GlobalCopilot() {
                 >
                   <div className="flex items-center gap-2 px-1 text-xs text-[#082738]/70">
                     {m.role === "assistant" ? (
-                      <>
-                        <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#C7E3DE] text-[#082738]">
-                          <Bot className="h-3 w-3" />
-                        </div>
-                        <span className="font-medium text-[#082738]">ClauseGraph Copilot</span>
-                        <button
-                          type="button"
-                          onClick={() => handleSpeakMessage(m.content, idx)}
-                          title={isSpeakingId(`msg-${idx}`) ? "Stop reading" : "Read aloud"}
-                          className="ml-1 p-1 rounded-full hover:bg-[#EEEBE5] text-[#082738] transition-colors cursor-pointer"
-                        >
-                          {isSpeakingId(`msg-${idx}`) ? (
-                            <Pause className="h-3 w-3 fill-current" />
-                          ) : (
-                            <Volume2 className="h-3 w-3" />
-                          )}
-                        </button>
-                      </>
+                      <button
+                        type="button"
+                        onClick={() => handleSpeakMessage(m.content, idx)}
+                        title={isSpeakingId(`msg-${idx}`) ? "Stop reading" : "Read aloud"}
+                        className="p-1 rounded-full hover:bg-[#EEEBE5] text-[#082738] transition-colors cursor-pointer"
+                      >
+                        {isSpeakingId(`msg-${idx}`) ? (
+                          <Pause className="h-3 w-3 fill-current" />
+                        ) : (
+                          <Volume2 className="h-3 w-3" />
+                        )}
+                      </button>
                     ) : (
                       <>
                         <span className="font-medium text-[#082738]">You</span>
@@ -587,13 +483,6 @@ export function GlobalCopilot() {
                   </button>
                 </div>
               </form>
-              <div className="flex items-center justify-between px-2 pt-2 text-[11px] text-[#082738]/65">
-                <span className="flex items-center gap-1.5">
-                  <span className="h-2 w-2 rounded-full bg-[#082738]" />
-                  Groq Fast Inference
-                </span>
-                <span>Target to inspect · Esc to close</span>
-              </div>
             </div>
           </div>
         </>

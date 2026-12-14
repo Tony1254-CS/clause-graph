@@ -6,7 +6,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { Zap, ShieldAlert, ArrowRight, Volume2 } from "lucide-react";
+import { Zap, ShieldAlert, ArrowRight } from "lucide-react";
 import { toast } from "sonner";
 import { useVoice } from "@/lib/voice.context";
 
@@ -122,23 +122,18 @@ export function LiveShockSimulatorModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-xl max-h-[calc(100vh-2rem)] flex flex-col overflow-hidden rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-0">
         {/* Header */}
-        <div className="border-b border-[#DEDBD1] bg-[#BDE1F5] px-6 pt-6 pb-5 shrink-0">
-          <DialogHeader className="space-y-2 text-left">
+        <div className="border-b border-[#DEDBD1] bg-[#BDE1F5] px-6 py-5 shrink-0">
+          <DialogHeader className="text-left">
             <div className="flex items-center gap-3 pr-10">
               <div className="on-navy flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#082738] text-[#FDF8EC]">
                 <Zap className="h-5 w-5" />
               </div>
-              <div>
-                <span className="text-xs font-medium text-[#082738]/75">
-                  Live demonstration engine
-                </span>
-                <DialogTitle className="font-editorial text-2xl text-[#082738]">
-                  Simulate live statutory shock
-                </DialogTitle>
-              </div>
+              <DialogTitle className="font-editorial text-2xl text-[#082738]">
+                Simulate live statutory shock
+              </DialogTitle>
             </div>
-            <DialogDescription className="text-sm leading-relaxed text-[#082738]/80">
-              Select an overnight regulatory gazette to inject into the live portfolio. Demonstrates real-time autonomous detection, blast radius recalculation, notification dispatch, and voice advisory.
+            <DialogDescription className="sr-only">
+              Select an overnight regulatory gazette to inject into the live portfolio.
             </DialogDescription>
           </DialogHeader>
         </div>
@@ -159,17 +154,12 @@ export function LiveShockSimulatorModal({
                       : "border-[#DEDBD1] bg-[#FDF8EC] hover:bg-[#EEEBE5]"
                   }`}
                 >
-                  <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+                  <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                     <div className="flex items-start gap-2.5 min-w-0">
                       <span className="text-lg shrink-0" aria-hidden="true">{scenario.flag}</span>
-                      <div className="min-w-0">
-                        <h4 className="text-sm font-medium text-[#082738] leading-snug">
-                          {scenario.title}
-                        </h4>
-                        <p className="font-mono text-xs text-[#082738]/65 truncate mt-0.5">
-                          {scenario.statutoryInstrument}
-                        </p>
-                      </div>
+                      <h4 className="text-sm font-medium text-[#082738] leading-snug min-w-0">
+                        {scenario.title}
+                      </h4>
                     </div>
                     <div className="shrink-0 sm:text-right flex items-center justify-between sm:block">
                       <span className="on-navy inline-block rounded-full bg-[#082738] px-3 py-0.5 font-mono text-xs font-medium text-[#FDF8EC]">
@@ -186,14 +176,9 @@ export function LiveShockSimulatorModal({
           </div>
 
           <div className="rounded-[20px] bg-[#EEEBE5] p-4 space-y-2">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="text-xs font-medium text-[#082738] flex items-center gap-1.5">
-                <ShieldAlert className="h-4 w-4 text-[#082738]" /> Expected cascade reaction
-              </span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#C7E3DE] px-3 py-0.5 text-xs font-medium text-[#082738]">
-                <Volume2 className="h-3.5 w-3.5" /> Voice narration active
-              </span>
-            </div>
+            <span className="text-xs font-medium text-[#082738] flex items-center gap-1.5">
+              <ShieldAlert className="h-4 w-4 text-[#082738]" /> Expected cascade reaction
+            </span>
             <p className="text-xs text-[#082738]/80 leading-relaxed">
               {selectedScenario.summary}
             </p>

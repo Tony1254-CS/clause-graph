@@ -114,7 +114,7 @@ function BacktestPage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#DEDBD1]">
           <div>
             <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
-              Real enforcement, reconstructed live
+              Real Enforcement, Reconstructed Live
             </h1>
           </div>
 

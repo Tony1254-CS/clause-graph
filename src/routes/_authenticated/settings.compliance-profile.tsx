@@ -14,7 +14,6 @@ import {
   Users,
   Cpu,
   Server,
-  Sparkles,
   RefreshCw,
 } from "lucide-react";
 import { AppShell } from "@/components/clausegraph/AppShell";
@@ -219,15 +218,8 @@ function ComplianceProfilePage() {
         {/* Header Banner */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DEDBD1] pb-5">
           <div className="space-y-1.5">
-            {profile?.is_onboarded && (
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-full border border-[#DEDBD1] bg-[#C7E3DE] px-3 py-0.5 font-mono text-[11px] font-medium text-[#082738]">
-                  Onboarded &middot; Active Scope
-                </span>
-              </div>
-            )}
             <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
-              Compliance scope &amp; statutory profile
+              Compliance Scope &amp; Statutory Profile
             </h1>
           </div>
 
@@ -417,19 +409,9 @@ function ComplianceProfilePage() {
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-[14px] border border-[#DEDBD1] bg-[#C7E3DE] p-6 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#082738]/15 pb-4">
-                <div className="flex items-center gap-2.5">
-                  <div className="on-navy flex h-9 w-9 items-center justify-center rounded-full bg-[#082738] text-[#FDF8EC]">
-                    <Sparkles className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <h3 className="font-editorial text-[20px] text-[#082738]">
-                      Active legal frameworks
-                    </h3>
-                    <p className="text-[12px] text-[#082738]/75">
-                      {deducedFrameworkIds.length} statutes currently in-scope
-                    </p>
-                  </div>
-                </div>
+                <h3 className="font-editorial text-[20px] text-[#082738]">
+                  Active legal frameworks
+                </h3>
                 <span className="rounded-full border border-[#DEDBD1] bg-[#FDF8EC] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#082738]">
                   Live Mapping
                 </span>

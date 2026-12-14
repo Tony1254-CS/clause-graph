@@ -10,6 +10,7 @@ type Props = {
   impacts?: Map<string, Severity>;
   pulsing?: boolean;
   hideHeader?: boolean;
+  sizeClassName?: string;
 };
 
 function useReducedMotion() {
@@ -44,7 +45,14 @@ const SEV_COLOR: Record<Severity, string> = {
   high: "#e1524b",
 };
 
-export function GraphMedallion({ contracts, regulations, impacts, pulsing, hideHeader }: Props) {
+export function GraphMedallion({
+  contracts,
+  regulations,
+  impacts,
+  pulsing,
+  hideHeader,
+  sizeClassName = "max-w-[464px]",
+}: Props) {
   const navigate = useNavigate();
   const [hover, setHover] = useState<Node | null>(null);
   const reducedMotion = useReducedMotion();
@@ -137,7 +145,7 @@ export function GraphMedallion({ contracts, regulations, impacts, pulsing, hideH
   };
 
   return (
-    <div className="relative flex flex-col items-center gap-6">
+    <div className="relative flex w-full flex-col items-center gap-6">
       {!hideHeader && (
         <div className="max-w-xl text-center">
           <p className="mx-auto max-w-lg text-base leading-6 text-[#082738]/75">
@@ -153,7 +161,7 @@ export function GraphMedallion({ contracts, regulations, impacts, pulsing, hideH
       )}
 
       <div className="relative flex w-full justify-center">
-        <div className="relative aspect-square w-full max-w-[464px] rounded-full border border-[#DEDBD1] bg-[#C4E0EB] p-3">
+        <div className={`relative aspect-square w-full ${sizeClassName} rounded-full border border-[#DEDBD1] bg-[#C4E0EB] p-3`}>
           <div className="relative h-full w-full rounded-full border border-[#DEDBD1] bg-[#FDF8EC] p-2.5">
             <div className="relative h-full w-full overflow-hidden rounded-full border border-[#DEDBD1] bg-[#FDF8EC]">
               <svg
@@ -310,19 +318,30 @@ export function GraphMedallion({ contracts, regulations, impacts, pulsing, hideH
           </div>
 
           {/* Crisp Flat Tooltip outside overflow-hidden */}
-          {hover && (
-            <div
-              className="pointer-events-none absolute z-50 hidden sm:block min-w-[260px] max-w-[320px] rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-4"
-              style={{
-                left: `${(hover.x / SIZE) * 100}%`,
-                top: `${(hover.y / SIZE) * 100}%`,
-                transform: `translate(${
-                  hover.x > CENTER + 40 ? "calc(-100% - 14px)" : hover.x < CENTER - 40 ? "14px" : "-50%"
-                }, ${
-                  hover.y < 90 ? "18px" : "calc(-100% - 16px)"
-                })`,
-              }}
-            >
+          {hover && (() => {
+            const isMiddleY = hover.y >= 140 && hover.y <= 300;
+            const tx =
+              hover.x > CENTER + 40
+                ? "calc(-100% - 14px)"
+                : hover.x < CENTER - 40
+                  ? "14px"
+                  : "-50%";
+            const ty = isMiddleY
+              ? "-50%"
+              : hover.y < 140
+                ? "16px"
+                : "calc(-100% - 16px)";
+            const topPct = isMiddleY ? "50%" : `${(hover.y / SIZE) * 100}%`;
+
+            return (
+              <div
+                className="pointer-events-none absolute z-50 hidden sm:block min-w-[250px] max-w-[290px] rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-4 shadow-sm"
+                style={{
+                  left: `${(hover.x / SIZE) * 100}%`,
+                  top: topPct,
+                  transform: `translate(${tx}, ${ty})`,
+                }}
+              >
               <div className="flex items-center justify-between gap-2 border-b border-[#DEDBD1] pb-2 mb-2.5">
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#082738]">
                   {hover.kind === "contract" ? (
@@ -346,7 +365,7 @@ export function GraphMedallion({ contracts, regulations, impacts, pulsing, hideH
                 </span>
               </div>
 
-              <p className="font-editorial text-lg leading-snug text-[#082738]">
+              <p className="font-editorial text-base leading-snug text-[#082738]">
                 {hover.label}
               </p>
 
@@ -397,7 +416,8 @@ export function GraphMedallion({ contracts, regulations, impacts, pulsing, hideH
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </div>
             </div>
-          )}
+            );
+          })()}
         </div>
       </div>
 

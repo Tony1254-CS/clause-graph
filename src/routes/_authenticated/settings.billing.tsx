@@ -50,7 +50,7 @@ function ParkedBillingPage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#DEDBD1]">
           <div>
             <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
-              Enterprise plan &amp; quota
+              Enterprise Plan &amp; Quota
             </h1>
           </div>
 
@@ -298,7 +298,7 @@ function PaidBillingPage() {
         <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[#DEDBD1] pb-5">
           <div>
             <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
-              Plan &amp; usage
+              Plan &amp; Usage
             </h1>
           </div>
           {hasSubscription && (
