@@ -140,18 +140,14 @@ export function GraphMedallion({ contracts, regulations, impacts, pulsing, hideH
     <div className="relative flex flex-col items-center gap-6">
       {!hideHeader && (
         <div className="max-w-xl text-center">
-          <p className="text-sm font-medium text-[#082738]/70">Blast radius</p>
-          <h1 className="font-editorial mt-2 text-[36px] leading-[1.15] text-[#082738] sm:text-[48px]">
-            Portfolio Topology
-          </h1>
-          <p className="mx-auto mt-3 max-w-lg text-base leading-6 text-[#082738]/75">
+          <p className="mx-auto max-w-lg text-base leading-6 text-[#082738]/75">
             {contracts.length} contracts · {regulations.length} regulations ·{" "}
-            {edges.length} citations.{" "}
+            {edges.length} citations
             {impacts && impacts.size > 0
-              ? `${impacts.size} contracts in blast radius.`
+              ? `. ${impacts.size} contracts in blast radius.`
               : pulsing
-                ? "Simulating downstream exposure..."
-                : "Paste a regulation to simulate downstream exposure."}
+                ? ". Simulating downstream exposure..."
+                : "."}
           </p>
         </div>
       )}

@@ -131,11 +131,6 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
 
         {/* Right: Actions */}
         <div className="flex shrink-0 items-center gap-2">
-          <span className="hidden items-center gap-2 rounded-full bg-[#FDF8EC] px-3.5 py-2 text-xs font-medium text-[#082738] xl:inline-flex tabular-nums">
-            <span className="h-2 w-2 rounded-full bg-[#082738]" />
-            {contractCount} monitored
-          </span>
-
           <button
             type="button"
             onClick={() => setShockModalOpen(true)}
@@ -175,14 +170,6 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
           </button>
 
           <NotificationBell />
-
-          <Link
-            to="/simulate"
-            className="on-navy hidden md:inline-flex min-h-[48px] items-center gap-1.5 rounded-full bg-[#082738] px-5 py-2 text-sm font-medium text-[#FDF8EC] transition-opacity hover:opacity-90"
-          >
-            <Zap className="h-4 w-4" strokeWidth={1.75} />
-            <span>Simulate</span>
-          </Link>
 
           <div className="relative" ref={menuRef}>
             <button

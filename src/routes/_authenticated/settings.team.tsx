@@ -105,9 +105,6 @@ function TeamPage() {
             <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
               Team &amp; access controls
             </h1>
-            <p className="mt-1.5 text-[14px] text-[#082738]/70">
-              Manage workspace teammates, administrative seats, and operational invitations.
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
@@ -186,9 +183,6 @@ function TeamPage() {
                   <h3 className="font-editorial text-[20px] text-[#082738]">
                     Invite new teammate
                   </h3>
-                  <p className="text-[12px] text-[#082738]/75">
-                    Invited members receive instant access to execute simulations and view compliance artifacts.
-                  </p>
                 </div>
               </div>
               <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#082738] border border-[#DEDBD1] bg-[#FDF8EC] px-3 py-1 rounded-full">
@@ -260,9 +254,6 @@ function TeamPage() {
               <h2 className="font-editorial text-[20px] text-[#082738]">
                 Organization roster ({members.length})
               </h2>
-              <p className="text-[12px] text-[#082738]/65">
-                Current users with authenticated access to this workspace.
-              </p>
             </div>
             <span className="font-mono text-[11px] font-medium text-[#082738]/65">
               Role permission model

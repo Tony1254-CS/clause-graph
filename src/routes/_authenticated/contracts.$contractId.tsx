@@ -153,32 +153,6 @@ function ContractDetail() {
         </div>
       </header>
 
-      {/* Regulatory Simulation Callout Banner */}
-      <section className="flex flex-wrap items-center justify-between gap-4 rounded-[32px] bg-[#C7E3DE] p-6">
-        <div className="flex items-start gap-4">
-          <div className="on-navy grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#082738] text-[#FDF8EC]">
-            <Zap className="h-5 w-5" />
-          </div>
-          <div>
-            <h3 className="font-editorial text-xl text-[#082738]">
-              Simulate Regulatory Shock &amp; Blast Radius
-            </h3>
-            <p className="mt-1 max-w-[60ch] text-sm leading-relaxed text-[#082738]/80">
-              Evaluate how amendments in governing frameworks (such as GDPR, DORA, or the EU AI Act)
-              cascade financial risk into this contract and generate automated redlines.
-            </p>
-          </div>
-        </div>
-
-        <Link
-          to="/simulate"
-          className="coastal-pill-btn min-h-[48px] px-6 text-sm"
-        >
-          <Zap className="h-4 w-4" />
-          Launch simulation
-        </Link>
-      </section>
-
       {/* Clauses & Obligations Section */}
       <section>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">

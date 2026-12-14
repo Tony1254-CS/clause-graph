@@ -53,6 +53,15 @@ export const Route = createFileRoute("/_authenticated/feed")({
   errorComponent: FeedError,
 });
 
+function shortenText(value: string, maxChars: number): string {
+  const trimmed = value.trim();
+  if (trimmed.length <= maxChars) return trimmed;
+  const slice = trimmed.slice(0, maxChars);
+  const lastSpace = slice.lastIndexOf(" ");
+  const boundary = lastSpace > Math.floor(maxChars * 0.5) ? lastSpace : maxChars;
+  return `${slice.slice(0, boundary).replace(/[\s,;:\-—(]+$/, "")}…`;
+}
+
 function FeedPage() {
   const { data: regs } = useSuspenseQuery(regulationsQuery);
   const { data: fedData } = useSuspenseQuery(federalRegisterQuery);
@@ -117,21 +126,10 @@ function FeedPage() {
     <AppShell>
       <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16">
         {/* Top Executive Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#DEDBD1]">
-          <div>
-            <p className="text-sm text-[#082738]/70">Horizon monitoring</p>
-            <h1 className="font-editorial mt-1 text-3xl sm:text-4xl text-[#082738]">
-              Regulatory Feed &amp; Horizon Radar
-            </h1>
-          </div>
-
-          <Link
-            to="/simulate"
-            className="coastal-pill-btn min-h-[48px] px-6 text-sm self-start md:self-auto"
-          >
-            <Zap className="h-4 w-4" />
-            Stress test feed
-          </Link>
+        <div className="pb-6 border-b border-[#DEDBD1]">
+          <h1 className="font-editorial text-3xl sm:text-4xl text-[#082738]">
+            Regulatory Feed &amp; Horizon Radar
+          </h1>
         </div>
 
         {/* Executive Metric Ribbon */}
@@ -145,12 +143,9 @@ function FeedPage() {
                 <Landmark className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-3 flex items-baseline justify-between gap-2">
+            <div className="mt-3">
               <span className="stat-number !text-2xl">
                 {regs.length} active
-              </span>
-              <span className="text-xs font-medium text-[#082738] bg-[#C7E3DE] px-2.5 py-0.5 rounded-full">
-                Ontology
               </span>
             </div>
           </div>
@@ -164,12 +159,9 @@ function FeedPage() {
                 <Scale className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-3 flex items-baseline justify-between gap-2">
+            <div className="mt-3">
               <span className="stat-number !text-2xl">
                 {totalObligations} rules
-              </span>
-              <span className="text-xs font-medium text-[#082738] bg-[#EEEBE5] px-2.5 py-0.5 rounded-full">
-                Graph
               </span>
             </div>
           </div>
@@ -183,12 +175,9 @@ function FeedPage() {
                 <Globe className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-3 flex items-baseline justify-between gap-2">
+            <div className="mt-3">
               <span className="stat-number !text-2xl">
                 {fedData.results.length} docs
-              </span>
-              <span className="on-navy text-xs font-medium bg-[#082738] text-[#FDF8EC] px-2.5 py-0.5 rounded-full">
-                Live
               </span>
             </div>
           </div>
@@ -242,18 +231,13 @@ function FeedPage() {
               }`}
             >
               <Globe className="h-3.5 w-3.5" />
-              <span>U.S. Federal Register live</span>
+              <span>U.S. Federal Register</span>
               <span className="ml-1 text-xs font-medium px-2 py-0.5 rounded-full bg-[#C7E3DE] text-[#082738]">
                 Live
               </span>
             </button>
           </div>
 
-          <div className="px-3 text-xs text-[#082738]/70 hidden lg:block">
-            {activeStream === "curated"
-              ? "Statutory obligations indexed against contract portfolio"
-              : "Real-time government register intake with automated stress-testing"}
-          </div>
         </div>
 
         {/* STREAM 1: CURATED REGULATORY ONTOLOGY */}
@@ -261,10 +245,6 @@ function FeedPage() {
           <div className="space-y-4">
             <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-medium text-[#082738] mr-1 flex items-center gap-1">
-                  <Filter className="h-3.5 w-3.5" />
-                  Jurisdiction:
-                </span>
                 {["ALL", ...uniqueJurisdictions].map((jur) => {
                   const isActive = jurisdictionFilter === jur;
                   return (
@@ -365,27 +345,26 @@ function FeedPage() {
                             className="group hover:bg-[#EEEBE5]/40 transition-colors"
                           >
                             <td className="px-5 py-4 whitespace-nowrap">
-                              <div className="flex items-center gap-2">
-                                <JurisdictionChip jurisdiction={r.jurisdiction} />
-                                <span className="font-mono text-xs text-[#082738]/65 uppercase">
-                                  {r.id}
-                                </span>
-                              </div>
+                              <JurisdictionChip jurisdiction={r.jurisdiction} />
                             </td>
 
                             <td className="px-4 py-4 max-w-xs">
                               <Link
                                 to="/regulations/$regId"
                                 params={{ regId: r.id }}
-                                className="font-medium text-[#082738] group-hover:underline underline-offset-4 block truncate"
+                                title={r.title}
+                                className="font-medium text-[#082738] group-hover:underline underline-offset-4 block"
                               >
-                                {r.title}
+                                {shortenText(r.title, 38)}
                               </Link>
                             </td>
 
-                            <td className="px-4 py-4 max-w-md">
-                              <p className="text-[#082738]/75 line-clamp-2 leading-relaxed text-xs">
-                                {r.summary}
+                            <td className="px-4 py-4 max-w-[280px]">
+                              <p
+                                className="text-[#082738]/75 leading-relaxed text-xs"
+                                title={r.summary}
+                              >
+                                {shortenText(r.summary, 38)}
                               </p>
                             </td>
 
@@ -415,7 +394,7 @@ function FeedPage() {
 
                 <div className="px-5 py-3.5 border-t border-[#DEDBD1] bg-[#EEEBE5]/50 flex flex-wrap items-center justify-between gap-2 text-xs text-[#082738]/75">
                   <span>
-                    Showing <strong className="text-[#082738]">{filteredRegs.length}</strong> of {regs.length} statutory frameworks
+                    Showing <strong className="text-[#082738]">{filteredRegs.length}</strong> of {regs.length}
                   </span>
                   <Link to="/simulate" className="font-medium text-[#082738] hover:underline underline-offset-4 flex items-center gap-1">
                     Launch multi-regulation stress test <ArrowRight className="h-3.5 w-3.5" />
@@ -550,7 +529,7 @@ function FeedPage() {
                   <table className="w-full text-left text-sm">
                     <thead>
                       <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5] text-xs font-medium text-[#082738]">
-                        <th className="px-5 py-3.5">Filing Title &amp; Doc Number</th>
+                        <th className="px-5 py-3.5">Filing Title</th>
                         <th className="px-4 py-3.5">Issuing Agency</th>
                         <th className="px-4 py-3.5">Doc Type</th>
                         <th className="px-4 py-3.5">Publication Date</th>
@@ -581,9 +560,6 @@ function FeedPage() {
                               >
                                 {doc.title}
                               </a>
-                              <span className="mt-1 font-mono text-xs text-[#082738]/60 block">
-                                Doc #{doc.document_number}
-                              </span>
                             </td>
 
                             <td className="px-4 py-4 max-w-xs">
@@ -632,7 +608,7 @@ function FeedPage() {
 
                 <div className="px-5 py-3.5 border-t border-[#DEDBD1] bg-[#EEEBE5]/50 flex flex-wrap items-center justify-between gap-2 text-xs text-[#082738]/75">
                   <span>
-                    Federal Register API v1 &middot; Active filings: {filteredFedDocs.length}
+                    Active filings: {filteredFedDocs.length}
                   </span>
                   <a
                     href="https://www.federalregister.gov"

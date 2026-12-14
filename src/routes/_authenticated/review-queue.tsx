@@ -305,9 +305,6 @@ function ReviewQueuePage() {
             <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
               Compliance review queue
             </h1>
-            <p className="mt-1.5 text-[14px] text-[#082738]/70">
-              Human-in-the-loop verification for flagged statutory citations and high-risk counsel items.
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -496,9 +493,6 @@ function ReviewQueuePage() {
                             <div className="font-medium text-[#082738] line-clamp-1">
                               {t.title}
                             </div>
-                            <div className="mt-0.5 text-[12px] text-[#082738]/65 line-clamp-1">
-                              {t.description || t.originalAiResponse.slice(0, 100)}
-                            </div>
                           </td>
 
                           <td className="px-4 py-4 whitespace-nowrap">
@@ -564,8 +558,7 @@ function ReviewQueuePage() {
                   to{" "}
                   <span className="font-semibold text-[#082738]">
                     {Math.min(safeCurrentPage * pageSize, filteredTasks.length)}
-                  </span>{" "}
-                  of <span className="font-semibold text-[#082738]">{filteredTasks.length}</span> entries
+                  </span>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -819,9 +812,6 @@ function DetailInspector({
               >
                 {task.riskLevel} Risk
               </span>
-              <span className="font-mono text-[12px] text-[#082738]/75">
-                Trigger: <strong className="text-[#082738]">{task.triggerType}</strong>
-              </span>
             </div>
 
             <h2 className="mt-3 font-editorial text-[22px] sm:text-[24px] leading-[1.2] text-[#082738]">
@@ -867,45 +857,51 @@ function DetailInspector({
         </div>
 
         {/* Inspector Tabs Navigation */}
-        <div className="flex flex-wrap items-center gap-2 mt-5 text-[12px] font-medium">
-          <button
-            type="button"
-            onClick={() => setInspectorTab("content")}
-            className={`min-h-[38px] px-3.5 py-1.5 rounded-full border flex items-center gap-1.5 transition-colors cursor-pointer ${
-              inspectorTab === "content"
-                ? "on-navy border-[#082738] bg-[#082738] text-[#FDF8EC]"
-                : "border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] hover:bg-[#EEEBE5]"
-            }`}
-          >
-            <FileCode2 className="h-3.5 w-3.5" />
-            Content &amp; Warnings
-          </button>
+        <div className="flex flex-wrap items-center justify-between gap-3 mt-5">
+          <div className="flex flex-wrap items-center gap-2 text-[12px] font-medium">
+            <button
+              type="button"
+              onClick={() => setInspectorTab("content")}
+              className={`min-h-[38px] px-3.5 py-1.5 rounded-full border flex items-center gap-1.5 transition-colors cursor-pointer ${
+                inspectorTab === "content"
+                  ? "on-navy border-[#082738] bg-[#082738] text-[#FDF8EC]"
+                  : "border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] hover:bg-[#EEEBE5]"
+              }`}
+            >
+              <FileCode2 className="h-3.5 w-3.5" />
+              Content &amp; Warnings
+            </button>
 
-          <button
-            type="button"
-            onClick={() => setInspectorTab("diff")}
-            className={`min-h-[38px] px-3.5 py-1.5 rounded-full border flex items-center gap-1.5 transition-colors cursor-pointer ${
-              inspectorTab === "diff"
-                ? "on-navy border-[#082738] bg-[#082738] text-[#FDF8EC]"
-                : "border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] hover:bg-[#EEEBE5]"
-            }`}
-          >
-            <GitCompare className="h-3.5 w-3.5" />
-            Side-by-Side Diff {task.correctedContent && <span className="h-2 w-2 rounded-full bg-[#C7E3DE]" />}
-          </button>
+            <button
+              type="button"
+              onClick={() => setInspectorTab("diff")}
+              className={`min-h-[38px] px-3.5 py-1.5 rounded-full border flex items-center gap-1.5 transition-colors cursor-pointer ${
+                inspectorTab === "diff"
+                  ? "on-navy border-[#082738] bg-[#082738] text-[#FDF8EC]"
+                  : "border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] hover:bg-[#EEEBE5]"
+              }`}
+            >
+              <GitCompare className="h-3.5 w-3.5" />
+              Side-by-Side Diff {task.correctedContent && <span className="h-2 w-2 rounded-full bg-[#C7E3DE]" />}
+            </button>
 
-          <button
-            type="button"
-            onClick={() => setInspectorTab("audit")}
-            className={`min-h-[38px] px-3.5 py-1.5 rounded-full border flex items-center gap-1.5 transition-colors cursor-pointer ${
-              inspectorTab === "audit"
-                ? "on-navy border-[#082738] bg-[#082738] text-[#FDF8EC]"
-                : "border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] hover:bg-[#EEEBE5]"
-            }`}
-          >
-            <History className="h-3.5 w-3.5" />
-            Decision Audit ({task.decisionHistory?.length || 0})
-          </button>
+            <button
+              type="button"
+              onClick={() => setInspectorTab("audit")}
+              className={`min-h-[38px] px-3.5 py-1.5 rounded-full border flex items-center gap-1.5 transition-colors cursor-pointer ${
+                inspectorTab === "audit"
+                  ? "on-navy border-[#082738] bg-[#082738] text-[#FDF8EC]"
+                  : "border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] hover:bg-[#EEEBE5]"
+              }`}
+            >
+              <History className="h-3.5 w-3.5" />
+              Decision Audit ({task.decisionHistory?.length || 0})
+            </button>
+          </div>
+
+          <span className="font-mono text-[12px] text-[#082738]/75">
+            Trigger: <strong className="text-[#082738]">{task.triggerType}</strong>
+          </span>
         </div>
       </div>
 
@@ -931,9 +927,6 @@ function DetailInspector({
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <span className="text-[12px] font-semibold text-[#082738]">
                   Preserved original AI output
-                </span>
-                <span className="font-mono text-[11px] text-[#082738] border border-[#DEDBD1] bg-[#EEEBE5] rounded-full px-2.5 py-0.5">
-                  SHA-256 Verified Snapshot
                 </span>
               </div>
               <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 max-h-[260px] overflow-y-auto text-[12px] font-mono text-[#082738] whitespace-pre-wrap leading-relaxed">
@@ -1025,9 +1018,6 @@ function DetailInspector({
               <span className="text-[13px] text-[#082738] font-semibold flex items-center gap-1.5">
                 <Sparkles className="h-3.5 w-3.5 text-[#082738]" />
                 Submit review determination
-              </span>
-              <span className="font-mono text-[11px] text-[#082738]/65">
-                Audited &amp; Non-Repudiable
               </span>
             </div>
 

@@ -129,8 +129,7 @@ function ContractsIndex() {
       {/* Top Header & Upload CTA */}
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[#DEDBD1] pb-6">
         <div>
-          <p className="text-sm text-[#082738]/70">Active agreements</p>
-          <h1 className="font-editorial mt-1 text-3xl sm:text-4xl text-[#082738]">
+          <h1 className="font-editorial text-3xl sm:text-4xl text-[#082738]">
             Contracts Portfolio
           </h1>
         </div>
@@ -158,10 +157,6 @@ function ContractsIndex() {
           <div className="stat-number mt-3 !text-2xl">
             {formatUSD(totalNotional)}
           </div>
-          <div className="mt-1 flex items-center gap-1.5 text-xs text-[#082738]/70">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#082738]" />
-            Active notional exposure
-          </div>
         </div>
 
         <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
@@ -176,10 +171,6 @@ function ContractsIndex() {
           <div className="stat-number mt-3 !text-2xl">
             {contracts.length}{" "}
             <span className="text-sm font-normal text-[#082738]/70">contracts</span>
-          </div>
-          <div className="mt-1 flex items-center gap-1.5 text-xs text-[#082738]/70">
-            <Building2 className="h-3.5 w-3.5" />
-            Counterparties &amp; SLAs
           </div>
         </div>
 
@@ -196,10 +187,6 @@ function ContractsIndex() {
             {totalClauses}{" "}
             <span className="text-sm font-normal text-[#082738]/70">clauses</span>
           </div>
-          <div className="mt-1 flex items-center gap-1.5 text-xs text-[#082738]/70">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            Linked to regulatory rules
-          </div>
         </div>
 
         <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
@@ -213,10 +200,6 @@ function ContractsIndex() {
           </div>
           <div className="stat-number mt-3 !text-2xl">
             {formatUSD(avgNotional)}
-          </div>
-          <div className="mt-1 flex items-center gap-1.5 text-xs text-[#082738]/70">
-            <TrendingUp className="h-3.5 w-3.5" />
-            {totalUniqueRegs} distinct regulations
           </div>
         </div>
       </section>

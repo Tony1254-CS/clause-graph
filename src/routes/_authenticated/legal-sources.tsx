@@ -243,9 +243,6 @@ function LegalSourcesAndBackupsPage() {
             <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
               Legal sources &amp; system backups
             </h1>
-            <p className="mt-1.5 text-[14px] text-[#082738]/70">
-              Authoritative regulatory connectors, candidate amendment diffs, and ACID restore verification.
-            </p>
           </div>
 
           <button
@@ -445,11 +442,6 @@ function LegalSourcesAndBackupsPage() {
                             <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-[#EEEBE5] border border-[#DEDBD1] text-[#082738]">
                               {src.document_category}
                             </span>
-                            {src.last_discovered_version && (
-                              <span className="font-mono text-[11px] font-medium text-[#082738]">
-                                Tag: {src.last_discovered_version}
-                              </span>
-                            )}
                           </div>
                         </td>
 

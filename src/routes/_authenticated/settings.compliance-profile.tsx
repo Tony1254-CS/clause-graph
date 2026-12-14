@@ -318,9 +318,6 @@ function ComplianceProfilePage() {
               <h2 className="font-editorial text-[20px] text-[#082738] flex items-center gap-2">
                 <Globe2 className="h-4 w-4 text-[#082738]" /> Data operations &amp; statutory triggers
               </h2>
-              <p className="text-[13px] text-[#082738]/70">
-                Toggling these switches dynamically activates statutory frameworks and reconfigures contract extraction checks:
-              </p>
 
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-4 rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4">

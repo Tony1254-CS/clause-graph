@@ -144,9 +144,6 @@ function RadarDashboard() {
             <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
               Predictive regulatory radar
             </h1>
-            <p className="mt-1.5 text-[14px] text-[#082738]/70">
-              Statutory revision cadence and anticipated amendment windows from public records.
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
@@ -176,10 +173,6 @@ function RadarDashboard() {
               <span className="stat-number text-[28px] text-[#082738]">{highRiskCount}</span>
               <span className="text-[13px] text-[#082738]/70">regulations</span>
             </div>
-            <div className="mt-1.5 flex items-center gap-2 text-[12px] text-[#082738]/70">
-              <span className="h-2 w-2 rounded-full bg-[#082738]" />
-              High probability of revisions within window
-            </div>
           </div>
 
           <div className="coastal-card p-5">
@@ -195,9 +188,6 @@ function RadarDashboard() {
               <span className="stat-number text-[28px] text-[#082738]">~{avgWindow}</span>
               <span className="text-[13px] text-[#082738]/70">months</span>
             </div>
-            <div className="mt-1.5 text-[12px] text-[#082738]/70">
-              Statutory cycle between historical updates
-            </div>
           </div>
 
           <div className="rounded-[12px] border border-[#DEDBD1] bg-[#C7E3DE] p-5">
@@ -212,9 +202,6 @@ function RadarDashboard() {
             <div className="mt-3 flex items-baseline gap-2">
               <span className="stat-number text-[28px] text-[#082738]">Active</span>
               <span className="text-[13px] text-[#082738]/75">indices</span>
-            </div>
-            <div className="mt-1.5 text-[12px] text-[#082738]/75">
-              Public record cadence &middot; Zero non-public leaks
             </div>
           </div>
         </section>
@@ -290,11 +277,6 @@ function RadarDashboard() {
               </button>
             </div>
           </div>
-
-          <span className="text-[12px] text-[#082738]/65 pr-2 hidden sm:flex items-center gap-1">
-            <span>Select any framework to simulate what-if impact</span>
-            <span>&rarr;</span>
-          </span>
         </section>
 
         {/* Forecast Cards Grid */}
@@ -347,7 +329,7 @@ function RadarCard({ entry }: { entry: ForecastEntry }) {
         </div>
 
         {/* Visual Probability Gauge Bar */}
-        <div className="mt-4 space-y-1.5">
+        <div className="mt-4">
           <div className="h-2 w-full rounded-full border border-[#DEDBD1] bg-[#EEEBE5] overflow-hidden">
             <div
               className={`h-full ${
@@ -360,15 +342,7 @@ function RadarCard({ entry }: { entry: ForecastEntry }) {
               style={{ width: `${pct}%` }}
             />
           </div>
-          <div className="flex items-center justify-between text-[11px] font-mono text-[#082738]/65">
-            <span>Historical cadence</span>
-            <span>Band: {entry.band}</span>
-          </div>
         </div>
-
-        <p className="mt-3.5 text-[13px] leading-relaxed text-[#082738]/75 line-clamp-3">
-          {entry.summary}
-        </p>
       </div>
 
       <div className="mt-5 pt-4 border-t border-[#DEDBD1]">
@@ -393,12 +367,9 @@ function RadarCard({ entry }: { entry: ForecastEntry }) {
           </div>
         </dl>
 
-        <div className="flex items-center justify-between pt-2 text-[12px]">
+        <div className="flex items-center justify-start pt-2 text-[12px]">
           <span className="font-medium text-[#082738] inline-flex items-center gap-1">
             Simulate what-if amendment &rarr;
-          </span>
-          <span className="font-mono text-[11px] text-[#082738]/60">
-            Open
           </span>
         </div>
       </div>

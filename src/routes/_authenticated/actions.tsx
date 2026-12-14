@@ -168,9 +168,6 @@ function ArtifactConsoleCard({
       {/* Console Top Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-[#DEDBD1] bg-[#EEEBE5]/60">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#DEDBD1] bg-[#FDF8EC]">
-            <Terminal className="h-4 w-4 text-[#082738]" strokeWidth={1.75} />
-          </div>
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span className={`px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium border ${stackColor}`}>
@@ -211,9 +208,6 @@ function ArtifactConsoleCard({
               <span className="text-[11px] font-semibold text-[#082738] block">
                 Compliance gap detected
               </span>
-              <p className="mt-0.5 text-[13px] text-[#082738]/85 leading-relaxed">
-                {art.gap}
-              </p>
             </div>
           </div>
         )}
@@ -268,10 +262,6 @@ function ArtifactConsoleCard({
                 </button>
               )}
             </div>
-
-            <span className="font-mono text-[11px] text-[#082738]/60 hidden sm:inline">
-              UTF-8 &middot; executable
-            </span>
           </div>
 
           {/* Active Tab Content Area */}
@@ -465,9 +455,6 @@ function ActionsPage() {
             <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
               Every run, on the record
             </h1>
-            <p className="mt-1.5 text-[14px] text-[#082738]/70">
-              Complete audit log of regulatory simulations, blast radius snapshots, and verification scripts.
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -674,9 +661,6 @@ function ActionsPage() {
                             <div className="font-medium text-[#082738] line-clamp-1">
                               {run.result.summary || run.input_regulation_text.slice(0, 90) || "Simulation Execution"}
                             </div>
-                            <div className="mt-0.5 text-[11px] text-[#082738]/65 font-mono line-clamp-1">
-                              ID: {run.id.slice(0, 8)}... &middot; {run.input_regulation_text ? run.input_regulation_text.slice(0, 60) : "Direct Trigger"}
-                            </div>
                           </td>
 
                           {/* Mode Badge */}
@@ -738,7 +722,7 @@ function ActionsPage() {
                   <span className="font-semibold text-[#082738]">
                     {Math.min(safeCurrentPage * pageSize, visibleRuns.length)}
                   </span>{" "}
-                  of <span className="font-semibold text-[#082738]">{visibleRuns.length}</span> audit logs
+                  audit logs
                 </div>
 
                 <div className="flex items-center gap-2 flex-wrap justify-center">
@@ -1216,9 +1200,6 @@ function ActionsPage() {
                                   <span className={`px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium border ${stackColor}`}>
                                     {stackUpper}
                                   </span>
-                                  <span className="font-mono text-[11px] text-[#082738]/65">
-                                    ID: {art.id.slice(0, 8)}
-                                  </span>
                                 </div>
                               </td>
 
@@ -1292,7 +1273,7 @@ function ActionsPage() {
                       <span className="font-semibold text-[#082738]">
                         {Math.min(safeArtifactPage * artifactPageSize, filteredArtifacts.length)}
                       </span>{" "}
-                      of <span className="font-semibold text-[#082738]">{filteredArtifacts.length}</span> compliance scripts
+                      compliance scripts
                     </div>
 
                     <div className="flex items-center gap-2 flex-wrap justify-center">
