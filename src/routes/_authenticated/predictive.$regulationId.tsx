@@ -449,7 +449,7 @@ function ForecastDetail() {
             )}
           </div>
 
-          <div className="w-full overflow-hidden rounded-[12px] bg-[#EEEBE5]/50 border border-[#DEDBD1] p-4 sm:p-6">
+          <div className="w-full overflow-x-hidden sm:overflow-visible rounded-[12px] bg-[#EEEBE5]/50 border border-[#DEDBD1] p-4 sm:p-6">
             <GraphMedallion
               contracts={contracts}
               regulations={regulations}

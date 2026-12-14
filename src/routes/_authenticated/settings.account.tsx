@@ -96,7 +96,7 @@ function AccountPage() {
       <div className="w-full max-w-[900px] flex flex-col gap-6 pb-12">
         <header className="border-b border-[#DEDBD1] pb-5">
           <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
-            Account &amp; workspace
+            Account &amp; Workspace
           </h1>
         </header>
 

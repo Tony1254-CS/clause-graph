@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { z } from "zod";
-import { ArrowUpRight, Loader2, Sparkles } from "lucide-react";
+import { ArrowUpRight, Loader2 } from "lucide-react";
 import {
   getToken,
   signInWithPassword,
@@ -142,28 +142,20 @@ function AuthPage() {
       {/* Overlapping auth card */}
       <main className="-mt-12 px-4 pb-16 sm:px-8">
         <div className="mx-auto max-w-[464px] rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-10">
-          <span className="inline-block rounded-full bg-[#C4E0EB] px-3 py-1 text-xs font-medium text-[#082738]">
-            {mode === "signup"
-              ? "New workspace"
-              : mode === "forgot"
-                ? "Password recovery"
-                : "Workspace access"}
-          </span>
-
-          <h1 className="font-editorial mt-4 text-[32px] leading-[1.2] text-[#082738]">
+          <h1 className="font-editorial text-[32px] leading-[1.2] text-[#082738]">
             {mode === "signup"
               ? "Start a new workspace"
               : mode === "forgot"
                 ? "Recover your account"
                 : "Welcome back"}
           </h1>
-          <p className="mt-2 text-sm leading-6 text-[#082738]/70">
-            {mode === "signup"
-              ? "Set up your legal compliance workspace in seconds."
-              : mode === "forgot"
-                ? "Enter your workspace email to request recovery instructions."
-                : "Sign in to review contracts, simulations, and statutory updates."}
-          </p>
+          {mode !== "signin" && (
+            <p className="mt-2 text-sm leading-6 text-[#082738]/70">
+              {mode === "signup"
+                ? "Set up your legal compliance workspace in seconds."
+                : "Enter your workspace email to request recovery instructions."}
+            </p>
+          )}
 
           {mode !== "forgot" && (
             <div className="mt-6">
@@ -173,8 +165,7 @@ function AuthPage() {
                 disabled={busy}
                 className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#C7E3DE] px-6 py-3 text-sm font-medium text-[#082738] cursor-pointer transition-colors hover:bg-[#BDE1F5] disabled:opacity-50"
               >
-                <Sparkles className="h-4 w-4" />
-                <span>Instant Evaluation Demo (1-Click Access)</span>
+                <span>1-Click Access</span>
               </button>
 
               <div className="my-6 flex items-center gap-3">

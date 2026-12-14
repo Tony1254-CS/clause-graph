@@ -19,7 +19,7 @@ import {
   ShieldCheck,
   ArrowUpDown,
 } from "lucide-react";
-import { ContractCard } from "@/components/clausegraph/ContractCard";
+import { ContractCard, formatContractTitle } from "@/components/clausegraph/ContractCard";
 import { UploadContract } from "@/components/clausegraph/UploadContract";
 import {
   Select,
@@ -402,9 +402,10 @@ function ContractsIndex() {
                         <Link
                           to="/contracts/$contractId"
                           params={{ contractId: c.id }}
+                          title={c.name}
                           className="font-medium text-[#082738] group-hover:underline underline-offset-4"
                         >
-                          {c.name}
+                          {formatContractTitle(c.name)}
                         </Link>
                         <div className="font-mono text-xs text-[#082738]/60">
                           ID: {c.id.slice(0, 8)}

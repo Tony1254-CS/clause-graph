@@ -13,7 +13,6 @@ import {
   ListChecks,
   ExternalLink,
   ChevronRight,
-  Activity,
   Globe,
   Sparkles,
   UserCheck,
@@ -762,8 +761,7 @@ function Dashboard() {
               {/* Left Chart: Jurisdiction & Framework Exposure Breakdown */}
               <div className="lg:col-span-6 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 space-y-5 flex flex-col justify-between">
                 <div className="border-b border-[#DEDBD1] pb-4">
-                  <h3 className="font-editorial text-xl text-[#082738] flex items-center gap-2">
-                    <Landmark className="h-4 w-4 text-[#082738]" />
+                  <h3 className="font-editorial text-xl text-[#082738]">
                     Regulatory Framework Breakdown
                   </h3>
                 </div>
@@ -863,8 +861,7 @@ function Dashboard() {
               {/* Right Chart: Severity Risk Exposure & Provision Health */}
               <div className="lg:col-span-6 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 space-y-5 flex flex-col justify-between">
                 <div className="border-b border-[#DEDBD1] pb-4">
-                  <h3 className="font-editorial text-xl text-[#082738] flex items-center gap-2">
-                    <ShieldAlert className="h-4 w-4 text-[#082738]" />
+                  <h3 className="font-editorial text-xl text-[#082738]">
                     Portfolio Risk Concentration
                   </h3>
                 </div>
@@ -951,20 +948,14 @@ function Dashboard() {
             {/* ── Main Dual Workbench: Topology Graph (Left) & Risk Watchlist (Right) ── */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               {/* Left: Interactive Topological Graph Medallion */}
-              <div className="lg:col-span-7 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DEDBD1] pb-4">
-                  <div className="flex items-center gap-2">
-                    <Activity className="h-4 w-4 text-[#082738]" />
-                    <h2 className="font-editorial text-xl text-[#082738]">
-                      Regulatory-Contract Portfolio Topology
-                    </h2>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#082738] bg-[#C7E3DE] px-3 py-1 rounded-full">
-                    <Sparkles className="h-3.5 w-3.5" /> Live graph
-                  </span>
+              <div className="lg:col-span-7 relative z-20 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col">
+                <div className="border-b border-[#DEDBD1] pb-4">
+                  <h2 className="font-editorial text-xl text-[#082738]">
+                    Regulatory-Contract Portfolio Topology
+                  </h2>
                 </div>
 
-                <div className="pt-5 pb-2 flex items-start justify-center overflow-hidden">
+                <div className="pt-5 pb-2 flex items-start justify-center overflow-x-hidden sm:overflow-visible">
                   <GraphMedallion
                     contracts={contracts}
                     regulations={regulations}
@@ -976,12 +967,9 @@ function Dashboard() {
               {/* Right: Portfolio Exposure Watchlist */}
               <div className="lg:col-span-5 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col justify-between space-y-5">
                 <div className="flex items-center justify-between gap-2 border-b border-[#DEDBD1] pb-4">
-                  <div className="flex items-center gap-2">
-                    <ShieldAlert className="h-4 w-4 text-[#082738]" />
-                    <h2 className="font-editorial text-xl text-[#082738]">
-                      High-Valuation Watchlist
-                    </h2>
-                  </div>
+                  <h2 className="font-editorial text-xl text-[#082738]">
+                    High-Valuation Watchlist
+                  </h2>
                   <Link
                     to="/contracts"
                     className="text-xs font-medium text-[#082738] hover:underline underline-offset-4 flex items-center gap-1 shrink-0"

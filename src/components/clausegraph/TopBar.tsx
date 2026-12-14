@@ -151,7 +151,7 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
             className="hidden lg:inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#FDF8EC] px-4 py-2 text-sm font-medium text-[#082738] transition-opacity hover:opacity-85 cursor-pointer"
           >
             <FileText className="h-4 w-4" strokeWidth={1.75} />
-            <span>Dossier PDF</span>
+            <span>Dossier</span>
           </button>
 
           <button

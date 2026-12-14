@@ -149,13 +149,19 @@
   color: var(--navy);
 }
 
-.stat-number {
-  font-family: var(--font-sans);
-  font-size: 32px;
-  line-height: 40px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  color: var(--navy);
+@layer components {
+  .stat-number {
+    font-family: var(--font-sans);
+    font-size: 32px;
+    line-height: 40px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--navy);
+  }
+
+  .on-navy .stat-number {
+    color: var(--cream);
+  }
 }
 
 /* ── Minimal Surface & Control Primitives ──────────────────────── */
