@@ -98,9 +98,6 @@ function AccountPage() {
           <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
             Account &amp; workspace
           </h1>
-          <p className="mt-1.5 text-[14px] text-[#082738]/70">
-            Manage your personal sign-in, active workspace details, and organization lifecycle.
-          </p>
         </header>
 
         <section className="coastal-card p-6">

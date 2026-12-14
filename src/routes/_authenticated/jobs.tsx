@@ -151,9 +151,6 @@ function BackgroundJobsPage() {
             <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
               Background jobs &amp; worker queue
             </h1>
-            <p className="mt-1.5 text-[14px] text-[#082738]/70">
-              Asynchronous contract extraction, statutory citation audits, and evaluation runs.
-            </p>
           </div>
 
           <div className="flex items-center gap-2.5 flex-wrap">
@@ -362,7 +359,6 @@ function BackgroundJobsPage() {
                           <div className="w-28">
                             <div className="flex justify-between text-[11px] font-mono text-[#082738] mb-1">
                               <span>{j.progress}%</span>
-                              <span className="truncate max-w-[80px] text-[#082738]/65">{j.progress_stage || "Processing"}</span>
                             </div>
                             <div className="h-2 w-full rounded-full border border-[#DEDBD1] bg-[#EEEBE5] overflow-hidden">
                               <div

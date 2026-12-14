@@ -52,9 +52,6 @@ function ParkedBillingPage() {
             <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
               Enterprise plan &amp; quota
             </h1>
-            <p className="mt-1.5 text-[14px] text-[#082738]/70">
-              Live workspace consumption and active early-access entitlements.
-            </p>
           </div>
 
           <span className="rounded-full border border-[#DEDBD1] bg-[#C7E3DE] px-4 py-1.5 font-mono text-[12px] font-medium text-[#082738] self-start md:self-auto">
@@ -70,16 +67,10 @@ function ParkedBillingPage() {
                 <span className="rounded-full border border-[#DEDBD1]/30 bg-[#F4E5C3] px-3 py-0.5 font-mono text-[11px] font-semibold text-[#082738]">
                   Founder Tier &middot; Early Access
                 </span>
-                <span className="font-mono text-[12px] font-medium text-[#C7E3DE]">
-                  Zero financial obligation
-                </span>
               </div>
               <h2 className="font-editorial text-[24px] sm:text-[28px] leading-[1.15] tracking-tight text-[#FDF8EC]">
                 All systems fully unlocked for your team
               </h2>
-              <p className="text-[13px] sm:text-[14px] leading-relaxed text-[#FDF8EC]/85">
-                Payment infrastructure is integrated into our architecture. Prior to commercial launch, you will receive advance notification with complete transition details. No credit card or surprise charges will ever occur.
-              </p>
             </div>
 
             <div className="shrink-0 flex flex-col items-start md:items-end gap-1.5 p-4 rounded-[12px] border border-[#DEDBD1]/25 bg-[#FDF8EC] text-[#082738]">
@@ -158,14 +149,9 @@ function ParkedBillingPage() {
         {/* Included Capabilities Feature Matrix */}
         <div className="coastal-card p-6 sm:p-7 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#DEDBD1] pb-4">
-            <div>
-              <h2 className="font-editorial text-[22px] text-[#082738]">
-                Enterprise feature suite included
-              </h2>
-              <p className="text-[13px] text-[#082738]/70">
-                All production-grade intelligence engines are currently available to your workspace.
-              </p>
-            </div>
+            <h2 className="font-editorial text-[22px] text-[#082738]">
+              Enterprise feature suite included
+            </h2>
             <span className="rounded-full border border-[#DEDBD1] bg-[#C7E3DE] px-3 py-1 text-[12px] font-medium text-[#082738] self-start sm:self-auto">
               Full Suite Active
             </span>

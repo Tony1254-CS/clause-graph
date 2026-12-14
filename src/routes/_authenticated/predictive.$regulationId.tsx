@@ -216,9 +216,6 @@ function ForecastDetail() {
               <h1 className="font-editorial text-[28px] md:text-[36px] leading-[1.12] tracking-tight text-[#082738]">
                 {entry.title}
               </h1>
-              <p className="text-[14px] leading-relaxed text-[#082738]/75 max-w-2xl">
-                {entry.summary}
-              </p>
             </div>
 
             {/* Metric Gauge Card */}
@@ -262,14 +259,9 @@ function ForecastDetail() {
                   <div className="grid h-10 w-10 place-items-center rounded-full border border-[#DEDBD1] bg-[#C7E3DE] text-[#082738]">
                     <Radar className="h-4 w-4" strokeWidth={1.75} />
                   </div>
-                  <div>
-                    <h2 className="font-editorial text-[20px] leading-[1.2] tracking-tight text-[#082738]">
-                      Amendment history &amp; cadence
-                    </h2>
-                    <p className="text-[12px] text-[#082738]/65">
-                      Historical legislative cycles from public record
-                    </p>
-                  </div>
+                  <h2 className="font-editorial text-[20px] leading-[1.2] tracking-tight text-[#082738]">
+                    Amendment history &amp; cadence
+                  </h2>
                 </div>
 
                 <span className="rounded-full border border-[#DEDBD1] bg-[#EEEBE5] px-3 py-1 font-mono text-[11px] font-medium text-[#082738]">
@@ -322,14 +314,9 @@ function ForecastDetail() {
                   <div className="grid h-10 w-10 place-items-center rounded-full border border-[#DEDBD1] bg-[#C4E0EB] text-[#082738]">
                     <Zap className="h-4 w-4" strokeWidth={1.75} />
                   </div>
-                  <div>
-                    <h2 className="font-editorial text-[20px] leading-[1.2] tracking-tight text-[#082738]">
-                      Adversarial &ldquo;What-If&rdquo; studio
-                    </h2>
-                    <p className="text-[12px] text-[#082738]/65">
-                      Synthesize near-future statutory amendments
-                    </p>
-                  </div>
+                  <h2 className="font-editorial text-[20px] leading-[1.2] tracking-tight text-[#082738]">
+                    Adversarial &ldquo;What-If&rdquo; studio
+                  </h2>
                 </div>
 
                 <span className="rounded-full border border-[#DEDBD1] bg-[#C4E0EB] px-3 py-1 text-[11px] font-medium text-[#082738]">
@@ -454,9 +441,6 @@ function ForecastDetail() {
               <h2 className="font-editorial text-[24px] leading-[1.15] text-[#082738]">
                 Interactive medallion &amp; blast network
               </h2>
-              <p className="text-[13px] text-[#082738]/70 mt-1">
-                Live topological map connecting {entry.title} to contracts and dependent nodes.
-              </p>
             </div>
             {impactMap.size > 0 && (
               <span className="on-navy inline-flex items-center gap-1.5 rounded-full bg-[#082738] px-3.5 py-1.5 font-mono text-[12px] font-medium text-[#FDF8EC]">

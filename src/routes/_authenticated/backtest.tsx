@@ -116,9 +116,6 @@ function BacktestPage() {
             <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
               Real enforcement, reconstructed live
             </h1>
-            <p className="mt-1.5 text-[14px] text-[#082738]/70">
-              Historical regulatory enforcement actions modeled against reconstructed agreement clauses.
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
@@ -143,7 +140,6 @@ function BacktestPage() {
             <div className="mt-2 stat-number text-[28px] text-[#082738]">
               ${(totalFines / 1_000_000_000).toFixed(2)}B
             </div>
-            <div className="mt-1 text-[12px] text-[#082738]/65">Enforced historical fines</div>
           </div>
 
           <div className="coastal-card p-5">
@@ -156,7 +152,6 @@ function BacktestPage() {
             <div className="mt-2 stat-number text-[28px] text-[#082738]">
               {cases.length}
             </div>
-            <div className="mt-1 text-[12px] text-[#082738]/65">Landmark precedents modeled</div>
           </div>
 
           <div className="coastal-card p-5">
@@ -169,7 +164,6 @@ function BacktestPage() {
             <div className="mt-2 stat-number text-[28px] text-[#082738]">
               {uniqueRegs}
             </div>
-            <div className="mt-1 text-[12px] text-[#082738]/65">GDPR, SEC, DORA, CCPA, etc.</div>
           </div>
 
           <div className="rounded-[12px] border border-[#DEDBD1] bg-[#C7E3DE] p-5">
@@ -182,7 +176,6 @@ function BacktestPage() {
             <div className="mt-2 stat-number text-[28px] text-[#082738]">
               100%
             </div>
-            <div className="mt-1 text-[12px] text-[#082738]/75">Statutory citation correlation</div>
           </div>
         </div>
 
@@ -270,9 +263,6 @@ function BacktestPage() {
                           <div className="font-medium text-[#082738] line-clamp-1">
                             {bt.company}
                           </div>
-                          <div className="mt-0.5 text-[12px] text-[#082738]/65 line-clamp-1">
-                            {bt.source}
-                          </div>
                         </td>
 
                         <td className="px-4 py-4 whitespace-nowrap">
@@ -330,8 +320,7 @@ function BacktestPage() {
                   to{" "}
                   <span className="font-semibold text-[#082738]">
                     {Math.min(safeCurrentPage * pageSize, filteredCases.length)}
-                  </span>{" "}
-                  of <span className="font-semibold text-[#082738]">{filteredCases.length}</span> case studies
+                  </span>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2">

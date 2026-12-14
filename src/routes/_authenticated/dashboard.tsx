@@ -17,10 +17,8 @@ import {
   Globe,
   Sparkles,
   UserCheck,
-  AlertTriangle,
   ArrowRight,
   CheckCircle2,
-  Clock,
   Layers,
   Table as TableIcon,
   LayoutList,
@@ -422,64 +420,10 @@ function Dashboard() {
     <AppShell>
       <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16">
         {/* ── Top Executive Header ── */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#DEDBD1]">
-          <div>
-            <p className="text-sm text-[#082738]/70">Mission control</p>
-            <h1 className="font-editorial mt-1 text-3xl sm:text-4xl text-[#082738]">
-              Portfolio Intelligence &amp; Exposure Radar
-            </h1>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => {
-                if (typeof window !== "undefined") {
-                  window.dispatchEvent(new CustomEvent("clausegraph:open_shock_modal"));
-                }
-              }}
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#F4E5C3] px-4 text-sm font-medium text-[#082738] hover:opacity-85 transition-opacity cursor-pointer"
-              title="Simulate live overnight statutory amendment"
-            >
-              <Zap className="h-4 w-4" />
-              Simulate live shock
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                if (typeof window !== "undefined") {
-                  window.dispatchEvent(new CustomEvent("clausegraph:export_dossier"));
-                }
-              }}
-              className="coastal-pill-outline min-h-[44px] px-4 text-sm"
-              title="Export cryptographic compliance audit dossier (PDF)"
-            >
-              <FileText className="h-4 w-4" />
-              Board dossier PDF
-            </button>
-
-            <Link
-              to="/review-queue"
-              className="coastal-pill-outline min-h-[44px] px-4 text-sm"
-            >
-              <UserCheck className="h-4 w-4" />
-              Review queue
-              {reviewStats.pending > 0 && (
-                <span className="ml-0.5 rounded-full bg-[#F4E5C3] px-2 py-0.5 text-xs font-medium text-[#082738]">
-                  {reviewStats.pending}
-                </span>
-              )}
-            </Link>
-
-            <Link
-              to="/simulate"
-              className="coastal-pill-btn min-h-[44px] px-5 text-sm"
-            >
-              <Zap className="h-4 w-4" />
-              Launch simulation
-            </Link>
-          </div>
+        <div className="pb-6 border-b border-[#DEDBD1]">
+          <h1 className="font-editorial text-3xl sm:text-4xl text-[#082738]">
+            Portfolio Intelligence &amp; Exposure Radar
+          </h1>
         </div>
 
         {/* ── Executive Compliance Audio Briefing (Natural Voice Podcast) ── */}
@@ -691,59 +635,6 @@ function Dashboard() {
           </div>
         ) : (
           <>
-            {/* ── Real-Time Intelligence & Attention Banner ── */}
-            <div
-              data-copilot-context={JSON.stringify({
-                type: "risk_exposure",
-                id: "governance-status",
-                title: "Portfolio Governance & Surveillance Status",
-                content: `Governance Surveillance Status: Health score at ${healthScore}%. ${reviewStats.pending} clauses currently require human review. Monitored across SEC, EU GDPR, DORA, and cross-border statutory compliance.`,
-                metadata: {
-                  healthScore,
-                  pendingReviews: reviewStats.pending,
-                  totalExposure: totalExposureSurfaced,
-                },
-              })}
-              className="rounded-[24px] bg-[#F4E5C3] p-5 flex flex-col md:flex-row md:items-center justify-between gap-4"
-            >
-              <div className="flex items-start sm:items-center gap-3.5">
-                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#FDF8EC] text-[#082738]">
-                  <AlertTriangle className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-sm font-medium text-[#082738]">
-                      Governance surveillance status
-                    </span>
-                    <span className="inline-flex items-center gap-1 text-xs font-medium px-3 py-0.5 rounded-full bg-[#C7E3DE] text-[#082738]">
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      Health score: {healthScore}% optimal
-                    </span>
-                    {reviewStats.pending > 0 && (
-                      <span className="on-navy inline-flex items-center gap-1 text-xs font-medium px-3 py-0.5 rounded-full bg-[#082738] text-[#FDF8EC]">
-                        <Clock className="h-3.5 w-3.5" />
-                        {reviewStats.pending} pending reviews
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-1 text-xs text-[#082738]/80 leading-relaxed">
-                    {reviewStats.pending > 0
-                      ? `There are ${reviewStats.pending} flagged clauses requiring human verification before legal audit closure.`
-                      : "All statutory cross-references verified. Continuous neural monitoring active across SEC, EU GDPR, and DORA."}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2 shrink-0">
-                <Link
-                  to="/review-queue"
-                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#FDF8EC] px-5 text-sm font-medium text-[#082738] hover:opacity-85 transition-opacity"
-                >
-                  Resolve items <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-
             {/* ── Executive KPI Ribbon ── */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {/* Card 1: Total Portfolio Value */}
@@ -852,131 +743,16 @@ function Dashboard() {
                     <UserCheck className="h-4 w-4" />
                   </div>
                 </div>
-                <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                   <span className="stat-number !text-2xl">
                     {reviewStats.pending} pending
                   </span>
-                  <span className="text-xs font-medium text-[#082738] bg-[#EEEBE5] px-2.5 py-0.5 rounded-full">
-                    {runs.length} audits
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* ── Main Dual Workbench: Topology Graph (Left) & Risk Watchlist (Right) ── */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-              {/* Left: Interactive Topological Graph Medallion */}
-              <div className="lg:col-span-7 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col justify-between">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DEDBD1] pb-4">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <Activity className="h-4 w-4 text-[#082738]" />
-                      <h2 className="font-editorial text-xl text-[#082738]">
-                        Regulatory-Contract Portfolio Topology
-                      </h2>
-                    </div>
-                    <p className="text-xs text-[#082738]/70 mt-1">
-                      Live citation linkages between indexed contracts (inner ring) and statutory frameworks (outer ring).
-                    </p>
-                  </div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#082738] bg-[#C7E3DE] px-3 py-1 rounded-full">
-                    <Sparkles className="h-3.5 w-3.5" /> Live graph
-                  </span>
-                </div>
-
-                <div className="py-4 flex items-center justify-center min-h-[300px] sm:min-h-[420px] overflow-hidden">
-                  <GraphMedallion
-                    contracts={contracts}
-                    regulations={regulations}
-                    impacts={dashboardImpacts.size > 0 ? dashboardImpacts : undefined}
-                  />
-                </div>
-              </div>
-
-              {/* Right: Portfolio Exposure Watchlist */}
-              <div className="lg:col-span-5 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col justify-between space-y-5">
-                <div className="flex items-center justify-between gap-2 border-b border-[#DEDBD1] pb-4">
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <ShieldAlert className="h-4 w-4 text-[#082738]" />
-                      <h2 className="font-editorial text-xl text-[#082738]">
-                        High-Valuation Watchlist
-                      </h2>
-                    </div>
-                    <p className="text-xs text-[#082738]/70 mt-1">
-                      Key commercial agreements requiring regulatory surveillance.
-                    </p>
-                  </div>
                   <Link
-                    to="/contracts"
-                    className="text-xs font-medium text-[#082738] hover:underline underline-offset-4 flex items-center gap-1 shrink-0"
+                    to="/review-queue"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#F4E5C3] px-4 text-xs font-medium text-[#082738] hover:opacity-85 transition-opacity"
                   >
-                    All ({contracts.length}) <ChevronRight className="h-3.5 w-3.5" />
+                    Resolve items <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
-                </div>
-
-                <div className="space-y-3 flex-1">
-                  {topValuedContracts.map((c) => {
-                    const uniqueRegs = Array.from(
-                      new Set((c.clauses || []).flatMap((cl) => cl.linked_regs || []))
-                    );
-                    return (
-                      <Link
-                        key={c.id}
-                        to="/contracts/$contractId"
-                        params={{ contractId: c.id }}
-                        className="group flex flex-col justify-between rounded-[20px] border border-[#DEDBD1] bg-[#EEEBE5]/40 hover:bg-[#C4E0EB]/40 p-4 transition-colors space-y-3"
-                      >
-                        <div className="flex items-start justify-between gap-3">
-                          <div className="min-w-0">
-                            <div className="flex items-center gap-2">
-                              <span className="font-mono text-[10px] text-[#082738]/75 bg-[#FDF8EC] px-2 py-0.5 rounded-full">
-                                {c.id.slice(0, 8)}
-                              </span>
-                              <span className="text-sm font-medium text-[#082738] flex items-center gap-1.5 truncate">
-                                <span className="truncate">{c.name}</span>
-                                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
-                              </span>
-                            </div>
-                            <p className="text-xs text-[#082738]/70 truncate mt-1">
-                              Counterparty: <strong className="text-[#082738] font-medium">{c.counterparty}</strong>
-                            </p>
-                          </div>
-
-                          <div className="text-right shrink-0">
-                            <span className="font-mono text-xs font-medium text-[#082738] block">
-                              {formatUSD(c.value)}
-                            </span>
-                            <span className="text-[11px] text-[#082738]/65">
-                              {c.clauses?.length ?? 0} clauses
-                            </span>
-                          </div>
-                        </div>
-
-                        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#DEDBD1] text-xs text-[#082738]">
-                          <div className="flex items-center gap-1.5">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#082738]" />
-                            <span>Ready</span>
-                            {uniqueRegs.length > 0 && (
-                              <span className="ml-1 rounded-full bg-[#FDF8EC] px-2.5 py-0.5 text-[11px]">
-                                {uniqueRegs.length} regs mapped
-                              </span>
-                            )}
-                          </div>
-                          <span className="text-xs font-medium text-[#082738] flex items-center gap-1 group-hover:underline underline-offset-4">
-                            Inspect <ChevronRight className="h-3.5 w-3.5" />
-                          </span>
-                        </div>
-                      </Link>
-                    );
-                  })}
-                </div>
-
-                <div className="p-3.5 rounded-2xl bg-[#EEEBE5] flex items-center justify-between text-xs">
-                  <span className="text-[#082738]/75">Total indexed capital</span>
-                  <strong className="font-mono text-[#082738] font-medium">
-                    {formatUSD(totalPortfolioValue)}
-                  </strong>
                 </div>
               </div>
             </div>
@@ -985,19 +761,11 @@ function Dashboard() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               {/* Left Chart: Jurisdiction & Framework Exposure Breakdown */}
               <div className="lg:col-span-6 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 space-y-5 flex flex-col justify-between">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DEDBD1] pb-4">
-                  <div>
-                    <h3 className="font-editorial text-xl text-[#082738] flex items-center gap-2">
-                      <Landmark className="h-4 w-4 text-[#082738]" />
-                      Regulatory Framework Breakdown
-                    </h3>
-                    <p className="text-xs text-[#082738]/70 mt-1">
-                      Portfolio capital distribution across monitored compliance jurisdictions.
-                    </p>
-                  </div>
-                  <span className="text-xs font-medium text-[#082738] bg-[#C4E0EB] px-3 py-1 rounded-full">
-                    Framework capital
-                  </span>
+                <div className="border-b border-[#DEDBD1] pb-4">
+                  <h3 className="font-editorial text-xl text-[#082738] flex items-center gap-2">
+                    <Landmark className="h-4 w-4 text-[#082738]" />
+                    Regulatory Framework Breakdown
+                  </h3>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-center flex-1">
@@ -1094,19 +862,11 @@ function Dashboard() {
 
               {/* Right Chart: Severity Risk Exposure & Provision Health */}
               <div className="lg:col-span-6 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 space-y-5 flex flex-col justify-between">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DEDBD1] pb-4">
-                  <div>
-                    <h3 className="font-editorial text-xl text-[#082738] flex items-center gap-2">
-                      <ShieldAlert className="h-4 w-4 text-[#082738]" />
-                      Portfolio Risk Concentration
-                    </h3>
-                    <p className="text-xs text-[#082738]/70 mt-1">
-                      Severity tier distribution across stress-tested provisions with trend trajectory.
-                    </p>
-                  </div>
-                  <span className="text-xs font-medium text-[#082738] bg-[#F4E5C3] px-3 py-1 rounded-full">
-                    Risk distribution
-                  </span>
+                <div className="border-b border-[#DEDBD1] pb-4">
+                  <h3 className="font-editorial text-xl text-[#082738] flex items-center gap-2">
+                    <ShieldAlert className="h-4 w-4 text-[#082738]" />
+                    Portfolio Risk Concentration
+                  </h3>
                 </div>
 
                 <div className="h-48 sm:h-56 w-full pt-2">
@@ -1168,9 +928,6 @@ function Dashboard() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <div className="rounded-2xl bg-[#F4E5C3] p-4 space-y-1">
-                    <span className="text-xs font-medium text-[#082738]/75 block">
-                      High risk exposure
-                    </span>
                     <span className="font-mono text-base font-medium text-[#082738]">
                       {formatUSD(totalExposureSurfaced > 0 ? totalExposureSurfaced * 0.42 : totalPortfolioValue * 0.15)}
                     </span>
@@ -1180,9 +937,6 @@ function Dashboard() {
                   </div>
 
                   <div className="rounded-2xl bg-[#C7E3DE] p-4 space-y-1">
-                    <span className="text-xs font-medium text-[#082738]/75 block">
-                      Autonomous remediation
-                    </span>
                     <span className="font-mono text-base font-medium text-[#082738]">
                       {autonomousRemediationRate} success
                     </span>
@@ -1190,6 +944,84 @@ function Dashboard() {
                       Neural clause diff pass rate
                     </span>
                   </div>
+                </div>
+              </div>
+            </div>
+
+            {/* ── Main Dual Workbench: Topology Graph (Left) & Risk Watchlist (Right) ── */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              {/* Left: Interactive Topological Graph Medallion */}
+              <div className="lg:col-span-7 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DEDBD1] pb-4">
+                  <div className="flex items-center gap-2">
+                    <Activity className="h-4 w-4 text-[#082738]" />
+                    <h2 className="font-editorial text-xl text-[#082738]">
+                      Regulatory-Contract Portfolio Topology
+                    </h2>
+                  </div>
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#082738] bg-[#C7E3DE] px-3 py-1 rounded-full">
+                    <Sparkles className="h-3.5 w-3.5" /> Live graph
+                  </span>
+                </div>
+
+                <div className="pt-5 pb-2 flex items-start justify-center overflow-hidden">
+                  <GraphMedallion
+                    contracts={contracts}
+                    regulations={regulations}
+                    impacts={dashboardImpacts.size > 0 ? dashboardImpacts : undefined}
+                  />
+                </div>
+              </div>
+
+              {/* Right: Portfolio Exposure Watchlist */}
+              <div className="lg:col-span-5 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col justify-between space-y-5">
+                <div className="flex items-center justify-between gap-2 border-b border-[#DEDBD1] pb-4">
+                  <div className="flex items-center gap-2">
+                    <ShieldAlert className="h-4 w-4 text-[#082738]" />
+                    <h2 className="font-editorial text-xl text-[#082738]">
+                      High-Valuation Watchlist
+                    </h2>
+                  </div>
+                  <Link
+                    to="/contracts"
+                    className="text-xs font-medium text-[#082738] hover:underline underline-offset-4 flex items-center gap-1 shrink-0"
+                  >
+                    All ({contracts.length}) <ChevronRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+
+                <div className="space-y-3 flex-1">
+                  {topValuedContracts.map((c) => (
+                      <Link
+                        key={c.id}
+                        to="/contracts/$contractId"
+                        params={{ contractId: c.id }}
+                        className="group flex flex-col justify-between rounded-[20px] border border-[#DEDBD1] bg-[#EEEBE5]/40 hover:bg-[#C4E0EB]/40 p-4 transition-colors space-y-3"
+                      >
+                        <div className="flex items-center justify-between gap-2 min-w-0">
+                          <span
+                            className="text-sm font-medium text-[#082738] truncate"
+                            title={c.name}
+                          >
+                            {c.name.split(/\s+[—–]\s+/)[0]}
+                          </span>
+                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#082738]" />
+                        </div>
+
+                        <div className="pt-2 border-t border-[#DEDBD1] text-xs text-[#082738]">
+                          <span className="font-mono text-xs font-medium text-[#082738]">
+                            {formatUSD(c.value)}
+                          </span>
+                        </div>
+                      </Link>
+                  ))}
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-[#EEEBE5] flex items-center justify-between text-xs">
+                  <span className="text-[#082738]/75">Total indexed capital</span>
+                  <strong className="font-mono text-[#082738] font-medium">
+                    {formatUSD(totalPortfolioValue)}
+                  </strong>
                 </div>
               </div>
             </div>
@@ -1349,7 +1181,7 @@ function Dashboard() {
                     <table className="w-full text-left text-xs">
                       <thead>
                         <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5] text-xs font-medium text-[#082738]">
-                          <th className="px-4 py-3">Document &amp; Agency</th>
+                          <th className="px-4 py-3">Document</th>
                           <th className="px-3 py-3">Type</th>
                           <th className="px-3 py-3">Published</th>
                           <th className="px-4 py-3 text-right">Test</th>
@@ -1364,9 +1196,6 @@ function Dashboard() {
                             <td className="px-4 py-3 max-w-[220px]">
                               <span className="font-medium text-[#082738] truncate block leading-snug">
                                 {doc.title}
-                              </span>
-                              <span className="text-[11px] text-[#082738]/65 block truncate mt-0.5">
-                                {doc.agencies?.[0]?.name ?? "Federal Agency"} &middot; <span className="font-mono">{doc.document_number}</span>
                               </span>
                             </td>
 
@@ -1515,9 +1344,6 @@ function Dashboard() {
                               <td className="px-4 py-3 max-w-[200px]">
                                 <span className="font-medium text-[#082738] truncate block leading-snug">
                                   {r.result.summary || r.input_regulation_text || "Simulation Run"}
-                                </span>
-                                <span className="text-[11px] text-[#082738]/65 block truncate mt-0.5">
-                                  ID: <span className="font-mono">{r.id.slice(0, 8)}</span> &middot; {new Date(r.created_at).toLocaleDateString()}
                                 </span>
                               </td>
 

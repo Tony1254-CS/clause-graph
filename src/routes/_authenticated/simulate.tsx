@@ -463,9 +463,6 @@ function SimulatePage() {
             <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
               Simulate regulatory propagation
             </h1>
-            <p className="mt-1.5 text-[14px] text-[#082738]/70">
-              Cross-reference proposed mandates against direct contracts and multi-tier vendor dependencies.
-            </p>
           </div>
 
           {/* Quick Metrics Ribbon based on active scope */}
@@ -566,9 +563,6 @@ function SimulatePage() {
                 Pre-configured stress test scenarios
               </span>
             </div>
-            <span className="text-[12px] text-[#082738]/65">
-              Select any scenario to load into your active simulator
-            </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -609,9 +603,6 @@ function SimulatePage() {
                   <h4 className="font-editorial text-[15px] text-[#082738] truncate">
                     {p.title}
                   </h4>
-                  <p className="text-[12px] text-[#082738]/65 mt-0.5 truncate">
-                    {p.sector} &middot; <span className="font-mono text-[11px] text-[#082738]">{p.scope}</span>
-                  </p>
                 </button>
               );
             })}
@@ -646,13 +637,6 @@ function SimulatePage() {
                           ? "Upstream disruption directive"
                           : "Adversarial synthetic rule"}
                       </h2>
-                      <p className="text-[12px] text-[#082738]/65">
-                        {activeTab === "portfolio"
-                          ? "Input amendment to calculate direct portfolio blast radius"
-                          : activeTab === "supply-chain"
-                          ? "Input rule to trace 3-hop supplier breach & frustration risks"
-                          : "Input hypothetical statutory decree to test isolated contract fragility"}
-                      </p>
                     </div>
                   </div>
 
@@ -698,18 +682,7 @@ function SimulatePage() {
 
               {/* Action Bar */}
               <div className="mt-5 pt-4 border-t border-[#DEDBD1]">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                  <div className="flex items-center gap-2 text-[12px] text-[#082738]/70">
-                    <span className="inline-block h-2 w-2 rounded-full bg-[#082738] shrink-0" />
-                    <span>
-                      {activeTab === "portfolio"
-                        ? "Deterministic semantic vector mapping"
-                        : activeTab === "supply-chain"
-                        ? "Recursive multi-tier cascade traversal"
-                        : "Isolated sandbox execution (zero filing impact)"}
-                    </span>
-                  </div>
-
+                <div className="flex items-center justify-end gap-4">
                   <button
                     type="submit"
                     disabled={!text.trim() || currentLoading}
@@ -1200,16 +1173,11 @@ function SimulatePage() {
             <div className="coastal-card flex flex-col items-center justify-center p-5 sm:p-8 overflow-hidden">
               {/* Cockpit Status Header */}
               <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#DEDBD1] pb-4 mb-4">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-[#082738]" />
-                    <h2 className="font-editorial text-[20px] text-[#082738]">
-                      Simulated blast topology
-                    </h2>
-                  </div>
-                  <p className="text-[13px] text-[#082738]/70">
-                    Live propagation network connecting statutory mandates to affected commercial agreements.
-                  </p>
+                <div className="flex items-center gap-2">
+                  <span className="h-2 w-2 rounded-full bg-[#082738]" />
+                  <h2 className="font-editorial text-[20px] text-[#082738]">
+                    Simulated blast topology
+                  </h2>
                 </div>
 
                 {/* Dynamic State Indicator */}
@@ -1244,15 +1212,13 @@ function SimulatePage() {
                     <span className="h-2 w-2 rounded-full bg-[#BDE1F5] border border-[#082738]/30" />
                     Outer Ring: <strong>{regulations.length} Regulations</strong>
                   </span>
-                  <span className="text-[#082738]/50 hidden md:inline">&middot;</span>
-                  <span className="hidden md:inline text-[#082738]/65">
-                    Hover nodes to trace citation paths
-                  </span>
                 </div>
 
-                <div className="text-[12px] font-medium text-[#082738]">
-                  {impactMap.size > 0 ? `${impactMap.size} agreements require amendment` : "Run simulation above to test exposure"}
-                </div>
+                {impactMap.size > 0 && (
+                  <div className="text-[12px] font-medium text-[#082738]">
+                    {impactMap.size} agreements require amendment
+                  </div>
+                )}
               </div>
 
               <div className="relative flex items-center justify-center w-full py-2 overflow-hidden">
