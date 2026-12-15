@@ -39,7 +39,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#FDF8EC] px-6 text-[#082738]">
-      <div className="max-w-md rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-8 text-center">
+      <div className="max-w-md liquid-glass-card-lg p-8 text-center">
         <h1 className="font-editorial text-2xl text-[#082738]">
           This page didn&apos;t load
         </h1>

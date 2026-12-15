@@ -141,7 +141,7 @@ function AuthPage() {
 
       {/* Overlapping auth card */}
       <main className="-mt-12 px-4 pb-16 sm:px-8">
-        <div className="mx-auto max-w-[464px] rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-10">
+        <div className="mx-auto max-w-[464px] liquid-glass-card-lg p-6 sm:p-10">
           <h1 className="font-editorial text-[32px] leading-[1.2] text-[#082738]">
             {mode === "signup"
               ? "Start a new workspace"

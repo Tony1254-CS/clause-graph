@@ -26,7 +26,7 @@ function RefundPage() {
       </div>
 
       <main className="-mt-12 px-4 pb-16 sm:px-8">
-        <article className="mx-auto max-w-[820px] rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-10">
+        <article className="mx-auto max-w-[820px] liquid-glass-card-lg p-6 sm:p-10">
           <span className="inline-block rounded-full bg-[#C4E0EB] px-3 py-1 text-xs font-medium text-[#082738]">
             30-day guarantee
           </span>

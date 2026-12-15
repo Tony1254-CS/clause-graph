@@ -302,7 +302,7 @@ function RadarCard({ entry }: { entry: ForecastEntry }) {
     <Link
       to="/predictive/$regulationId"
       params={{ regulationId: entry.regulation_id }}
-      className="coastal-card flex flex-col justify-between p-6 transition-colors hover:border-[#082738]/40 hover:bg-[#F4E5C3]/20"
+      className="coastal-card liquid-glass-interactive flex flex-col justify-between p-6"
     >
       <div>
         <div className="flex items-start justify-between gap-3">

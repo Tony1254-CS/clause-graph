@@ -57,7 +57,7 @@ function ResetPassword() {
       </div>
 
       <main className="-mt-12 px-4 pb-16 sm:px-8">
-        <div className="mx-auto max-w-[464px] rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-10">
+        <div className="mx-auto max-w-[464px] liquid-glass-card-lg p-6 sm:p-10">
           <span className="inline-block rounded-full bg-[#C4E0EB] px-3 py-1 text-xs font-medium text-[#082738]">
             Account security
           </span>

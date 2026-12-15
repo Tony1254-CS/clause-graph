@@ -219,7 +219,7 @@ function ForecastDetail() {
             </div>
 
             {/* Metric Gauge Card */}
-            <div className="w-full sm:w-auto sm:min-w-[260px] shrink-0 rounded-[12px] border border-[#DEDBD1] bg-[#F4E5C3] p-5 space-y-3">
+            <div className="w-full sm:w-auto sm:min-w-[260px] shrink-0 liquid-glass-card liquid-glass-sand p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-medium text-[#082738]/75">
                   Amendment probability

@@ -47,7 +47,7 @@ export const Route = createFileRoute("/_authenticated/regulations/$regId")({
     const { regId } = Route.useParams();
     return (
       <AppShell>
-        <div className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-8 text-center max-w-md mx-auto">
+        <div className="liquid-glass-card-lg p-8 text-center max-w-md mx-auto">
           <p className="text-xs font-medium text-[#082738]/70">
             Not found
           </p>
@@ -125,7 +125,7 @@ function RegulationDetail() {
         </div>
 
         {/* Hero Regulation Card */}
-        <header className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8">
+        <header className="liquid-glass-card-lg p-6 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div className="flex flex-wrap items-center gap-2.5">
               <JurisdictionChip jurisdiction={reg.jurisdiction} />
@@ -193,7 +193,7 @@ function RegulationDetail() {
         </header>
 
         {/* Citing Contracts Section */}
-        <section className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-7 space-y-5">
+        <section className="liquid-glass-card-lg p-6 sm:p-7 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DEDBD1] pb-4">
             <div>
               <div className="flex items-center gap-2">
@@ -263,7 +263,7 @@ function RegulationDetail() {
         </section>
 
         {/* Statutory Obligations Section */}
-        <section className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-7 space-y-5">
+        <section className="liquid-glass-card-lg p-6 sm:p-7 space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DEDBD1] pb-4">
             <div>
               <div className="flex items-center gap-2">
@@ -326,7 +326,7 @@ function DetailError({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
   return (
     <AppShell>
-      <div className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-8 max-w-md mx-auto text-center">
+      <div className="liquid-glass-card-lg p-8 max-w-md mx-auto text-center">
         <p className="text-xs font-medium text-[#082738]/70">
           Couldn&apos;t load regulation
         </p>

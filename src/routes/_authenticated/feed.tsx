@@ -134,7 +134,7 @@ function FeedPage() {
 
         {/* Executive Metric Ribbon */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
+          <div className="liquid-glass-card p-5">
             <div className="flex items-center justify-between text-[#082738]/70">
               <span className="text-xs font-medium">
                 Indexed frameworks
@@ -150,7 +150,7 @@ function FeedPage() {
             </div>
           </div>
 
-          <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
+          <div className="liquid-glass-card p-5">
             <div className="flex items-center justify-between text-[#082738]/70">
               <span className="text-xs font-medium">
                 Tracked obligations
@@ -166,7 +166,7 @@ function FeedPage() {
             </div>
           </div>
 
-          <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
+          <div className="liquid-glass-card p-5">
             <div className="flex items-center justify-between text-[#082738]/70">
               <span className="text-xs font-medium">
                 Live federal filings
@@ -182,7 +182,7 @@ function FeedPage() {
             </div>
           </div>
 
-          <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
+          <div className="liquid-glass-card p-5">
             <div className="flex items-center justify-between text-[#082738]/70">
               <span className="text-xs font-medium">
                 Active jurisdictions
@@ -408,7 +408,7 @@ function FeedPage() {
                     key={r.id}
                     to="/regulations/$regId"
                     params={{ regId: r.id }}
-                    className="group rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] hover:border-[#082738] p-6 flex flex-col justify-between space-y-4 transition-colors"
+                    className="group liquid-glass-card liquid-glass-interactive p-6 flex flex-col justify-between space-y-4"
                   >
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -625,7 +625,7 @@ function FeedPage() {
                 {filteredFedDocs.map((doc) => (
                   <div
                     key={doc.document_number}
-                    className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col justify-between space-y-4"
+                    className="liquid-glass-card p-6 flex flex-col justify-between space-y-4"
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between gap-2">
@@ -683,7 +683,7 @@ function FeedError({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
   return (
     <AppShell>
-      <div className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-8 max-w-md mx-auto text-center space-y-4">
+      <div className="liquid-glass-card-lg p-8 max-w-md mx-auto text-center space-y-4">
         <p className="text-xs font-medium text-[#082738]/70">
           Feed stream interrupted
         </p>

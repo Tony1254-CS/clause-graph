@@ -201,13 +201,13 @@ export function GlobalCopilot() {
           id="copilot-floating-trigger"
           title="ClauseGraph AI Copilot"
           onClick={() => setIsChatOpen(true)}
-          className="on-navy fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-[9999] group flex min-h-[52px] items-center gap-3 rounded-full border border-[#DEDBD1]/30 bg-[#082738] px-3 py-2 text-[#FDF8EC] transition-opacity hover:opacity-90 cursor-pointer"
+          className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-[9999] group flex h-[52px] min-h-[52px] items-center gap-3 rounded-full border border-[#082738]/20 bg-[#FDF8EC] p-1.5 text-[#082738] shadow-md transition-all hover:bg-[#EEEBE5] cursor-pointer"
         >
-          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FDF8EC] p-1 shrink-0">
+          <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-[#082738]/15 bg-[#EEEBE5] shrink-0">
             <img
-              src="/copilot-bot.png?v=3"
+              src="/copilot-groot.jpg?v=2"
               alt="ClauseGraph Copilot"
-              className="h-full w-full object-contain"
+              className="h-full w-full object-cover object-[50%_16%] brightness-[1.25] contrast-[1.06] saturate-[1.06]"
             />
           </div>
           <div className="text-left hidden xs:block">
@@ -240,12 +240,12 @@ export function GlobalCopilot() {
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[#DEDBD1] bg-[#BDE1F5] px-5 py-4 shrink-0">
               <div className="flex min-w-0 items-center gap-2.5">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#FDF8EC] p-1">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#082738]/15 bg-[#FDF8EC]">
                   <img
-                    src="/copilot-bot.png?v=3"
+                    src="/copilot-groot.jpg?v=2"
                     alt=""
                     aria-hidden="true"
-                    className="h-full w-full object-contain"
+                    className="h-full w-full object-cover object-[50%_16%] brightness-[1.25] contrast-[1.06] saturate-[1.06]"
                   />
                 </span>
                 <h3 className="font-editorial text-base text-[#082738] truncate">

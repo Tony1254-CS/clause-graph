@@ -38,7 +38,7 @@ export const Route = createFileRoute("/_authenticated/contracts/$contractId")({
   notFoundComponent: () => {
     const { contractId } = Route.useParams();
     return (
-      <div className="mx-auto max-w-md rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-8 text-center">
+      <div className="mx-auto max-w-md liquid-glass-card-lg p-8 text-center">
         <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#EEEBE5] text-[#082738]">
           <AlertCircle className="h-6 w-6" />
         </div>
@@ -103,7 +103,7 @@ function ContractDetail() {
       </div>
 
       {/* Hero Instrument Header Card */}
-      <header className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8">
+      <header className="liquid-glass-card-lg p-6 sm:p-8">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <button
@@ -174,7 +174,7 @@ function ContractDetail() {
 function DetailError({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
   return (
-    <div className="mx-auto max-w-md rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-8 text-center">
+    <div className="mx-auto max-w-md liquid-glass-card-lg p-8 text-center">
       <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#F4E5C3] text-[#082738]">
         <AlertCircle className="h-6 w-6" />
       </div>

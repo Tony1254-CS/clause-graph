@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import {
   ArrowUpRight,
@@ -439,8 +439,8 @@ function Landing() {
                 />
               </form>
 
-              {/* Stats box: 408x80 desktop, transparent, 1px #DEDBD1 border, 3 equal columns */}
-              <div className="mt-8 grid w-full grid-cols-3 rounded-[24px] border border-[#DEDBD1] sm:w-[408px] sm:min-h-[80px]">
+              {/* Stats box: 408x80 desktop, subtle glass card, 1px #DEDBD1 border, 3 equal columns */}
+              <div className="mt-8 grid w-full grid-cols-3 liquid-glass-card sm:w-[408px] sm:min-h-[80px]">
                 <div className="flex flex-col items-center justify-center px-3 py-3 text-center">
                   <span className="stat-number">{statAudit}%</span>
                   <span className="text-sm text-[#082738]/75">Audit Trail</span>
@@ -739,8 +739,11 @@ function Landing() {
             {CAPABILITIES.map((item) => (
               <article
                 key={item.step}
-                style={{ backgroundColor: item.accent }}
-                className="flex min-h-[264px] flex-col justify-between rounded-[32px] p-6"
+                style={{
+                  "--glass-tint": `${item.accent}C7`,
+                  "--glass-tint-hover": `${item.accent}E8`,
+                } as CSSProperties}
+                className="flex min-h-[264px] flex-col justify-between liquid-glass-card-lg liquid-glass-interactive p-6"
               >
                 <div>
                   <div className="flex items-center justify-between">
@@ -787,7 +790,7 @@ function Landing() {
                 {WORKFLOW_STANDARDS.map((item) => (
                   <div
                     key={item.num}
-                    className="flex flex-col justify-between rounded-[24px] bg-[#FDF8EC] p-6"
+                    className="flex flex-col justify-between liquid-glass-card liquid-glass-interactive p-6"
                   >
                     <div>
                       <span className="text-sm font-medium text-[#082738]/65">{item.num}</span>
@@ -852,9 +855,9 @@ function Landing() {
               return (
                 <div
                   key={id}
-                  className={`flex flex-col justify-between rounded-[32px] p-8 ${isFeatured
-                    ? "on-navy bg-[#082738] text-[#FDF8EC]"
-                    : "border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738]"
+                  className={`flex flex-col justify-between p-8 ${isFeatured
+                    ? "on-navy liquid-glass-navy"
+                    : "liquid-glass-card-lg liquid-glass-interactive"
                     }`}
                 >
                   <div>
