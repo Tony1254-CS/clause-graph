@@ -182,7 +182,7 @@ function BackgroundJobsPage() {
         </div>
 
         {/* KPI Metrics Strip */}
-        <div className="grid grid-cols-2 gap-3.5 md:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3.5 md:grid-cols-3 lg:grid-cols-6">
           <div className="rounded-[12px] border border-[#DEDBD1] bg-[#F4E5C3] p-4">
             <div className="flex items-center justify-between">
               <span className="text-[12px] font-medium text-[#082738]">Queued</span>
@@ -237,7 +237,7 @@ function BackgroundJobsPage() {
         {/* Filter Toolbar */}
         <div className="coastal-card flex flex-wrap items-center justify-between gap-3 p-4">
           <div className="flex flex-wrap items-center gap-3 flex-1">
-            <div className="relative min-w-[200px] flex-1 max-w-sm">
+            <div className="relative w-full sm:w-auto sm:min-w-[200px] sm:flex-1 sm:max-w-sm">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#082738]/55" />
               <input
                 type="text"
@@ -250,7 +250,7 @@ function BackgroundJobsPage() {
 
             <div className="flex items-center gap-1.5 text-[12px]">
               <Select value={statusFilter} onValueChange={(val) => setStatusFilter(val)}>
-                <SelectTrigger className="min-h-[40px] rounded-full border border-[#DEDBD1] bg-[#FDF8EC] px-3.5 text-[12px] font-medium text-[#082738] cursor-pointer">
+                <SelectTrigger className="min-h-[44px] sm:min-h-[40px] rounded-full border border-[#DEDBD1] bg-[#FDF8EC] px-3.5 text-[12px] font-medium text-[#082738] cursor-pointer">
                   <SelectValue placeholder="All Statuses" />
                 </SelectTrigger>
                 <SelectContent className="border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] text-[12px]">
@@ -267,7 +267,7 @@ function BackgroundJobsPage() {
 
             <div className="flex items-center gap-1.5 text-[12px]">
               <Select value={typeFilter} onValueChange={(val) => setTypeFilter(val)}>
-                <SelectTrigger className="min-h-[40px] rounded-full border border-[#DEDBD1] bg-[#FDF8EC] px-3.5 text-[12px] font-medium text-[#082738] cursor-pointer">
+                <SelectTrigger className="min-h-[44px] sm:min-h-[40px] rounded-full border border-[#DEDBD1] bg-[#FDF8EC] px-3.5 text-[12px] font-medium text-[#082738] cursor-pointer">
                   <SelectValue placeholder="All Job Types" />
                 </SelectTrigger>
                 <SelectContent className="border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] text-[12px]">
@@ -587,7 +587,7 @@ function BackgroundJobsPage() {
                   </div>
                 )}
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#DEDBD1] font-mono text-[12px]">
+                <div className="grid grid-cols-1 min-[380px]:grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#DEDBD1] font-mono text-[12px]">
                   <div className="rounded-[10px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3">
                     <span className="text-[#082738]/65 block text-[11px]">Started</span>
                     <span className="font-semibold text-[#082738]">

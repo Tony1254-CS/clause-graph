@@ -346,7 +346,7 @@ function RadarCard({ entry }: { entry: ForecastEntry }) {
       </div>
 
       <div className="mt-5 pt-4 border-t border-[#DEDBD1]">
-        <dl className="grid grid-cols-3 gap-2 text-center pb-3">
+        <dl className="grid grid-cols-1 min-[380px]:grid-cols-3 gap-2 text-center pb-3">
           <div className="rounded-[8px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-2">
             <dt className="text-[10px] font-medium text-[#082738]/65">Last Amended</dt>
             <dd className="mt-0.5 font-mono text-[11px] font-semibold text-[#082738] tabular-nums truncate">

@@ -1059,7 +1059,7 @@ function LegalSourcesAndBackupsPage() {
                   </a>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3.5">
                     <span className="text-[#082738]/65 block text-[11px]">Retrieval Method</span>
                     <span className="font-semibold text-[#082738]">{selectedSource.retrieval_method}</span>

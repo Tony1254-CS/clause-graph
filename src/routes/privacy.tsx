@@ -122,10 +122,10 @@ function PrivacyPage() {
           </div>
         </article>
 
-        <div className="mx-auto mt-8 flex max-w-[820px] flex-wrap gap-6 text-[14px] font-medium text-[#082738]/70">
-          <Link to="/terms" className="hover:text-[#082738] hover:underline">Terms</Link>
-          <Link to="/refund" className="hover:text-[#082738] hover:underline">Refunds</Link>
-          <Link to="/" className="hover:text-[#082738] hover:underline">Home</Link>
+        <div className="mx-auto mt-8 flex max-w-[820px] flex-wrap gap-4 text-[14px] font-medium text-[#082738]/70 sm:gap-6">
+          <Link to="/terms" className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center hover:text-[#082738] hover:underline sm:min-h-0 sm:min-w-0">Terms</Link>
+          <Link to="/refund" className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center hover:text-[#082738] hover:underline sm:min-h-0 sm:min-w-0">Refunds</Link>
+          <Link to="/" className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center hover:text-[#082738] hover:underline sm:min-h-0 sm:min-w-0">Home</Link>
         </div>
       </main>
     </div>

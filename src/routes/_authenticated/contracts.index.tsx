@@ -206,7 +206,7 @@ function ContractsIndex() {
 
       {/* Interactive Filter & Search Controls Bar */}
       <section className="flex flex-wrap items-center justify-between gap-3 rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-4">
-        <div className="relative min-w-[220px] flex-1 sm:max-w-[380px]">
+        <div className="relative w-full sm:w-auto sm:min-w-[220px] sm:flex-1 sm:max-w-[380px]">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#082738]/60" />
           <input
             type="text"
@@ -229,7 +229,7 @@ function ContractsIndex() {
         <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#EEEBE5] p-1">
           <button
             onClick={() => setFilterTab("all")}
-            className={`min-h-[38px] rounded-full px-4 py-1 text-xs font-medium transition-colors cursor-pointer ${
+            className={`min-h-[44px] sm:min-h-[38px] rounded-full px-4 py-1 text-xs font-medium transition-colors cursor-pointer ${
               filterTab === "all"
                 ? "bg-[#082738] text-[#FDF8EC]"
                 : "text-[#082738] hover:bg-[#FDF8EC]"
@@ -239,7 +239,7 @@ function ContractsIndex() {
           </button>
           <button
             onClick={() => setFilterTab("high")}
-            className={`min-h-[38px] rounded-full px-4 py-1 text-xs font-medium transition-colors cursor-pointer ${
+            className={`min-h-[44px] sm:min-h-[38px] rounded-full px-4 py-1 text-xs font-medium transition-colors cursor-pointer ${
               filterTab === "high"
                 ? "bg-[#082738] text-[#FDF8EC]"
                 : "text-[#082738] hover:bg-[#FDF8EC]"
@@ -249,7 +249,7 @@ function ContractsIndex() {
           </button>
           <button
             onClick={() => setFilterTab("standard")}
-            className={`min-h-[38px] rounded-full px-4 py-1 text-xs font-medium transition-colors cursor-pointer ${
+            className={`min-h-[44px] sm:min-h-[38px] rounded-full px-4 py-1 text-xs font-medium transition-colors cursor-pointer ${
               filterTab === "standard"
                 ? "bg-[#082738] text-[#FDF8EC]"
                 : "text-[#082738] hover:bg-[#FDF8EC]"
@@ -259,7 +259,7 @@ function ContractsIndex() {
           </button>
           <button
             onClick={() => setFilterTab("multi")}
-            className={`min-h-[38px] rounded-full px-4 py-1 text-xs font-medium transition-colors cursor-pointer ${
+            className={`min-h-[44px] sm:min-h-[38px] rounded-full px-4 py-1 text-xs font-medium transition-colors cursor-pointer ${
               filterTab === "multi"
                 ? "bg-[#082738] text-[#FDF8EC]"
                 : "text-[#082738] hover:bg-[#FDF8EC]"
@@ -269,11 +269,11 @@ function ContractsIndex() {
           </button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 text-xs">
-            <ArrowUpDown className="h-4 w-4 text-[#082738]/60" />
+        <div className="flex w-full sm:w-auto flex-wrap items-center justify-between sm:justify-start gap-2">
+          <div className="flex items-center gap-1.5 text-xs flex-1 sm:flex-initial">
+            <ArrowUpDown className="h-4 w-4 text-[#082738]/60 shrink-0" />
             <Select value={sortBy} onValueChange={(val) => setSortBy(val as SortOption)}>
-              <SelectTrigger className="min-h-[44px] min-w-[165px] rounded-full border border-[#DEDBD1] bg-[#FDF8EC] px-4 text-xs font-medium text-[#082738] cursor-pointer">
+              <SelectTrigger className="min-h-[44px] w-full sm:w-auto sm:min-w-[165px] rounded-full border border-[#DEDBD1] bg-[#FDF8EC] px-4 text-xs font-medium text-[#082738] cursor-pointer">
                 <SelectValue placeholder="Sort by" />
               </SelectTrigger>
               <SelectContent>
@@ -285,10 +285,10 @@ function ContractsIndex() {
             </Select>
           </div>
 
-          <div className="inline-flex items-center gap-1 rounded-full bg-[#EEEBE5] p-1">
+          <div className="inline-flex items-center gap-1 rounded-full bg-[#EEEBE5] p-1 shrink-0">
             <button
               onClick={() => setViewMode("grid")}
-              className={`flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+              className={`flex min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-0 items-center justify-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                 viewMode === "grid"
                   ? "bg-[#082738] text-[#FDF8EC]"
                   : "text-[#082738] hover:bg-[#FDF8EC]"
@@ -301,7 +301,7 @@ function ContractsIndex() {
             </button>
             <button
               onClick={() => setViewMode("table")}
-              className={`flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+              className={`flex min-h-[44px] min-w-[44px] sm:min-h-[38px] sm:min-w-0 items-center justify-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                 viewMode === "table"
                   ? "bg-[#082738] text-[#FDF8EC]"
                   : "text-[#082738] hover:bg-[#FDF8EC]"

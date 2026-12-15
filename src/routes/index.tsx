@@ -417,7 +417,7 @@ function Landing() {
                 AI-powered compliance blast-radius and contract matching for modern legal teams.
               </p>
 
-              {/* Search field: 336x56 desktop, full width mobile, #EEEBE5, 40px navy circle inside left */}
+              {/* Search field: 336x56 desktop, full width mobile, #EEEBE5, 44px navy circle inside left */}
               <form
                 onSubmit={handleSearchSubmit}
                 className="hero-rise-line hero-rise-delay-4 relative mt-8 w-full sm:w-[336px]"
@@ -425,7 +425,7 @@ function Landing() {
                 <button
                   type="submit"
                   aria-label="Search clauses or statutes"
-                  className="on-navy absolute top-2 left-2 grid h-10 w-10 place-items-center rounded-full bg-[#082738] text-[#FDF8EC] cursor-pointer transition-opacity hover:opacity-90"
+                  className="on-navy absolute top-1.5 left-1.5 grid h-11 w-11 place-items-center rounded-full bg-[#082738] text-[#FDF8EC] cursor-pointer transition-opacity hover:opacity-90"
                 >
                   <Search className="h-4 w-4" strokeWidth={2} />
                 </button>
@@ -435,7 +435,7 @@ function Landing() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search clauses or statutes..."
                   aria-label="Search clauses or statutes"
-                  className="h-14 w-full rounded-full bg-[#EEEBE5] pr-5 pl-14 text-base text-[#082738] placeholder:text-[#082738]/55 focus:outline-2 focus:outline-[#082738]"
+                  className="h-14 w-full rounded-full bg-[#EEEBE5] pr-5 pl-[58px] text-base text-[#082738] placeholder:text-[#082738]/55 focus:outline-2 focus:outline-[#082738]"
                 />
               </form>
 
@@ -705,7 +705,7 @@ function Landing() {
                       key={sc.id}
                       type="button"
                       onClick={() => setActiveScenarioIdx(idx)}
-                      className={`min-h-[36px] rounded-full border px-3 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer ${selected
+                      className={`min-h-[44px] rounded-full border px-3.5 py-2 font-mono text-[11px] font-medium transition-colors cursor-pointer ${selected
                         ? "on-navy border-[#082738] bg-[#082738] text-[#FDF8EC]"
                         : "border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] hover:bg-[#EEEBE5]"
                         }`}
@@ -1023,7 +1023,7 @@ function Landing() {
               <div className="mt-4 flex flex-col items-start gap-3 text-base">
                 <a
                   href="mailto:support@clausegraph.app"
-                  className="hover:underline underline-offset-4"
+                  className="inline-flex min-h-[44px] items-center hover:underline underline-offset-4 sm:min-h-0"
                 >
                   support@clausegraph.app
                 </a>

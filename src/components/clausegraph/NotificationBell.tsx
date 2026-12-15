@@ -180,7 +180,7 @@ export function NotificationBell() {
               right: `${Math.max(16, coords.right)}px`,
               maxHeight: `min(600px, calc(100vh - ${coords.top + 32}px))`,
             }}
-            className="z-[9999] flex w-[560px] max-w-[calc(100vw-2rem)] flex-col rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] overflow-hidden text-[#082738]"
+            className="z-[9999] flex max-sm:!left-4 max-sm:!right-4 max-sm:!w-auto sm:w-[560px] max-w-[calc(100vw-2rem)] flex-col rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] overflow-hidden text-[#082738]"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[#DEDBD1] bg-[#BDE1F5] px-6 py-4 shrink-0 min-h-[72px]">
@@ -197,7 +197,7 @@ export function NotificationBell() {
                     onClick={markAllAsRead}
                     title="Mark all as read"
                     aria-label="Mark all as read"
-                    className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FDF8EC] text-[#082738] hover:opacity-85 transition-opacity cursor-pointer"
+                    className="flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full bg-[#FDF8EC] text-[#082738] hover:opacity-85 transition-opacity cursor-pointer"
                   >
                     <CheckCheck className="h-4 w-4" />
                   </button>
@@ -206,11 +206,11 @@ export function NotificationBell() {
             </div>
 
           {/* Filter Tabs */}
-          <div className="flex flex-wrap items-center gap-2 border-b border-[#DEDBD1] bg-[#EEEBE5]/60 px-6 py-3.5 text-xs shrink-0">
+          <div className="flex flex-wrap items-center gap-2 border-b border-[#DEDBD1] bg-[#EEEBE5]/60 px-4 sm:px-6 py-3.5 text-xs shrink-0">
             <button
               type="button"
               onClick={() => setActiveTab("all")}
-              className={`min-h-[32px] rounded-full px-3 py-1 font-medium transition-colors cursor-pointer ${
+              className={`min-h-[44px] sm:min-h-[32px] rounded-full px-3.5 sm:px-3 py-1 font-medium transition-colors cursor-pointer ${
                 activeTab === "all"
                   ? "bg-[#082738] text-[#FDF8EC]"
                   : "text-[#082738]/75 hover:bg-[#FDF8EC]"
@@ -221,7 +221,7 @@ export function NotificationBell() {
             <button
               type="button"
               onClick={() => setActiveTab("critical")}
-              className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-full px-3 py-1 font-medium transition-colors cursor-pointer ${
+              className={`inline-flex min-h-[44px] sm:min-h-[32px] items-center gap-1.5 rounded-full px-3.5 sm:px-3 py-1 font-medium transition-colors cursor-pointer ${
                 activeTab === "critical"
                   ? "bg-[#F4E5C3] text-[#082738]"
                   : "text-[#082738]/75 hover:bg-[#FDF8EC]"
@@ -233,7 +233,7 @@ export function NotificationBell() {
             <button
               type="button"
               onClick={() => setActiveTab("regulatory")}
-              className={`inline-flex min-h-[32px] items-center gap-1.5 rounded-full px-3 py-1 font-medium transition-colors cursor-pointer ${
+              className={`inline-flex min-h-[44px] sm:min-h-[32px] items-center gap-1.5 rounded-full px-3.5 sm:px-3 py-1 font-medium transition-colors cursor-pointer ${
                 activeTab === "regulatory"
                   ? "bg-[#C4E0EB] text-[#082738]"
                   : "text-[#082738]/75 hover:bg-[#FDF8EC]"
@@ -244,7 +244,7 @@ export function NotificationBell() {
             <button
               type="button"
               onClick={() => setActiveTab("pipeline")}
-              className={`min-h-[32px] rounded-full px-3 py-1 font-medium transition-colors cursor-pointer ${
+              className={`min-h-[44px] sm:min-h-[32px] rounded-full px-3.5 sm:px-3 py-1 font-medium transition-colors cursor-pointer ${
                 activeTab === "pipeline"
                   ? "bg-[#C7E3DE] text-[#082738]"
                   : "text-[#082738]/75 hover:bg-[#FDF8EC]"
