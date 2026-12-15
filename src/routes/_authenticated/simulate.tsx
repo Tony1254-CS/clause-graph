@@ -608,7 +608,7 @@ function SimulatePage() {
           <div className="lg:col-span-6 flex flex-col min-w-0">
             <form
               onSubmit={onSubmit}
-              className="coastal-card flex flex-col justify-between h-full p-5 sm:p-7"
+              className="coastal-card !border-[1.5px] !border-[#082738]/30 flex flex-col justify-between h-full p-5 sm:p-7"
             >
               <div>
                 <div className="flex flex-wrap items-center justify-between gap-3">
@@ -730,7 +730,7 @@ function SimulatePage() {
                     content: `Direct Capital Exposure: ${formatUSD(totalExposure)} (${exposurePercentage.toFixed(1)}% of portfolio). Impacted Contracts: ${sortedImpacts.length} (${highSeverityCount} High, ${mediumSeverityCount} Medium). Executive Diagnosis: ${portResult.summary || "Evaluation completed."}`,
                     metadata: { totalExposure, exposurePercentage, highSeverityCount, mediumSeverityCount, impactsCount: sortedImpacts.length },
                   })}
-                  className="coastal-card flex flex-col h-full p-5 sm:p-7 space-y-5"
+                  className="coastal-card !border-[1.5px] !border-[#082738]/30 flex flex-col h-full p-5 sm:p-7 space-y-5"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DEDBD1] pb-3.5">
                     <div className="flex items-center gap-2">
@@ -826,7 +826,7 @@ function SimulatePage() {
                 </aside>
               ) : activeTab === "what-if" ? (
                 /* What-If Idle State */
-                <div className="flex flex-col items-center justify-center h-full rounded-[12px] border border-dashed border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-10 text-center min-h-[360px]">
+                <div className="flex flex-col items-center justify-center h-full rounded-[24px] border-[1.5px] border-dashed border-[#082738]/30 bg-[#FDF8EC] p-6 sm:p-10 text-center min-h-[360px]">
                   <div className="grid h-12 w-12 place-items-center rounded-full border border-[#DEDBD1] bg-[#F4E5C3] text-[#082738] mb-4">
                     <FlaskConical className="h-5 w-5" strokeWidth={1.75} />
                   </div>
@@ -846,7 +846,7 @@ function SimulatePage() {
                 </div>
               ) : (
                 /* Portfolio Idle State */
-                <div className="flex flex-col items-center justify-center h-full rounded-[12px] border border-dashed border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-10 text-center min-h-[360px]">
+                <div className="flex flex-col items-center justify-center h-full rounded-[24px] border-[1.5px] border-dashed border-[#082738]/30 bg-[#FDF8EC] p-6 sm:p-10 text-center min-h-[360px]">
                   <div className="grid h-12 w-12 place-items-center rounded-full border border-[#DEDBD1] bg-[#C7E3DE] text-[#082738] mb-4">
                     <Zap className="h-5 w-5" strokeWidth={1.75} />
                   </div>
@@ -868,7 +868,7 @@ function SimulatePage() {
             ) : (
               /* Supply Chain Result or Idle */
               chainResult ? (
-                <aside className="coastal-card flex flex-col h-full p-5 sm:p-7 space-y-5">
+                <aside className="coastal-card !border-[1.5px] !border-[#082738]/30 flex flex-col h-full p-5 sm:p-7 space-y-5">
                   <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DEDBD1] pb-3.5">
                     <div className="flex items-center gap-2">
                       <span className="h-2 w-2 rounded-full bg-[#082738]" />
@@ -947,7 +947,7 @@ function SimulatePage() {
                 </aside>
               ) : (
                 /* Supply Chain Idle State */
-                <div className="flex flex-col items-center justify-center h-full rounded-[12px] border border-dashed border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-10 text-center min-h-[360px]">
+                <div className="flex flex-col items-center justify-center h-full rounded-[24px] border-[1.5px] border-dashed border-[#082738]/30 bg-[#FDF8EC] p-6 sm:p-10 text-center min-h-[360px]">
                   <div className="grid h-12 w-12 place-items-center rounded-full border border-[#DEDBD1] bg-[#C4E0EB] text-[#082738] mb-4">
                     <Network className="h-5 w-5" strokeWidth={1.75} />
                   </div>

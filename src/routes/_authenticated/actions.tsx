@@ -650,6 +650,11 @@ function ActionsPage() {
                       const impactCount = impactCountOf(run);
                       const runExposure = exposureOf(run);
 
+                      const summaryText =
+                        run.result.summary ||
+                        run.input_regulation_text.slice(0, 90) ||
+                        "Simulation Execution";
+
                       return (
                         <tr
                           key={run.id}
@@ -657,9 +662,12 @@ function ActionsPage() {
                           className="group cursor-pointer transition-colors hover:bg-[#F4E5C3]/25"
                         >
                           {/* Summary */}
-                          <td className="px-4 sm:px-6 py-4 max-w-md">
-                            <div className="font-medium text-[#082738] line-clamp-1">
-                              {run.result.summary || run.input_regulation_text.slice(0, 90) || "Simulation Execution"}
+                          <td className="px-4 sm:px-6 py-4 max-w-[220px]">
+                            <div
+                              title={summaryText}
+                              className="font-medium text-[#082738] truncate"
+                            >
+                              {summaryText}
                             </div>
                           </td>
 

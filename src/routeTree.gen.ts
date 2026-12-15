@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as DocsRouteImport } from './routes/docs'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RefundRouteImport } from './routes/refund'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
@@ -28,6 +29,9 @@ import { Route as AuthenticatedReviewQueueRouteImport } from './routes/_authenti
 import { Route as AuthenticatedSimulateRouteImport } from './routes/_authenticated/simulate'
 import { Route as AuthenticatedSupplyChainRouteImport } from './routes/_authenticated/supply-chain'
 import { Route as AuthenticatedWhatIfRouteImport } from './routes/_authenticated/what-if'
+import { Route as ApiDocsRouteImport } from './routes/api/docs'
+import { Route as ApiDocsOpenapiRouteImport } from './routes/api/docs-openapi'
+import { Route as ApiDocsStreamRouteImport } from './routes/api/docs-stream'
 import { Route as AuthenticatedContractsIndexRouteImport } from './routes/_authenticated/contracts.index'
 import { Route as AuthenticatedContractsContractIdRouteImport } from './routes/_authenticated/contracts.$contractId'
 import { Route as AuthenticatedPredictiveRegulationIdRouteImport } from './routes/_authenticated/predictive.$regulationId'
@@ -52,6 +56,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DocsRoute = DocsRouteImport.update({
+  id: '/docs',
+  path: '/docs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacyRoute = PrivacyRouteImport.update({
@@ -137,6 +146,21 @@ const AuthenticatedWhatIfRoute = AuthenticatedWhatIfRouteImport.update({
   path: '/what-if',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const ApiDocsRoute = ApiDocsRouteImport.update({
+  id: '/api/docs',
+  path: '/api/docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDocsOpenapiRoute = ApiDocsOpenapiRouteImport.update({
+  id: '/api/docs-openapi',
+  path: '/api/docs-openapi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiDocsStreamRoute = ApiDocsStreamRouteImport.update({
+  id: '/api/docs-stream',
+  path: '/api/docs-stream',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedContractsIndexRoute =
   AuthenticatedContractsIndexRouteImport.update({
     id: '/',
@@ -206,6 +230,7 @@ const ApiPublicPaymentsWebhookRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/docs': typeof DocsRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -222,6 +247,9 @@ export interface FileRoutesByFullPath {
   '/simulate': typeof AuthenticatedSimulateRoute
   '/supply-chain': typeof AuthenticatedSupplyChainRoute
   '/what-if': typeof AuthenticatedWhatIfRoute
+  '/api/docs': typeof ApiDocsRoute
+  '/api/docs-openapi': typeof ApiDocsOpenapiRoute
+  '/api/docs-stream': typeof ApiDocsStreamRoute
   '/contracts/$contractId': typeof AuthenticatedContractsContractIdRoute
   '/predictive/$regulationId': typeof AuthenticatedPredictiveRegulationIdRoute
   '/regulations/$regId': typeof AuthenticatedRegulationsRegIdRoute
@@ -237,6 +265,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
+  '/docs': typeof DocsRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -252,6 +281,9 @@ export interface FileRoutesByTo {
   '/simulate': typeof AuthenticatedSimulateRoute
   '/supply-chain': typeof AuthenticatedSupplyChainRoute
   '/what-if': typeof AuthenticatedWhatIfRoute
+  '/api/docs': typeof ApiDocsRoute
+  '/api/docs-openapi': typeof ApiDocsOpenapiRoute
+  '/api/docs-stream': typeof ApiDocsStreamRoute
   '/contracts/$contractId': typeof AuthenticatedContractsContractIdRoute
   '/predictive/$regulationId': typeof AuthenticatedPredictiveRegulationIdRoute
   '/regulations/$regId': typeof AuthenticatedRegulationsRegIdRoute
@@ -269,6 +301,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
+  '/docs': typeof DocsRoute
   '/privacy': typeof PrivacyRoute
   '/refund': typeof RefundRoute
   '/reset-password': typeof ResetPasswordRoute
@@ -285,6 +318,9 @@ export interface FileRoutesById {
   '/_authenticated/simulate': typeof AuthenticatedSimulateRoute
   '/_authenticated/supply-chain': typeof AuthenticatedSupplyChainRoute
   '/_authenticated/what-if': typeof AuthenticatedWhatIfRoute
+  '/api/docs': typeof ApiDocsRoute
+  '/api/docs-openapi': typeof ApiDocsOpenapiRoute
+  '/api/docs-stream': typeof ApiDocsStreamRoute
   '/_authenticated/contracts/$contractId': typeof AuthenticatedContractsContractIdRoute
   '/_authenticated/predictive/$regulationId': typeof AuthenticatedPredictiveRegulationIdRoute
   '/_authenticated/regulations/$regId': typeof AuthenticatedRegulationsRegIdRoute
@@ -302,6 +338,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/auth'
+    | '/docs'
     | '/privacy'
     | '/refund'
     | '/reset-password'
@@ -318,6 +355,9 @@ export interface FileRouteTypes {
     | '/simulate'
     | '/supply-chain'
     | '/what-if'
+    | '/api/docs'
+    | '/api/docs-openapi'
+    | '/api/docs-stream'
     | '/contracts/$contractId'
     | '/predictive/$regulationId'
     | '/regulations/$regId'
@@ -333,6 +373,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/auth'
+    | '/docs'
     | '/privacy'
     | '/refund'
     | '/reset-password'
@@ -348,6 +389,9 @@ export interface FileRouteTypes {
     | '/simulate'
     | '/supply-chain'
     | '/what-if'
+    | '/api/docs'
+    | '/api/docs-openapi'
+    | '/api/docs-stream'
     | '/contracts/$contractId'
     | '/predictive/$regulationId'
     | '/regulations/$regId'
@@ -364,6 +408,7 @@ export interface FileRouteTypes {
     | '/'
     | '/_authenticated'
     | '/auth'
+    | '/docs'
     | '/privacy'
     | '/refund'
     | '/reset-password'
@@ -380,6 +425,9 @@ export interface FileRouteTypes {
     | '/_authenticated/simulate'
     | '/_authenticated/supply-chain'
     | '/_authenticated/what-if'
+    | '/api/docs'
+    | '/api/docs-openapi'
+    | '/api/docs-stream'
     | '/_authenticated/contracts/$contractId'
     | '/_authenticated/predictive/$regulationId'
     | '/_authenticated/regulations/$regId'
@@ -397,10 +445,14 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
+  DocsRoute: typeof DocsRoute
   PrivacyRoute: typeof PrivacyRoute
   RefundRoute: typeof RefundRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   TermsRoute: typeof TermsRoute
+  ApiDocsRoute: typeof ApiDocsRoute
+  ApiDocsOpenapiRoute: typeof ApiDocsOpenapiRoute
+  ApiDocsStreamRoute: typeof ApiDocsStreamRoute
   ApiPublicHealthRoute: typeof ApiPublicHealthRoute
   ApiPublicVerifyCitationsRoute: typeof ApiPublicVerifyCitationsRoute
   ApiPublicPaymentsWebhookRoute: typeof ApiPublicPaymentsWebhookRoute
@@ -427,6 +479,13 @@ declare module '@tanstack/react-router' {
       path: '/auth'
       fullPath: '/auth'
       preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/docs': {
+      id: '/docs'
+      path: '/docs'
+      fullPath: '/docs'
+      preLoaderRoute: typeof DocsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacy': {
@@ -540,6 +599,27 @@ declare module '@tanstack/react-router' {
       fullPath: '/what-if'
       preLoaderRoute: typeof AuthenticatedWhatIfRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/docs': {
+      id: '/api/docs'
+      path: '/api/docs'
+      fullPath: '/api/docs'
+      preLoaderRoute: typeof ApiDocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/docs-openapi': {
+      id: '/api/docs-openapi'
+      path: '/api/docs-openapi'
+      fullPath: '/api/docs-openapi'
+      preLoaderRoute: typeof ApiDocsOpenapiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/docs-stream': {
+      id: '/api/docs-stream'
+      path: '/api/docs-stream'
+      fullPath: '/api/docs-stream'
+      preLoaderRoute: typeof ApiDocsStreamRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/contracts/': {
       id: '/_authenticated/contracts/'
@@ -701,10 +781,14 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
+  DocsRoute: DocsRoute,
   PrivacyRoute: PrivacyRoute,
   RefundRoute: RefundRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   TermsRoute: TermsRoute,
+  ApiDocsRoute: ApiDocsRoute,
+  ApiDocsOpenapiRoute: ApiDocsOpenapiRoute,
+  ApiDocsStreamRoute: ApiDocsStreamRoute,
   ApiPublicHealthRoute: ApiPublicHealthRoute,
   ApiPublicVerifyCitationsRoute: ApiPublicVerifyCitationsRoute,
   ApiPublicPaymentsWebhookRoute: ApiPublicPaymentsWebhookRoute,
