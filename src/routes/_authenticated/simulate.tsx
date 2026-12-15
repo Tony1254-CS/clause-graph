@@ -7,7 +7,6 @@ import {
   Zap, 
   AlertTriangle, 
   Loader2, 
-  Sparkles, 
   LayoutList, 
   LayoutGrid, 
   ShieldAlert, 
@@ -99,14 +98,14 @@ export const Route = createFileRoute("/_authenticated/simulate")({
 const SEV_ORDER: Record<Severity, number> = { high: 0, medium: 1, low: 2 };
 const SEV_LABEL: Record<Severity, string> = { high: "High", medium: "Medium", low: "Low" };
 const SEV_DOT: Record<Severity, string> = {
-  high: "bg-[var(--risk)] shadow-[0_0_8px_var(--risk)]",
-  medium: "bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.6)]",
-  low: "bg-blue-400 shadow-[0_0_8px_rgba(96,165,250,0.6)]",
+  high: "bg-[#FDF8EC]",
+  medium: "bg-[#082738]",
+  low: "bg-[#082738]/60",
 };
 const SEV_BADGE: Record<Severity, string> = {
-  high: "text-[var(--risk)] border-[var(--risk)]/30 bg-[var(--risk)]/10",
-  medium: "text-amber-400 border-amber-500/30 bg-amber-500/10",
-  low: "text-blue-400 border-blue-500/30 bg-blue-500/10",
+  high: "on-navy text-[#FDF8EC] border-[#082738] bg-[#082738]",
+  medium: "text-[#082738] border-[#DEDBD1] bg-[#F4E5C3]",
+  low: "text-[#082738] border-[#DEDBD1] bg-[#C7E3DE]",
 };
 
 interface PresetScenario {
@@ -456,58 +455,42 @@ function SimulatePage() {
 
   return (
     <AppShell>
-      <div className="w-full max-w-[1400px] mx-auto space-y-8">
-        
+      <div className="w-full max-w-[1400px] mx-auto space-y-6 sm:space-y-8 pb-12">
         {/* Top Header & Context Banner */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[var(--hairline)]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-5 border-b border-[#DEDBD1]">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--brass)]">
-                Regulatory Impact Engine &middot; Unified Blast Center
-              </p>
-            </div>
-            <h1 className="mt-2 text-2xl sm:text-3xl font-display font-semibold tracking-tight text-foreground">
+            <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
               Simulate Regulatory Propagation
             </h1>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground max-w-2xl">
-              Cross-reference draft legislation, agency rules, or statutory directives against your direct contract agreements and multi-hop upstream supply chain vendors.
-            </p>
           </div>
 
           {/* Quick Metrics Ribbon based on active scope */}
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full lg:w-auto">
             {activeTab === "portfolio" ? (
               <>
-                <div className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 px-4 py-2.5 backdrop-blur-md">
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Portfolio Base</span>
-                  <span className="font-mono text-sm font-semibold text-foreground">{contracts.length} Agreements ({formatUSD(portfolioTotalValue)})</span>
+                <div className="flex items-center rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] px-4 py-2.5">
+                  <span className="font-mono text-[13px] font-medium text-[#082738]">{contracts.length} Agreements ({formatUSD(portfolioTotalValue)})</span>
                 </div>
-                <div className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 px-4 py-2.5 backdrop-blur-md">
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Frameworks</span>
-                  <span className="font-mono text-sm font-semibold text-foreground">{regulations.length} Indexed</span>
+                <div className="flex items-center rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] px-4 py-2.5">
+                  <span className="font-mono text-[13px] font-medium text-[#082738]">{regulations.length} Indexed</span>
                 </div>
               </>
             ) : activeTab === "supply-chain" ? (
               <>
-                <div className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 px-4 py-2.5 backdrop-blur-md">
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Network Depth</span>
-                  <span className="font-mono text-sm font-semibold text-foreground">{tierCount} Upstream Tiers</span>
+                <div className="flex items-center rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] px-4 py-2.5">
+                  <span className="font-mono text-[13px] font-medium text-[#082738]">{tierCount} Upstream Tiers</span>
                 </div>
-                <div className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 px-4 py-2.5 backdrop-blur-md">
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Mapped Entities</span>
-                  <span className="font-mono text-sm font-semibold text-foreground">{chain.nodes.length} Nodes ({chain.edges.length} SLA Edges)</span>
+                <div className="flex items-center rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] px-4 py-2.5">
+                  <span className="font-mono text-[13px] font-medium text-[#082738]">{chain.nodes.length} Nodes ({chain.edges.length} SLA Edges)</span>
                 </div>
               </>
             ) : (
               <>
-                <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 backdrop-blur-md">
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-amber-400 font-semibold">Sandbox Execution</span>
-                  <span className="font-mono text-sm font-semibold text-foreground">Isolated Run Mode</span>
+                <div className="flex items-center rounded-[12px] border border-[#DEDBD1] bg-[#F4E5C3] px-4 py-2.5">
+                  <span className="font-mono text-[13px] font-medium text-[#082738]">Isolated Run Mode</span>
                 </div>
-                <div className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 px-4 py-2.5 backdrop-blur-md">
-                  <span className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Target Corpus</span>
-                  <span className="font-mono text-sm font-semibold text-foreground">{contracts.length} Active Instruments</span>
+                <div className="flex items-center rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] px-4 py-2.5">
+                  <span className="font-mono text-[13px] font-medium text-[#082738]">{contracts.length} Active Instruments</span>
                 </div>
               </>
             )}
@@ -515,25 +498,20 @@ function SimulatePage() {
         </div>
 
         {/* Engine Scope Switcher (Segmented Tab Bar) */}
-        <div className="flex flex-wrap lg:flex-nowrap items-center justify-between gap-3 p-2 rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/70 backdrop-blur-xl shadow-sm">
-          <div className="inline-flex items-center rounded-xl switcher-track p-1 gap-1.5 shrink-0">
+        <div className="coastal-card p-3 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
             {/* Direct Portfolio Tab Button */}
             <button
               type="button"
               onClick={() => handleTabChange("portfolio")}
-              className={`group relative inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 min-h-[44px] text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === "portfolio"
-                  ? "bg-[var(--brass)] text-[var(--primary-foreground)] shadow-sm ring-1 ring-black/10 dark:ring-white/20"
-                  : "text-muted-foreground hover:text-foreground hover:bg-white/60 dark:hover:bg-white/[0.08]"
+                  ? "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
+                  : "bg-[#EEEBE5] text-[#082738] border-[#DEDBD1] hover:bg-[#F4E5C3]/50"
               }`}
             >
-              <Zap className={`h-3.5 w-3.5 transition-transform group-hover:scale-110 ${activeTab === "portfolio" ? "fill-current" : "text-[var(--brass)]"}`} />
               <span>Direct Portfolio</span>
-              <span className={`font-mono text-[10px] px-1.5 py-0.5 rounded-full border ${
-                activeTab === "portfolio"
-                  ? "bg-black/20 text-[var(--primary-foreground)] border-black/20 font-bold"
-                  : "bg-black/5 dark:bg-white/[0.05] text-foreground border-[var(--hairline)] dark:border-white/10"
-              }`}>
+              <span className="font-mono text-[11px] px-2 py-0.5 rounded-full border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738]">
                 {contracts.length}
               </span>
             </button>
@@ -542,19 +520,15 @@ function SimulatePage() {
             <button
               type="button"
               onClick={() => handleTabChange("supply-chain")}
-              className={`group relative inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 min-h-[44px] text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === "supply-chain"
-                  ? "bg-[var(--brass)] text-[var(--primary-foreground)] shadow-sm ring-1 ring-black/10 dark:ring-white/20"
-                  : "text-muted-foreground hover:text-foreground hover:bg-white/60 dark:hover:bg-white/[0.08]"
+                  ? "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
+                  : "bg-[#EEEBE5] text-[#082738] border-[#DEDBD1] hover:bg-[#F4E5C3]/50"
               }`}
             >
-              <Network className={`h-3.5 w-3.5 transition-transform group-hover:scale-110 ${activeTab === "supply-chain" ? "text-[var(--primary-foreground)]" : "text-[var(--brass)]"}`} />
+              <Network className="h-3.5 w-3.5" />
               <span>Supply Chain Cascade</span>
-              <span className={`font-mono text-[10px] px-1.5 py-0.5 rounded-full border ${
-                activeTab === "supply-chain"
-                  ? "bg-black/20 text-[var(--primary-foreground)] border-black/20 font-bold"
-                  : "bg-black/5 dark:bg-white/[0.05] text-foreground border-[var(--hairline)] dark:border-white/10"
-              }`}>
+              <span className="font-mono text-[11px] px-2 py-0.5 rounded-full border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738]">
                 {chain.nodes.length} nodes
               </span>
             </button>
@@ -563,52 +537,30 @@ function SimulatePage() {
             <button
               type="button"
               onClick={() => handleTabChange("what-if")}
-              className={`group relative inline-flex items-center gap-2 rounded-lg px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider transition-all duration-200 cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 min-h-[44px] text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === "what-if"
-                  ? "bg-[var(--brass)] text-[var(--primary-foreground)] shadow-sm ring-1 ring-black/10 dark:ring-white/20"
-                  : "text-muted-foreground hover:text-foreground hover:bg-white/60 dark:hover:bg-white/[0.08]"
+                  ? "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
+                  : "bg-[#EEEBE5] text-[#082738] border-[#DEDBD1] hover:bg-[#F4E5C3]/50"
               }`}
             >
-              <FlaskConical className={`h-3.5 w-3.5 transition-transform group-hover:scale-110 ${activeTab === "what-if" ? "text-[var(--primary-foreground)]" : "text-[var(--brass)]"}`} />
+              <FlaskConical className="h-3.5 w-3.5" />
               <span>What-If Sandbox</span>
-              <span className={`font-mono text-[10px] px-1.5 py-0.5 rounded-full border ${
-                activeTab === "what-if"
-                  ? "bg-black/20 text-[var(--primary-foreground)] border-black/20 font-bold"
-                  : "bg-black/5 dark:bg-white/[0.05] text-foreground border-[var(--hairline)] dark:border-white/10"
-              }`}>
+              <span className="font-mono text-[11px] px-2 py-0.5 rounded-full border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738]">
                 Isolated
               </span>
             </button>
           </div>
-
-          {/* Right Status Capsule */}
-          <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/5 bg-white/[0.02] text-[11px] text-muted-foreground font-mono truncate max-w-sm ml-auto">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--brass)] animate-pulse shrink-0" />
-            <span className="truncate">
-              {activeTab === "portfolio"
-                ? "Direct Contract SLAs & Capital Exposure"
-                : activeTab === "supply-chain"
-                ? "3-Hop Vendor Dependencies"
-                : "Adversarial Compliance Lab"}
-            </span>
-          </div>
         </div>
 
         {/* Preset Stress Test Scenarios Bar */}
-        <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/40 p-4 backdrop-blur-xl">
-          <div className="flex items-center justify-between gap-3 mb-3">
-            <div className="flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-[var(--brass)]" />
-              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
-                Pre-Configured Stress Test Scenarios
-              </span>
-            </div>
-            <span className="text-[11px] text-muted-foreground font-mono">
-              Click any scenario to load into your active simulator
+        <div className="coastal-card p-4 sm:p-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
+            <span className="text-[13px] font-semibold text-[#082738]">
+              Pre-configured stress test scenarios
             </span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             {PRESET_SCENARIOS.map((p) => {
               const isSelected = activeScenarioId === p.id;
               const isRecommendedForCurrentTab = p.scope === activeTab;
@@ -625,30 +577,25 @@ function SimulatePage() {
                     content: `Preset Stress Test Scenario '${p.title}' [${p.tag}]. Sector: ${p.sector}, Scope: ${p.scope}. Prompt draft: ${p.text.slice(0, 160)}...`,
                     metadata: { tag: p.tag, sector: p.sector, scope: p.scope },
                   })}
-                  className={`group relative text-left rounded-xl border p-3 transition-all duration-200 cursor-pointer ${
+                  className={`group relative text-left rounded-[12px] border p-3.5 min-h-[44px] transition-colors cursor-pointer ${
                     isSelected
-                      ? "scenario-card-selected"
+                      ? "bg-[#C7E3DE] border-[#082738]"
                       : isRecommendedForCurrentTab
-                      ? "scenario-card-recommended"
-                      : "scenario-card opacity-90 hover:opacity-100"
+                      ? "bg-[#F4E5C3]/75 border-[#DEDBD1] hover:border-[#082738]/40"
+                      : "bg-[#EEEBE5]/60 border-[#DEDBD1] hover:bg-[#FDF8EC] hover:border-[#082738]/35"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1 mb-1">
-                    <span className="font-mono text-[10px] font-semibold text-[var(--brass)] uppercase tracking-wider truncate">
+                    <span className="font-mono text-[11px] font-medium text-[#082738]/70 truncate">
                       {p.tag}
                     </span>
                     {isSelected ? (
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[var(--brass)] shrink-0" />
-                    ) : isRecommendedForCurrentTab ? (
-                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--brass)]/70 shrink-0" title="Recommended for active mode" />
+                      <CheckCircle2 className="h-4 w-4 text-[#082738] shrink-0" />
                     ) : null}
                   </div>
-                  <h4 className="font-display text-xs font-semibold text-foreground group-hover:text-[var(--brass)] transition-colors truncate">
+                  <h4 className="font-editorial text-[15px] text-[#082738] truncate">
                     {p.title}
                   </h4>
-                  <p className="text-[11px] text-muted-foreground mt-0.5 truncate">
-                    {p.sector} &middot; <span className="uppercase text-[9px] font-mono">{p.scope}</span>
-                  </p>
                 </button>
               );
             })}
@@ -657,20 +604,16 @@ function SimulatePage() {
 
         {/* Top 2 Cards: Left = Regulation Input, Right = Dynamic Assessment */}
         <div className="grid gap-6 lg:grid-cols-12 items-stretch">
-          
           {/* Top Left (6 cols): Shared Input Card */}
-          <div className="lg:col-span-6 flex flex-col">
+          <div className="lg:col-span-6 flex flex-col min-w-0">
             <form
               onSubmit={onSubmit}
-              className="group relative flex flex-col justify-between h-full overflow-hidden rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-6 sm:p-7 backdrop-blur-xl transition-all duration-300 ease-out hover:border-[color-mix(in_oklab,var(--brass)_45%,transparent)] hover:shadow-[0_20px_50px_-18px_rgba(94,234,212,0.22)]"
+              className="coastal-card flex flex-col justify-between h-full p-5 sm:p-7"
             >
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--brass)] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-              <div className="pointer-events-none absolute -right-20 -top-20 h-44 w-44 rounded-full bg-[var(--brass)]/10 blur-3xl" />
-
               <div>
-                <div className="flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-2.5">
-                    <div className="grid h-8 w-8 place-items-center rounded-xl border border-white/5 bg-white/[0.04] text-[var(--brass)] transition-all duration-300 group-hover:border-[var(--hairline-strong)] group-hover:bg-[color-mix(in_oklab,var(--brass)_15%,transparent)]">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#DEDBD1] bg-[#F4E5C3] text-[#082738]">
                       {activeTab === "portfolio" ? (
                         <Zap className="h-4 w-4" />
                       ) : activeTab === "supply-chain" ? (
@@ -679,21 +622,14 @@ function SimulatePage() {
                         <FlaskConical className="h-4 w-4" />
                       )}
                     </div>
-                    <div>
-                      <h2 className="font-display text-[17px] font-semibold tracking-tight text-foreground">
+                    <div className="min-w-0">
+                      <h2 className="font-editorial text-[20px] leading-[1.2] tracking-tight text-[#082738]">
                         {activeTab === "portfolio"
-                          ? "Proposed Regulatory Mandate"
+                          ? "Proposed regulatory mandate"
                           : activeTab === "supply-chain"
-                          ? "Upstream Disruption Directive"
-                          : "Adversarial Synthetic Rule Formulation"}
+                          ? "Upstream disruption directive"
+                          : "Adversarial synthetic rule"}
                       </h2>
-                      <p className="text-xs text-muted-foreground">
-                        {activeTab === "portfolio" 
-                          ? "Input amendment to calculate direct portfolio blast radius" 
-                          : activeTab === "supply-chain"
-                          ? "Input rule to trace 3-hop supplier breach & frustration risks"
-                          : "Input hypothetical statutory decree to test isolated contract fragility"}
-                      </p>
                     </div>
                   </div>
 
@@ -702,9 +638,9 @@ function SimulatePage() {
                       type="button"
                       onClick={handleReset}
                       disabled={currentLoading}
-                      className="inline-flex items-center gap-1 rounded-full border border-white/5 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-muted-foreground hover:text-foreground hover:bg-white/[0.08] transition-colors cursor-pointer"
+                      className="coastal-pill-outline py-1.5 px-3 text-[12px] min-h-[36px] inline-flex items-center gap-1.5 cursor-pointer"
                     >
-                      <RotateCcw className="h-3 w-3" />
+                      <RotateCcw className="h-3.5 w-3.5" />
                       <span>Clear</span>
                     </button>
                   )}
@@ -727,10 +663,10 @@ function SimulatePage() {
                     }
                     rows={8}
                     disabled={currentLoading}
-                    className="w-full resize-none rounded-xl border search-input-theme p-4 text-[13.5px] leading-relaxed text-foreground placeholder:text-muted-foreground/60 focus:border-[var(--hairline-strong)] focus:outline-none focus:ring-1 focus:ring-[var(--brass)] duration-200 transition-all font-sans"
+                    className="coastal-input w-full resize-none rounded-[12px] p-4 text-[14px] leading-relaxed text-[#082738] placeholder:text-[#082738]/45 font-sans"
                   />
                   {text && (
-                    <span className="absolute bottom-3 right-3 font-mono text-[10px] select-none px-2 py-0.5 rounded border char-counter-pill">
+                    <span className="absolute bottom-3 right-3 font-mono text-[11px] select-none px-2.5 py-0.5 rounded-full border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738]">
                       {text.length} chars &middot; ~{Math.ceil(text.split(/\s+/).length)} words
                     </span>
                   )}
@@ -738,33 +674,22 @@ function SimulatePage() {
               </div>
 
               {/* Action Bar */}
-              <div className="mt-5 pt-4 border-t border-[var(--hairline)]">
-                <div className="flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                    <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--brass)] shadow-[0_0_8px_var(--brass)]" />
-                    <span>
-                      {activeTab === "portfolio"
-                        ? "Deterministic semantic vector mapping"
-                        : activeTab === "supply-chain"
-                        ? "Recursive multi-tier cascade traversal"
-                        : "Adversarial isolated sandbox execution (zero filing impact)"}
-                    </span>
-                  </div>
-
+              <div className="mt-5 pt-4 border-t border-[#DEDBD1]">
+                <div className="flex items-center justify-end gap-4">
                   <button
                     type="submit"
                     disabled={!text.trim() || currentLoading}
-                    className="relative inline-flex items-center justify-center gap-2 rounded-full bg-[var(--brass)] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--primary-foreground)] shadow-[0_10px_30px_-10px_rgba(94,234,212,0.45)] hover:bg-[var(--brass-strong)] hover:shadow-[0_14px_36px_-8px_rgba(94,234,212,0.6)] active:scale-[0.98] disabled:opacity-40 disabled:cursor-not-allowed transition-all duration-200 cursor-pointer"
+                    className="coastal-pill-btn w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 text-[13px] font-medium min-h-[44px] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     {currentLoading ? (
                       <>
-                        <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2.2} />
+                        <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} />
                         <span>Propagating Blast Radius&hellip;</span>
                       </>
                     ) : (
                       <>
                         {activeTab === "portfolio" ? (
-                          <Zap className="h-4 w-4 fill-current" />
+                          <Zap className="h-4 w-4" />
                         ) : activeTab === "supply-chain" ? (
                           <Waves className="h-4 w-4" />
                         ) : (
@@ -783,7 +708,7 @@ function SimulatePage() {
                 </div>
 
                 {currentError && (
-                  <div className="mt-4 flex items-center gap-2.5 rounded-xl border border-[var(--risk)]/20 bg-[var(--risk)]/10 px-4 py-3 text-xs text-[var(--risk)] animate-in fade-in duration-200">
+                  <div className="mt-4 flex items-center gap-2.5 rounded-[10px] border border-[#082738]/25 bg-[#F4E5C3] px-4 py-3 text-[13px] font-medium text-[#082738]">
                     <AlertTriangle className="h-4 w-4 shrink-0" strokeWidth={2} />
                     <span>{currentError}</span>
                   </div>
@@ -793,7 +718,7 @@ function SimulatePage() {
           </div>
 
           {/* Top Right (6 cols): Result or Idle based on activeTab */}
-          <div className="lg:col-span-6 flex flex-col">
+          <div className="lg:col-span-6 flex flex-col min-w-0">
             {activeTab === "portfolio" || activeTab === "what-if" ? (
               portResult ? (
                 /* Direct Portfolio / What-If Sandbox Result */
@@ -805,68 +730,66 @@ function SimulatePage() {
                     content: `Direct Capital Exposure: ${formatUSD(totalExposure)} (${exposurePercentage.toFixed(1)}% of portfolio). Impacted Contracts: ${sortedImpacts.length} (${highSeverityCount} High, ${mediumSeverityCount} Medium). Executive Diagnosis: ${portResult.summary || "Evaluation completed."}`,
                     metadata: { totalExposure, exposurePercentage, highSeverityCount, mediumSeverityCount, impactsCount: sortedImpacts.length },
                   })}
-                  className="group relative flex flex-col h-full rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-6 sm:p-7 backdrop-blur-xl shadow-[var(--shadow-soft)] space-y-5 animate-in fade-in duration-300 transition-all duration-300 hover:border-[color-mix(in_oklab,var(--risk)_40%,transparent)] hover:shadow-[0_20px_50px_-18px_rgba(225,82,75,0.22)]"
+                  className="coastal-card flex flex-col h-full p-5 sm:p-7 space-y-5"
                 >
-                  <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--risk)] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-
-                  <div className="flex items-center justify-between border-b border-[var(--hairline)] pb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DEDBD1] pb-3.5">
                     <div className="flex items-center gap-2">
-                      <span className="flex h-2 w-2 rounded-full bg-[var(--risk)] shadow-[0_0_8px_var(--risk)] animate-pulse" />
-                      <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--risk)]">
-                        {activeTab === "what-if" ? "What-If Shockwave Assessment" : "Portfolio Blast Assessment"}
+                      <span className="h-2 w-2 rounded-full bg-[#082738]" />
+                      <p className="text-[12px] font-semibold text-[#082738]">
+                        {activeTab === "what-if" ? "What-if shockwave assessment" : "Portfolio blast assessment"}
                       </p>
                     </div>
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       {activeTab === "what-if" && (
-                        <span className="font-mono text-[9px] uppercase tracking-wider text-amber-400 border border-amber-500/30 rounded-full px-2.5 py-0.5 bg-amber-500/10">
+                        <span className="font-mono text-[11px] font-medium text-[#082738] border border-[#DEDBD1] rounded-full px-2.5 py-0.5 bg-[#F4E5C3]">
                           Isolated Sandbox
                         </span>
                       )}
                       {portResult.fallback && (
-                        <span className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground border border-[var(--hairline)] rounded-full px-2.5 py-0.5 bg-white/[0.03]">
+                        <span className="font-mono text-[11px] font-medium text-[#082738] border border-[#DEDBD1] rounded-full px-2.5 py-0.5 bg-[#EEEBE5]">
                           Evaluation Seed
                         </span>
                       )}
-                      <span className="font-mono text-[10px] text-emerald-400 border border-emerald-500/30 rounded-full px-2 py-0.5 bg-emerald-500/10">
+                      <span className="font-mono text-[11px] font-medium text-[#082738] border border-[#DEDBD1] rounded-full px-2.5 py-0.5 bg-[#C7E3DE]">
                         Evaluated Live
                       </span>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-[16px] border border-[var(--risk)]/25 bg-gradient-to-br from-[var(--risk)]/15 via-[var(--risk)]/5 to-transparent p-5 backdrop-blur-md">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-[12px] border border-[#DEDBD1] bg-[#F4E5C3] p-5">
                     <div className="sm:col-span-2">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground font-medium">
-                        Direct Capital Exposure
+                      <p className="text-[11px] font-medium text-[#082738]/75">
+                        Direct capital exposure
                       </p>
-                      <p className="mt-1 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--risk)] tabular-nums">
+                      <p className="mt-1 stat-number text-[30px] sm:text-[34px] leading-tight text-[#082738] tabular-nums">
                         {formatUSD(totalExposure)}
                       </p>
-                      <p className="text-xs text-muted-foreground mt-0.5">
-                        Represents <span className="font-semibold text-foreground font-mono">{exposurePercentage.toFixed(1)}%</span> of active portfolio value
+                      <p className="text-[12px] text-[#082738]/80 mt-1">
+                        Represents <span className="font-semibold font-mono">{exposurePercentage.toFixed(1)}%</span> of active portfolio value
                       </p>
                     </div>
-                    <div className="flex flex-col justify-center sm:items-end border-t sm:border-t-0 sm:border-l border-[var(--hairline)] pt-3 sm:pt-0 sm:pl-4">
-                      <span className="font-mono text-xl font-bold text-foreground tabular-nums">
+                    <div className="flex flex-col justify-center sm:items-end border-t sm:border-t-0 sm:border-l border-[#082738]/20 pt-3 sm:pt-0 sm:pl-4">
+                      <span className="stat-number text-[24px] text-[#082738] tabular-nums">
                         {sortedImpacts.length}
                       </span>
-                      <span className="text-xs text-muted-foreground">Impacted Contracts</span>
-                      <div className="flex items-center gap-1.5 mt-2 font-mono text-[10px]">
-                        <span className="text-[var(--risk)] font-semibold">{highSeverityCount} High</span>
-                        <span className="text-muted-foreground">&middot;</span>
-                        <span className="text-amber-400 font-semibold">{mediumSeverityCount} Med</span>
+                      <span className="text-[12px] font-medium text-[#082738]">Impacted Contracts</span>
+                      <div className="flex items-center gap-1.5 mt-1 font-mono text-[11px] text-[#082738]/80">
+                        <span>{highSeverityCount} High</span>
+                        <span>&middot;</span>
+                        <span>{mediumSeverityCount} Med</span>
                       </div>
                     </div>
                   </div>
 
                   {portResult.summary && (
-                    <div className="rounded-[14px] border border-white/5 bg-white/[0.02] p-3.5">
+                    <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4">
                       <div className="flex items-center justify-between mb-1">
-                        <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--brass)] font-semibold">
-                          Executive Diagnosis
+                        <p className="text-[11px] font-semibold text-[#082738]">
+                          Executive diagnosis
                         </p>
-                        <span className="text-[10px] font-mono text-muted-foreground">Vector Alignment</span>
+                        <span className="text-[11px] font-mono text-[#082738]/60">Vector Alignment</span>
                       </div>
-                      <p className="text-xs sm:text-[13px] leading-relaxed text-muted-foreground line-clamp-3">
+                      <p className="text-[13px] leading-relaxed text-[#082738]/85 line-clamp-3">
                         {portResult.summary}
                       </p>
                     </div>
@@ -874,11 +797,11 @@ function SimulatePage() {
 
                   <div className="flex-1 flex flex-col min-h-0">
                     <div className="flex items-center justify-between mb-2">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-semibold">
-                        Ranked Exposure ({sortedImpacts.length})
+                      <p className="text-[12px] font-medium text-[#082738]/70">
+                        Ranked exposure ({sortedImpacts.length})
                       </p>
-                      <a href="#portfolio-table" className="font-mono text-[10px] text-[var(--brass)] hover:underline">
-                        View Breakdown &darr;
+                      <a href="#portfolio-table" className="text-[12px] font-medium text-[#082738] hover:underline">
+                        View breakdown &darr;
                       </a>
                     </div>
 
@@ -887,14 +810,14 @@ function SimulatePage() {
                         const c = resolveContract(i.contract_id);
                         if (!c) return null;
                         return (
-                          <li key={i.contract_id} className="rounded-xl border border-white/5 bg-white/[0.02] p-2.5">
-                            <div className="flex items-center justify-between text-xs">
-                              <span className="font-mono font-semibold text-[var(--brass)]">{c.id}</span>
-                              <span className={`px-2 py-0.5 rounded-full text-[9px] font-mono border ${SEV_BADGE[i.severity]}`}>
+                          <li key={i.contract_id} className="rounded-[10px] border border-[#DEDBD1] bg-[#FDF8EC] p-2.5">
+                            <div className="flex items-center justify-between gap-2 text-[12px]">
+                              <span className="font-mono font-medium text-[#082738] truncate">{c.id}</span>
+                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-medium border shrink-0 ${SEV_BADGE[i.severity]}`}>
                                 {SEV_LABEL[i.severity]}
                               </span>
                             </div>
-                            <p className="text-xs font-medium text-foreground truncate mt-0.5">{c.name}</p>
+                            <p className="text-[13px] font-medium text-[#082738] truncate mt-0.5">{c.name}</p>
                           </li>
                         );
                       })}
@@ -903,40 +826,40 @@ function SimulatePage() {
                 </aside>
               ) : activeTab === "what-if" ? (
                 /* What-If Idle State */
-                <div className="group relative flex flex-col items-center justify-center h-full rounded-[20px] border border-[var(--hairline)] border-dashed bg-[var(--surface-raised)]/60 p-8 sm:p-12 text-center text-muted-foreground backdrop-blur-xl transition-all duration-300 min-h-[380px]">
-                  <div className="grid h-14 w-14 place-items-center rounded-2xl border border-white/5 bg-white/[0.04] text-amber-400 mb-4">
-                    <FlaskConical className="h-6 w-6" strokeWidth={1.5} />
+                <div className="flex flex-col items-center justify-center h-full rounded-[12px] border border-dashed border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-10 text-center min-h-[360px]">
+                  <div className="grid h-12 w-12 place-items-center rounded-full border border-[#DEDBD1] bg-[#F4E5C3] text-[#082738] mb-4">
+                    <FlaskConical className="h-5 w-5" strokeWidth={1.75} />
                   </div>
-                  <h3 className="font-display text-base font-semibold text-foreground">
-                    What-If Sandbox Lab Ready
+                  <h3 className="font-editorial text-[22px] tracking-tight text-[#082738]">
+                    What-If sandbox lab ready
                   </h3>
-                  <p className="mt-2 max-w-sm text-xs leading-relaxed text-muted-foreground">
+                  <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-[#082738]/70">
                     Select a synthetic scenario above or formulate your own rule on the left. Runs in an isolated sandbox with zero filings impact.
                   </p>
                   <button
                     type="button"
                     onClick={() => handleSelectPreset(PRESET_SCENARIOS[2])}
-                    className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-4 py-1.5 font-mono text-xs text-amber-400 hover:bg-amber-500/20 transition-all cursor-pointer"
+                    className="coastal-pill-outline mt-5 px-4 py-2 text-[13px] font-medium min-h-[44px] cursor-pointer"
                   >
                     <span>Load AI Act Tightening Scenario &rarr;</span>
                   </button>
                 </div>
               ) : (
                 /* Portfolio Idle State */
-                <div className="group relative flex flex-col items-center justify-center h-full rounded-[20px] border border-[var(--hairline)] border-dashed bg-[var(--surface-raised)]/60 p-8 sm:p-12 text-center text-muted-foreground backdrop-blur-xl transition-all duration-300 min-h-[380px]">
-                  <div className="grid h-14 w-14 place-items-center rounded-2xl border border-white/5 bg-white/[0.04] text-[var(--brass)] mb-4">
-                    <Zap className="h-6 w-6" strokeWidth={1.5} />
+                <div className="flex flex-col items-center justify-center h-full rounded-[12px] border border-dashed border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-10 text-center min-h-[360px]">
+                  <div className="grid h-12 w-12 place-items-center rounded-full border border-[#DEDBD1] bg-[#C7E3DE] text-[#082738] mb-4">
+                    <Zap className="h-5 w-5" strokeWidth={1.75} />
                   </div>
-                  <h3 className="font-display text-base font-semibold text-foreground">
-                    Direct Portfolio Engine Ready
+                  <h3 className="font-editorial text-[22px] tracking-tight text-[#082738]">
+                    Direct portfolio engine ready
                   </h3>
-                  <p className="mt-2 max-w-sm text-xs leading-relaxed text-muted-foreground">
+                  <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-[#082738]/70">
                     Click a preset scenario above or paste statutory text to compute direct contractual blast radius.
                   </p>
                   <button
                     type="button"
                     onClick={() => handleSelectPreset(PRESET_SCENARIOS[0])}
-                    className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-[color-mix(in_oklab,var(--brass)_30%,transparent)] bg-[color-mix(in_oklab,var(--brass)_10%,transparent)] px-4 py-1.5 font-mono text-xs text-[var(--brass)] hover:bg-[color-mix(in_oklab,var(--brass)_20%,transparent)] transition-all cursor-pointer"
+                    className="coastal-pill-outline mt-5 px-4 py-2 text-[13px] font-medium min-h-[44px] cursor-pointer"
                   >
                     <span>Load Basel IV Scenario &rarr;</span>
                   </button>
@@ -945,53 +868,51 @@ function SimulatePage() {
             ) : (
               /* Supply Chain Result or Idle */
               chainResult ? (
-                <aside className="group relative flex flex-col h-full rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-6 sm:p-7 backdrop-blur-xl shadow-[var(--shadow-soft)] space-y-5 animate-in fade-in duration-300 transition-all duration-300 hover:border-[color-mix(in_oklab,var(--risk)_40%,transparent)] hover:shadow-[0_20px_50px_-18px_rgba(225,82,75,0.22)]">
-                  <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--risk)] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-
-                  <div className="flex items-center justify-between border-b border-[var(--hairline)] pb-3">
+                <aside className="coastal-card flex flex-col h-full p-5 sm:p-7 space-y-5">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DEDBD1] pb-3.5">
                     <div className="flex items-center gap-2">
-                      <span className="flex h-2 w-2 rounded-full bg-[var(--risk)] shadow-[0_0_8px_var(--risk)] animate-pulse" />
-                      <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--risk)]">
-                        Upstream Cascade Blast
+                      <span className="h-2 w-2 rounded-full bg-[#082738]" />
+                      <p className="text-[12px] font-semibold text-[#082738]">
+                        Upstream cascade blast
                       </p>
                     </div>
-                    <span className="font-mono text-[10px] text-emerald-400 border border-emerald-500/30 rounded-full px-2 py-0.5 bg-emerald-500/10">
+                    <span className="font-mono text-[11px] font-medium text-[#082738] border border-[#DEDBD1] rounded-full px-2.5 py-0.5 bg-[#C7E3DE]">
                       Evaluated Live
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 rounded-[16px] border border-[var(--risk)]/25 bg-gradient-to-br from-[var(--risk)]/15 via-[var(--risk)]/5 to-transparent p-5 backdrop-blur-md">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-[12px] border border-[#DEDBD1] bg-[#F4E5C3] p-5">
                     <div className="sm:col-span-2">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground font-medium">
-                        Indirect Exposure at Risk
+                      <p className="text-[11px] font-medium text-[#082738]/75">
+                        Indirect exposure at risk
                       </p>
-                      <p className="mt-1 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--risk)] tabular-nums">
+                      <p className="mt-1 stat-number text-[30px] sm:text-[34px] leading-tight text-[#082738] tabular-nums">
                         {formatUSD(chainResult.total_indirect_exposure)}
                       </p>
-                      <p className="text-xs text-muted-foreground mt-0.5">
+                      <p className="text-[12px] text-[#082738]/80 mt-1">
                         Propagating backward across upstream SLAs
                       </p>
                     </div>
-                    <div className="flex flex-col justify-center sm:items-end border-t sm:border-t-0 sm:border-l border-[var(--hairline)] pt-3 sm:pt-0 sm:pl-4">
-                      <span className="font-mono text-xl font-bold text-foreground tabular-nums">
+                    <div className="flex flex-col justify-center sm:items-end border-t sm:border-t-0 sm:border-l border-[#082738]/20 pt-3 sm:pt-0 sm:pl-4">
+                      <span className="stat-number text-[24px] text-[#082738] tabular-nums">
                         {orderedHits.length}
                       </span>
-                      <span className="text-xs text-muted-foreground">Impacted Nodes</span>
-                      <div className="flex items-center gap-1.5 mt-2 font-mono text-[10px]">
-                        <span className="text-[var(--risk)] font-semibold">{highSeverityHitsCount} High Risk</span>
+                      <span className="text-[12px] font-medium text-[#082738]">Impacted Nodes</span>
+                      <div className="flex items-center gap-1.5 mt-1 font-mono text-[11px] text-[#082738]/80">
+                        <span>{highSeverityHitsCount} High Risk</span>
                       </div>
                     </div>
                   </div>
 
                   {chainResult.summary && (
-                    <div className="rounded-[14px] border border-white/5 bg-white/[0.02] p-3.5">
+                    <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4">
                       <div className="flex items-center justify-between mb-1">
-                        <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--brass)] font-semibold">
-                          Cascade Diagnostic
+                        <p className="text-[11px] font-semibold text-[#082738]">
+                          Cascade diagnostic
                         </p>
-                        <span className="text-[10px] font-mono text-muted-foreground">Hop Propagation</span>
+                        <span className="text-[11px] font-mono text-[#082738]/60">Hop Propagation</span>
                       </div>
-                      <p className="text-xs sm:text-[13px] leading-relaxed text-muted-foreground line-clamp-3">
+                      <p className="text-[13px] leading-relaxed text-[#082738]/85 line-clamp-3">
                         {chainResult.summary}
                       </p>
                     </div>
@@ -999,11 +920,11 @@ function SimulatePage() {
 
                   <div className="flex-1 flex flex-col min-h-0">
                     <div className="flex items-center justify-between mb-2">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-semibold">
-                        Cascade Trace ({orderedHits.length})
+                      <p className="text-[12px] font-medium text-[#082738]/70">
+                        Cascade trace ({orderedHits.length})
                       </p>
-                      <a href="#cascade-table" className="font-mono text-[10px] text-[var(--brass)] hover:underline">
-                        View Full Breakdown &darr;
+                      <a href="#cascade-table" className="text-[12px] font-medium text-[#082738] hover:underline">
+                        View full breakdown &darr;
                       </a>
                     </div>
 
@@ -1012,12 +933,12 @@ function SimulatePage() {
                         const n = nodesById.get(h.node_id);
                         if (!n) return null;
                         return (
-                          <li key={h.node_id} className="rounded-xl border border-white/5 bg-white/[0.02] p-2.5">
-                            <div className="flex items-center justify-between text-xs">
-                              <span className="font-mono text-[10px] text-[var(--brass)] uppercase font-semibold">Hop {h.hop} &middot; Tier {n.tier}</span>
-                              <span className="text-[10px] font-mono text-[var(--risk)] uppercase font-semibold">{h.severity}</span>
+                          <li key={h.node_id} className="rounded-[10px] border border-[#DEDBD1] bg-[#FDF8EC] p-2.5">
+                            <div className="flex items-center justify-between gap-2 text-[11px]">
+                              <span className="font-mono text-[#082738]/75 font-medium">Hop {h.hop} &middot; Tier {n.tier}</span>
+                              <span className="font-mono text-[#082738] capitalize font-semibold">{h.severity}</span>
                             </div>
-                            <p className="text-xs font-medium text-foreground truncate mt-0.5">{n.name}</p>
+                            <p className="text-[13px] font-medium text-[#082738] truncate mt-0.5">{n.name}</p>
                           </li>
                         );
                       })}
@@ -1026,20 +947,20 @@ function SimulatePage() {
                 </aside>
               ) : (
                 /* Supply Chain Idle State */
-                <div className="group relative flex flex-col items-center justify-center h-full rounded-[20px] border border-[var(--hairline)] border-dashed bg-[var(--surface-raised)]/60 p-8 sm:p-12 text-center text-muted-foreground backdrop-blur-xl transition-all duration-300 min-h-[380px]">
-                  <div className="grid h-14 w-14 place-items-center rounded-2xl border border-white/5 bg-white/[0.04] text-[var(--brass)] mb-4">
-                    <Network className="h-6 w-6" strokeWidth={1.5} />
+                <div className="flex flex-col items-center justify-center h-full rounded-[12px] border border-dashed border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-10 text-center min-h-[360px]">
+                  <div className="grid h-12 w-12 place-items-center rounded-full border border-[#DEDBD1] bg-[#C4E0EB] text-[#082738] mb-4">
+                    <Network className="h-5 w-5" strokeWidth={1.75} />
                   </div>
-                  <h3 className="font-display text-base font-semibold text-foreground">
-                    Supply Chain Cascade Engine Ready
+                  <h3 className="font-editorial text-[22px] tracking-tight text-[#082738]">
+                    Supply chain cascade engine ready
                   </h3>
-                  <p className="mt-2 max-w-sm text-xs leading-relaxed text-muted-foreground">
+                  <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-[#082738]/70">
                     Select an upstream supplier scenario above to trace recursive SLA breaches.
                   </p>
                   <button
                     type="button"
                     onClick={() => handleSelectPreset(PRESET_SCENARIOS[5])}
-                    className="mt-5 inline-flex items-center gap-1.5 rounded-full border border-[color-mix(in_oklab,var(--brass)_30%,transparent)] bg-[color-mix(in_oklab,var(--brass)_10%,transparent)] px-4 py-1.5 font-mono text-xs text-[var(--brass)] hover:bg-[color-mix(in_oklab,var(--brass)_20%,transparent)] transition-all cursor-pointer"
+                    className="coastal-pill-outline mt-5 px-4 py-2 text-[13px] font-medium min-h-[44px] cursor-pointer"
                   >
                     <span>Run EU Data Center Test &rarr;</span>
                   </button>
@@ -1054,28 +975,28 @@ function SimulatePage() {
           <>
             {/* Detailed Direct Contracts Breakdown (Table ⟷ Cards) */}
             {portResult && sortedImpacts.length > 0 && (
-              <div id="portfolio-table" className="space-y-4 pt-4 border-t border-[var(--hairline)]">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div id="portfolio-table" className="space-y-4 pt-6 border-t border-[#DEDBD1]">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                   <div>
-                    <h3 className="font-display text-lg font-semibold text-foreground flex items-center gap-2">
-                      <ShieldAlert className="h-4 w-4 text-[var(--risk)]" />
-                      Direct Contract Blast Breakdown ({filteredImpacts.length})
+                    <h3 className="font-editorial text-[24px] tracking-tight text-[#082738] flex items-center gap-2">
+                      <ShieldAlert className="h-5 w-5 text-[#082738]" />
+                      Direct contract blast breakdown ({filteredImpacts.length})
                     </h3>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-[13px] text-[#082738]/70 mt-0.5">
                       Agreements directly impacted by the simulated regulation, ordered by severity and capital exposure.
                     </p>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3">
                     {/* Severity Filters */}
-                    <div className="inline-flex items-center rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)]/70 p-1 backdrop-blur-md">
+                    <div className="inline-flex flex-wrap items-center gap-1 rounded-full border border-[#DEDBD1] bg-[#EEEBE5] p-1">
                       <button
                         type="button"
                         onClick={() => setSeverityFilter("all")}
-                        className={`rounded-lg px-2.5 py-1 font-mono text-xs transition-all cursor-pointer ${
+                        className={`rounded-full px-3 py-1.5 min-h-[38px] text-[12px] font-medium transition-colors cursor-pointer ${
                           severityFilter === "all"
-                            ? "bg-[var(--brass)] text-[var(--primary-foreground)] font-semibold"
-                            : "text-muted-foreground hover:text-foreground"
+                            ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                            : "text-[#082738] hover:bg-[#FDF8EC]"
                         }`}
                       >
                         All ({sortedImpacts.length})
@@ -1083,10 +1004,10 @@ function SimulatePage() {
                       <button
                         type="button"
                         onClick={() => setSeverityFilter("high")}
-                        className={`rounded-lg px-2.5 py-1 font-mono text-xs transition-all cursor-pointer ${
+                        className={`rounded-full px-3 py-1.5 min-h-[38px] text-[12px] font-medium transition-colors cursor-pointer ${
                           severityFilter === "high"
-                            ? "bg-[var(--risk)] text-white font-semibold"
-                            : "text-muted-foreground hover:text-foreground"
+                            ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                            : "text-[#082738] hover:bg-[#FDF8EC]"
                         }`}
                       >
                         High ({highSeverityCount})
@@ -1094,10 +1015,10 @@ function SimulatePage() {
                       <button
                         type="button"
                         onClick={() => setSeverityFilter("medium")}
-                        className={`rounded-lg px-2.5 py-1 font-mono text-xs transition-all cursor-pointer ${
+                        className={`rounded-full px-3 py-1.5 min-h-[38px] text-[12px] font-medium transition-colors cursor-pointer ${
                           severityFilter === "medium"
-                            ? "bg-amber-500 text-black font-semibold"
-                            : "text-muted-foreground hover:text-foreground"
+                            ? "bg-[#F4E5C3] text-[#082738] border border-[#082738]/25"
+                            : "text-[#082738] hover:bg-[#FDF8EC]"
                         }`}
                       >
                         Med ({mediumSeverityCount})
@@ -1105,10 +1026,10 @@ function SimulatePage() {
                       <button
                         type="button"
                         onClick={() => setSeverityFilter("low")}
-                        className={`rounded-lg px-2.5 py-1 font-mono text-xs transition-all cursor-pointer ${
+                        className={`rounded-full px-3 py-1.5 min-h-[38px] text-[12px] font-medium transition-colors cursor-pointer ${
                           severityFilter === "low"
-                            ? "bg-blue-500 text-white font-semibold"
-                            : "text-muted-foreground hover:text-foreground"
+                            ? "bg-[#C7E3DE] text-[#082738] border border-[#082738]/25"
+                            : "text-[#082738] hover:bg-[#FDF8EC]"
                         }`}
                       >
                         Low ({lowSeverityCount})
@@ -1116,14 +1037,14 @@ function SimulatePage() {
                     </div>
 
                     {/* View Switcher */}
-                    <div className="inline-flex items-center rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)]/70 p-1 backdrop-blur-md">
+                    <div className="inline-flex items-center rounded-full border border-[#DEDBD1] bg-[#EEEBE5] p-1">
                       <button
                         type="button"
                         onClick={() => setPortViewMode("table")}
-                        className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 font-mono text-xs transition-all cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 min-h-[38px] text-[12px] font-medium transition-colors cursor-pointer ${
                           portViewMode === "table"
-                            ? "bg-[var(--brass)] text-[var(--primary-foreground)] font-semibold shadow-sm"
-                            : "text-muted-foreground hover:text-foreground"
+                            ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                            : "text-[#082738] hover:bg-[#FDF8EC]"
                         }`}
                       >
                         <LayoutList className="h-3.5 w-3.5" />
@@ -1132,10 +1053,10 @@ function SimulatePage() {
                       <button
                         type="button"
                         onClick={() => setPortViewMode("cards")}
-                        className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 font-mono text-xs transition-all cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 min-h-[38px] text-[12px] font-medium transition-colors cursor-pointer ${
                           portViewMode === "cards"
-                            ? "bg-[var(--brass)] text-[var(--primary-foreground)] font-semibold shadow-sm"
-                            : "text-muted-foreground hover:text-foreground"
+                            ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                            : "text-[#082738] hover:bg-[#FDF8EC]"
                         }`}
                       >
                         <LayoutGrid className="h-3.5 w-3.5" />
@@ -1146,51 +1067,51 @@ function SimulatePage() {
                 </div>
 
                 {portViewMode === "table" ? (
-                  <div className="overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 backdrop-blur-xl shadow-[var(--shadow-soft)]">
+                  <div className="coastal-card overflow-hidden p-0">
                     <div className="overflow-x-auto">
-                      <table className="w-full text-left border-collapse text-xs">
+                      <table className="w-full text-left border-collapse text-[13px]">
                         <thead>
-                          <tr className="border-b border-[var(--hairline)] bg-white/[0.02] font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                            <th className="py-3 px-4">Contract ID</th>
-                            <th className="py-3 px-4">Title &amp; Type</th>
-                            <th className="py-3 px-4">Severity</th>
-                            <th className="py-3 px-4 text-right">Exposure Value</th>
-                            <th className="py-3 px-4">Suggested Action / Amendment</th>
-                            <th className="py-3 px-4 text-right">Action</th>
+                          <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5]/70 text-[12px] font-medium text-[#082738]/75">
+                            <th className="py-3.5 px-4">Contract ID</th>
+                            <th className="py-3.5 px-4">Title &amp; Type</th>
+                            <th className="py-3.5 px-4">Severity</th>
+                            <th className="py-3.5 px-4 text-right">Exposure Value</th>
+                            <th className="py-3.5 px-4">Suggested Action / Amendment</th>
+                            <th className="py-3.5 px-4 text-right">Action</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[var(--hairline)]">
+                        <tbody className="divide-y divide-[#DEDBD1] bg-[#FDF8EC]">
                           {filteredImpacts.map((i) => {
                             const c = resolveContract(i.contract_id);
                             if (!c) return null;
                             return (
-                              <tr key={i.contract_id} className="group hover:bg-white/[0.03] transition-colors">
-                                <td className="py-3.5 px-4 font-mono font-semibold text-[var(--brass)] whitespace-nowrap">
+                              <tr key={i.contract_id} className="group hover:bg-[#F4E5C3]/25 transition-colors">
+                                <td className="py-3.5 px-4 font-mono text-[12px] font-medium text-[#082738] whitespace-nowrap">
                                   <Link to="/contracts/$contractId" params={{ contractId: c.id }} className="hover:underline">
                                     {c.id}
                                   </Link>
                                 </td>
                                 <td className="py-3.5 px-4">
-                                  <div className="font-medium text-foreground text-[13px]">{c.name}</div>
-                                  <div className="font-mono text-[10px] text-muted-foreground uppercase">{c.type || "Commercial Agreement"}</div>
+                                  <div className="font-medium text-[#082738]">{c.name}</div>
+                                  <div className="font-mono text-[11px] text-[#082738]/60">{c.type || "Commercial Agreement"}</div>
                                 </td>
                                 <td className="py-3.5 px-4 whitespace-nowrap">
-                                  <span className={`inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full border ${SEV_BADGE[i.severity]}`}>
+                                  <span className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${SEV_BADGE[i.severity]}`}>
                                     <span className={`h-1.5 w-1.5 rounded-full ${SEV_DOT[i.severity]}`} />
                                     {SEV_LABEL[i.severity]}
                                   </span>
                                 </td>
-                                <td className="py-3.5 px-4 text-right font-mono font-semibold text-foreground whitespace-nowrap tabular-nums">
+                                <td className="py-3.5 px-4 text-right font-mono font-semibold text-[#082738] whitespace-nowrap tabular-nums">
                                   {formatUSD(c.value)}
                                 </td>
-                                <td className="py-3.5 px-4 max-w-md text-muted-foreground leading-relaxed">
+                                <td className="py-3.5 px-4 max-w-md text-[#082738]/75 leading-relaxed">
                                   {i.suggested_amendment}
                                 </td>
                                 <td className="py-3.5 px-4 text-right whitespace-nowrap">
                                   <Link
                                     to="/contracts/$contractId"
                                     params={{ contractId: c.id }}
-                                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--hairline)] bg-white/[0.02] px-3 py-1 font-mono text-[11px] text-[var(--brass)] hover:bg-[var(--brass)]/10 hover:border-[var(--brass)]/30 transition-all"
+                                    className="coastal-pill-outline py-1.5 px-3 text-[12px] font-medium inline-flex items-center gap-1"
                                   >
                                     <span>Inspect</span>
                                     <ArrowRight className="h-3 w-3" />
@@ -1209,27 +1130,27 @@ function SimulatePage() {
                       const c = resolveContract(i.contract_id);
                       if (!c) return null;
                       return (
-                        <div key={i.contract_id} className="group relative flex flex-col justify-between rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-5 backdrop-blur-xl">
+                        <div key={i.contract_id} className="coastal-card flex flex-col justify-between p-5">
                           <div>
                             <div className="flex items-center justify-between gap-2 mb-2">
                               <Link
                                 to="/contracts/$contractId"
                                 params={{ contractId: c.id }}
-                                className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--brass)] hover:underline inline-flex items-center gap-1"
+                                className="font-mono text-[12px] font-medium text-[#082738] hover:underline inline-flex items-center gap-1"
                               >
                                 {c.id}
                               </Link>
-                              <span className={`inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full border ${SEV_BADGE[i.severity]}`}>
+                              <span className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${SEV_BADGE[i.severity]}`}>
                                 <span className={`h-1.5 w-1.5 rounded-full ${SEV_DOT[i.severity]}`} />
                                 {SEV_LABEL[i.severity]}
                               </span>
                             </div>
-                            <h4 className="font-display text-sm font-semibold text-foreground">{c.name}</h4>
-                            <div className="mt-1 flex items-center justify-between font-mono text-xs">
-                              <span className="text-muted-foreground">{c.type || "Commercial"}</span>
-                              <span className="font-semibold text-foreground">{formatUSD(c.value)}</span>
+                            <h4 className="font-editorial text-[17px] text-[#082738]">{c.name}</h4>
+                            <div className="mt-1 flex items-center justify-between font-mono text-[12px]">
+                              <span className="text-[#082738]/65">{c.type || "Commercial"}</span>
+                              <span className="font-semibold text-[#082738]">{formatUSD(c.value)}</span>
                             </div>
-                            <div className="mt-3 rounded-xl border border-white/5 bg-white/[0.02] p-3 text-xs text-muted-foreground">
+                            <div className="mt-3 rounded-[10px] border border-[#DEDBD1] bg-[#EEEBE5]/50 p-3 text-[13px] text-[#082738]/85">
                               {i.suggested_amendment}
                             </div>
                           </div>
@@ -1241,76 +1162,59 @@ function SimulatePage() {
               </div>
             )}
 
-            {/* Interactive Portfolio Topology Medallion - Senior Engineered Simulation Cockpit */}
-            <div className="group relative flex flex-col items-center justify-center rounded-[26px] border border-[var(--hairline)] bg-gradient-to-b from-[var(--surface-raised)]/90 via-[var(--shell-bg)] to-black/30 p-6 sm:p-9 backdrop-blur-2xl shadow-xl overflow-hidden transition-all duration-300">
-              {/* Ambient Glowing Hairline */}
-              <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--brass)] to-transparent" />
-
+            {/* Interactive Portfolio Topology Medallion */}
+            <div className="coastal-card flex flex-col items-center justify-center p-5 sm:p-8 overflow-hidden">
               {/* Cockpit Status Header */}
-              <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/5 pb-4 mb-3">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-[var(--brass)] animate-pulse" />
-                    <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--brass)]">
-                      Simulated Blast Topology
-                    </h2>
-                  </div>
-                  <p className="text-xs text-muted-foreground">
-                    Live propagation network connecting statutory mandates to affected commercial agreements.
-                  </p>
-                </div>
+              <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#DEDBD1] pb-4 mb-4">
+                <h2 className="font-editorial text-[20px] text-[#082738]">
+                  Simulated blast topology
+                </h2>
 
                 {/* Dynamic State Indicator */}
-                <div className="flex items-center gap-2 shrink-0">
-                  {portStatus === "loading" ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--brass)]/40 bg-[var(--brass)]/15 px-3 py-1 font-mono text-[11px] font-semibold text-[var(--brass)] animate-pulse">
-                      <Loader2 className="h-3 w-3 animate-spin" />
-                      Scanning Topology...
-                    </span>
-                  ) : impactMap.size > 0 ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--risk)]/40 bg-[var(--risk)]/15 px-3 py-1 font-mono text-[11px] font-semibold text-[var(--risk)]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--risk)] animate-ping" />
-                      {impactMap.size} Contracts In Blast Radius
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-400">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                      Topology Baseline Stable
-                    </span>
-                  )}
-                </div>
+                {(portStatus === "loading" || impactMap.size > 0) && (
+                  <div className="flex items-center gap-2 shrink-0">
+                    {portStatus === "loading" ? (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DEDBD1] bg-[#F4E5C3] px-3 py-1 font-mono text-[11px] font-medium text-[#082738]">
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        Scanning topology...
+                      </span>
+                    ) : (
+                      <span className="on-navy inline-flex items-center gap-1.5 rounded-full bg-[#082738] px-3 py-1 font-mono text-[11px] font-medium text-[#FDF8EC]">
+                        <span className="h-2 w-2 rounded-full bg-[#F4E5C3]" />
+                        {impactMap.size} contracts in blast radius
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
 
-              {/* Informational Guidance Chips for Clarity */}
-              <div className="w-full flex flex-wrap items-center justify-between gap-2 py-2 px-3 rounded-xl border border-white/5 bg-white/[0.02] text-[11px] font-mono text-muted-foreground mb-4">
+              {/* Informational Guidance Chips */}
+              <div className="w-full flex flex-wrap items-center justify-between gap-2 py-2.5 px-3.5 rounded-[10px] border border-[#DEDBD1] bg-[#EEEBE5]/60 text-[12px] font-mono text-[#082738] mb-4">
                 <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
-                  <span className="flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--brass)]" />
+                  <span>
                     Inner Ring: <strong>{contracts.length} Contracts</strong>
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="h-1.5 w-1.5 rounded-full bg-cyan-400" />
+                    <span className="h-2 w-2 rounded-full bg-[#BDE1F5] border border-[#082738]/30" />
                     Outer Ring: <strong>{regulations.length} Regulations</strong>
                   </span>
-                  <span className="text-muted-foreground/60 hidden md:inline">&middot;</span>
-                  <span className="hidden md:inline text-muted-foreground/80">
-                    Hover nodes to trace citation paths
-                  </span>
                 </div>
 
-                <div className="text-[10.5px] text-[var(--brass)]">
-                  {impactMap.size > 0 ? `${impactMap.size} agreements require amendment` : "Run simulation above to test exposure"}
-                </div>
+                {impactMap.size > 0 && (
+                  <div className="text-[12px] font-medium text-[#082738]">
+                    {impactMap.size} agreements require amendment
+                  </div>
+                )}
               </div>
 
-              {/* Graph Medallion with hideHeader=true to eliminate duplicate titles and duplicate legends */}
-              <div className="relative flex items-center justify-center w-full py-2">
+              <div className="relative flex items-center justify-center w-full py-2 overflow-x-hidden sm:overflow-visible">
                 <GraphMedallion
                   contracts={contracts}
                   regulations={regulations}
                   impacts={impactMap.size > 0 ? impactMap : undefined}
                   pulsing={portStatus === "loading"}
                   hideHeader={true}
+                  sizeClassName="max-w-[520px]"
                 />
               </div>
             </div>
@@ -1322,7 +1226,7 @@ function SimulatePage() {
 
             {/* Action Plan Panel (shown on completed run) */}
             {portStatus === "done" && portResult && (
-              <div className="pt-4 border-t border-[var(--hairline)]">
+              <div className="pt-4 border-t border-[#DEDBD1]">
                 <ActionPlanPanel
                   regulationText={text}
                   summary={portResult.summary}
@@ -1347,76 +1251,57 @@ function SimulatePage() {
           <>
             {/* Detailed Vendor Cascade Breakdown Table ⟷ Cards */}
             {chainResult && orderedHits.length > 0 && (
-              <div id="cascade-table" className="space-y-4 pt-4 border-t border-[var(--hairline)]">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div id="cascade-table" className="space-y-4 pt-6 border-t border-[#DEDBD1]">
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                   <div>
-                    <h3 className="font-display text-lg font-semibold text-foreground flex items-center gap-2">
-                      <Layers className="h-4 w-4 text-[var(--brass)]" />
-                      Upstream Disruption &amp; SLA Breakdown ({filteredHits.length})
+                    <h3 className="font-editorial text-[24px] tracking-tight text-[#082738] flex items-center gap-2">
+                      <Layers className="h-5 w-5 text-[#082738]" />
+                      Upstream disruption &amp; SLA breakdown ({filteredHits.length})
                     </h3>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-[13px] text-[#082738]/70 mt-0.5">
                       Comprehensive mapping of vendor nodes, broken clauses, and cascaded financial exposure.
                     </p>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-3">
                     {/* Hop Filters */}
-                    <div className="inline-flex items-center rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)]/70 p-1 backdrop-blur-md">
+                    <div className="inline-flex flex-wrap items-center gap-1 rounded-full border border-[#DEDBD1] bg-[#EEEBE5] p-1">
                       <button
                         type="button"
                         onClick={() => setHopFilter("all")}
-                        className={`rounded-lg px-2.5 py-1 font-mono text-xs transition-all cursor-pointer ${
+                        className={`rounded-full px-3 py-1.5 min-h-[38px] text-[12px] font-medium transition-colors cursor-pointer ${
                           hopFilter === "all"
-                            ? "bg-[var(--brass)] text-[var(--primary-foreground)] font-semibold"
-                            : "text-muted-foreground hover:text-foreground"
+                            ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                            : "text-[#082738] hover:bg-[#FDF8EC]"
                         }`}
                       >
                         All Hops ({orderedHits.length})
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => setHopFilter(1)}
-                        className={`rounded-lg px-2.5 py-1 font-mono text-xs transition-all cursor-pointer ${
-                          hopFilter === 1
-                            ? "bg-[var(--brass)] text-[var(--primary-foreground)] font-semibold"
-                            : "text-muted-foreground hover:text-foreground"
-                        }`}
-                      >
-                        Hop 1
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setHopFilter(2)}
-                        className={`rounded-lg px-2.5 py-1 font-mono text-xs transition-all cursor-pointer ${
-                          hopFilter === 2
-                            ? "bg-[var(--brass)] text-[var(--primary-foreground)] font-semibold"
-                            : "text-muted-foreground hover:text-foreground"
-                        }`}
-                      >
-                        Hop 2
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setHopFilter(3)}
-                        className={`rounded-lg px-2.5 py-1 font-mono text-xs transition-all cursor-pointer ${
-                          hopFilter === 3
-                            ? "bg-[var(--brass)] text-[var(--primary-foreground)] font-semibold"
-                            : "text-muted-foreground hover:text-foreground"
-                        }`}
-                      >
-                        Hop 3
-                      </button>
+                      {[1, 2, 3].map((hop) => (
+                        <button
+                          key={hop}
+                          type="button"
+                          onClick={() => setHopFilter(hop)}
+                          className={`rounded-full px-3 py-1.5 min-h-[38px] text-[12px] font-medium transition-colors cursor-pointer ${
+                            hopFilter === hop
+                              ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                              : "text-[#082738] hover:bg-[#FDF8EC]"
+                          }`}
+                        >
+                          Hop {hop}
+                        </button>
+                      ))}
                     </div>
 
                     {/* View Mode Switcher */}
-                    <div className="inline-flex items-center rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)]/70 p-1 backdrop-blur-md">
+                    <div className="inline-flex items-center rounded-full border border-[#DEDBD1] bg-[#EEEBE5] p-1">
                       <button
                         type="button"
                         onClick={() => setChainViewMode("table")}
-                        className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 font-mono text-xs transition-all cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 min-h-[38px] text-[12px] font-medium transition-colors cursor-pointer ${
                           chainViewMode === "table"
-                            ? "bg-[var(--brass)] text-[var(--primary-foreground)] font-semibold shadow-sm"
-                            : "text-muted-foreground hover:text-foreground"
+                            ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                            : "text-[#082738] hover:bg-[#FDF8EC]"
                         }`}
                       >
                         <LayoutList className="h-3.5 w-3.5" />
@@ -1425,10 +1310,10 @@ function SimulatePage() {
                       <button
                         type="button"
                         onClick={() => setChainViewMode("cards")}
-                        className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 font-mono text-xs transition-all cursor-pointer ${
+                        className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 min-h-[38px] text-[12px] font-medium transition-colors cursor-pointer ${
                           chainViewMode === "cards"
-                            ? "bg-[var(--brass)] text-[var(--primary-foreground)] font-semibold shadow-sm"
-                            : "text-muted-foreground hover:text-foreground"
+                            ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                            : "text-[#082738] hover:bg-[#FDF8EC]"
                         }`}
                       >
                         <LayoutGrid className="h-3.5 w-3.5" />
@@ -1439,20 +1324,20 @@ function SimulatePage() {
                 </div>
 
                 {chainViewMode === "table" ? (
-                  <div className="overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 backdrop-blur-xl shadow-[var(--shadow-soft)]">
+                  <div className="coastal-card overflow-hidden p-0">
                     <div className="overflow-x-auto">
-                      <table className="w-full text-left border-collapse text-xs">
+                      <table className="w-full text-left border-collapse text-[13px]">
                         <thead>
-                          <tr className="border-b border-[var(--hairline)] bg-white/[0.02] font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                            <th className="py-3 px-4">Cascade Distance</th>
-                            <th className="py-3 px-4">Entity &amp; Tier</th>
-                            <th className="py-3 px-4">Vulnerability / Broken Clause</th>
-                            <th className="py-3 px-4">Diagnosis &amp; Cause</th>
-                            <th className="py-3 px-4 text-right">Exposure at Risk</th>
-                            <th className="py-3 px-4 text-right">Inspect Node</th>
+                          <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5]/70 text-[12px] font-medium text-[#082738]/75">
+                            <th className="py-3.5 px-4">Cascade Distance</th>
+                            <th className="py-3.5 px-4">Entity &amp; Tier</th>
+                            <th className="py-3.5 px-4">Vulnerability / Broken Clause</th>
+                            <th className="py-3.5 px-4">Diagnosis &amp; Cause</th>
+                            <th className="py-3.5 px-4 text-right">Exposure at Risk</th>
+                            <th className="py-3.5 px-4 text-right">Inspect Node</th>
                           </tr>
                         </thead>
-                        <tbody className="divide-y divide-[var(--hairline)]">
+                        <tbody className="divide-y divide-[#DEDBD1] bg-[#FDF8EC]">
                           {filteredHits.map((h) => {
                             const n = nodesById.get(h.node_id);
                             if (!n) return null;
@@ -1462,27 +1347,27 @@ function SimulatePage() {
                                 key={h.node_id}
                                 onClick={() => setSelectedChainNode(n)}
                                 className={`group cursor-pointer transition-colors ${
-                                  isSelected ? "bg-[var(--brass)]/10" : "hover:bg-white/[0.03]"
+                                  isSelected ? "bg-[#C7E3DE]/55" : "hover:bg-[#F4E5C3]/25"
                                 }`}
                               >
                                 <td className="py-3.5 px-4 whitespace-nowrap">
-                                  <span className="font-mono text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md border border-[var(--brass)]/30 bg-[var(--brass)]/10 text-[var(--brass)]">
+                                  <span className="font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full border border-[#DEDBD1] bg-[#F4E5C3] text-[#082738]">
                                     Hop {h.hop}
                                   </span>
                                 </td>
                                 <td className="py-3.5 px-4">
-                                  <div className="font-medium text-foreground text-[13px]">{n.name}</div>
-                                  <div className="font-mono text-[10px] text-muted-foreground uppercase">
+                                  <div className="font-medium text-[#082738]">{n.name}</div>
+                                  <div className="font-mono text-[11px] text-[#082738]/60">
                                     Tier {n.tier} &middot; {n.jurisdiction ?? "Global"}
                                   </div>
                                 </td>
-                                <td className="py-3.5 px-4 font-mono text-[11px] text-[var(--risk)]">
+                                <td className="py-3.5 px-4 font-mono text-[12px] font-medium text-[#082738]">
                                   {h.broken_clause || "SLA Non-Compliance"}
                                 </td>
-                                <td className="py-3.5 px-4 max-w-sm text-muted-foreground leading-relaxed">
+                                <td className="py-3.5 px-4 max-w-sm text-[#082738]/75 leading-relaxed">
                                   {h.reason}
                                 </td>
-                                <td className="py-3.5 px-4 text-right font-mono font-semibold text-foreground whitespace-nowrap tabular-nums">
+                                <td className="py-3.5 px-4 text-right font-mono font-semibold text-[#082738] whitespace-nowrap tabular-nums">
                                   {h.indirect_exposure_usd > 0 ? formatUSD(h.indirect_exposure_usd) : "—"}
                                 </td>
                                 <td className="py-3.5 px-4 text-right whitespace-nowrap">
@@ -1492,7 +1377,7 @@ function SimulatePage() {
                                       e.stopPropagation();
                                       setSelectedChainNode(n);
                                     }}
-                                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--hairline)] bg-white/[0.02] px-3 py-1 font-mono text-[11px] text-[var(--brass)] hover:bg-[var(--brass)]/10 hover:border-[var(--brass)]/30 transition-all cursor-pointer"
+                                    className="coastal-pill-outline py-1.5 px-3 text-[12px] font-medium inline-flex items-center gap-1 cursor-pointer"
                                   >
                                     <span>Focus</span>
                                     <ArrowRight className="h-3 w-3" />
@@ -1515,40 +1400,38 @@ function SimulatePage() {
                         <div
                           key={h.node_id}
                           onClick={() => setSelectedChainNode(n)}
-                          className={`group relative flex flex-col justify-between rounded-2xl border p-5 backdrop-blur-xl transition-all duration-300 cursor-pointer ${
-                            isSelected
-                              ? "border-[var(--brass)] bg-[var(--brass)]/10 shadow-lg"
-                              : "border-[var(--hairline)] bg-[var(--surface-raised)]/60 hover:border-[var(--hairline-strong)] hover:shadow-md"
+                          className={`coastal-card flex flex-col justify-between p-5 cursor-pointer transition-colors ${
+                            isSelected ? "bg-[#C7E3DE]/40 border-[#082738]" : "hover:border-[#082738]/40"
                           }`}
                         >
                           <div>
                             <div className="flex items-center justify-between gap-2 mb-2">
-                              <span className="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--brass)] px-2.5 py-0.5 rounded-md bg-[var(--brass)]/10 border border-[var(--brass)]/30">
+                              <span className="font-mono text-[11px] font-medium text-[#082738] px-2.5 py-0.5 rounded-full bg-[#F4E5C3] border border-[#DEDBD1]">
                                 Hop {h.hop} Propagation
                               </span>
                               <span
-                                className={`font-mono text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full border ${
+                                className={`font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full border capitalize ${
                                   h.severity === "high"
-                                    ? "text-[var(--risk)] border-[var(--risk)]/30 bg-[var(--risk)]/10"
-                                    : "text-amber-400 border-amber-500/30 bg-amber-500/10"
+                                    ? "on-navy text-[#FDF8EC] bg-[#082738] border-[#082738]"
+                                    : "text-[#082738] bg-[#F4E5C3] border-[#DEDBD1]"
                                 }`}
                               >
                                 {h.severity}
                               </span>
                             </div>
 
-                            <h4 className="font-display text-sm font-semibold text-foreground group-hover:text-[var(--brass)] transition-colors">
+                            <h4 className="font-editorial text-[17px] text-[#082738]">
                               {n.name}
                             </h4>
-                            <div className="mt-1 flex items-center justify-between font-mono text-xs">
-                              <span className="text-muted-foreground">Tier {n.tier} &middot; {n.jurisdiction ?? "Global"}</span>
+                            <div className="mt-1 flex items-center justify-between font-mono text-[12px]">
+                              <span className="text-[#082738]/65">Tier {n.tier} &middot; {n.jurisdiction ?? "Global"}</span>
                               {h.indirect_exposure_usd > 0 && (
-                                <span className="font-semibold text-foreground">{formatUSD(h.indirect_exposure_usd)}</span>
+                                <span className="font-semibold text-[#082738]">{formatUSD(h.indirect_exposure_usd)}</span>
                               )}
                             </div>
 
-                            <div className="mt-3 rounded-xl border border-white/5 bg-white/[0.02] p-3 text-xs text-muted-foreground leading-relaxed">
-                              <span className="font-mono text-[10px] uppercase text-[var(--brass)] font-semibold block mb-0.5">
+                            <div className="mt-3 rounded-[10px] border border-[#DEDBD1] bg-[#EEEBE5]/50 p-3 text-[13px] text-[#082738]/85 leading-relaxed">
+                              <span className="font-mono text-[11px] text-[#082738] font-semibold block mb-0.5">
                                 Broken Clause: {h.broken_clause}
                               </span>
                               {h.reason}
@@ -1563,25 +1446,25 @@ function SimulatePage() {
             )}
 
             {/* Interactive Multi-Hop Dependency Graph */}
-            <div className="group relative flex flex-col items-center justify-center rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-6 sm:p-8 backdrop-blur-xl shadow-[var(--shadow-soft)] overflow-hidden transition-all duration-300">
-              <div className="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--hairline)] pb-4 mb-4">
+            <div className="coastal-card flex flex-col items-center justify-center p-5 sm:p-8 overflow-hidden">
+              <div className="w-full flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#DEDBD1] pb-4 mb-4">
                 <div>
-                  <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-[var(--brass)] font-semibold">
-                    Multi-Hop Supply Chain Dependency Architecture
+                  <span className="font-editorial text-[20px] text-[#082738]">
+                    Multi-hop supply chain dependency architecture
                   </span>
-                  <p className="text-xs text-muted-foreground mt-0.5">
+                  <p className="text-[13px] text-[#082738]/70 mt-0.5">
                     Upstream Tier-3 suppliers through Tier-1 prime vendors propagating to your organization
                   </p>
                 </div>
-                <div className="flex items-center gap-3 font-mono text-[10px] text-muted-foreground">
+                <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] font-medium text-[#082738]">
                   <span className="flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-[var(--brass)] shadow-[0_0_8px_var(--brass)]" /> Healthy Node
+                    <span className="h-2.5 w-2.5 rounded-full border border-[#082738]/30 bg-[#F4E5C3]" /> Healthy Node
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-[var(--risk)] shadow-[0_0_8px_var(--risk)]" /> Cascade Impact
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#082738]" /> Cascade Impact
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400" /> Organization (You)
+                    <span className="h-2.5 w-2.5 rounded-full border border-[#082738]/30 bg-[#C7E3DE]" /> Organization (You)
                   </span>
                 </div>
               </div>
@@ -1598,39 +1481,39 @@ function SimulatePage() {
               </div>
 
               {selectedChainNode && (
-                <div className="mt-4 w-full rounded-2xl border border-[var(--brass)]/40 bg-gradient-to-r from-[var(--brass)]/10 via-[var(--surface-raised)] to-transparent p-5 text-xs backdrop-blur-md flex flex-col sm:flex-row sm:items-center justify-between gap-4 animate-in fade-in duration-200">
+                <div className="mt-4 w-full rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 sm:p-5 text-[13px] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div className="flex items-start gap-3">
-                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[var(--brass)]/20 text-[var(--brass)]">
-                      <Building2 className="h-5 w-5" />
+                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#DEDBD1] bg-[#F4E5C3] text-[#082738]">
+                      <Building2 className="h-4 w-4" />
                     </div>
                     <div>
-                      <div className="flex items-center gap-2">
-                        <span className="font-display text-sm font-semibold text-foreground">{selectedChainNode.name}</span>
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--brass)] border border-[var(--brass)]/30 rounded-full px-2 py-0.5 bg-[var(--brass)]/10">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-editorial text-[17px] text-[#082738]">{selectedChainNode.name}</span>
+                        <span className="font-mono text-[11px] font-medium text-[#082738] border border-[#DEDBD1] rounded-full px-2.5 py-0.5 bg-[#FDF8EC]">
                           Tier {selectedChainNode.tier}
                         </span>
                       </div>
-                      <p className="text-muted-foreground mt-0.5 font-mono text-[11px] flex items-center gap-1.5">
-                        <Globe2 className="h-3 w-3" /> {selectedChainNode.jurisdiction ?? "Global Jurisdiction"} &middot; Node ID: {selectedChainNode.id}
+                      <p className="text-[#082738]/70 mt-0.5 font-mono text-[11px] flex items-center gap-1.5">
+                        <Globe2 className="h-3.5 w-3.5" /> {selectedChainNode.jurisdiction ?? "Global Jurisdiction"} &middot; Node ID: {selectedChainNode.id}
                       </p>
                     </div>
                   </div>
 
                   {chainHitMap.get(selectedChainNode.id) ? (
                     <div className="sm:text-right">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[var(--risk)] bg-[var(--risk)]/10 border border-[var(--risk)]/30 px-3 py-1 rounded-full">
-                        <span className="h-2 w-2 rounded-full bg-[var(--risk)] animate-pulse" />
+                      <span className="on-navy inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#FDF8EC] bg-[#082738] px-3 py-1 rounded-full">
+                        <span className="h-2 w-2 rounded-full bg-[#F4E5C3]" />
                         Cascade Hop {chainHitMap.get(selectedChainNode.id)?.hop} ({chainHitMap.get(selectedChainNode.id)?.severity.toUpperCase()} RISK)
                       </span>
-                      <p className="font-mono text-[11px] text-muted-foreground mt-1">
+                      <p className="font-mono text-[12px] font-semibold text-[#082738] mt-1">
                         At risk: {formatUSD(chainHitMap.get(selectedChainNode.id)?.indirect_exposure_usd ?? 0)}
                       </p>
                     </div>
                   ) : (
                     <div className="sm:text-right">
-                      <span className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-3 py-1 rounded-full">
-                        <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                        Zero Direct Impact Detected
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#082738] bg-[#C7E3DE] border border-[#DEDBD1] px-3 py-1 rounded-full">
+                        <span className="h-2 w-2 rounded-full bg-[#082738]" />
+                        Zero direct impact detected
                       </span>
                     </div>
                   )}
@@ -1640,20 +1523,20 @@ function SimulatePage() {
 
             {/* Remediation Action Panel */}
             {chainResult && chainResult.remediation.length > 0 && (
-              <div className="rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-6 backdrop-blur-xl">
-                <p className="mb-3 flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--brass)]">
-                  <ShieldAlert className="h-4 w-4" strokeWidth={1.8} /> Recommended Remediation &amp; SLA Re-Negotiation
+              <div className="coastal-card p-5 sm:p-6">
+                <p className="mb-3.5 flex items-center gap-2 font-editorial text-[19px] text-[#082738]">
+                  <ShieldAlert className="h-4 w-4" strokeWidth={1.75} /> Recommended remediation &amp; SLA re-negotiation
                 </p>
                 <ul className="grid sm:grid-cols-2 gap-3">
                   {chainResult.remediation.map((r, i) => (
                     <li
                       key={i}
-                      className="rounded-xl border border-white/5 bg-white/[0.02] p-3.5 text-xs leading-relaxed text-foreground/90 flex items-start gap-2.5"
+                      className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/50 p-3.5 text-[13px] leading-relaxed text-[#082738] flex items-start gap-2.5"
                     >
-                      <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[var(--brass)]/15 text-[var(--brass)] font-mono text-[10px] font-bold">
+                      <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-[#DEDBD1] bg-[#F4E5C3] text-[#082738] font-mono text-[11px] font-semibold">
                         {i + 1}
                       </span>
-                      <span>{r}</span>
+                      <span className="pt-0.5">{r}</span>
                     </li>
                   ))}
                 </ul>
@@ -1662,7 +1545,7 @@ function SimulatePage() {
 
             {/* Compliance Code Panel */}
             {chainResult && orderedHits.length > 0 && (
-              <div className="pt-4 border-t border-[var(--hairline)]">
+              <div className="pt-4 border-t border-[#DEDBD1]">
                 <ComplianceCodePanel
                   regulationText={text || PRESET_SCENARIOS[2].text}
                   simulationRunId={chainResult.run_id ?? undefined}
@@ -1676,7 +1559,6 @@ function SimulatePage() {
             )}
           </>
         )}
-
       </div>
     </AppShell>
   );

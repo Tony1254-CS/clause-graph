@@ -52,14 +52,14 @@ function PredictiveError({ error, reset }: { error: Error; reset: () => void }) 
   const router = useRouter();
   return (
     <AppShell>
-      <div className="glass-panel max-w-lg p-8">
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--risk)]">
+      <div className="coastal-card max-w-lg p-8">
+        <p className="text-[11px] font-semibold tracking-wide text-[#082738]/65">
           Predictive radar unavailable
         </p>
-        <h1 className="mt-2 font-display text-[24px] leading-[1.15] tracking-tight text-foreground">
+        <h1 className="mt-2 font-editorial text-[26px] leading-[1.15] tracking-tight text-[#082738]">
           Forecast data did not load.
         </h1>
-        <p className="mt-3 text-[13px] leading-[1.6] text-muted-foreground">{error.message}</p>
+        <p className="mt-3 text-[14px] leading-[1.6] text-[#082738]/75">{error.message}</p>
         <Button
           className="mt-5"
           onClick={() => {
@@ -77,11 +77,11 @@ function PredictiveError({ error, reset }: { error: Error; reset: () => void }) 
 function PredictiveNotFound() {
   return (
     <AppShell>
-      <div className="glass-panel max-w-md p-8 text-center">
-        <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+      <div className="coastal-card max-w-md p-8 text-center">
+        <p className="text-[11px] font-semibold tracking-wide text-[#082738]/65">
           Not found
         </p>
-        <h1 className="mt-2 font-display text-[22px] leading-[1.15] text-foreground">
+        <h1 className="mt-2 font-editorial text-[24px] leading-[1.15] text-[#082738]">
           Forecast route unavailable.
         </h1>
       </div>
@@ -137,124 +137,99 @@ function RadarDashboard() {
 
   return (
     <AppShell>
-      <div className="w-full max-w-[1400px] mx-auto space-y-8">
-        {/* Top Header & Context Banner */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2 border-b border-[var(--hairline)]">
+      <div className="w-full max-w-[1280px] mx-auto space-y-6 pb-12">
+        {/* Top Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#DEDBD1]">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--brass)]">
-                Predictive Intelligence &middot; Amendment Horizon
-              </p>
-            </div>
-            <h1 className="mt-2 text-2xl sm:text-3xl font-display font-semibold tracking-tight text-foreground">
+            <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
               Predictive Regulatory Radar
             </h1>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground max-w-2xl">
-              Heuristic probability modeling built from statutory cadence, historical amendment intervals,
-              and active public consultation chatter.
-            </p>
           </div>
 
-          {/* Quick Metrics Bar */}
-          <div className="flex items-center gap-3">
-            <div className="rounded-xl border border-[var(--hairline)] bg-[rgba(255,255,255,0.02)] px-4 py-2 backdrop-blur-md">
-              <span className="block font-mono text-[10px] uppercase tracking-wider text-muted-foreground">Monitored</span>
-              <span className="font-mono text-sm font-semibold text-foreground">{forecasts.length} Frameworks</span>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <div className="rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] px-4 py-2">
+              <span className="block text-[11px] font-medium text-[#082738]/65">Monitored</span>
+              <span className="font-mono text-[14px] font-semibold text-[#082738]">{forecasts.length} Frameworks</span>
             </div>
-            <div className="rounded-xl border border-[var(--risk)]/25 bg-[var(--risk)]/10 px-4 py-2 backdrop-blur-md">
-              <span className="block font-mono text-[10px] uppercase tracking-wider text-[var(--risk)]">High Horizon</span>
-              <span className="font-mono text-sm font-semibold text-[var(--risk)]">{highRiskCount} Imminent</span>
+            <div className="rounded-[12px] border border-[#DEDBD1] bg-[#F4E5C3] px-4 py-2">
+              <span className="block text-[11px] font-medium text-[#082738]/75">High Horizon</span>
+              <span className="font-mono text-[14px] font-semibold text-[#082738]">{highRiskCount} Imminent</span>
             </div>
           </div>
         </div>
 
-        {/* ── Executive Predictive KPI Summary Strip ──────────────────────── */}
+        {/* KPI Summary Strip */}
         <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {/* KPI 1 */}
-          <div className="group relative overflow-hidden rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-5 backdrop-blur-xl transition-all duration-300 hover:border-[color-mix(in_oklab,var(--risk)_45%,transparent)] hover:shadow-[0_20px_50px_-18px_rgba(225,82,75,0.18)]">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--risk)] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          <div className="coastal-card p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                Imminent Amendment Risk
+              <span className="text-[12px] font-medium text-[#082738]/70">
+                Imminent amendment risk
               </span>
-              <div className="grid h-8 w-8 place-items-center rounded-xl border border-white/5 bg-white/[0.04] text-[var(--risk)]">
+              <div className="grid h-8 w-8 place-items-center rounded-full border border-[#DEDBD1] bg-[#F4E5C3] text-[#082738]">
                 <Radar className="h-4 w-4" />
               </div>
             </div>
-            <div className="mt-3 font-mono text-[28px] font-bold tracking-tight text-[var(--risk)]">
-              {highRiskCount}{" "}
-              <span className="text-[14px] font-normal text-muted-foreground">regulations</span>
-            </div>
-            <div className="mt-1 flex items-center gap-1.5 text-[11.5px] text-muted-foreground">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--risk)] shadow-[0_0_8px_var(--risk)] animate-pulse" />
-              High probability of revisions within window
+            <div className="mt-3 flex items-baseline gap-2">
+              <span className="stat-number text-[28px] text-[#082738]">{highRiskCount}</span>
+              <span className="text-[13px] text-[#082738]/70">regulations</span>
             </div>
           </div>
 
-          {/* KPI 2 */}
-          <div className="group relative overflow-hidden rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-5 backdrop-blur-xl transition-all duration-300 hover:border-[color-mix(in_oklab,var(--brass)_45%,transparent)] hover:shadow-[0_20px_50px_-18px_rgba(94,234,212,0.18)]">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--brass)] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          <div className="coastal-card p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                Average Forecast Horizon
+              <span className="text-[12px] font-medium text-[#082738]/70">
+                Average forecast horizon
               </span>
-              <div className="grid h-8 w-8 place-items-center rounded-xl border border-white/5 bg-white/[0.04] text-[var(--brass)]">
-                <span className="font-mono text-xs font-bold">&le; mo</span>
+              <div className="grid h-8 w-8 place-items-center rounded-full border border-[#DEDBD1] bg-[#C4E0EB] text-[#082738]">
+                <span className="font-mono text-[11px] font-semibold">&le; mo</span>
               </div>
             </div>
-            <div className="mt-3 font-mono text-[28px] font-bold tracking-tight text-foreground">
-              ~{avgWindow}{" "}
-              <span className="text-[14px] font-normal text-muted-foreground">months</span>
-            </div>
-            <div className="mt-1 flex items-center gap-1.5 text-[11.5px] text-muted-foreground">
-              Statutory cycle between historical updates
+            <div className="mt-3 flex items-baseline gap-2">
+              <span className="stat-number text-[28px] text-[#082738]">~{avgWindow}</span>
+              <span className="text-[13px] text-[#082738]/70">months</span>
             </div>
           </div>
 
-          {/* KPI 3 */}
-          <div className="group relative overflow-hidden rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-5 backdrop-blur-xl transition-all duration-300 hover:border-[color-mix(in_oklab,var(--brass)_45%,transparent)] hover:shadow-[0_20px_50px_-18px_rgba(94,234,212,0.18)]">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--brass)] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          <div className="rounded-[12px] border border-[#DEDBD1] bg-[#C7E3DE] p-5">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                Public Signal Feed
+              <span className="text-[12px] font-medium text-[#082738]/80">
+                Public signal feed
               </span>
-              <div className="grid h-8 w-8 place-items-center rounded-xl border border-white/5 bg-white/[0.04] text-[var(--brass)]">
-                <span className="flex h-2 w-2 rounded-full bg-[var(--brass)] animate-ping" />
+              <div className="grid h-8 w-8 place-items-center rounded-full border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738]">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#082738]" />
               </div>
             </div>
-            <div className="mt-3 font-mono text-[28px] font-bold tracking-tight text-foreground">
-              Active{" "}
-              <span className="text-[14px] font-normal text-muted-foreground">indices</span>
-            </div>
-            <div className="mt-1 flex items-center gap-1.5 text-[11.5px] text-muted-foreground">
-              Public record cadence &middot; Zero non-public leaks
+            <div className="mt-3 flex items-baseline gap-2">
+              <span className="stat-number text-[28px] text-[#082738]">Active</span>
+              <span className="text-[13px] text-[#082738]/75">indices</span>
             </div>
           </div>
         </section>
 
-        {/* ── Filter Controls Bar ─────────────────────────────────────────── */}
-        <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/70 p-2.5 backdrop-blur-xl shadow-sm">
+        {/* Filter Controls Bar */}
+        <section className="coastal-card flex flex-wrap items-center justify-between gap-3 p-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground px-2">
-              Filter by Horizon:
+            <span className="text-[12px] font-medium text-[#082738]/70 px-1">
+              Horizon filter:
             </span>
-            <div className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-xl switcher-track">
+            <div className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-full border border-[#DEDBD1] bg-[#EEEBE5]">
               <button
                 type="button"
                 onClick={() => setFilterBand("all")}
-                className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 font-sans text-[11px] font-medium transition-all duration-200 cursor-pointer ${
+                className={`flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors cursor-pointer ${
                   filterBand === "all"
-                    ? "bg-[var(--brass)] text-[var(--primary-foreground)] font-semibold shadow-sm ring-1 ring-black/10 dark:ring-white/20"
-                    : "text-muted-foreground hover:text-foreground hover:bg-white/60 dark:hover:bg-white/[0.08]"
+                    ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                    : "text-[#082738] hover:bg-[#FDF8EC]"
                 }`}
               >
                 <span>All Frameworks</span>
-                <span className={`text-[10px] px-1.5 py-0.5 rounded-full border ${
-                  filterBand === "all"
-                    ? "bg-black/20 text-[var(--primary-foreground)] border-black/20 font-bold"
-                    : "bg-black/5 dark:bg-white/[0.05] text-foreground border-[var(--hairline)] dark:border-white/10"
-                }`}>
+                <span
+                  className={`font-mono text-[11px] px-1.5 py-0.5 rounded-full border border-[#DEDBD1] ${
+                    filterBand === "all"
+                      ? "bg-[#FDF8EC] text-[#082738]"
+                      : "bg-[#FDF8EC] text-[#082738]"
+                  }`}
+                >
                   {forecasts.length}
                 </span>
               </button>
@@ -262,19 +237,15 @@ function RadarDashboard() {
               <button
                 type="button"
                 onClick={() => setFilterBand("high")}
-                className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 font-sans text-[11px] font-medium transition-all duration-200 cursor-pointer ${
+                className={`flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors cursor-pointer ${
                   filterBand === "high"
-                    ? "bg-[var(--risk)] text-white font-semibold shadow-sm ring-1 ring-black/10 dark:ring-white/20"
-                    : "text-muted-foreground hover:text-[var(--risk)] hover:bg-white/60 dark:hover:bg-white/[0.08]"
+                    ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                    : "text-[#082738] hover:bg-[#F4E5C3]"
                 }`}
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-[var(--risk)]" />
+                <span className={`h-2 w-2 rounded-full ${filterBand === "high" ? "bg-[#F4E5C3]" : "bg-[#082738]"}`} />
                 <span>High Risk</span>
-                <span className={`text-[10px] px-1.5 py-0.5 rounded-full border ${
-                  filterBand === "high"
-                    ? "bg-black/20 text-white border-black/20 font-bold"
-                    : "bg-black/5 dark:bg-white/[0.05] text-foreground border-[var(--hairline)] dark:border-white/10"
-                }`}>
+                <span className="font-mono text-[11px] px-1.5 py-0.5 rounded-full border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738]">
                   {highRiskCount}
                 </span>
               </button>
@@ -282,38 +253,33 @@ function RadarDashboard() {
               <button
                 type="button"
                 onClick={() => setFilterBand("medium")}
-                className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 font-sans text-[11px] font-medium transition-all duration-200 cursor-pointer ${
+                className={`flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors cursor-pointer ${
                   filterBand === "medium"
-                    ? "bg-amber-500 text-black font-semibold shadow-sm ring-1 ring-black/10 dark:ring-white/20"
-                    : "text-muted-foreground hover:text-amber-600 dark:hover:text-amber-400 hover:bg-white/60 dark:hover:bg-white/[0.08]"
+                    ? "bg-[#F4E5C3] text-[#082738] border border-[#082738]/25"
+                    : "text-[#082738] hover:bg-[#F4E5C3]/60"
                 }`}
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                <span className="h-2 w-2 rounded-full bg-[#082738]/60" />
                 <span>Medium Risk</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setFilterBand("low")}
-                className={`flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 font-sans text-[11px] font-medium transition-all duration-200 cursor-pointer ${
+                className={`flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-medium transition-colors cursor-pointer ${
                   filterBand === "low"
-                    ? "bg-blue-600 dark:bg-blue-500 text-white font-semibold shadow-sm ring-1 ring-black/10 dark:ring-white/20"
-                    : "text-muted-foreground hover:text-blue-600 dark:hover:text-blue-400 hover:bg-white/60 dark:hover:bg-white/[0.08]"
+                    ? "bg-[#C7E3DE] text-[#082738] border border-[#082738]/25"
+                    : "text-[#082738] hover:bg-[#C7E3DE]/60"
                 }`}
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-blue-500" />
+                <span className="h-2 w-2 rounded-full bg-[#082738]/35" />
                 <span>Low / Stable</span>
               </button>
             </div>
           </div>
-
-          <span className="font-mono text-[10px] text-muted-foreground pr-2 flex items-center gap-1">
-            <span>Click any card to simulate what-if impact</span>
-            <span>&rarr;</span>
-          </span>
         </section>
 
-        {/* ── Forecast Cards Grid ─────────────────────────────────────────── */}
+        {/* Forecast Cards Grid */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filteredForecasts.map((f) => (
             <RadarCard key={f.regulation_id} entry={f} />
@@ -336,104 +302,74 @@ function RadarCard({ entry }: { entry: ForecastEntry }) {
     <Link
       to="/predictive/$regulationId"
       params={{ regulationId: entry.regulation_id }}
-      className="group relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-6 backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[color-mix(in_oklab,var(--brass)_45%,transparent)] hover:shadow-[0_20px_50px_-18px_rgba(94,234,212,0.20)]"
+      className="coastal-card flex flex-col justify-between p-6 transition-colors hover:border-[#082738]/40 hover:bg-[#F4E5C3]/20"
     >
-      {/* Top glowing hairline accent on hover */}
-      <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] transition-opacity duration-300 opacity-0 group-hover:opacity-100"
-        style={{
-          background: isHigh
-            ? "linear-gradient(to right, transparent, var(--risk), transparent)"
-            : "linear-gradient(to right, transparent, var(--brass), transparent)",
-        }}
-      />
-
       <div>
-        {/* Top Header metadata */}
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <span className="rounded-md border border-white/5 bg-white/[0.04] px-2 py-0.5 font-mono text-[10px] tracking-wider text-muted-foreground uppercase">
+            <span className="inline-block rounded-full border border-[#DEDBD1] bg-[#EEEBE5] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#082738]">
               {entry.jurisdiction}
             </span>
-            <h2 className="mt-2 font-display text-[17px] font-semibold leading-[1.3] tracking-tight text-foreground line-clamp-2 transition-colors duration-200 group-hover:text-[var(--brass)]">
+            <h2 className="mt-2.5 font-editorial text-[20px] leading-[1.2] tracking-tight text-[#082738] line-clamp-2">
               {entry.title}
             </h2>
           </div>
 
-          {/* Probability Pill Badge */}
           <span
-            className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider ${
+            className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border border-[#DEDBD1] px-2.5 py-1 font-mono text-[11px] font-semibold ${
               isHigh
-                ? "border-[color-mix(in_oklab,var(--risk)_40%,transparent)] bg-[color-mix(in_oklab,var(--risk)_15%,transparent)] text-[var(--risk)]"
+                ? "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
                 : isMed
-                  ? "border-[color-mix(in_oklab,var(--brass)_30%,transparent)] bg-[color-mix(in_oklab,var(--brass)_10%,transparent)] text-[var(--brass)]"
-                  : "border-white/10 bg-white/[0.03] text-muted-foreground"
+                  ? "bg-[#F4E5C3] text-[#082738]"
+                  : "bg-[#C7E3DE] text-[#082738]"
             }`}
           >
-            <span
-              className={`h-1.5 w-1.5 rounded-full ${
-                isHigh ? "bg-[var(--risk)] animate-pulse" : isMed ? "bg-[var(--brass)]" : "bg-muted-foreground"
-              }`}
-            />
             {pct}% Risk
           </span>
         </div>
 
         {/* Visual Probability Gauge Bar */}
-        <div className="mt-3.5 space-y-1">
-          <div className="h-1.5 w-full rounded-full bg-white/[0.05] overflow-hidden p-0.5">
+        <div className="mt-4">
+          <div className="h-2 w-full rounded-full border border-[#DEDBD1] bg-[#EEEBE5] overflow-hidden">
             <div
-              className={`h-full rounded-full transition-all duration-500 ${
+              className={`h-full ${
                 isHigh
-                  ? "bg-gradient-to-r from-[var(--risk)] to-rose-400"
+                  ? "bg-[#082738]"
                   : isMed
-                    ? "bg-gradient-to-r from-[var(--brass)] to-emerald-400"
-                    : "bg-muted-foreground/40"
+                    ? "bg-[#082738]/65"
+                    : "bg-[#082738]/35"
               }`}
               style={{ width: `${pct}%` }}
             />
           </div>
-          <div className="flex items-center justify-between text-[9px] font-mono text-muted-foreground/70">
-            <span>Historical Cadence</span>
-            <span>Band: {entry.band.toUpperCase()}</span>
-          </div>
         </div>
-
-        <p className="mt-3.5 text-[12.5px] leading-relaxed text-muted-foreground line-clamp-3">
-          {entry.summary}
-        </p>
       </div>
 
-      <div className="mt-5 pt-3.5 border-t border-[var(--hairline)]">
-        {/* Metric Triplet */}
+      <div className="mt-5 pt-4 border-t border-[#DEDBD1]">
         <dl className="grid grid-cols-3 gap-2 text-center pb-3">
-          <div className="rounded-lg border border-white/5 bg-white/[0.02] p-2">
-            <dt className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">Last Amended</dt>
-            <dd className="mt-0.5 font-mono text-[11px] font-semibold text-foreground tabular-nums truncate">
+          <div className="rounded-[8px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-2">
+            <dt className="text-[10px] font-medium text-[#082738]/65">Last Amended</dt>
+            <dd className="mt-0.5 font-mono text-[11px] font-semibold text-[#082738] tabular-nums truncate">
               {lastAmended}
             </dd>
           </div>
-          <div className="rounded-lg border border-white/5 bg-white/[0.02] p-2">
-            <dt className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">Frequency</dt>
-            <dd className="mt-0.5 font-mono text-[11px] font-semibold text-foreground tabular-nums">
+          <div className="rounded-[8px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-2">
+            <dt className="text-[10px] font-medium text-[#082738]/65">Frequency</dt>
+            <dd className="mt-0.5 font-mono text-[11px] font-semibold text-[#082738] tabular-nums">
               {entry.amendment_count}&times; Hist.
             </dd>
           </div>
-          <div className="rounded-lg border border-white/5 bg-white/[0.02] p-2">
-            <dt className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">Horizon</dt>
-            <dd className="mt-0.5 font-mono text-[11px] font-semibold text-[var(--brass)] tabular-nums">
+          <div className="rounded-[8px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-2">
+            <dt className="text-[10px] font-medium text-[#082738]/65">Horizon</dt>
+            <dd className="mt-0.5 font-mono text-[11px] font-semibold text-[#082738] tabular-nums">
               &le; {entry.window_months} mo
             </dd>
           </div>
         </dl>
 
-        <div className="flex items-center justify-between pt-2 text-xs">
-          <span className="font-mono text-[10.5px] uppercase tracking-wider text-[var(--brass)] font-semibold inline-flex items-center gap-1 group-hover:underline">
-            Simulate What-If Amendment
-            <span className="group-hover:translate-x-1 transition-transform duration-150">&rarr;</span>
-          </span>
-          <span className="font-mono text-[9px] text-muted-foreground/60 uppercase">
-            Adversarial Test
+        <div className="flex items-center justify-start pt-2 text-[12px]">
+          <span className="font-medium text-[#082738] inline-flex items-center gap-1">
+            Simulate what-if amendment &rarr;
           </span>
         </div>
       </div>

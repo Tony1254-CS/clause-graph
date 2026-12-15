@@ -5,28 +5,28 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium cursor-pointer transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 ease-[cubic-bezier(0.25,1,0.5,1)] active:scale-[0.975] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:transition-transform [&_svg]:duration-200",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#082738] disabled:pointer-events-none disabled:opacity-45 disabled:cursor-not-allowed [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow hover:bg-primary/90 hover:-translate-y-[1px] hover:shadow-[0_0_24px_-6px_color-mix(in_oklab,var(--brass)_70%,transparent)]",
+          "bg-[#082738] text-[#FDF8EC] hover:opacity-90",
         destructive:
-          "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90 hover:-translate-y-[1px]",
+          "bg-[#082738] text-[#FDF8EC] hover:opacity-90",
         outline:
-          "border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground hover:-translate-y-[1px]",
+          "border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] hover:bg-[#EEEBE5] hover:border-[#082738]",
         secondary:
-          "bg-secondary text-secondary-foreground shadow-sm hover:bg-secondary/80 hover:-translate-y-[1px]",
+          "bg-[#C7E3DE] text-[#082738] hover:bg-[#BDE1F5]",
         ghost:
-          "hover:bg-accent hover:text-accent-foreground",
+          "bg-transparent text-[#082738] hover:bg-[#EEEBE5]",
         link:
-          "text-primary underline-offset-4 hover:underline",
+          "text-[#082738] underline underline-offset-4 hover:opacity-75",
       },
       size: {
-        default: "h-9 px-4 py-2",
-        sm: "h-8 rounded-md px-3 text-xs",
-        lg: "h-10 rounded-md px-8",
-        icon: "h-9 w-9",
+        default: "min-h-[44px] px-6 py-2",
+        sm: "min-h-[40px] px-4 py-1.5 text-sm",
+        lg: "min-h-[48px] px-7 py-3 text-base",
+        icon: "h-12 w-12",
       },
     },
     defaultVariants: {

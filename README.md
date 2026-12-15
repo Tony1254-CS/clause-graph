@@ -5,7 +5,7 @@
 
 <p align="center">
   <a href="https://clausegraph.165.99.219.253.sslip.io/dashboard" target="_blank">
-    <img src="./public/dashboard-preview.jpg" alt="ClauseGraph Executive Mission Control Dashboard" width="100%" />
+    <img src="./public/landing-preview.png" alt="ClauseGraph — Trace Every Clause, Match With the Right Regulation" width="100%" />
   </a>
 </p>
 

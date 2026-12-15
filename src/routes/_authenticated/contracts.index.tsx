@@ -19,7 +19,7 @@ import {
   ShieldCheck,
   ArrowUpDown,
 } from "lucide-react";
-import { ContractCard } from "@/components/clausegraph/ContractCard";
+import { ContractCard, formatContractTitle } from "@/components/clausegraph/ContractCard";
 import { UploadContract } from "@/components/clausegraph/UploadContract";
 import {
   Select,
@@ -125,214 +125,173 @@ function ContractsIndex() {
   }, [contracts, searchQuery, filterTab, sortBy]);
 
   return (
-    <div className="w-full max-w-[1340px] pb-12">
-      {/* ── Top Header & Upload CTA ──────────────────────────── */}
-      <header className="mb-7 flex flex-wrap items-end justify-between gap-6 border-b border-[var(--hairline)] pb-6">
+    <div className="w-full max-w-[1340px] pb-12 space-y-6">
+      {/* Top Header & Upload CTA */}
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[#DEDBD1] pb-6">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-[color-mix(in_oklab,var(--brass)_25%,transparent)] bg-[color-mix(in_oklab,var(--brass)_8%,transparent)] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--brass)]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--brass)] shadow-[0_0_8px_var(--brass)] animate-pulse" />
-            Portfolio Intelligence · {contracts.length} Active Instruments
-          </div>
-          <h1 className="mt-2.5 font-display text-[34px] font-semibold leading-[1.1] tracking-tight text-foreground sm:text-[38px]">
+          <h1 className="font-editorial text-3xl sm:text-4xl text-[#082738]">
             Contracts Portfolio
           </h1>
-          <p className="mt-2 max-w-[65ch] text-[13.5px] leading-relaxed text-muted-foreground">
-            Monitor enterprise SLAs and bilateral agreements with AI-parsed clauses, direct
-            regulatory mapping, and continuous blast-radius simulation.
-          </p>
         </div>
 
         <button
           onClick={() => setUploadOpen(true)}
-          className="inline-flex items-center gap-2.5 rounded-full bg-[var(--brass)] px-5 py-2.5 text-sm font-semibold text-[var(--primary-foreground)] shadow-[0_10px_30px_-10px_rgba(94,234,212,0.45)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:bg-[var(--brass-strong)] hover:shadow-[0_14px_36px_-8px_rgba(94,234,212,0.6)] active:translate-y-0"
+          className="coastal-pill-btn min-h-[48px] px-6 text-sm"
         >
-          <Upload className="h-4 w-4" strokeWidth={2} />
-          Upload New Contract
+          <Upload className="h-4 w-4" strokeWidth={1.75} />
+          Upload contract
         </button>
       </header>
 
-      {/* ── 4 Executive KPI Metric Cards ─────────────────────── */}
-      <section className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {/* Card 1: Aggregate Notional */}
-        <div className="group relative overflow-hidden rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-5 backdrop-blur-xl transition-all duration-300 hover:border-[var(--hairline-strong)] hover:shadow-[var(--shadow-soft)]">
+      {/* 4 Executive KPI Metric Cards */}
+      <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              Total Portfolio Value
+            <span className="text-xs font-medium text-[#082738]/70">
+              Total portfolio value
             </span>
-            <div className="grid h-8 w-8 place-items-center rounded-xl border border-white/5 bg-white/[0.04] text-[var(--brass)]">
+            <div className="grid h-9 w-9 place-items-center rounded-full bg-[#C7E3DE] text-[#082738]">
               <DollarSign className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-3 font-mono text-[24px] font-bold tracking-tight text-foreground">
+          <div className="stat-number mt-3 !text-2xl">
             {formatUSD(totalNotional)}
-          </div>
-          <div className="mt-1 flex items-center gap-1.5 text-[11.5px] text-muted-foreground">
-            <span className="inline-block h-1.5 w-1.5 rounded-full bg-[var(--success)]" />
-            Active notional exposure under monitoring
           </div>
         </div>
 
-        {/* Card 2: Instruments */}
-        <div className="group relative overflow-hidden rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-5 backdrop-blur-xl transition-all duration-300 hover:border-[var(--hairline-strong)] hover:shadow-[var(--shadow-soft)]">
+        <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              Instruments Indexed
+            <span className="text-xs font-medium text-[#082738]/70">
+              Instruments indexed
             </span>
-            <div className="grid h-8 w-8 place-items-center rounded-xl border border-white/5 bg-white/[0.04] text-[var(--brass)]">
+            <div className="grid h-9 w-9 place-items-center rounded-full bg-[#F4E5C3] text-[#082738]">
               <FileText className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-3 font-mono text-[24px] font-bold tracking-tight text-foreground">
+          <div className="stat-number mt-3 !text-2xl">
             {contracts.length}{" "}
-            <span className="text-[14px] font-normal text-muted-foreground">contracts</span>
-          </div>
-          <div className="mt-1 flex items-center gap-1.5 text-[11.5px] text-muted-foreground">
-            <Building2 className="h-3 w-3" />
-            Across top-tier counterparties & SLAs
+            <span className="text-sm font-normal text-[#082738]/70">contracts</span>
           </div>
         </div>
 
-        {/* Card 3: Mapped Clauses */}
-        <div className="group relative overflow-hidden rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-5 backdrop-blur-xl transition-all duration-300 hover:border-[var(--hairline-strong)] hover:shadow-[var(--shadow-soft)]">
+        <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              Indexed Obligations
+            <span className="text-xs font-medium text-[#082738]/70">
+              Indexed obligations
             </span>
-            <div className="grid h-8 w-8 place-items-center rounded-xl border border-white/5 bg-white/[0.04] text-[var(--brass)]">
+            <div className="grid h-9 w-9 place-items-center rounded-full bg-[#BDE1F5] text-[#082738]">
               <Layers className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-3 font-mono text-[24px] font-bold tracking-tight text-foreground">
+          <div className="stat-number mt-3 !text-2xl">
             {totalClauses}{" "}
-            <span className="text-[14px] font-normal text-muted-foreground">clauses</span>
-          </div>
-          <div className="mt-1 flex items-center gap-1.5 text-[11.5px] text-muted-foreground">
-            <ShieldCheck className="h-3 w-3 text-brass" />
-            Extracted and linked to regulatory rules
+            <span className="text-sm font-normal text-[#082738]/70">clauses</span>
           </div>
         </div>
 
-        {/* Card 4: Average Notional */}
-        <div className="group relative overflow-hidden rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-5 backdrop-blur-xl transition-all duration-300 hover:border-[var(--hairline-strong)] hover:shadow-[var(--shadow-soft)]">
+        <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-              Average Instrument
+            <span className="text-xs font-medium text-[#082738]/70">
+              Average instrument
             </span>
-            <div className="grid h-8 w-8 place-items-center rounded-xl border border-white/5 bg-white/[0.04] text-[var(--brass)]">
+            <div className="grid h-9 w-9 place-items-center rounded-full bg-[#C4E0EB] text-[#082738]">
               <Scale className="h-4 w-4" />
             </div>
           </div>
-          <div className="mt-3 font-mono text-[24px] font-bold tracking-tight text-foreground">
+          <div className="stat-number mt-3 !text-2xl">
             {formatUSD(avgNotional)}
-          </div>
-          <div className="mt-1 flex items-center gap-1.5 text-[11.5px] text-muted-foreground">
-            <TrendingUp className="h-3 w-3" />
-            {totalUniqueRegs} distinct regulations mapped
           </div>
         </div>
       </section>
 
-      {/* ── Interactive Filter & Search Controls Bar ─────────── */}
-      <section className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-[18px] border border-[var(--hairline)] bg-[var(--surface-raised)]/40 p-3 backdrop-blur-xl">
-        {/* Search Input */}
-        <div className="relative min-w-[240px] flex-1 sm:max-w-[400px]">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+      {/* Interactive Filter & Search Controls Bar */}
+      <section className="flex flex-wrap items-center justify-between gap-3 rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-4">
+        <div className="relative min-w-[220px] flex-1 sm:max-w-[380px]">
+          <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#082738]/60" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search by contract name, counterparty, ID, or regulation..."
-            className="h-9 w-full rounded-full border search-input-theme pl-9 pr-8 text-[13px] font-sans text-foreground placeholder:text-muted-foreground focus:border-[var(--brass)] focus:outline-none focus:ring-1 focus:ring-[var(--brass)]"
+            placeholder="Search contract, counterparty, or regulation..."
+            className="coastal-input w-full rounded-full pl-11 pr-9 text-sm"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery("")}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground hover:text-foreground"
+              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-[#082738]/60 hover:text-[#082738] cursor-pointer"
               aria-label="Clear search"
             >
-              <X className="h-3.5 w-3.5" />
+              <X className="h-4 w-4" />
             </button>
           )}
         </div>
 
-        {/* Filter Pills */}
-        <div className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-xl switcher-track">
+        <div className="inline-flex flex-wrap items-center gap-1 rounded-full bg-[#EEEBE5] p-1">
           <button
             onClick={() => setFilterTab("all")}
-            className={`rounded-lg px-3 py-1 font-mono text-[11px] font-medium transition-all duration-200 cursor-pointer ${
+            className={`min-h-[38px] rounded-full px-4 py-1 text-xs font-medium transition-colors cursor-pointer ${
               filterTab === "all"
-                ? "bg-[var(--brass)] text-[var(--primary-foreground)] font-semibold shadow-md ring-1 ring-white/20"
-                : "text-muted-foreground hover:text-foreground hover:bg-white/60 dark:hover:bg-white/[0.08]"
+                ? "bg-[#082738] text-[#FDF8EC]"
+                : "text-[#082738] hover:bg-[#FDF8EC]"
             }`}
           >
             All ({contracts.length})
           </button>
           <button
             onClick={() => setFilterTab("high")}
-            className={`rounded-lg px-3 py-1 font-mono text-[11px] font-medium transition-all duration-200 cursor-pointer ${
+            className={`min-h-[38px] rounded-full px-4 py-1 text-xs font-medium transition-colors cursor-pointer ${
               filterTab === "high"
-                ? "bg-[var(--brass)] text-[var(--primary-foreground)] font-semibold shadow-md ring-1 ring-white/20"
-                : "text-muted-foreground hover:text-foreground hover:bg-white/60 dark:hover:bg-white/[0.08]"
+                ? "bg-[#082738] text-[#FDF8EC]"
+                : "text-[#082738] hover:bg-[#FDF8EC]"
             }`}
           >
-            High Value (&gt;$10M)
+            High (&gt;$10M)
           </button>
           <button
             onClick={() => setFilterTab("standard")}
-            className={`rounded-lg px-3 py-1 font-mono text-[11px] font-medium transition-all duration-200 cursor-pointer ${
+            className={`min-h-[38px] rounded-full px-4 py-1 text-xs font-medium transition-colors cursor-pointer ${
               filterTab === "standard"
-                ? "bg-[var(--brass)] text-[var(--primary-foreground)] font-semibold shadow-md ring-1 ring-white/20"
-                : "text-muted-foreground hover:text-foreground hover:bg-white/60 dark:hover:bg-white/[0.08]"
+                ? "bg-[#082738] text-[#FDF8EC]"
+                : "text-[#082738] hover:bg-[#FDF8EC]"
             }`}
           >
             Core (&lt;$10M)
           </button>
           <button
             onClick={() => setFilterTab("multi")}
-            className={`rounded-lg px-3 py-1 font-mono text-[11px] font-medium transition-all duration-200 cursor-pointer ${
+            className={`min-h-[38px] rounded-full px-4 py-1 text-xs font-medium transition-colors cursor-pointer ${
               filterTab === "multi"
-                ? "bg-[var(--brass)] text-[var(--primary-foreground)] font-semibold shadow-md ring-1 ring-white/20"
-                : "text-muted-foreground hover:text-foreground hover:bg-white/60 dark:hover:bg-white/[0.08]"
+                ? "bg-[#082738] text-[#FDF8EC]"
+                : "text-[#082738] hover:bg-[#FDF8EC]"
             }`}
           >
-            Multi-Clause (2+)
+            Multi-clause
           </button>
         </div>
 
-        {/* Sort & View Mode Toggles */}
-        <div className="flex items-center gap-2">
-          {/* Sort selector */}
-          <div className="flex items-center gap-1.5 font-mono text-xs">
-            <ArrowUpDown className="h-3.5 w-3.5 text-muted-foreground" />
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center gap-1.5 text-xs">
+            <ArrowUpDown className="h-4 w-4 text-[#082738]/60" />
             <Select value={sortBy} onValueChange={(val) => setSortBy(val as SortOption)}>
-              <SelectTrigger className="h-9 min-w-[170px] rounded-xl border search-input-theme px-3 font-mono text-xs text-foreground hover:border-[var(--brass)]/40 focus:ring-1 focus:ring-[var(--brass)] cursor-pointer">
-                <SelectValue placeholder="Sort By" />
+              <SelectTrigger className="min-h-[44px] min-w-[165px] rounded-full border border-[#DEDBD1] bg-[#FDF8EC] px-4 text-xs font-medium text-[#082738] cursor-pointer">
+                <SelectValue placeholder="Sort by" />
               </SelectTrigger>
-              <SelectContent className="border border-[var(--hairline)] bg-[var(--surface-raised)]/95 backdrop-blur-xl text-foreground font-mono text-xs shadow-xl">
-                <SelectItem value="value-desc" className="cursor-pointer hover:bg-white/[0.08] focus:bg-[var(--brass)]/20 focus:text-foreground">
-                  Highest Notional
-                </SelectItem>
-                <SelectItem value="value-asc" className="cursor-pointer hover:bg-white/[0.08] focus:bg-[var(--brass)]/20 focus:text-foreground">
-                  Lowest Notional
-                </SelectItem>
-                <SelectItem value="clauses-desc" className="cursor-pointer hover:bg-white/[0.08] focus:bg-[var(--brass)]/20 focus:text-foreground">
-                  Most Clauses
-                </SelectItem>
-                <SelectItem value="name-asc" className="cursor-pointer hover:bg-white/[0.08] focus:bg-[var(--brass)]/20 focus:text-foreground">
-                  Alphabetical (A–Z)
-                </SelectItem>
+              <SelectContent>
+                <SelectItem value="value-desc">Highest Notional</SelectItem>
+                <SelectItem value="value-asc">Lowest Notional</SelectItem>
+                <SelectItem value="clauses-desc">Most Clauses</SelectItem>
+                <SelectItem value="name-asc">Alphabetical (A–Z)</SelectItem>
               </SelectContent>
             </Select>
           </div>
 
-          {/* Grid vs Table Switcher */}
-          <div className="inline-flex items-center gap-1 p-1 rounded-xl switcher-track">
+          <div className="inline-flex items-center gap-1 rounded-full bg-[#EEEBE5] p-1">
             <button
               onClick={() => setViewMode("grid")}
-              className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 font-mono text-[11px] transition-all cursor-pointer ${
+              className={`flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                 viewMode === "grid"
-                  ? "bg-[var(--brass)] text-[var(--primary-foreground)] font-semibold shadow-md ring-1 ring-white/20"
-                  : "text-muted-foreground hover:text-foreground hover:bg-white/60 dark:hover:bg-white/[0.08]"
+                  ? "bg-[#082738] text-[#FDF8EC]"
+                  : "text-[#082738] hover:bg-[#FDF8EC]"
               }`}
               title="Grid View"
               aria-label="Grid View"
@@ -342,10 +301,10 @@ function ContractsIndex() {
             </button>
             <button
               onClick={() => setViewMode("table")}
-              className={`flex items-center gap-1 rounded-lg px-2.5 py-1.5 font-mono text-[11px] transition-all cursor-pointer ${
+              className={`flex min-h-[38px] items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
                 viewMode === "table"
-                  ? "bg-[var(--brass)] text-[var(--primary-foreground)] font-semibold shadow-md ring-1 ring-white/20"
-                  : "text-muted-foreground hover:text-foreground hover:bg-white/60 dark:hover:bg-white/[0.08]"
+                  ? "bg-[#082738] text-[#FDF8EC]"
+                  : "text-[#082738] hover:bg-[#FDF8EC]"
               }`}
               title="Table View"
               aria-label="Table View"
@@ -357,79 +316,72 @@ function ContractsIndex() {
         </div>
       </section>
 
-      {/* ── Content View Rendering ───────────────────────────── */}
+      {/* Content View Rendering */}
       {contracts.length === 0 ? (
-        /* Empty Portfolio State */
-        <div className="glass-panel mx-auto max-w-[680px] p-10 text-center">
-          <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-[var(--hairline-strong)] bg-[color-mix(in_oklab,var(--brass)_14%,transparent)] text-[var(--brass)]">
+        <div className="mx-auto max-w-[680px] rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-8 sm:p-10 text-center">
+          <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#C7E3DE] text-[#082738]">
             <FileText className="h-7 w-7" />
           </div>
-          <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--brass)]">
-            Portfolio Empty
+          <p className="mt-4 text-xs font-medium text-[#082738]/70">
+            Portfolio empty
           </p>
-          <h2 className="mt-2 font-display text-[26px] font-semibold tracking-tight text-foreground">
+          <h2 className="font-editorial mt-2 text-2xl sm:text-3xl text-[#082738]">
             No contracts in your workspace yet.
           </h2>
-          <p className="mx-auto mt-2.5 max-w-[50ch] text-[13.5px] leading-relaxed text-muted-foreground">
+          <p className="mx-auto mt-3 max-w-[50ch] text-sm leading-relaxed text-[#082738]/75">
             Upload a legal instrument to allow ClauseGraph to automatically extract clauses, link
-            them to our 10-regulation ontology, and model potential compliance blast radius.
+            them to our regulatory ontology, and model potential compliance blast radius.
           </p>
           <button
             onClick={() => setUploadOpen(true)}
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--brass)] px-5 py-2.5 text-sm font-semibold text-[var(--primary-foreground)] shadow-[var(--glow-brass)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--brass-strong)]"
+            className="coastal-pill-btn mt-6 min-h-[48px] px-6 text-sm"
           >
-            <Upload className="h-4 w-4" strokeWidth={2} />
-            Upload Your First Contract
+            <Upload className="h-4 w-4" strokeWidth={1.75} />
+            Upload your first contract
           </button>
         </div>
       ) : filteredContracts.length === 0 ? (
-        /* No Search / Filter Matches */
-        <div className="glass-panel mx-auto max-w-[580px] p-10 text-center">
-          <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl border border-white/5 bg-white/[0.04] text-muted-foreground">
-            <Search className="h-6 w-6" />
+        <div className="mx-auto max-w-[580px] rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-8 sm:p-10 text-center">
+          <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#F4E5C3] text-[#082738]">
+            <Search className="h-5 w-5" />
           </div>
-          <h3 className="mt-4 font-display text-[20px] font-semibold text-foreground">
+          <h3 className="font-editorial mt-4 text-2xl text-[#082738]">
             No matching contracts found
           </h3>
-          <p className="mt-2 text-[13px] text-muted-foreground">
-            No instruments matched "{searchQuery || filterTab}". Try adjusting your filters or
-            search keywords.
+          <p className="mt-2 text-sm text-[#082738]/75">
+            No instruments matched &ldquo;{searchQuery || filterTab}&rdquo;. Try adjusting your filters or search keywords.
           </p>
           <button
             onClick={() => {
               setSearchQuery("");
               setFilterTab("all");
             }}
-            className="mt-5 inline-flex items-center gap-2 rounded-full border border-[var(--hairline-strong)] bg-white/[0.04] px-4 py-2 text-xs font-semibold text-[var(--brass)] transition-all hover:bg-[color-mix(in_oklab,var(--brass)_12%,transparent)]"
+            className="coastal-pill-outline mt-5 min-h-[44px] px-5 text-sm"
           >
-            Clear Filters & Search
+            Clear filters &amp; search
           </button>
         </div>
       ) : viewMode === "grid" ? (
-        /* ── Grid View ────────────────────────────────────────── */
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {filteredContracts.map((c, i) => (
-            <div key={c.id} className="stagger-item" style={{ ["--i" as string]: i }}>
-              <ContractCard contract={c} />
-            </div>
+          {filteredContracts.map((c) => (
+            <ContractCard key={c.id} contract={c} />
           ))}
         </div>
       ) : (
-        /* ── Dense Table / List View ──────────────────────────── */
-        <div className="overflow-hidden rounded-[20px] border border-[var(--hairline)] bg-[var(--surface-raised)]/60 backdrop-blur-xl">
+        <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left">
               <thead>
-                <tr className="border-b border-[var(--hairline)] bg-white/[0.02] font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                  <th className="px-6 py-3.5">Instrument Name</th>
-                  <th className="px-6 py-3.5">Counterparty</th>
-                  <th className="px-4 py-3.5">Clauses & Regs</th>
+                <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5] text-xs font-medium text-[#082738]">
+                  <th className="px-5 py-3.5">Instrument Name</th>
+                  <th className="px-5 py-3.5">Counterparty</th>
+                  <th className="px-4 py-3.5">Clauses &amp; Regs</th>
                   <th className="px-4 py-3.5">Status</th>
-                  <th className="px-6 py-3.5 text-right">Notional Value</th>
-                  <th className="px-6 py-3.5 text-right">Action</th>
+                  <th className="px-5 py-3.5 text-right">Notional Value</th>
+                  <th className="px-5 py-3.5 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--hairline)] text-[13px]">
+              <tbody className="divide-y divide-[#DEDBD1] text-sm">
                 {filteredContracts.map((c) => {
                   const uniqueRegs = Array.from(
                     new Set(c.clauses.flatMap((cl) => cl.linked_regs || [])),
@@ -444,33 +396,34 @@ function ContractsIndex() {
                         content: `Contract '${c.name}' with ${c.counterparty}. Value: ${formatUSD(c.value)}. Clauses: ${c.clauses.length}. Applicable statutes: ${uniqueRegs.join(", ") || "None"}.`,
                         metadata: { contract_id: c.id, counterparty: c.counterparty, value: c.value },
                       })}
-                      className="group transition-colors duration-150 hover:bg-[color-mix(in_oklab,var(--brass)_6%,transparent)]"
+                      className="group transition-colors hover:bg-[#EEEBE5]/40"
                     >
-                      <td className="px-6 py-4">
+                      <td className="px-5 py-4">
                         <Link
                           to="/contracts/$contractId"
                           params={{ contractId: c.id }}
-                          className="font-medium text-foreground transition-colors group-hover:text-[var(--brass)]"
+                          title={c.name}
+                          className="font-medium text-[#082738] group-hover:underline underline-offset-4"
                         >
-                          {c.name}
+                          {formatContractTitle(c.name)}
                         </Link>
-                        <div className="font-mono text-[10px] text-muted-foreground">
+                        <div className="font-mono text-xs text-[#082738]/60">
                           ID: {c.id.slice(0, 8)}
                         </div>
                       </td>
-                      <td className="px-6 py-4 text-muted-foreground">
+                      <td className="px-5 py-4 text-[#082738]/75">
                         <div className="flex items-center gap-1.5">
-                          <Building2 className="h-3.5 w-3.5 opacity-70" />
+                          <Building2 className="h-3.5 w-3.5 text-[#082738]/60" />
                           <span>{c.counterparty}</span>
                         </div>
                       </td>
                       <td className="px-4 py-4">
-                        <div className="flex items-center gap-1.5">
-                          <span className="rounded-full border border-white/5 bg-white/[0.04] px-2 py-0.5 font-mono text-[10.5px] text-foreground">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="rounded-full bg-[#EEEBE5] px-2.5 py-0.5 text-xs font-medium text-[#082738]">
                             {c.clauses.length} clause{c.clauses.length === 1 ? "" : "s"}
                           </span>
                           {uniqueRegs.length > 0 && (
-                            <span className="rounded-full border border-[color-mix(in_oklab,var(--brass)_20%,transparent)] bg-[color-mix(in_oklab,var(--brass)_8%,transparent)] px-2 py-0.5 font-mono text-[10px] text-[var(--brass)]">
+                            <span className="rounded-full bg-[#C7E3DE] px-2.5 py-0.5 text-xs font-medium text-[#082738]">
                               {uniqueRegs.length} regs
                             </span>
                           )}
@@ -478,25 +431,25 @@ function ContractsIndex() {
                       </td>
                       <td className="px-4 py-4">
                         {c.extraction_status === "complete" ? (
-                          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--success)]">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[var(--success)]" />
+                          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#082738]">
+                            <span className="h-2 w-2 rounded-full bg-[#082738]" />
                             Active
                           </span>
                         ) : (
-                          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--brass)]">
-                            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--brass)]" />
+                          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#082738]/75">
+                            <span className="h-2 w-2 rounded-full bg-[#F4E5C3]" />
                             {c.extraction_status}
                           </span>
                         )}
                       </td>
-                      <td className="px-6 py-4 text-right font-mono font-semibold text-[var(--brass)]">
+                      <td className="px-5 py-4 text-right font-mono font-medium text-[#082738]">
                         {formatUSD(c.value)}
                       </td>
-                      <td className="px-6 py-4 text-right">
+                      <td className="px-5 py-4 text-right">
                         <Link
                           to="/contracts/$contractId"
                           params={{ contractId: c.id }}
-                          className="inline-flex items-center gap-1 rounded-full border border-white/5 bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-muted-foreground transition-all duration-200 group-hover:border-[var(--hairline-strong)] group-hover:bg-[color-mix(in_oklab,var(--brass)_15%,transparent)] group-hover:text-[var(--brass)]"
+                          className="coastal-pill-outline inline-flex min-h-[38px] px-4 text-xs"
                         >
                           Inspect
                           <ChevronRight className="h-3.5 w-3.5" />
@@ -511,7 +464,6 @@ function ContractsIndex() {
         </div>
       )}
 
-      {/* Upload Dialog Component */}
       {uploadOpen ? <UploadContract onClose={() => setUploadOpen(false)} /> : null}
     </div>
   );
@@ -520,22 +472,22 @@ function ContractsIndex() {
 function ContractsError({ error, reset }: { error: Error; reset: () => void }) {
   const router = useRouter();
   return (
-    <div className="glass-panel mx-auto max-w-md p-8 text-center">
-      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--risk)]">
-        Error Loading Contracts
+    <div className="mx-auto max-w-md rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-8 text-center">
+      <p className="text-xs font-medium text-[#082738]/70">
+        Error loading contracts
       </p>
-      <p className="mt-2 font-display text-[20px] font-semibold leading-[1.2] text-foreground">
+      <p className="font-editorial mt-2 text-2xl text-[#082738]">
         Something got in the way of reading the portfolio.
       </p>
-      <p className="mt-2 text-[13px] leading-[1.55] text-muted-foreground">{error.message}</p>
+      <p className="mt-2 text-sm leading-6 text-[#082738]/75">{error.message}</p>
       <button
         onClick={() => {
           router.invalidate();
           reset();
         }}
-        className="mt-5 rounded-full bg-[var(--brass)] px-5 py-2 text-sm font-semibold text-[var(--primary-foreground)] transition-all duration-200 hover:bg-[var(--brass-strong)]"
+        className="coastal-pill-btn mt-6 min-h-[44px] px-6 text-sm"
       >
-        Retry Loading
+        Retry loading
       </button>
     </div>
   );

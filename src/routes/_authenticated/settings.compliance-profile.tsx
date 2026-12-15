@@ -14,7 +14,6 @@ import {
   Users,
   Cpu,
   Server,
-  Sparkles,
   RefreshCw,
 } from "lucide-react";
 import { AppShell } from "@/components/clausegraph/AppShell";
@@ -215,83 +214,76 @@ function ComplianceProfilePage() {
 
   return (
     <AppShell>
-      <div className="space-y-8 max-w-5xl">
+      <div className="space-y-6 max-w-5xl pb-12">
         {/* Header Banner */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[var(--hairline)] pb-6">
-          <div className="space-y-1">
-            <div className="flex items-center gap-2.5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--brass)]">
-                Organization Settings
-              </span>
-              {profile?.is_onboarded && (
-                <Badge className="bg-[var(--brass)]/15 text-[var(--brass)] border-[var(--brass)]/30 font-mono text-[9px]">
-                  ONBOARDED · ACTIVE SCOPE
-                </Badge>
-              )}
-            </div>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-              Compliance Scope & Statutory Profile
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#DEDBD1] pb-5">
+          <div className="space-y-1.5">
+            <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
+              Compliance Scope &amp; Statutory Profile
             </h1>
-            <p className="text-xs sm:text-sm text-muted-foreground">
-              Manage your entity jurisdiction, data footprints, and the active regulatory frameworks governing your contracts.
-            </p>
           </div>
 
-          <Button
+          <button
             onClick={handleSave}
             disabled={saveMutation.isPending || isLoading}
-            className="gap-2 bg-[var(--brass)] text-black hover:bg-[var(--brass)]/90 font-semibold shadow-[var(--glow-brass)] shrink-0"
+            className="coastal-pill-btn px-5 py-2.5 text-[13px] font-medium min-h-[44px] inline-flex items-center gap-2 shrink-0 disabled:opacity-50 cursor-pointer"
           >
             {saveMutation.isPending ? <RefreshCw className="h-4 w-4 animate-spin" /> : <Save className="h-4 w-4" />}
             Save Changes
-          </Button>
+          </button>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
           {/* Left: Configuration Form */}
           <div className="lg:col-span-7 space-y-6">
             {/* 1. Entity & Incorporation */}
-            <div className="glass-panel p-6 space-y-5 rounded-2xl border border-[var(--hairline)]">
-              <h2 className="font-display text-base font-semibold text-foreground flex items-center gap-2">
-                <Building2 className="h-4 w-4 text-[var(--brass)]" /> Entity & Domicile
+            <div className="coastal-card p-6 space-y-5">
+              <h2 className="font-editorial text-[20px] text-[#082738] flex items-center gap-2">
+                <Building2 className="h-4 w-4 text-[#082738]" /> Entity &amp; domicile
               </h2>
 
-              <div className="space-y-2">
-                <label className="text-xs font-medium text-foreground">Legal Entity Name</label>
+              <div className="space-y-1.5">
+                <label className="text-[12px] font-medium text-[#082738]">
+                  Legal entity name
+                </label>
                 <input
                   type="text"
                   value={entityName}
                   onChange={(e) => setEntityName(e.target.value)}
                   placeholder="e.g. Apex FinTech Ltd."
-                  className="search-input-theme w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[var(--brass)]"
+                  className="coastal-input w-full"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <label className="text-xs font-medium text-foreground">Primary Incorporation (HQ)</label>
+                <div className="space-y-1.5">
+                  <label className="text-[12px] font-medium text-[#082738]">
+                    Primary incorporation (HQ)
+                  </label>
                   <select
                     value={hqCountry}
                     onChange={(e) => setHqCountry(e.target.value)}
-                    className="search-input-theme w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[var(--brass)]"
+                    className="coastal-input w-full"
                   >
                     {COUNTRIES.map((c) => (
-                      <option key={c.code} value={c.code} className="bg-background text-foreground">
+                      <option key={c.code} value={c.code}>
                         {c.name}
                       </option>
                     ))}
                   </select>
                 </div>
 
-                <div className="space-y-2">
-                  <label className="text-xs font-medium text-foreground">Industry Sector</label>
+                <div className="space-y-1.5">
+                  <label className="text-[12px] font-medium text-[#082738]">
+                    Industry sector
+                  </label>
                   <select
                     value={industry}
                     onChange={(e) => setIndustry(e.target.value)}
-                    className="search-input-theme w-full rounded-xl border px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[var(--brass)]"
+                    className="coastal-input w-full"
                   >
                     {INDUSTRIES.map((ind) => (
-                      <option key={ind.id} value={ind.id} className="bg-background text-foreground">
+                      <option key={ind.id} value={ind.id}>
                         {ind.name}
                       </option>
                     ))}
@@ -299,14 +291,14 @@ function ComplianceProfilePage() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-between gap-4 rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-3.5">
+              <div className="flex items-center justify-between gap-4 rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <Scale className="h-4 w-4 text-[var(--brass)]" />
-                    <span className="text-xs font-semibold text-foreground">Publicly Traded / Listed Entity</span>
+                    <Scale className="h-4 w-4 text-[#082738]" />
+                    <span className="text-[13px] font-semibold text-[#082738]">Publicly traded / listed entity</span>
                   </div>
-                  <p className="text-[11px] text-muted-foreground">
-                    Enforces Sarbanes-Oxley (SOX §302/§404) internal audit controls and officer certifications.
+                  <p className="text-[12px] text-[#082738]/70">
+                    Enforces Sarbanes-Oxley (SOX &sect;302/&sect;404) internal audit controls and officer certifications.
                   </p>
                 </div>
                 <Switch checked={isPublic} onCheckedChange={setIsPublic} />
@@ -314,79 +306,71 @@ function ComplianceProfilePage() {
             </div>
 
             {/* 2. Operational Footprint & Data Subjects */}
-            <div className="glass-panel p-6 space-y-4 rounded-2xl border border-[var(--hairline)]">
-              <h2 className="font-display text-base font-semibold text-foreground flex items-center gap-2">
-                <Globe2 className="h-4 w-4 text-[var(--brass)]" /> Data Operations & Statutory Triggers
+            <div className="coastal-card p-6 space-y-4">
+              <h2 className="font-editorial text-[20px] text-[#082738] flex items-center gap-2">
+                <Globe2 className="h-4 w-4 text-[#082738]" /> Data operations &amp; statutory triggers
               </h2>
-              <p className="text-xs text-muted-foreground">
-                Toggling these switches dynamically activates statutory frameworks and reconfigures contract extraction checks:
-              </p>
 
               <div className="space-y-3">
-                {/* EU GDPR */}
-                <div className="flex items-center justify-between gap-4 rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-3.5">
-                  <div className="space-y-0.5 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-semibold text-foreground">Process European (EU/EEA) Residents' Data</span>
-                      <Badge variant="outline" className="text-[9px] font-mono border-sky-500/30 text-sky-400">EU GDPR</Badge>
+                <div className="flex items-center justify-between gap-4 rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4">
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[13px] font-semibold text-[#082738]">Process European (EU/EEA) Residents&apos; Data</span>
+                      <Badge className="text-[10px] font-mono border border-[#DEDBD1] bg-[#C4E0EB] text-[#082738]">EU GDPR</Badge>
                     </div>
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-[12px] text-[#082738]/70">
                       Triggers Article 5 Data Minimization, Article 33 72-hour breach notices, and Article 44 transfer safeguards.
                     </p>
                   </div>
                   <Switch checked={processesEu} onCheckedChange={setProcessesEu} />
                 </div>
 
-                {/* Digital Payments */}
-                <div className="flex items-center justify-between gap-4 rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-3.5">
-                  <div className="space-y-0.5 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-semibold text-foreground">Process Digital Payments & Transactions</span>
-                      <Badge variant="outline" className="text-[9px] font-mono border-emerald-500/30 text-emerald-400">BB DPS 2023</Badge>
+                <div className="flex items-center justify-between gap-4 rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4">
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[13px] font-semibold text-[#082738]">Process Digital Payments &amp; Transactions</span>
+                      <Badge className="text-[10px] font-mono border border-[#DEDBD1] bg-[#C7E3DE] text-[#082738]">BB DPS 2023</Badge>
                     </div>
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-[12px] text-[#082738]/70">
                       Mandates 2FA above BDT 5,000, card tokenization, and 6-hour incident disclosure.
                     </p>
                   </div>
                   <Switch checked={processesPayments} onCheckedChange={setProcessesPayments} />
                 </div>
 
-                {/* HIPAA */}
-                <div className="flex items-center justify-between gap-4 rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-3.5">
-                  <div className="space-y-0.5 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-semibold text-foreground">Handle US Protected Health Information (ePHI)</span>
-                      <Badge variant="outline" className="text-[9px] font-mono border-rose-500/30 text-rose-400">HIPAA</Badge>
+                <div className="flex items-center justify-between gap-4 rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4">
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[13px] font-semibold text-[#082738]">Handle US Protected Health Information (ePHI)</span>
+                      <Badge className="text-[10px] font-mono border border-[#DEDBD1] bg-[#F4E5C3] text-[#082738]">HIPAA</Badge>
                     </div>
-                    <p className="text-[11px] text-muted-foreground">
-                      Enforces Business Associate Agreement (BAA) safeguards and 45 CFR §164 encryption audits.
+                    <p className="text-[12px] text-[#082738]/70">
+                      Enforces Business Associate Agreement (BAA) safeguards and 45 CFR &sect;164 encryption audits.
                     </p>
                   </div>
                   <Switch checked={processesHealth} onCheckedChange={setProcessesHealth} />
                 </div>
 
-                {/* CCPA */}
-                <div className="flex items-center justify-between gap-4 rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-3.5">
-                  <div className="space-y-0.5 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-semibold text-foreground">Serve California / US Retail Consumers</span>
-                      <Badge variant="outline" className="text-[9px] font-mono border-amber-500/30 text-amber-400">CCPA/CPRA</Badge>
+                <div className="flex items-center justify-between gap-4 rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4">
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[13px] font-semibold text-[#082738]">Serve California / US Retail Consumers</span>
+                      <Badge className="text-[10px] font-mono border border-[#DEDBD1] bg-[#F4E5C3] text-[#082738]">CCPA/CPRA</Badge>
                     </div>
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-[12px] text-[#082738]/70">
                       Mandates opt-out sale disclosure, Global Privacy Control signals, and consumer data rights.
                     </p>
                   </div>
                   <Switch checked={processesUsConsumer} onCheckedChange={setProcessesUsConsumer} />
                 </div>
 
-                {/* EU AI Act */}
-                <div className="flex items-center justify-between gap-4 rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-3.5">
-                  <div className="space-y-0.5 min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-semibold text-foreground">Develop, Train, or Deploy AI / LLMs</span>
-                      <Badge variant="outline" className="text-[9px] font-mono border-purple-500/30 text-purple-400">EU AI Act</Badge>
+                <div className="flex items-center justify-between gap-4 rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4">
+                  <div className="space-y-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[13px] font-semibold text-[#082738]">Develop, Train, or Deploy AI / LLMs</span>
+                      <Badge className="text-[10px] font-mono border border-[#DEDBD1] bg-[#C4E0EB] text-[#082738]">EU AI Act</Badge>
                     </div>
-                    <p className="text-[11px] text-muted-foreground">
+                    <p className="text-[12px] text-[#082738]/70">
                       Enforces High-Risk classification, model evaluation benchmarks, and training transparency.
                     </p>
                   </div>
@@ -394,10 +378,9 @@ function ComplianceProfilePage() {
                 </div>
               </div>
 
-              {/* Cloud stack */}
               <div className="space-y-2 pt-2">
-                <label className="text-xs font-medium text-foreground">
-                  Active Cloud Infrastructure Providers
+                <label className="text-[12px] font-medium text-[#082738]">
+                  Active cloud infrastructure providers
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {["aws", "gcp", "azure", "onprem"].map((provider) => {
@@ -407,10 +390,10 @@ function ComplianceProfilePage() {
                         key={provider}
                         type="button"
                         onClick={() => toggleCloud(provider)}
-                        className={`rounded-lg border px-3.5 py-1.5 text-xs font-mono font-medium transition-all ${
+                        className={`min-h-[40px] rounded-full border px-4 py-1.5 text-[12px] font-mono font-medium transition-colors cursor-pointer ${
                           active
-                            ? "border-[var(--brass)] bg-[var(--brass)]/15 text-[var(--brass)]"
-                            : "border-[var(--hairline)] bg-[var(--surface-raised)]/40 text-muted-foreground hover:border-[var(--brass)]/40"
+                            ? "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
+                            : "bg-[#EEEBE5] text-[#082738] border-[#DEDBD1] hover:bg-[#F4E5C3]/60"
                         }`}
                       >
                         {provider.toUpperCase()}
@@ -422,26 +405,16 @@ function ComplianceProfilePage() {
             </div>
           </div>
 
-          {/* Right: Active Frameworks & Live Scope Preview */}
+          {/* Right: Active Frameworks */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="glass-panel p-6 space-y-5 rounded-2xl border border-[var(--brass)]/30 bg-[var(--surface-raised)]/80">
-              <div className="flex items-center justify-between border-b border-[var(--hairline)] pb-4">
-                <div className="flex items-center gap-2.5">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--brass)] text-black">
-                    <Sparkles className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-sm font-bold text-foreground">
-                      Active Legal Frameworks
-                    </h3>
-                    <p className="text-[11px] text-muted-foreground">
-                      {deducedFrameworkIds.length} statutes currently in-scope
-                    </p>
-                  </div>
-                </div>
-                <Badge className="bg-[var(--brass)] text-black font-mono text-[10px]">
-                  LIVE MAPPING
-                </Badge>
+            <div className="rounded-[14px] border border-[#DEDBD1] bg-[#C7E3DE] p-6 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#082738]/15 pb-4">
+                <h3 className="font-editorial text-[20px] text-[#082738]">
+                  Active legal frameworks
+                </h3>
+                <span className="rounded-full border border-[#DEDBD1] bg-[#FDF8EC] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#082738]">
+                  Live Mapping
+                </span>
               </div>
 
               <div className="space-y-2.5 max-h-[500px] overflow-y-auto pr-1">
@@ -454,26 +427,26 @@ function ComplianceProfilePage() {
                   return (
                     <div
                       key={id}
-                      className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-glass)] p-3.5 space-y-1 transition-all hover:border-[var(--brass)]/40"
+                      className="rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] p-3.5 space-y-1"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-[var(--brass)] shrink-0" />
-                          <span className="text-xs font-semibold text-foreground">
+                          <CheckCircle2 className="h-4 w-4 text-[#082738] shrink-0" />
+                          <span className="text-[13px] font-semibold text-[#082738]">
                             {meta.title}
                           </span>
                         </div>
                       </div>
-                      <p className="text-[10.5px] font-mono text-muted-foreground pl-5">
-                        {meta.citation} · {meta.jurisdiction}
+                      <p className="text-[11px] font-mono text-[#082738]/65 pl-6">
+                        {meta.citation} &middot; {meta.jurisdiction}
                       </p>
                     </div>
                   );
                 })}
               </div>
 
-              <div className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-glass-strong)] p-3.5 text-xs text-muted-foreground leading-relaxed">
-                💡 <span className="font-medium text-foreground">Auto-wiring logic:</span> When you save changes, contract clause extraction, Federal Register alerts, and blast radius simulations will automatically prioritize these frameworks.
+              <div className="rounded-[12px] border border-[#DEDBD1] bg-[#F4E5C3] p-4 text-[12px] text-[#082738] leading-relaxed">
+                <span className="font-semibold">Auto-wiring logic:</span> When you save changes, contract clause extraction, Federal Register alerts, and blast radius simulations automatically prioritize these frameworks.
               </div>
             </div>
           </div>

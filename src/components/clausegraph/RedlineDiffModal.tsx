@@ -129,70 +129,65 @@ SHA-256 Digest: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl max-h-[92vh] w-[95vw] flex flex-col overflow-hidden rounded-[24px] border border-emerald-500/40 bg-[var(--shell-bg)] p-0 shadow-[0_20px_60px_rgba(0,0,0,0.85)] backdrop-blur-2xl">
-        {/* Ambient Top Glow */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-emerald-500/15 via-transparent to-transparent" />
-
-        <div className="relative p-5 sm:p-6 overflow-y-auto max-h-[92vh] space-y-4">
-          <DialogHeader className="space-y-1.5 pr-8">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-emerald-400 shadow-[0_0_16px_rgba(16,185,129,0.3)]">
+      <DialogContent className="max-w-3xl max-h-[92vh] w-[95vw] flex flex-col overflow-hidden rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-0">
+        <div className="relative p-6 overflow-y-auto max-h-[92vh] space-y-5">
+          <DialogHeader className="space-y-1.5 pr-10 text-left">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-full bg-[#C7E3DE] text-[#082738]">
                   <GitCompare className="h-5 w-5" />
                 </div>
                 <div>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-400">
-                    Autonomous Legal Remediation
+                  <span className="text-xs font-medium text-[#082738]/70">
+                    Autonomous legal remediation
                   </span>
-                  <DialogTitle className="font-display text-lg font-bold tracking-tight text-foreground sm:text-xl">
-                    Visual Redline Diff & Contract Addendum
+                  <DialogTitle className="font-editorial text-xl text-[#082738] sm:text-2xl">
+                    Visual Redline Diff &amp; Contract Addendum
                   </DialogTitle>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="rounded-full bg-rose-500/15 border border-rose-500/30 px-2.5 py-0.5 font-mono text-[10px] font-bold text-rose-400">
-                  {item.exposureAmount} At Risk
-                </span>
-              </div>
+              <span className="on-navy rounded-full bg-[#082738] px-3 py-1 font-mono text-xs font-medium text-[#FDF8EC]">
+                {item.exposureAmount} at risk
+              </span>
             </div>
-            <DialogDescription className="text-xs text-muted-foreground">
-              {item.contractTitle} ({item.counterparty}) · {item.clauseReference}
+            <DialogDescription className="text-xs text-[#082738]/75">
+              {item.contractTitle} ({item.counterparty}) &middot; {item.clauseReference}
             </DialogDescription>
           </DialogHeader>
 
           {/* Visual Redline Diff Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Left: Original Offending Clause */}
-            <div className="rounded-xl border border-rose-500/30 bg-rose-950/20 p-3.5 space-y-2 flex flex-col">
+            <div className="rounded-[24px] bg-[#F4E5C3] p-4 space-y-2.5 flex flex-col">
               <div className="flex items-center justify-between text-xs shrink-0">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1">
-                  <span className="h-2 w-2 rounded-full bg-rose-500 inline-block" />
-                  Original (Repealed Reference)
+                <span className="font-medium text-[#082738] flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-[#082738] inline-block" />
+                  Original (repealed reference)
                 </span>
-                <span className="font-mono text-[9px] text-rose-300/80 bg-rose-500/20 px-1.5 py-0.5 rounded font-bold">
-                  VIOLATION
+                <span className="on-navy rounded-full bg-[#082738] px-2.5 py-0.5 text-[10px] font-medium text-[#FDF8EC]">
+                  Violation
                 </span>
               </div>
-              <div className="max-h-52 overflow-y-auto pr-1">
-                <p className="font-mono text-[11px] leading-relaxed text-rose-200/90 whitespace-pre-wrap line-through opacity-85">
+              <div className="max-h-52 overflow-y-auto rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC] p-3.5">
+                <p className="font-mono text-xs leading-relaxed text-[#082738]/80 whitespace-pre-wrap line-through">
                   {item.originalClause}
                 </p>
               </div>
             </div>
 
             {/* Right: Autonomous Compliant Redline */}
-            <div className="rounded-xl border border-emerald-500/40 bg-emerald-950/25 p-3.5 space-y-2 shadow-[0_0_20px_rgba(16,185,129,0.1)] flex flex-col">
+            <div className="rounded-[24px] bg-[#C7E3DE] p-4 space-y-2.5 flex flex-col">
               <div className="flex items-center justify-between text-xs shrink-0">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 inline-block" />
-                  Proposed Compliant Redline
+                <span className="font-medium text-[#082738] flex items-center gap-1.5">
+                  <span className="h-2 w-2 rounded-full bg-[#082738] inline-block" />
+                  Proposed compliant redline
                 </span>
-                <span className="font-mono text-[9px] text-emerald-300 bg-emerald-500/25 px-1.5 py-0.5 rounded font-bold">
-                  ENACTED 2026
+                <span className="rounded-full bg-[#FDF8EC] px-2.5 py-0.5 text-[10px] font-medium text-[#082738]">
+                  Enacted 2026
                 </span>
               </div>
-              <div className="max-h-52 overflow-y-auto pr-1">
-                <p className="font-mono text-[11px] leading-relaxed text-emerald-200 whitespace-pre-wrap">
+              <div className="max-h-52 overflow-y-auto rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC] p-3.5">
+                <p className="font-mono text-xs leading-relaxed text-[#082738] whitespace-pre-wrap">
                   {item.proposedRedline}
                 </p>
               </div>
@@ -200,42 +195,42 @@ SHA-256 Digest: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
           </div>
 
           {/* Legal Deontic Rationale Box */}
-          <div className="rounded-xl border border-[var(--hairline)] bg-black/40 p-3.5 space-y-1.5">
-            <div className="flex items-center gap-1.5 text-xs text-stone-300 font-semibold">
-              <Scale className="h-3.5 w-3.5 text-amber-400 shrink-0" />
-              <span>Statutory Alignment Rationale</span>
+          <div className="rounded-[20px] bg-[#EEEBE5] p-4 space-y-1.5">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-[#082738]">
+              <Scale className="h-4 w-4 shrink-0" />
+              <span>Statutory alignment rationale</span>
             </div>
-            <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+            <p className="text-xs text-[#082738]/80 leading-relaxed">
               {item.legalRationale}
             </p>
           </div>
 
           {/* Action Footer */}
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--hairline)] pt-3.5">
-            <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DEDBD1] pt-5">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--hairline)] bg-white/5 px-3 py-2 text-xs font-semibold text-stone-200 hover:bg-white/10 transition-colors cursor-pointer"
+                className="coastal-pill-outline min-h-[44px] px-4 text-xs"
               >
                 <Copy className="h-3.5 w-3.5" />
-                {copied ? "Copied!" : "Copy Clause"}
+                {copied ? "Copied!" : "Copy clause"}
               </button>
               <button
                 type="button"
                 onClick={handleDownloadAddendum}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--hairline)] bg-white/5 px-3 py-2 text-xs font-semibold text-stone-200 hover:bg-white/10 transition-colors cursor-pointer"
+                className="coastal-pill-outline min-h-[44px] px-4 text-xs"
               >
                 <Download className="h-3.5 w-3.5" />
-                Download Addendum
+                Download addendum
               </button>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => onOpenChange(false)}
-                className="rounded-xl px-3.5 py-2 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                className="coastal-pill-outline min-h-[44px] px-4 text-xs"
               >
                 Dismiss
               </button>
@@ -243,19 +238,19 @@ SHA-256 Digest: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
                 type="button"
                 disabled={approving || isApproved}
                 onClick={handleApprove}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-500 px-4 py-2 text-xs font-bold text-stone-950 hover:bg-emerald-400 transition-all shadow-[0_0_20px_rgba(16,185,129,0.35)] cursor-pointer disabled:opacity-50"
+                className="coastal-pill-btn min-h-[44px] px-5 text-xs"
               >
                 {isApproved ? (
                   <>
-                    <CheckCircle2 className="h-3.5 w-3.5" />
-                    Addendum Merged
+                    <CheckCircle2 className="h-4 w-4" />
+                    Addendum merged
                   </>
                 ) : approving ? (
-                  <>Remediating Contract...</>
+                  <>Remediating contract...</>
                 ) : (
                   <>
-                    <Sparkles className="h-3.5 w-3.5" />
-                    Approve & Merge Addendum
+                    <Sparkles className="h-4 w-4" />
+                    Approve &amp; merge addendum
                   </>
                 )}
               </button>

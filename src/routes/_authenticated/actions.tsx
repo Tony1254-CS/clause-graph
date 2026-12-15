@@ -77,32 +77,32 @@ const RUN_META: Record<
     label: "Simulate Impact", 
     icon: Zap, 
     to: "/simulate",
-    badgeClass: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30" 
+    badgeClass: "bg-[#C7E3DE] text-[#082738] border-[#DEDBD1]" 
   },
   forecast: { 
     label: "Predictive Forecast", 
     icon: Radar, 
     to: "/predictive",
-    badgeClass: "bg-cyan-500/10 text-cyan-400 border-cyan-500/30" 
+    badgeClass: "bg-[#C4E0EB] text-[#082738] border-[#DEDBD1]" 
   },
   what_if: { 
     label: "What-If Sandbox", 
     icon: FlaskConical, 
     to: "/what-if",
-    badgeClass: "bg-amber-500/10 text-amber-400 border-amber-500/30" 
+    badgeClass: "bg-[#F4E5C3] text-[#082738] border-[#DEDBD1]" 
   },
   supply_chain: { 
     label: "Supply Chain Cascade", 
     icon: Network, 
     to: "/supply-chain",
-    badgeClass: "bg-purple-500/10 text-purple-400 border-purple-500/30" 
+    badgeClass: "bg-[#EEEBE5] text-[#082738] border-[#DEDBD1]" 
   },
 };
 
 const SEV_BADGE: Record<string, string> = {
-  high: "bg-[var(--risk)]/20 text-[var(--risk)] border-[var(--risk)]/40",
-  medium: "bg-[var(--brass)]/20 text-[var(--brass)] border-[var(--brass)]/40",
-  low: "bg-white/10 text-muted-foreground border-white/20",
+  high: "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]",
+  medium: "bg-[#F4E5C3] text-[#082738] border-[#DEDBD1]",
+  low: "bg-[#C7E3DE] text-[#082738] border-[#DEDBD1]",
 };
 
 const FILTERS = [
@@ -133,9 +133,9 @@ function CopyButton({ text, label }: { text: string; label: string }) {
         setCopied(true);
         setTimeout(() => setCopied(false), 1600);
       }}
-      className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-muted-foreground transition-all hover:border-[var(--brass)] hover:text-[var(--brass)] hover:bg-[var(--brass)]/5 cursor-pointer"
+      className="coastal-pill-outline py-1.5 px-3 text-[11px] inline-flex items-center gap-1.5 font-mono cursor-pointer"
     >
-      {copied ? <Check className="h-3 w-3 text-emerald-400" /> : <Copy className="h-3 w-3" />}
+      {copied ? <Check className="h-3 w-3 text-[#082738]" /> : <Copy className="h-3 w-3" />}
       {copied ? "Copied" : label}
     </button>
   );
@@ -152,39 +152,36 @@ function ArtifactConsoleCard({
 
   const stackUpper = (art.stack ?? "CLOUD INFRASTRUCTURE").toUpperCase();
   const stackColor = stackUpper.includes("AZURE")
-    ? "border-sky-500/30 bg-sky-500/10 text-sky-400"
+    ? "border-[#DEDBD1] bg-[#C4E0EB] text-[#082738]"
     : stackUpper.includes("AWS")
-    ? "border-amber-500/30 bg-amber-500/10 text-amber-400"
+    ? "border-[#DEDBD1] bg-[#F4E5C3] text-[#082738]"
     : stackUpper.includes("GCP") || stackUpper.includes("GOOGLE")
-    ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
-    : "border-[var(--brass)]/30 bg-[var(--brass)]/10 text-[var(--brass)]";
+    ? "border-[#DEDBD1] bg-[#C7E3DE] text-[#082738]"
+    : "border-[#DEDBD1] bg-[#EEEBE5] text-[#082738]";
 
   return (
     <div
-      className={`rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/70 backdrop-blur-xl transition-all duration-200 overflow-hidden shadow-[var(--shadow-lift)] ${
+      className={`coastal-card overflow-hidden p-0 ${
         isSingle ? "max-w-4xl mx-auto" : "w-full"
       }`}
     >
       {/* Console Top Header Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b border-[var(--hairline)] bg-white/[0.02]">
-        <div className="flex items-center gap-2.5">
-          <div className="grid h-8 w-8 place-items-center rounded-lg border border-white/10 bg-white/[0.04]">
-            <Terminal className="h-4 w-4 text-[var(--brass)]" strokeWidth={1.8} />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <span className={`px-2 py-0.5 rounded-md font-mono text-[10px] font-bold tracking-wider border uppercase ${stackColor}`}>
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-[#DEDBD1] bg-[#EEEBE5]/60">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className={`px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium border ${stackColor}`}>
                 {stackUpper}
               </span>
-              <span className="font-mono text-[11px] text-muted-foreground">
+              <span className="font-mono text-[11px] text-[#082738]/65">
                 ID: {art.id.slice(0, 8)}
               </span>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <span className="font-mono text-[11px] text-muted-foreground hidden sm:inline">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <span className="font-mono text-[11px] text-[#082738]/65 hidden sm:inline">
             Logged: {ts(art.created_at)}
           </span>
           {art.audit_script?.code && activeTab === "audit" && (
@@ -202,35 +199,32 @@ function ArtifactConsoleCard({
         </div>
       </div>
 
-      <div className="p-5 space-y-4">
+      <div className="p-4 sm:p-5 space-y-4">
         {/* Compliance Gap Alert Banner */}
         {art.gap && (
-          <div className="rounded-xl border border-[var(--risk)]/30 bg-[var(--risk)]/[0.07] p-3.5 flex items-start gap-3">
-            <ShieldAlert className="h-4 w-4 text-[var(--risk)] shrink-0 mt-0.5" />
+          <div className="rounded-[12px] border border-[#082738]/20 bg-[#F4E5C3] p-3.5 flex items-start gap-3">
+            <ShieldAlert className="h-4 w-4 text-[#082738] shrink-0 mt-0.5" strokeWidth={1.75} />
             <div className="min-w-0">
-              <span className="font-mono text-[10px] uppercase tracking-wider font-bold text-[var(--risk)] block">
-                Compliance Gap Detected
+              <span className="text-[11px] font-semibold text-[#082738] block">
+                Compliance gap detected
               </span>
-              <p className="mt-0.5 text-xs font-medium text-foreground/90 leading-relaxed">
-                {art.gap}
-              </p>
             </div>
           </div>
         )}
 
         {/* Tabbed Code & Protocol Viewer */}
-        <div className="rounded-xl border border-white/10 bg-black/60 overflow-hidden">
+        <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 overflow-hidden">
           {/* Subheader Tab Switcher */}
-          <div className="flex items-center justify-between border-b border-white/5 bg-white/[0.02] px-3">
-            <div className="flex items-center gap-1">
+          <div className="flex flex-wrap items-center justify-between border-b border-[#DEDBD1] bg-[#FDF8EC] px-2 sm:px-3 gap-2">
+            <div className="flex flex-wrap items-center gap-1 py-1.5">
               {art.audit_script?.code && (
                 <button
                   type="button"
                   onClick={() => setActiveTab("audit")}
-                  className={`flex items-center gap-1.5 px-3 py-2 text-xs font-mono transition-all border-b-2 cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-[12px] font-mono transition-colors border cursor-pointer ${
                     activeTab === "audit"
-                      ? "border-[var(--brass)] text-[var(--brass)] font-semibold bg-white/[0.03]"
-                      : "border-transparent text-muted-foreground hover:text-foreground"
+                      ? "on-navy border-[#082738] bg-[#082738] text-[#FDF8EC] font-medium"
+                      : "border-transparent text-[#082738]/70 hover:text-[#082738] hover:bg-[#EEEBE5]"
                   }`}
                 >
                   <FileCode className="h-3.5 w-3.5" />
@@ -242,10 +236,10 @@ function ArtifactConsoleCard({
                 <button
                   type="button"
                   onClick={() => setActiveTab("remediation")}
-                  className={`flex items-center gap-1.5 px-3 py-2 text-xs font-mono transition-all border-b-2 cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-[12px] font-mono transition-colors border cursor-pointer ${
                     activeTab === "remediation"
-                      ? "border-[var(--brass)] text-[var(--brass)] font-semibold bg-white/[0.03]"
-                      : "border-transparent text-muted-foreground hover:text-foreground"
+                      ? "on-navy border-[#082738] bg-[#082738] text-[#FDF8EC] font-medium"
+                      : "border-transparent text-[#082738]/70 hover:text-[#082738] hover:bg-[#EEEBE5]"
                   }`}
                 >
                   <Code className="h-3.5 w-3.5" />
@@ -257,10 +251,10 @@ function ArtifactConsoleCard({
                 <button
                   type="button"
                   onClick={() => setActiveTab("runbook")}
-                  className={`flex items-center gap-1.5 px-3 py-2 text-xs font-mono transition-all border-b-2 cursor-pointer ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-full text-[12px] font-mono transition-colors border cursor-pointer ${
                     activeTab === "runbook"
-                      ? "border-[var(--brass)] text-[var(--brass)] font-semibold bg-white/[0.03]"
-                      : "border-transparent text-muted-foreground hover:text-foreground"
+                      ? "on-navy border-[#082738] bg-[#082738] text-[#FDF8EC] font-medium"
+                      : "border-transparent text-[#082738]/70 hover:text-[#082738] hover:bg-[#EEEBE5]"
                   }`}
                 >
                   <FileText className="h-3.5 w-3.5" />
@@ -268,28 +262,24 @@ function ArtifactConsoleCard({
                 </button>
               )}
             </div>
-
-            <span className="font-mono text-[10px] text-muted-foreground hidden sm:inline">
-              UTF-8 &middot; executable
-            </span>
           </div>
 
           {/* Active Tab Content Area */}
           <div className="p-4">
             {activeTab === "audit" && (
-              <pre className="font-mono text-xs text-emerald-400 overflow-x-auto max-h-56 leading-relaxed selection:bg-emerald-400/20">
+              <pre className="font-mono text-[12px] text-[#082738] overflow-x-auto max-h-56 leading-relaxed">
                 <code>{art.audit_script?.code || "# No audit script registered"}</code>
               </pre>
             )}
 
             {activeTab === "remediation" && (
-              <pre className="font-mono text-xs text-sky-400 overflow-x-auto max-h-56 leading-relaxed selection:bg-sky-400/20">
+              <pre className="font-mono text-[12px] text-[#082738] overflow-x-auto max-h-56 leading-relaxed">
                 <code>{art.remediation?.code || "# No remediation script registered"}</code>
               </pre>
             )}
 
             {activeTab === "runbook" && (
-              <div className="font-mono text-xs text-foreground/80 overflow-y-auto max-h-56 whitespace-pre-wrap leading-relaxed selection:bg-[var(--brass)]/20">
+              <div className="font-mono text-[12px] text-[#082738] overflow-y-auto max-h-56 whitespace-pre-wrap leading-relaxed">
                 {art.runbook || "No runbook protocol attached"}
               </div>
             )}
@@ -299,14 +289,14 @@ function ArtifactConsoleCard({
         {/* Test Cases Pill Tags if available */}
         {(art.test_cases ?? []).length > 0 && (
           <div className="pt-1">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground block mb-1.5">
-              Automated Assertions ({(art.test_cases ?? []).length})
+            <span className="text-[11px] font-medium text-[#082738]/70 block mb-1.5">
+              Automated assertions ({(art.test_cases ?? []).length})
             </span>
             <div className="flex flex-wrap gap-1.5">
               {(art.test_cases ?? []).map((tc, idx) => (
                 <span
                   key={idx}
-                  className="rounded-md border border-white/10 bg-white/[0.03] px-2 py-0.5 font-mono text-[10.5px] text-foreground/80"
+                  className="rounded-full border border-[#DEDBD1] bg-[#EEEBE5] px-2.5 py-0.5 font-mono text-[11px] text-[#082738]"
                 >
                   &bull; {tc}
                 </span>
@@ -457,30 +447,20 @@ function ActionsPage() {
 
   return (
     <AppShell>
-      <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16">
+      <div className="w-full max-w-[1280px] mx-auto space-y-6 pb-16">
         
         {/* ── Top Header & Context Banner ── */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[var(--hairline)]">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#DEDBD1]">
           <div>
-            <div className="flex items-center gap-2">
-              <span className="flex h-2 w-2 rounded-full bg-[var(--brass)] animate-pulse shadow-[0_0_8px_rgba(94,234,212,0.6)]" />
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--brass)]">
-                Audit Trail &middot; Executable Governance
-              </p>
-            </div>
-            <h1 className="mt-2 text-2xl sm:text-3xl font-display font-semibold tracking-tight text-foreground">
+            <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
               Every Run, On The Record
             </h1>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground max-w-2xl">
-              Immutable ledger of all simulations, predictive stress tests, and automated remediation plans. 
-              Drill into any historical execution to verify flagged provisions or export audit-ready compliance scripts.
-            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <Link
               to="/simulate"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[var(--brass)] to-[#c59a3f] px-4 py-2 font-mono text-xs font-semibold text-[var(--ink-base)] shadow-lg shadow-[var(--brass)]/15 transition-all hover:brightness-110 active:scale-[0.98]"
+              className="coastal-pill-btn inline-flex items-center gap-2 px-5 py-2.5 text-[13px] font-medium min-h-[44px]"
             >
               <Zap className="h-3.5 w-3.5" />
               Launch New Simulation
@@ -491,57 +471,57 @@ function ActionsPage() {
         {/* ── Executive KPI Ribbon ── */}
         {runs.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="group relative overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-4.5 backdrop-blur-xl shadow-[var(--shadow-soft)] transition-all duration-300 hover:border-white/20 hover:-translate-y-0.5">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                Total Runs Logged
+            <div className="coastal-card p-5">
+              <span className="text-[12px] font-medium text-[#082738]/70">
+                Total runs logged
               </span>
-              <div className="mt-2 flex items-baseline justify-between">
-                <span className="text-2xl font-bold tracking-tight text-foreground font-mono">
+              <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                <span className="stat-number text-[28px] text-[#082738] tabular-nums">
                   {totals.runs.toLocaleString()}
                 </span>
-                <span className="text-[10.5px] font-mono text-emerald-400 border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-mono font-medium text-[#082738] border border-[#DEDBD1] bg-[#C7E3DE] px-2.5 py-0.5 rounded-full">
                   100% Verified
                 </span>
               </div>
             </div>
 
-            <div className="group relative overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-4.5 backdrop-blur-xl shadow-[var(--shadow-soft)] transition-all duration-300 hover:border-white/20 hover:-translate-y-0.5">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                Unique Contracts Flagged
+            <div className="coastal-card p-5">
+              <span className="text-[12px] font-medium text-[#082738]/70">
+                Unique contracts flagged
               </span>
-              <div className="mt-2 flex items-baseline justify-between">
-                <span className="text-2xl font-bold tracking-tight text-foreground font-mono">
+              <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                <span className="stat-number text-[28px] text-[#082738] tabular-nums">
                   {totals.flagged.toLocaleString()}
                 </span>
-                <span className="text-[10.5px] font-mono text-[var(--brass)] border border-[var(--brass)]/30 bg-[var(--brass)]/10 px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-mono font-medium text-[#082738] border border-[#DEDBD1] bg-[#C4E0EB] px-2.5 py-0.5 rounded-full">
                   Portfolio Scope
                 </span>
               </div>
             </div>
 
-            <div className="group relative overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-4.5 backdrop-blur-xl shadow-[var(--shadow-soft)] transition-all duration-300 hover:border-white/20 hover:-translate-y-0.5">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                Total Exposure Surfaced
+            <div className="rounded-[12px] border border-[#DEDBD1] bg-[#F4E5C3] p-5">
+              <span className="text-[12px] font-medium text-[#082738]/80">
+                Total exposure surfaced
               </span>
-              <div className="mt-2 flex items-baseline justify-between">
-                <span className="text-2xl font-bold tracking-tight text-[var(--risk)] font-mono">
+              <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                <span className="stat-number text-[28px] text-[#082738] tabular-nums">
                   {formatUSD(totals.exposure)}
                 </span>
-                <span className="text-[10.5px] font-mono text-[var(--risk)] border border-[var(--risk)]/30 bg-[var(--risk)]/10 px-2 py-0.5 rounded-full">
+                <span className="text-[11px] font-mono font-medium text-[#082738] border border-[#DEDBD1] bg-[#FDF8EC] px-2.5 py-0.5 rounded-full">
                   At Risk
                 </span>
               </div>
             </div>
 
-            <div className="group relative overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-4.5 backdrop-blur-xl shadow-[var(--shadow-soft)] transition-all duration-300 hover:border-white/20 hover:-translate-y-0.5">
-              <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                High-Severity Provisions
+            <div className="coastal-card p-5">
+              <span className="text-[12px] font-medium text-[#082738]/70">
+                High-severity provisions
               </span>
-              <div className="mt-2 flex items-baseline justify-between">
-                <span className="text-2xl font-bold tracking-tight text-foreground font-mono">
+              <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
+                <span className="stat-number text-[28px] text-[#082738] tabular-nums">
                   {totals.highRiskCount}
                 </span>
-                <span className="text-[10.5px] font-mono text-amber-400 border border-amber-500/20 bg-amber-500/10 px-2 py-0.5 rounded-full">
+                <span className="on-navy text-[11px] font-mono font-medium text-[#FDF8EC] bg-[#082738] px-2.5 py-0.5 rounded-full">
                   Action Required
                 </span>
               </div>
@@ -550,8 +530,8 @@ function ActionsPage() {
         )}
 
         {/* ── Toolbar: Search & Type Pills & View Mode Switcher ── */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-3.5 backdrop-blur-xl shadow-[var(--shadow-soft)]">
-          <div className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-xl switcher-track">
+        <div className="coastal-card p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-full border border-[#DEDBD1] bg-[#EEEBE5]">
             {FILTERS.map((f) => {
               const count =
                 f.id === "all" ? runs.length : runs.filter((r) => r.run_type === f.id).length;
@@ -561,20 +541,14 @@ function ActionsPage() {
                   key={f.id}
                   type="button"
                   onClick={() => setFilter(f.id)}
-                  className={`flex items-center gap-1.5 rounded-lg px-3 py-1 font-mono text-[11px] uppercase tracking-wider font-semibold transition-all duration-200 cursor-pointer ${
+                  className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 min-h-[38px] text-[12px] font-medium transition-colors cursor-pointer ${
                     active
-                      ? "bg-[var(--brass)] text-[var(--primary-foreground)] shadow-md ring-1 ring-white/20"
-                      : "text-muted-foreground hover:text-foreground hover:bg-white/60 dark:hover:bg-white/[0.08]"
+                      ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                      : "text-[#082738] hover:bg-[#FDF8EC]"
                   }`}
                 >
                   <span>{f.label}</span>
-                  <span
-                    className={`text-[10px] px-1.5 py-0.5 rounded-full border ${
-                      active
-                        ? "bg-black/20 text-[var(--primary-foreground)] border-black/20 font-bold"
-                        : "bg-black/5 dark:bg-white/[0.05] text-foreground border-[var(--hairline)] dark:border-white/10"
-                    }`}
-                  >
+                  <span className="font-mono text-[11px] px-1.5 py-0.5 rounded-full border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738]">
                     {count}
                   </span>
                 </button>
@@ -582,27 +556,27 @@ function ActionsPage() {
             })}
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="relative min-w-[220px] flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+          <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full lg:w-auto">
+            <div className="relative flex-1 sm:min-w-[240px]">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#082738]/55" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search regulation, contract, keyword..."
-                className="w-full rounded-xl border search-input-theme pl-9 pr-3 py-1.5 text-xs font-sans text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-[var(--brass)] transition-colors"
+                className="coastal-input w-full pl-10 pr-3 text-[13px]"
               />
             </div>
 
             {/* View Mode Switcher */}
-            <div className="flex items-center gap-1.5 rounded-xl switcher-track p-1.5">
+            <div className="inline-flex items-center self-start sm:self-auto gap-1 rounded-full border border-[#DEDBD1] bg-[#EEEBE5] p-1">
               <button
                 type="button"
                 onClick={() => setViewMode("table")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all duration-200 cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 min-h-[38px] rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
                   viewMode === "table"
-                    ? "bg-[var(--brass)] text-[var(--primary-foreground)] font-semibold shadow-md ring-1 ring-white/20"
-                    : "text-muted-foreground hover:text-foreground hover:bg-white/60 dark:hover:bg-white/[0.08]"
+                    ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                    : "text-[#082738] hover:bg-[#FDF8EC]"
                 }`}
                 title="Table View (Proportional & Dense)"
               >
@@ -612,10 +586,10 @@ function ActionsPage() {
               <button
                 type="button"
                 onClick={() => setViewMode("feed")}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono transition-all duration-200 cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3.5 py-1.5 min-h-[38px] rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
                   viewMode === "feed"
-                    ? "bg-[var(--brass)] text-[var(--primary-foreground)] font-semibold shadow-md ring-1 ring-white/20"
-                    : "text-muted-foreground hover:text-foreground hover:bg-white/60 dark:hover:bg-white/[0.08]"
+                    ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                    : "text-[#082738] hover:bg-[#FDF8EC]"
                 }`}
                 title="Accordion Feed View"
               >
@@ -628,19 +602,19 @@ function ActionsPage() {
 
         {/* ── MAIN CONTENT (TABLE VIEW OR FEED ACCORDION) ── */}
         {runs.length === 0 ? (
-          <div className="rounded-[24px] border border-[var(--hairline)] bg-[var(--surface-raised)]/40 p-12 text-center max-w-lg mx-auto">
-            <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl border border-[var(--brass)]/30 bg-[var(--brass)]/10 text-[var(--brass)]">
-              <ListChecks className="h-6 w-6" strokeWidth={1.8} />
+          <div className="coastal-card p-8 sm:p-12 text-center max-w-lg mx-auto">
+            <div className="mx-auto grid h-12 w-12 place-items-center rounded-full border border-[#DEDBD1] bg-[#C7E3DE] text-[#082738]">
+              <ListChecks className="h-5 w-5" strokeWidth={1.75} />
             </div>
-            <h2 className="mt-5 text-xl font-display font-semibold tracking-tight text-foreground">
-              No Simulation Runs Yet
+            <h2 className="mt-5 font-editorial text-[24px] tracking-tight text-[#082738]">
+              No simulation runs yet
             </h2>
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+            <p className="mt-2 text-[13px] leading-relaxed text-[#082738]/70">
               Run your first regulatory stress test or sandbox experiment and its complete forensic trace will appear here.
             </p>
             <Link
               to="/simulate"
-              className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[var(--brass)] px-4 py-2 font-mono text-xs font-semibold text-[var(--ink-base)] transition-all hover:brightness-110"
+              className="coastal-pill-btn mt-6 inline-flex items-center gap-2 px-5 py-2.5 text-[13px] font-medium"
             >
               <Zap className="h-3.5 w-3.5" />
               Launch First Simulation
@@ -648,26 +622,26 @@ function ActionsPage() {
           </div>
         ) : viewMode === "table" ? (
           /* ── VIEW 1: PROPORTIONAL DENSE TABLE (Default) ── */
-          <div className="overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/70 backdrop-blur-xl shadow-[var(--shadow-lift)]">
+          <div className="coastal-card overflow-hidden p-0">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="w-full text-left text-[13px]">
                 <thead>
-                  <tr className="border-b border-[var(--hairline)] bg-white/[0.03] font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                    <th className="px-6 py-4">Execution Summary & Trigger</th>
-                    <th className="px-4 py-4">Pipeline Mode</th>
-                    <th className="px-4 py-4">Contracts Impacted</th>
-                    <th className="px-4 py-4">Exposure at Risk</th>
-                    <th className="px-4 py-4">Logged Time</th>
-                    <th className="px-6 py-4 text-right">Audit Action</th>
+                  <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5]/70 text-[12px] font-medium text-[#082738]/75">
+                    <th className="px-4 sm:px-6 py-3.5">Execution Summary &amp; Trigger</th>
+                    <th className="px-4 py-3.5">Pipeline Mode</th>
+                    <th className="px-4 py-3.5">Contracts Impacted</th>
+                    <th className="px-4 py-3.5">Exposure at Risk</th>
+                    <th className="px-4 py-3.5">Logged Time</th>
+                    <th className="px-4 sm:px-6 py-3.5 text-right">Audit Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[var(--hairline)] text-xs">
+                <tbody className="divide-y divide-[#DEDBD1] text-[13px] bg-[#FDF8EC]">
                   {visibleRuns.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="py-14 text-center text-muted-foreground">
-                        <ListChecks className="mx-auto h-9 w-9 text-muted-foreground opacity-40 mb-2" />
-                        <span className="font-semibold block text-foreground">No Matching Runs Found</span>
-                        <span className="text-[11px] block mt-1">Adjust search keywords or filter pills.</span>
+                      <td colSpan={6} className="py-14 text-center text-[#082738]/65">
+                        <ListChecks className="mx-auto h-8 w-8 text-[#082738]/55 mb-2" />
+                        <span className="font-editorial text-[18px] block text-[#082738]">No matching runs found</span>
+                        <span className="text-[12px] block mt-1">Adjust search keywords or filter pills.</span>
                       </td>
                     </tr>
                   ) : (
@@ -680,52 +654,49 @@ function ActionsPage() {
                         <tr
                           key={run.id}
                           onClick={() => setSelectedRunForModal(run)}
-                          className="group cursor-pointer transition-colors duration-150 hover:bg-white/[0.03]"
+                          className="group cursor-pointer transition-colors hover:bg-[#F4E5C3]/25"
                         >
                           {/* Summary */}
-                          <td className="px-6 py-4 max-w-md">
-                            <div className="font-semibold text-foreground group-hover:text-[var(--brass)] transition-colors line-clamp-1">
+                          <td className="px-4 sm:px-6 py-4 max-w-md">
+                            <div className="font-medium text-[#082738] line-clamp-1">
                               {run.result.summary || run.input_regulation_text.slice(0, 90) || "Simulation Execution"}
-                            </div>
-                            <div className="mt-0.5 text-[11px] text-muted-foreground font-mono line-clamp-1">
-                              ID: {run.id.slice(0, 8)}... &middot; {run.input_regulation_text ? run.input_regulation_text.slice(0, 60) : "Direct Trigger"}
                             </div>
                           </td>
 
                           {/* Mode Badge */}
                           <td className="px-4 py-4 whitespace-nowrap">
-                            <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono border uppercase tracking-wider font-semibold ${meta.badgeClass}`}>
+                            <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono border font-medium ${meta.badgeClass}`}>
                               {meta.label}
                             </span>
                           </td>
 
                           {/* Impacted Contracts */}
-                          <td className="px-4 py-4 whitespace-nowrap font-mono text-[11px] text-foreground">
+                          <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px] text-[#082738]">
                             <span className="flex items-center gap-1.5">
-                              <Layers className="h-3.5 w-3.5 text-[var(--brass)] opacity-70" />
+                              <Layers className="h-3.5 w-3.5 text-[#082738]/70" />
                               {impactCount} {impactCount === 1 ? "instrument" : "instruments"}
                             </span>
                           </td>
 
                           {/* Exposure */}
-                          <td className="px-4 py-4 whitespace-nowrap font-mono text-sm font-bold text-[var(--risk)]">
+                          <td className="px-4 py-4 whitespace-nowrap font-mono text-[13px] font-semibold text-[#082738] tabular-nums">
                             {formatUSD(runExposure)}
                           </td>
 
                           {/* Time */}
-                          <td className="px-4 py-4 whitespace-nowrap font-mono text-[11px] text-muted-foreground">
+                          <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px] text-[#082738]/65">
                             {ts(run.created_at)}
                           </td>
 
                           {/* Action */}
-                          <td className="px-6 py-4 whitespace-nowrap text-right">
+                          <td className="px-4 sm:px-6 py-4 whitespace-nowrap text-right">
                             <button
                               type="button"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setSelectedRunForModal(run);
                               }}
-                              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--hairline)] bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] font-semibold text-foreground hover:border-[var(--brass)] hover:bg-[var(--brass)]/10 hover:text-[var(--brass)] transition-all cursor-pointer shadow-sm"
+                              className="coastal-pill-outline py-1.5 px-3.5 text-[12px] font-medium min-h-[38px] inline-flex items-center gap-1.5 cursor-pointer"
                             >
                               Inspect Run
                               <ArrowRight className="h-3 w-3" />
@@ -741,31 +712,31 @@ function ActionsPage() {
 
             {/* ── Table Pagination Controls ── */}
             {visibleRuns.length > 0 && (
-              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-6 py-3.5 border-t border-[var(--hairline)] bg-white/[0.02]">
-                <div className="text-xs font-mono text-muted-foreground">
+              <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-t border-[#DEDBD1] bg-[#EEEBE5]/40">
+                <div className="text-[12px] font-mono text-[#082738]/70">
                   Showing{" "}
-                  <span className="font-semibold text-foreground">
+                  <span className="font-semibold text-[#082738]">
                     {Math.min((safeCurrentPage - 1) * pageSize + 1, visibleRuns.length)}
                   </span>{" "}
                   to{" "}
-                  <span className="font-semibold text-foreground">
+                  <span className="font-semibold text-[#082738]">
                     {Math.min(safeCurrentPage * pageSize, visibleRuns.length)}
                   </span>{" "}
-                  of <span className="font-semibold text-foreground">{visibleRuns.length}</span> audit logs
+                  audit logs
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap justify-center">
                   <button
                     type="button"
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={safeCurrentPage === 1}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[var(--hairline)] bg-white/[0.03] text-xs font-mono text-foreground hover:border-[var(--brass)] hover:bg-[var(--brass)]/10 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
+                    className="coastal-pill-outline py-1.5 px-3 text-[12px] font-medium min-h-[38px] inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     <ChevronLeft className="h-3.5 w-3.5" />
                     Previous
                   </button>
 
-                  <div className="flex items-center gap-1 font-mono text-xs">
+                  <div className="flex items-center gap-1 font-mono text-[12px]">
                     {Array.from({ length: totalPages }, (_, i) => i + 1).map((pg) => {
                       const isActive = pg === safeCurrentPage;
                       return (
@@ -773,10 +744,10 @@ function ActionsPage() {
                           key={pg}
                           type="button"
                           onClick={() => setCurrentPage(pg)}
-                          className={`h-7 w-7 rounded-lg border text-xs font-medium transition-all cursor-pointer ${
+                          className={`h-8 w-8 rounded-full border text-[12px] font-medium transition-colors cursor-pointer ${
                             isActive
-                              ? "border-[var(--brass)] bg-[var(--brass)]/15 text-[var(--brass)] font-bold shadow-sm"
-                              : "border-transparent text-muted-foreground hover:border-[var(--hairline)] hover:text-foreground"
+                              ? "on-navy border-[#082738] bg-[#082738] text-[#FDF8EC]"
+                              : "border-transparent text-[#082738]/70 hover:border-[#DEDBD1] hover:bg-[#FDF8EC]"
                           }`}
                         >
                           {pg}
@@ -789,7 +760,7 @@ function ActionsPage() {
                     type="button"
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                     disabled={safeCurrentPage === totalPages}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[var(--hairline)] bg-white/[0.03] text-xs font-mono text-foreground hover:border-[var(--brass)] hover:bg-[var(--brass)]/10 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
+                    className="coastal-pill-outline py-1.5 px-3 text-[12px] font-medium min-h-[38px] inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   >
                     Next
                     <ChevronRight className="h-3.5 w-3.5" />
@@ -811,55 +782,51 @@ function ActionsPage() {
               return (
                 <div
                   key={run.id}
-                  className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
-                    open
-                      ? "border-[var(--brass)]/50 bg-[var(--surface-raised)] shadow-[0_12px_32px_-10px_rgba(0,0,0,0.5)]"
-                      : "border-[var(--hairline)] bg-[var(--surface-raised)]/60 hover:border-white/20"
-                  }`}
+                  className="coastal-card overflow-hidden p-0 transition-colors"
                 >
                   {/* Card Header Accordion Trigger */}
                   <div
                     role="button"
                     tabIndex={0}
                     onClick={() => setOpenId(open ? null : run.id)}
-                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer select-none"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-6 cursor-pointer select-none hover:bg-[#F4E5C3]/20 transition-colors"
                   >
                     <div className="flex items-start gap-4 min-w-0">
-                      <div className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.03]">
-                        <Icon className="h-4 w-4 text-[var(--brass)]" strokeWidth={1.8} />
+                      <div className="mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#DEDBD1] bg-[#F4E5C3] text-[#082738]">
+                        <Icon className="h-4 w-4" strokeWidth={1.75} />
                       </div>
                       <div className="min-w-0 space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className={`rounded-md border px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-wider font-semibold ${meta.badgeClass}`}>
+                          <span className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${meta.badgeClass}`}>
                             {meta.label}
                           </span>
-                          <span className="font-mono text-[10px] text-muted-foreground">
+                          <span className="font-mono text-[11px] text-[#082738]/65">
                             {ts(run.created_at)}
                           </span>
                           {run.result.fallback && (
-                            <span className="rounded-md border border-white/10 bg-white/[0.02] px-2 py-0.5 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
+                            <span className="rounded-full border border-[#DEDBD1] bg-[#EEEBE5] px-2 py-0.5 font-mono text-[11px] text-[#082738]">
                               Demo Fallback
                             </span>
                           )}
                         </div>
-                        <h3 className="text-sm font-semibold text-foreground truncate max-w-xl">
+                        <h3 className="text-[14px] font-semibold text-[#082738] truncate max-w-xl">
                           {run.result.summary || run.input_regulation_text.slice(0, 100) || "Simulation Execution"}
                         </h3>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between sm:justify-end gap-5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-white/5">
+                    <div className="flex items-center justify-between sm:justify-end gap-5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#DEDBD1]">
                       <div className="text-left sm:text-right">
-                        <div className="font-mono text-[11px] font-semibold text-foreground">
+                        <div className="font-mono text-[12px] font-semibold text-[#082738]">
                           {impactCount} {impactCount === 1 ? "Contract" : "Contracts"} Impacted
                         </div>
-                        <div className="font-mono text-[12px] font-bold text-[var(--risk)]">
+                        <div className="font-mono text-[12px] text-[#082738]/75">
                           {formatUSD(runExposure)} Exposure
                         </div>
                       </div>
-                      <div className="h-8 w-8 rounded-full border border-white/10 grid place-items-center text-muted-foreground">
+                      <div className="h-9 w-9 rounded-full border border-[#DEDBD1] bg-[#EEEBE5] grid place-items-center text-[#082738]">
                         <ChevronDown
-                          className={`h-4 w-4 transition-transform duration-200 ${open ? "rotate-180 text-[var(--brass)]" : ""}`}
+                          className={`h-4 w-4 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
                         />
                       </div>
                     </div>
@@ -867,49 +834,49 @@ function ActionsPage() {
 
                   {/* Expanded Detail Tray */}
                   {open && (
-                    <div className="border-t border-[var(--hairline)] p-5 sm:p-7 space-y-6 bg-black/20">
+                    <div className="border-t border-[#DEDBD1] p-4 sm:p-6 space-y-6 bg-[#EEEBE5]/40">
                       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
                         {/* Left: Input Regulation & Quick Actions */}
-                        <div className="space-y-4">
-                          <div className="flex items-center justify-between">
-                            <span className="font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground font-semibold">
-                              Input Regulatory Mandate
+                        <div className="space-y-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-[12px] text-[#082738]/70 font-semibold">
+                              Input regulatory mandate
                             </span>
-                            <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
                               <CopyButton text={run.input_regulation_text} label="Copy Text" />
                               <Link
                                 to={meta.to}
-                                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--brass)]/30 bg-[var(--brass)]/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider font-semibold text-[var(--brass)] transition-all hover:brightness-125"
+                                className="coastal-pill-btn py-1.5 px-3 text-[12px] font-medium inline-flex items-center gap-1.5"
                               >
-                                Re-run Scenario <ArrowRight className="h-3 w-3" />
+                                Re-run Scenario <ArrowRight className="h-3.5 w-3.5" />
                               </Link>
                             </div>
                           </div>
-                          <div className="rounded-xl border border-white/10 bg-black/40 p-4 max-h-56 overflow-y-auto">
-                            <p className="font-mono text-xs leading-relaxed text-foreground/80 whitespace-pre-wrap">
+                          <div className="rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] p-4 max-h-56 overflow-y-auto">
+                            <p className="font-mono text-[12px] leading-relaxed text-[#082738] whitespace-pre-wrap">
                               {run.input_regulation_text || "(No regulation input recorded for this run)"}
                             </p>
                           </div>
                         </div>
 
                         {/* Right: Remediation Checklist */}
-                        <div className="space-y-4">
-                          <span className="font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground font-semibold block">
-                            Strategic Remediation Steps
+                        <div className="space-y-3">
+                          <span className="text-[12px] text-[#082738]/70 font-semibold block">
+                            Strategic remediation steps
                           </span>
                           {(run.result.remediation ?? []).length > 0 ? (
-                            <div className="space-y-2 rounded-xl border border-white/10 bg-white/[0.02] p-4">
+                            <div className="space-y-2.5 rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] p-4">
                               {(run.result.remediation ?? []).map((step, idx) => (
-                                <div key={idx} className="flex items-start gap-3 text-xs leading-relaxed text-foreground/90">
-                                  <span className="font-mono text-[11px] font-bold text-[var(--brass)] bg-[var(--brass)]/10 px-1.5 py-0.5 rounded border border-[var(--brass)]/20 shrink-0">
+                                <div key={idx} className="flex items-start gap-3 text-[13px] leading-relaxed text-[#082738]">
+                                  <span className="font-mono text-[11px] font-semibold text-[#082738] bg-[#F4E5C3] px-2 py-0.5 rounded-full border border-[#DEDBD1] shrink-0">
                                     {String(idx + 1).padStart(2, "0")}
                                   </span>
-                                  <span>{step}</span>
+                                  <span className="pt-0.5">{step}</span>
                                 </div>
                               ))}
                             </div>
                           ) : (
-                            <div className="rounded-xl border border-dashed border-white/10 p-6 text-center text-xs text-muted-foreground">
+                            <div className="rounded-[12px] border border-dashed border-[#DEDBD1] bg-[#FDF8EC] p-6 text-center text-[13px] text-[#082738]/65">
                               No specific procedural remediation steps generated for this run.
                             </div>
                           )}
@@ -920,9 +887,9 @@ function ActionsPage() {
                       {(run.result.impacts ?? []).length > 0 && (
                         <div className="space-y-3 pt-2">
                           <div className="flex items-center justify-between">
-                            <span className="font-mono text-[11px] uppercase tracking-wider text-[var(--brass)] font-semibold flex items-center gap-2">
-                              <ShieldAlert className="h-4 w-4" />
-                              Flagged Provisions & Proposed Amendments ({(run.result.impacts ?? []).length})
+                            <span className="text-[13px] text-[#082738] font-semibold flex items-center gap-2">
+                              <ShieldAlert className="h-4 w-4 text-[#082738]" strokeWidth={1.75} />
+                              Flagged provisions &amp; proposed amendments ({(run.result.impacts ?? []).length})
                             </span>
                           </div>
 
@@ -932,7 +899,7 @@ function ActionsPage() {
                               return (
                                 <div
                                   key={`${imp.contract_id}-${idx}`}
-                                  className="rounded-xl border border-white/10 bg-white/[0.02] p-4 space-y-3"
+                                  className="rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] p-4 space-y-3"
                                 >
                                   <div className="flex items-center justify-between gap-2">
                                     <div className="min-w-0">
@@ -940,24 +907,24 @@ function ActionsPage() {
                                         <Link
                                           to="/contracts/$contractId"
                                           params={{ contractId: contract.id }}
-                                          className="text-xs font-semibold text-foreground hover:text-[var(--brass)] flex items-center gap-1.5 truncate group"
+                                          className="text-[13px] font-semibold text-[#082738] hover:underline flex items-center gap-1.5 truncate group"
                                         >
                                           <span className="truncate">{contract.name}</span>
-                                          <ExternalLink className="h-3 w-3 shrink-0 opacity-60 group-hover:opacity-100" />
+                                          <ExternalLink className="h-3 w-3 shrink-0 opacity-70 group-hover:opacity-100" />
                                         </Link>
                                       ) : (
-                                        <span className="text-xs font-mono text-muted-foreground">
+                                        <span className="text-[12px] font-mono text-[#082738]/65">
                                           Contract ID: {imp.contract_id}
                                         </span>
                                       )}
                                       {contract && (
-                                        <span className="font-mono text-[10px] text-muted-foreground block mt-0.5">
-                                          Portfolio Valuation: <strong className="text-foreground">{formatUSD(contract.value)}</strong>
+                                        <span className="font-mono text-[11px] text-[#082738]/65 block mt-0.5">
+                                          Portfolio valuation: <strong className="text-[#082738]">{formatUSD(contract.value)}</strong>
                                         </span>
                                       )}
                                     </div>
                                     <span
-                                      className={`rounded-full px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wider font-semibold border ${
+                                      className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] capitalize font-medium border ${
                                         SEV_BADGE[imp.severity] ?? SEV_BADGE.low
                                       }`}
                                     >
@@ -965,11 +932,11 @@ function ActionsPage() {
                                     </span>
                                   </div>
 
-                                  <div className="rounded-lg bg-black/40 p-3 border-l-2 border-[var(--brass)] space-y-1">
-                                    <span className="font-mono text-[9px] uppercase tracking-wider text-[var(--brass)] block">
-                                      ClauseGraph Recommended Fix:
+                                  <div className="rounded-[10px] bg-[#EEEBE5]/60 p-3 border border-[#DEDBD1] space-y-1">
+                                    <span className="text-[11px] font-semibold text-[#082738] block">
+                                      ClauseGraph recommended fix
                                     </span>
-                                    <p className="text-xs leading-relaxed text-foreground/90">
+                                    <p className="text-[12px] leading-relaxed text-[#082738]/85">
                                       {imp.suggested_amendment}
                                     </p>
                                   </div>
@@ -987,16 +954,16 @@ function ActionsPage() {
 
             {/* Pagination Controls for Feed */}
             {visibleRuns.length > pageSize && (
-              <div className="flex items-center justify-between rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-4">
-                <div className="text-xs font-mono text-muted-foreground">
-                  Page <strong className="text-foreground">{safeCurrentPage}</strong> of {totalPages}
+              <div className="coastal-card flex flex-wrap items-center justify-between gap-3 p-4">
+                <div className="text-[12px] font-mono text-[#082738]/70">
+                  Page <strong className="text-[#082738]">{safeCurrentPage}</strong> of {totalPages}
                 </div>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                     disabled={safeCurrentPage === 1}
-                    className="px-3 py-1.5 rounded-xl border border-[var(--hairline)] bg-white/[0.03] text-xs font-mono text-foreground hover:border-[var(--brass)] disabled:opacity-40 cursor-pointer"
+                    className="coastal-pill-outline py-1.5 px-4 text-[12px] font-medium min-h-[38px] disabled:opacity-40 cursor-pointer"
                   >
                     Previous
                   </button>
@@ -1004,7 +971,7 @@ function ActionsPage() {
                     type="button"
                     onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
                     disabled={safeCurrentPage === totalPages}
-                    className="px-3 py-1.5 rounded-xl border border-[var(--hairline)] bg-white/[0.03] text-xs font-mono text-foreground hover:border-[var(--brass)] disabled:opacity-40 cursor-pointer"
+                    className="coastal-pill-outline py-1.5 px-4 text-[12px] font-medium min-h-[38px] disabled:opacity-40 cursor-pointer"
                   >
                     Next
                   </button>
@@ -1017,57 +984,56 @@ function ActionsPage() {
         {/* ── MODAL INSPECTION DRAWER (via React Portal) ── */}
         {selectedRunForModal && typeof document !== "undefined" && createPortal(
           <div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/55"
             onClick={() => setSelectedRunForModal(null)}
             role="dialog"
             aria-modal="true"
           >
             <div
-              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl border border-[var(--hairline)] bg-[var(--shell-bg)] p-6 sm:p-8 shadow-[var(--shadow-lift)] space-y-6"
+              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#DEDBD1] bg-[#FDF8EC] p-5 sm:p-8 space-y-6"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* User-friendly Close Button with clear contrast, border, and Esc hint */}
               <button
                 type="button"
                 onClick={() => setSelectedRunForModal(null)}
-                className="absolute top-5 right-5 z-20 flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] hover:bg-white/[0.12] hover:border-white/25 px-3 py-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-all duration-150 shadow-md cursor-pointer group active:scale-95"
+                className="coastal-pill-outline py-1.5 px-3.5 text-[12px] font-medium min-h-[38px] absolute top-4 right-4 sm:top-5 sm:right-5 z-20 flex items-center gap-1.5 cursor-pointer"
                 aria-label="Close run inspection"
                 title="Close (or press Esc)"
               >
-                <span className="hidden sm:inline text-[11px] font-medium text-muted-foreground/80 group-hover:text-foreground">Close</span>
-                <X className="h-4 w-4 transition-transform group-hover:rotate-90" />
+                <span className="hidden sm:inline">Close</span>
+                <X className="h-4 w-4" />
               </button>
 
               {/* Modal Header */}
-              <div className="border-b border-[var(--hairline)] pb-5">
+              <div className="border-b border-[#DEDBD1] pb-5 pr-20">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <span className={`rounded-md border px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-wider font-semibold ${RUN_META[selectedRunForModal.run_type]?.badgeClass || "bg-white/10 text-white"}`}>
+                  <span className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${RUN_META[selectedRunForModal.run_type]?.badgeClass || "bg-[#EEEBE5] text-[#082738] border-[#DEDBD1]"}`}>
                     {RUN_META[selectedRunForModal.run_type]?.label || selectedRunForModal.run_type}
                   </span>
-                  <span className="font-mono text-xs text-muted-foreground">
+                  <span className="font-mono text-[12px] text-[#082738]/65">
                     Logged: {ts(selectedRunForModal.created_at)}
                   </span>
                 </div>
-                <h2 className="mt-2 text-xl font-display font-semibold text-foreground">
+                <h2 className="mt-2.5 font-editorial text-[24px] sm:text-[28px] leading-[1.15] tracking-tight text-[#082738]">
                   {selectedRunForModal.result.summary || "Simulation Impact Report"}
                 </h2>
-                <div className="mt-1 font-mono text-xs text-muted-foreground">
-                  ID: {selectedRunForModal.id} &middot; <strong className="text-[var(--risk)]">{formatUSD(exposureOf(selectedRunForModal))}</strong> total exposure
+                <div className="mt-1 font-mono text-[12px] text-[#082738]/70">
+                  ID: {selectedRunForModal.id} &middot; <strong className="text-[#082738]">{formatUSD(exposureOf(selectedRunForModal))}</strong> total exposure
                 </div>
               </div>
 
               {/* Modal Body */}
-              <div className="space-y-6 text-xs">
+              <div className="space-y-6 text-[13px]">
                 {/* Input Regulation Box */}
                 <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground font-semibold">
-                      Trigger Regulation
+                  <div className="flex items-center justify-between gap-2 mb-2">
+                    <span className="text-[12px] text-[#082738]/70 font-semibold">
+                      Trigger regulation
                     </span>
                     <CopyButton text={selectedRunForModal.input_regulation_text} label="Copy Mandate" />
                   </div>
-                  <div className="rounded-2xl border inspect-code-box p-4 max-h-48 overflow-y-auto">
-                    <p className="font-mono text-xs leading-relaxed whitespace-pre-wrap">
+                  <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 max-h-48 overflow-y-auto">
+                    <p className="font-mono text-[12px] leading-relaxed text-[#082738] whitespace-pre-wrap">
                       {selectedRunForModal.input_regulation_text || "(Direct Trigger)"}
                     </p>
                   </div>
@@ -1076,16 +1042,16 @@ function ActionsPage() {
                 {/* Remediation Steps */}
                 {(selectedRunForModal.result.remediation ?? []).length > 0 && (
                   <div>
-                    <span className="font-mono text-[10.5px] uppercase tracking-wider text-[var(--brass)] font-semibold block mb-2">
-                      Remediation Plan Protocol
+                    <span className="text-[12px] text-[#082738] font-semibold block mb-2">
+                      Remediation plan protocol
                     </span>
-                    <div className="space-y-2 rounded-2xl border border-white/10 bg-white/[0.02] p-4">
+                    <div className="space-y-2.5 rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/50 p-4">
                       {(selectedRunForModal.result.remediation ?? []).map((step, idx) => (
-                        <div key={idx} className="flex items-start gap-3 text-xs leading-relaxed text-foreground/90">
-                          <span className="font-mono text-[11px] font-bold text-[var(--brass)] bg-[var(--brass)]/10 px-1.5 py-0.5 rounded border border-[var(--brass)]/20 shrink-0">
+                        <div key={idx} className="flex items-start gap-3 text-[13px] leading-relaxed text-[#082738]">
+                          <span className="font-mono text-[11px] font-semibold text-[#082738] bg-[#F4E5C3] px-2 py-0.5 rounded-full border border-[#DEDBD1] shrink-0">
                             {String(idx + 1).padStart(2, "0")}
                           </span>
-                          <span>{step}</span>
+                          <span className="pt-0.5">{step}</span>
                         </div>
                       ))}
                     </div>
@@ -1095,22 +1061,22 @@ function ActionsPage() {
                 {/* Flagged Provisions */}
                 {(selectedRunForModal.result.impacts ?? []).length > 0 && (
                   <div>
-                    <span className="font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground font-semibold block mb-2">
-                      Impacted Contracts ({(selectedRunForModal.result.impacts ?? []).length})
+                    <span className="text-[12px] text-[#082738]/70 font-semibold block mb-2">
+                      Impacted contracts ({(selectedRunForModal.result.impacts ?? []).length})
                     </span>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-72 overflow-y-auto pr-1">
                       {(selectedRunForModal.result.impacts ?? []).map((imp, idx) => {
                         const contract = contractsById.get(imp.contract_id);
                         return (
-                          <div key={idx} className="rounded-xl border border-white/10 bg-white/[0.02] p-3 space-y-2">
-                            <div className="flex items-center justify-between">
-                              <span className="font-semibold text-foreground">{contract?.name || imp.contract_id}</span>
-                              <span className={`rounded-full px-2 py-0.2 font-mono text-[9px] uppercase border ${SEV_BADGE[imp.severity]}`}>
+                          <div key={idx} className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/50 p-3.5 space-y-2">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="font-semibold text-[#082738] truncate">{contract?.name || imp.contract_id}</span>
+                              <span className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] capitalize font-medium border shrink-0 ${SEV_BADGE[imp.severity]}`}>
                                 {imp.severity}
                               </span>
                             </div>
-                            <div className="rounded-lg bg-black/40 p-2 border-l-2 border-[var(--brass)]">
-                              <p className="text-[11px] text-foreground/80">{imp.suggested_amendment}</p>
+                            <div className="rounded-[8px] bg-[#FDF8EC] p-2.5 border border-[#DEDBD1]">
+                              <p className="text-[12px] text-[#082738]/85 leading-relaxed">{imp.suggested_amendment}</p>
                             </div>
                           </div>
                         );
@@ -1126,53 +1092,45 @@ function ActionsPage() {
 
         {/* ── Compliance-as-Code Terminal Console ── */}
         {artifacts.length > 0 && (
-          <section className="space-y-4 pt-6 border-t border-[var(--hairline)]">
+          <section className="space-y-5 pt-6 border-t border-[#DEDBD1]">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
-                <div className="flex items-center gap-2">
-                  <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.6)]" />
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--brass)]">
-                    Compliance-As-Code &middot; Executable Audits
-                  </p>
-                </div>
-                <h2 className="mt-1 text-xl font-display font-semibold tracking-tight text-foreground">
-                  Automated Verification Scripts & Runbooks
+                <h2 className="font-editorial text-[26px] sm:text-[30px] leading-[1.15] tracking-tight text-[#082738]">
+                  Automated verification scripts &amp; runbooks
                 </h2>
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  Programmatic compliance checks and cloud remediation scripts generated for immediate engineering execution.
-                </p>
               </div>
 
               {/* View Switcher & Search Bar */}
-              <div className="flex items-center gap-3">
-                <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground pointer-events-none" />
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full md:w-auto">
+                <div className="relative flex-1 sm:flex-initial">
+                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#082738]/55 pointer-events-none" />
                   <input
                     type="text"
                     value={artifactSearch}
                     onChange={(e) => setArtifactSearch(e.target.value)}
                     placeholder="Search stack, gap, script..."
-                    className="w-48 sm:w-60 rounded-xl border search-input-theme pl-8 pr-3 py-1.5 text-xs font-sans text-foreground placeholder:text-muted-foreground focus:border-[var(--brass)] focus:outline-none transition-all"
+                    className="coastal-input w-full sm:w-60 pl-10 pr-8 text-[13px]"
                   />
                   {artifactSearch && (
                     <button
                       type="button"
                       onClick={() => setArtifactSearch("")}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground text-xs"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#082738]/60 hover:text-[#082738] font-bold text-sm cursor-pointer"
+                      aria-label="Clear search"
                     >
                       &times;
                     </button>
                   )}
                 </div>
 
-                <div className="flex items-center rounded-xl border border-[var(--hairline)] bg-white/[0.03] p-1">
+                <div className="inline-flex items-center self-start sm:self-auto rounded-full border border-[#DEDBD1] bg-[#EEEBE5] p-1">
                   <button
                     type="button"
                     onClick={() => setArtifactViewMode("table")}
-                    className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-3.5 py-1.5 min-h-[38px] rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
                       artifactViewMode === "table"
-                        ? "bg-[var(--brass)]/15 border border-[var(--brass)]/40 text-[var(--brass)] font-semibold shadow-sm"
-                        : "text-muted-foreground hover:text-foreground border border-transparent"
+                        ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                        : "text-[#082738] hover:bg-[#FDF8EC]"
                     }`}
                     title="Dense Table View"
                   >
@@ -1182,10 +1140,10 @@ function ActionsPage() {
                   <button
                     type="button"
                     onClick={() => setArtifactViewMode("grid")}
-                    className={`flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-mono transition-all cursor-pointer ${
+                    className={`flex items-center gap-1.5 px-3.5 py-1.5 min-h-[38px] rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
                       artifactViewMode === "grid"
-                        ? "bg-[var(--brass)]/15 border border-[var(--brass)]/40 text-[var(--brass)] font-semibold shadow-sm"
-                        : "text-muted-foreground hover:text-foreground border border-transparent"
+                        ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                        : "text-[#082738] hover:bg-[#FDF8EC]"
                     }`}
                     title="Terminal Console View"
                   >
@@ -1198,80 +1156,77 @@ function ActionsPage() {
 
             {/* Content Rendering: Table View OR Console Grid */}
             {artifactViewMode === "table" ? (
-              <div className="overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/70 backdrop-blur-xl shadow-[var(--shadow-lift)]">
+              <div className="coastal-card overflow-hidden p-0">
                 <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs">
+                  <table className="w-full text-left text-[13px]">
                     <thead>
-                      <tr className="border-b border-[var(--hairline)] bg-white/[0.03] font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
-                        <th className="px-6 py-4">Cloud Target & Stack</th>
-                        <th className="px-4 py-4">Compliance Gap Detected</th>
-                        <th className="px-4 py-4">Executable Artifacts</th>
-                        <th className="px-4 py-4">Logged Time</th>
-                        <th className="px-6 py-4 text-right">Console Action</th>
+                      <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5]/70 text-[12px] font-medium text-[#082738]/75">
+                        <th className="px-4 sm:px-6 py-3.5">Cloud Target &amp; Stack</th>
+                        <th className="px-4 py-3.5">Compliance Gap Detected</th>
+                        <th className="px-4 py-3.5">Executable Artifacts</th>
+                        <th className="px-4 py-3.5">Logged Time</th>
+                        <th className="px-4 sm:px-6 py-3.5 text-right">Console Action</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[var(--hairline)] text-xs">
+                    <tbody className="divide-y divide-[#DEDBD1] text-[13px] bg-[#FDF8EC]">
                       {filteredArtifacts.length === 0 ? (
                         <tr>
-                          <td colSpan={5} className="py-12 text-center text-muted-foreground">
-                            <Terminal className="mx-auto h-8 w-8 text-muted-foreground opacity-40 mb-2" />
-                            <span className="font-semibold block text-foreground">No Matching Artifacts</span>
-                            <span className="text-[11px] block mt-1">Adjust search keywords to locate compliance scripts.</span>
+                          <td colSpan={5} className="py-12 text-center text-[#082738]/65">
+                            <Terminal className="mx-auto h-8 w-8 text-[#082738]/55 mb-2" />
+                            <span className="font-editorial text-[18px] block text-[#082738]">No matching artifacts</span>
+                            <span className="text-[12px] block mt-1">Adjust search keywords to locate compliance scripts.</span>
                           </td>
                         </tr>
                       ) : (
                         paginatedArtifacts.map((art) => {
                           const stackUpper = (art.stack ?? "CLOUD").toUpperCase();
                           const stackColor = stackUpper.includes("AZURE")
-                            ? "border-sky-500/30 bg-sky-500/10 text-sky-400"
+                            ? "border-[#DEDBD1] bg-[#C4E0EB] text-[#082738]"
                             : stackUpper.includes("AWS")
-                            ? "border-amber-500/30 bg-amber-500/10 text-amber-400"
+                            ? "border-[#DEDBD1] bg-[#F4E5C3] text-[#082738]"
                             : stackUpper.includes("GCP") || stackUpper.includes("GOOGLE")
-                            ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
-                            : "border-[var(--brass)]/30 bg-[var(--brass)]/10 text-[var(--brass)]";
+                            ? "border-[#DEDBD1] bg-[#C7E3DE] text-[#082738]"
+                            : "border-[#DEDBD1] bg-[#EEEBE5] text-[#082738]";
 
                           return (
                             <tr
                               key={art.id}
                               onClick={() => setSelectedArtifactForModal(art)}
-                              className="group cursor-pointer transition-colors duration-150 hover:bg-white/[0.03]"
+                              className="group cursor-pointer transition-colors hover:bg-[#F4E5C3]/25"
                             >
                               {/* Cloud Target */}
-                              <td className="px-6 py-4 whitespace-nowrap">
+                              <td className="px-4 sm:px-6 py-4 whitespace-nowrap">
                                 <div className="flex items-center gap-2">
-                                  <span className={`px-2 py-0.5 rounded-md font-mono text-[10px] font-bold tracking-wider border uppercase ${stackColor}`}>
+                                  <span className={`px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium border ${stackColor}`}>
                                     {stackUpper}
-                                  </span>
-                                  <span className="font-mono text-[11px] text-muted-foreground">
-                                    ID: {art.id.slice(0, 8)}
                                   </span>
                                 </div>
                               </td>
 
                               {/* Gap Summary */}
                               <td className="px-4 py-4 max-w-md">
-                                <div className="font-medium text-foreground group-hover:text-[var(--brass)] transition-colors line-clamp-1">
+                                <div className="font-medium text-[#082738] line-clamp-1">
                                   {art.gap || "General Infrastructure Compliance Check"}
                                 </div>
                               </td>
 
                               {/* Files Included */}
                               <td className="px-4 py-4 whitespace-nowrap">
-                                <div className="flex items-center gap-2 text-[11px] font-mono text-muted-foreground">
+                                <div className="flex items-center gap-2 text-[11px] font-mono text-[#082738]">
                                   {art.audit_script?.code && (
-                                    <span className="inline-flex items-center gap-1 rounded bg-white/[0.03] px-2 py-0.5 border border-white/5 text-emerald-400">
+                                    <span className="inline-flex items-center gap-1 rounded-full bg-[#C7E3DE] px-2.5 py-0.5 border border-[#DEDBD1] font-medium">
                                       <FileCode className="h-3 w-3" />
                                       {art.audit_script.filename ?? "audit.py"}
                                     </span>
                                   )}
                                   {art.remediation?.code && (
-                                    <span className="inline-flex items-center gap-1 rounded bg-white/[0.03] px-2 py-0.5 border border-white/5 text-sky-400">
+                                    <span className="inline-flex items-center gap-1 rounded-full bg-[#C4E0EB] px-2.5 py-0.5 border border-[#DEDBD1] font-medium">
                                       <Code className="h-3 w-3" />
                                       {art.remediation.filename ?? "fix.sh"}
                                     </span>
                                   )}
                                   {art.runbook && (
-                                    <span className="inline-flex items-center gap-1 rounded bg-white/[0.03] px-2 py-0.5 border border-white/5 text-[var(--brass)]">
+                                    <span className="inline-flex items-center gap-1 rounded-full bg-[#F4E5C3] px-2.5 py-0.5 border border-[#DEDBD1] font-medium">
                                       <FileText className="h-3 w-3" />
                                       Runbook
                                     </span>
@@ -1280,19 +1235,19 @@ function ActionsPage() {
                               </td>
 
                               {/* Time */}
-                              <td className="px-4 py-4 whitespace-nowrap font-mono text-[11px] text-muted-foreground">
+                              <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px] text-[#082738]/65">
                                 {ts(art.created_at)}
                               </td>
 
                               {/* Action */}
-                              <td className="px-6 py-4 whitespace-nowrap text-right">
+                              <td className="px-4 sm:px-6 py-4 whitespace-nowrap text-right">
                                 <button
                                   type="button"
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     setSelectedArtifactForModal(art);
                                   }}
-                                  className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--hairline)] bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] font-semibold text-foreground hover:border-[var(--brass)] hover:bg-[var(--brass)]/10 hover:text-[var(--brass)] transition-all cursor-pointer shadow-sm"
+                                  className="coastal-pill-outline py-1.5 px-3.5 text-[12px] font-medium min-h-[38px] inline-flex items-center gap-1.5 cursor-pointer"
                                 >
                                   View Console
                                   <ArrowRight className="h-3 w-3" />
@@ -1308,31 +1263,31 @@ function ActionsPage() {
 
                 {/* Table Pagination */}
                 {filteredArtifacts.length > 0 && (
-                  <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-6 py-3.5 border-t border-[var(--hairline)] bg-white/[0.02]">
-                    <div className="text-xs font-mono text-muted-foreground">
+                  <div className="flex flex-col sm:flex-row items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-t border-[#DEDBD1] bg-[#EEEBE5]/40">
+                    <div className="text-[12px] font-mono text-[#082738]/70">
                       Showing{" "}
-                      <span className="font-semibold text-foreground">
+                      <span className="font-semibold text-[#082738]">
                         {Math.min((safeArtifactPage - 1) * artifactPageSize + 1, filteredArtifacts.length)}
                       </span>{" "}
                       to{" "}
-                      <span className="font-semibold text-foreground">
+                      <span className="font-semibold text-[#082738]">
                         {Math.min(safeArtifactPage * artifactPageSize, filteredArtifacts.length)}
                       </span>{" "}
-                      of <span className="font-semibold text-foreground">{filteredArtifacts.length}</span> compliance scripts
+                      compliance scripts
                     </div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 flex-wrap justify-center">
                       <button
                         type="button"
                         onClick={() => setArtifactPage((p) => Math.max(1, p - 1))}
                         disabled={safeArtifactPage === 1}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[var(--hairline)] bg-white/[0.03] text-xs font-mono text-foreground hover:border-[var(--brass)] hover:bg-[var(--brass)]/10 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
+                        className="coastal-pill-outline py-1.5 px-3 text-[12px] font-medium min-h-[38px] inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                       >
                         <ChevronLeft className="h-3.5 w-3.5" />
                         Previous
                       </button>
 
-                      <div className="flex items-center gap-1 font-mono text-xs">
+                      <div className="flex items-center gap-1 font-mono text-[12px]">
                         {Array.from({ length: totalArtifactPages }, (_, i) => i + 1).map((pg) => {
                           const isActive = pg === safeArtifactPage;
                           return (
@@ -1340,10 +1295,10 @@ function ActionsPage() {
                               key={pg}
                               type="button"
                               onClick={() => setArtifactPage(pg)}
-                              className={`h-7 w-7 rounded-lg border text-xs font-medium transition-all cursor-pointer ${
+                              className={`h-8 w-8 rounded-full border text-[12px] font-medium transition-colors cursor-pointer ${
                                 isActive
-                                  ? "border-[var(--brass)] bg-[var(--brass)]/15 text-[var(--brass)] font-bold shadow-sm"
-                                  : "border-transparent text-muted-foreground hover:border-[var(--hairline)] hover:text-foreground"
+                                  ? "on-navy border-[#082738] bg-[#082738] text-[#FDF8EC]"
+                                  : "border-transparent text-[#082738]/70 hover:border-[#DEDBD1] hover:bg-[#FDF8EC]"
                               }`}
                             >
                               {pg}
@@ -1356,7 +1311,7 @@ function ActionsPage() {
                         type="button"
                         onClick={() => setArtifactPage((p) => Math.min(totalArtifactPages, p + 1))}
                         disabled={safeArtifactPage === totalArtifactPages}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-[var(--hairline)] bg-white/[0.03] text-xs font-mono text-foreground hover:border-[var(--brass)] hover:bg-[var(--brass)]/10 disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer"
+                        className="coastal-pill-outline py-1.5 px-3 text-[12px] font-medium min-h-[38px] inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                       >
                         Next
                         <ChevronRight className="h-3.5 w-3.5" />
@@ -1385,16 +1340,16 @@ function ActionsPage() {
                 </div>
 
                 {filteredArtifacts.length > artifactPageSize && (
-                  <div className="flex items-center justify-between rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-4">
-                    <div className="text-xs font-mono text-muted-foreground">
-                      Page <strong className="text-foreground">{safeArtifactPage}</strong> of {totalArtifactPages}
+                  <div className="coastal-card flex flex-wrap items-center justify-between gap-3 p-4">
+                    <div className="text-[12px] font-mono text-[#082738]/70">
+                      Page <strong className="text-[#082738]">{safeArtifactPage}</strong> of {totalArtifactPages}
                     </div>
                     <div className="flex items-center gap-2">
                       <button
                         type="button"
                         onClick={() => setArtifactPage((p) => Math.max(1, p - 1))}
                         disabled={safeArtifactPage === 1}
-                        className="px-3 py-1.5 rounded-xl border border-[var(--hairline)] bg-white/[0.03] text-xs font-mono text-foreground hover:border-[var(--brass)] disabled:opacity-40 cursor-pointer"
+                        className="coastal-pill-outline py-1.5 px-4 text-[12px] font-medium min-h-[38px] disabled:opacity-40 cursor-pointer"
                       >
                         Previous
                       </button>
@@ -1402,7 +1357,7 @@ function ActionsPage() {
                         type="button"
                         onClick={() => setArtifactPage((p) => Math.min(totalArtifactPages, p + 1))}
                         disabled={safeArtifactPage === totalArtifactPages}
-                        className="px-3 py-1.5 rounded-xl border border-[var(--hairline)] bg-white/[0.03] text-xs font-mono text-foreground hover:border-[var(--brass)] disabled:opacity-40 cursor-pointer"
+                        className="coastal-pill-outline py-1.5 px-4 text-[12px] font-medium min-h-[38px] disabled:opacity-40 cursor-pointer"
                       >
                         Next
                       </button>
@@ -1415,41 +1370,40 @@ function ActionsPage() {
             {/* ── Artifact Inspection Modal (via React Portal) ── */}
             {selectedArtifactForModal && typeof document !== "undefined" && createPortal(
               <div
-                className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+                className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/55"
                 onClick={() => setSelectedArtifactForModal(null)}
                 role="dialog"
                 aria-modal="true"
               >
                 <div
-                  className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-3xl border border-[var(--hairline)] bg-[var(--shell-bg)] p-6 sm:p-8 shadow-[var(--shadow-lift)] space-y-6"
+                  className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#DEDBD1] bg-[#FDF8EC] p-5 sm:p-8 space-y-6"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  {/* Close button with Esc hint */}
                   <button
                     type="button"
                     onClick={() => setSelectedArtifactForModal(null)}
-                    className="absolute top-5 right-5 z-20 flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] hover:bg-white/[0.12] hover:border-white/25 px-3 py-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-all duration-150 shadow-md cursor-pointer group active:scale-95"
+                    className="coastal-pill-outline py-1.5 px-3.5 text-[12px] font-medium min-h-[38px] absolute top-4 right-4 sm:top-5 sm:right-5 z-20 flex items-center gap-1.5 cursor-pointer"
                     aria-label="Close artifact inspection"
                     title="Close (or press Esc)"
                   >
-                    <span className="hidden sm:inline text-[11px] font-medium text-muted-foreground/80 group-hover:text-foreground">Close</span>
-                    <X className="h-4 w-4 transition-transform group-hover:rotate-90" />
+                    <span className="hidden sm:inline">Close</span>
+                    <X className="h-4 w-4" />
                   </button>
 
                   {/* Modal Header */}
-                  <div className="border-b border-[var(--hairline)] pb-5">
+                  <div className="border-b border-[#DEDBD1] pb-5 pr-20">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="px-2.5 py-0.5 rounded-md font-mono text-[10px] font-bold tracking-wider border uppercase bg-sky-500/10 text-sky-400 border-sky-500/30">
+                      <span className="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium border bg-[#C4E0EB] text-[#082738] border-[#DEDBD1]">
                         {(selectedArtifactForModal.stack ?? "CLOUD INFRASTRUCTURE").toUpperCase()}
                       </span>
-                      <span className="font-mono text-xs text-muted-foreground">
+                      <span className="font-mono text-[12px] text-[#082738]/65">
                         Logged: {ts(selectedArtifactForModal.created_at)}
                       </span>
                     </div>
-                    <h2 className="mt-2 text-xl font-display font-semibold text-foreground">
+                    <h2 className="mt-2.5 font-editorial text-[24px] sm:text-[28px] leading-[1.15] tracking-tight text-[#082738]">
                       {selectedArtifactForModal.gap || "Automated Infrastructure Verification"}
                     </h2>
-                    <div className="mt-1 font-mono text-xs text-muted-foreground">
+                    <div className="mt-1 font-mono text-[12px] text-[#082738]/70">
                       ID: {selectedArtifactForModal.id}
                     </div>
                   </div>

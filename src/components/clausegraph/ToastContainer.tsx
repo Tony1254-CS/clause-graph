@@ -1,4 +1,3 @@
-import React from "react";
 import { AlertCircle, AlertTriangle, CheckCircle2, Info, X } from "lucide-react";
 import { useNotifications } from "@/lib/notifications.context";
 import type { NotificationSeverity } from "@/lib/notifications.types";
@@ -11,7 +10,7 @@ export function ToastContainer() {
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed bottom-5 right-5 z-[100001] flex max-h-[85vh] w-full max-w-sm sm:max-w-md flex-col gap-2.5 px-3 sm:px-0"
+      className="pointer-events-none fixed right-4 bottom-4 z-[100001] flex max-h-[85vh] w-[calc(100vw-2rem)] max-w-sm flex-col gap-2.5 sm:right-5 sm:bottom-5 sm:max-w-md"
     >
       {toasts.map((toast) => (
         <ToastCard key={toast.id} toast={toast} onDismiss={() => dismissToast(toast.id)} />
@@ -38,54 +37,54 @@ function ToastCard({
 
   const config = {
     critical: {
-      border: "border-rose-500/40",
-      bg: "bg-rose-950/80",
-      text: "text-rose-200",
-      icon: <AlertCircle className="h-5 w-5 text-rose-400 shrink-0 mt-0.5" />,
-      glow: "shadow-[0_0_24px_rgba(244,63,94,0.3)]",
+      bg: "on-navy bg-[#082738] text-[#FDF8EC]",
+      mutedText: "text-[#FDF8EC]/80",
+      iconBg: "bg-[#F4E5C3] text-[#082738]",
+      icon: <AlertCircle className="h-4 w-4 shrink-0" />,
+      btn: "bg-[#FDF8EC] text-[#082738]",
     },
     high: {
-      border: "border-amber-500/40",
-      bg: "bg-amber-950/80",
-      text: "text-amber-200",
-      icon: <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />,
-      glow: "shadow-[0_0_24px_rgba(245,158,11,0.25)]",
+      bg: "bg-[#F4E5C3] text-[#082738] border border-[#DEDBD1]",
+      mutedText: "text-[#082738]/75",
+      iconBg: "bg-[#082738] text-[#FDF8EC]",
+      icon: <AlertTriangle className="h-4 w-4 shrink-0" />,
+      btn: "on-navy bg-[#082738] text-[#FDF8EC]",
     },
     medium: {
-      border: "border-amber-500/30",
-      bg: "bg-stone-900/90",
-      text: "text-amber-300",
-      icon: <AlertTriangle className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />,
-      glow: "shadow-[0_0_20px_rgba(245,158,11,0.2)]",
+      bg: "bg-[#C4E0EB] text-[#082738] border border-[#DEDBD1]",
+      mutedText: "text-[#082738]/75",
+      iconBg: "bg-[#082738] text-[#FDF8EC]",
+      icon: <AlertTriangle className="h-4 w-4 shrink-0" />,
+      btn: "on-navy bg-[#082738] text-[#FDF8EC]",
     },
     low: {
-      border: "border-[var(--hairline-strong)]",
-      bg: "bg-[var(--surface-raised)]",
-      text: "text-[var(--ink)]",
-      icon: <Info className="h-5 w-5 text-sky-400 shrink-0 mt-0.5" />,
-      glow: "shadow-lg",
+      bg: "bg-[#FDF8EC] text-[#082738] border border-[#DEDBD1]",
+      mutedText: "text-[#082738]/75",
+      iconBg: "bg-[#BDE1F5] text-[#082738]",
+      icon: <Info className="h-4 w-4 shrink-0" />,
+      btn: "bg-[#EEEBE5] text-[#082738]",
     },
     info: {
-      border: "border-emerald-500/30",
-      bg: "bg-stone-900/90",
-      text: "text-emerald-300",
-      icon: <CheckCircle2 className="h-5 w-5 text-emerald-400 shrink-0 mt-0.5" />,
-      glow: "shadow-[0_0_20px_rgba(16,185,129,0.2)]",
+      bg: "bg-[#C7E3DE] text-[#082738] border border-[#DEDBD1]",
+      mutedText: "text-[#082738]/80",
+      iconBg: "bg-[#082738] text-[#FDF8EC]",
+      icon: <CheckCircle2 className="h-4 w-4 shrink-0" />,
+      btn: "on-navy bg-[#082738] text-[#FDF8EC]",
     },
   }[severity];
 
   return (
     <div
-      className={`pointer-events-auto relative flex w-full items-start gap-3 rounded-xl border ${config.border} ${config.bg} p-3.5 backdrop-blur-xl ${config.glow} transition-all duration-300 animate-in slide-in-from-bottom-3 fade-in`}
+      className={`pointer-events-auto relative flex w-full items-start gap-3 rounded-[24px] p-4 transition-opacity duration-150 ${config.bg}`}
     >
-      {config.icon}
+      <div className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${config.iconBg}`}>
+        {config.icon}
+      </div>
 
-      <div className="flex-1 min-w-0 pr-1">
-        <h4 className="text-xs font-semibold tracking-tight text-[var(--ink)]">
-          {toast.title}
-        </h4>
+      <div className="min-w-0 flex-1 pr-1">
+        <h4 className="text-sm font-medium leading-snug">{toast.title}</h4>
         {toast.message && (
-          <p className="mt-0.5 text-[11px] leading-relaxed text-[var(--text-muted)] line-clamp-2">
+          <p className={`mt-0.5 line-clamp-2 text-xs leading-relaxed ${config.mutedText}`}>
             {toast.message}
           </p>
         )}
@@ -97,9 +96,9 @@ function ToastCard({
               toast.onAction?.();
               onDismiss();
             }}
-            className="mt-2 inline-flex items-center gap-1 rounded-md bg-white/10 px-2 py-0.5 text-[10px] font-semibold text-[var(--ink)] hover:bg-white/20 transition-colors"
+            className={`mt-2.5 inline-flex min-h-[36px] items-center gap-1 rounded-full px-3.5 py-1 text-xs font-medium transition-opacity hover:opacity-85 cursor-pointer ${config.btn}`}
           >
-            {toast.actionLabel} &rarr;
+            {toast.actionLabel}
           </button>
         )}
       </div>
@@ -107,10 +106,10 @@ function ToastCard({
       <button
         type="button"
         onClick={onDismiss}
-        aria-label="Dismiss toast"
-        className="shrink-0 rounded-md p-1 text-[var(--text-muted)] hover:text-[var(--ink)] hover:bg-white/10 transition-colors"
+        aria-label="Dismiss notification"
+        className="grid h-8 w-8 shrink-0 place-items-center rounded-full opacity-70 hover:opacity-100 cursor-pointer"
       >
-        <X className="h-3.5 w-3.5" />
+        <X className="h-4 w-4" />
       </button>
     </div>
   );

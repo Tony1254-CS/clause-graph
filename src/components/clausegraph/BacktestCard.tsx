@@ -12,11 +12,6 @@ function formatFine(usd: number): string {
 }
 
 const SEV_LABEL: Record<Severity, string> = { high: "High", medium: "Medium", low: "Low" };
-const SEV_DOT: Record<Severity, string> = {
-  high: "bg-[var(--risk)]",
-  medium: "bg-[color-mix(in_oklab,var(--risk)_75%,transparent)]",
-  low: "bg-[color-mix(in_oklab,var(--risk)_45%,transparent)]",
-};
 
 export function BacktestCard({ bt }: { bt: BacktestCaseRow }) {
   const runBacktest = useServerFn(simulateBacktest);
@@ -56,89 +51,87 @@ export function BacktestCard({ bt }: { bt: BacktestCaseRow }) {
   });
 
   return (
-    <article className="group relative flex flex-col justify-between overflow-hidden rounded-[24px] border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-6 md:p-8 backdrop-blur-2xl shadow-[0_20px_50px_-20px_rgba(0,0,0,0.5)] transition-all duration-300 hover:border-[var(--hairline-strong)] hover:shadow-[0_24px_60px_-16px_rgba(94,234,212,0.12)] space-y-6">
-      {/* Top glowing hairline accent on hover */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--risk)] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-
+    <article className="flex flex-col justify-between space-y-6 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8 text-[#082738]">
       {/* ── Case Header & Statutory Fine ── */}
-      <header className="space-y-4 pb-4 border-b border-[var(--hairline)]">
+      <header className="space-y-4 border-b border-[#DEDBD1] pb-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground">
+          <span className="rounded-full bg-[#F4E5C3] px-3 py-1 text-xs font-medium text-[#082738]">
             {bt.regulation}
           </span>
-          <span className="font-mono text-[11px] text-muted-foreground">
+          <span className="font-mono text-xs text-[#082738]/65">
             Enforced: {dateLabel}
           </span>
         </div>
 
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h3 className="font-display text-[24px] md:text-[28px] font-bold leading-[1.15] tracking-tight text-foreground">
+          <div className="min-w-0">
+            <h3 className="font-editorial text-2xl sm:text-3xl leading-tight text-[#082738]">
               {bt.company}
             </h3>
-            <p className="mt-1 text-xs text-muted-foreground line-clamp-2">
+            <p className="mt-1 text-xs text-[#082738]/70 line-clamp-2">
               {bt.source}
             </p>
           </div>
 
-          {/* Big Stat Callout */}
-          <div className="text-right">
-            <span className="font-mono text-[10px] uppercase tracking-widest text-muted-foreground block">
-              Historical Penalty
+          <div className="sm:text-right">
+            <span className="block text-xs font-medium text-[#082738]/65">
+              Historical penalty
             </span>
-            <span className="font-display text-[32px] md:text-[38px] font-bold text-[var(--risk)] tabular-nums leading-none block mt-1">
+            <span className="stat-number mt-1 block !text-3xl sm:!text-4xl">
               {formatFine(bt.fine_usd)}
             </span>
           </div>
         </div>
 
-        <p className="text-[13.5px] leading-relaxed text-muted-foreground">
+        <p className="text-sm leading-6 text-[#082738]/80">
           {bt.summary}
         </p>
       </header>
 
       {/* ── Synthetic Reconstruction Notice ── */}
-      <div className="rounded-xl border border-[var(--hairline)] bg-white/[0.02] p-4 flex items-start gap-3">
-        <ShieldAlert className="h-4 w-4 text-[var(--brass)] shrink-0 mt-0.5" strokeWidth={1.8} />
+      <div className="flex items-start gap-3 rounded-[20px] bg-[#C4E0EB]/60 p-4">
+        <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#082738]" strokeWidth={1.75} />
         <div className="space-y-1">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--brass)] font-semibold">
-            Reconstructed Contract Corpus
+          <p className="text-xs font-medium text-[#082738]">
+            Reconstructed contract corpus
           </p>
-          <p className="text-[12px] leading-relaxed text-muted-foreground">
-            Clauses below are synthetic reconstructions designed to mirror the actual legal vulnerability. 
+          <p className="text-xs leading-relaxed text-[#082738]/75">
+            Clauses below are synthetic reconstructions designed to mirror the actual legal vulnerability.
             The analysis runs live through the production ClauseGraph pipeline.
           </p>
         </div>
       </div>
 
       {/* ── Reconstructed Clauses List ── */}
-      <div className="space-y-2.5">
-        <div className="flex items-center justify-between">
-          <span className="font-mono text-[10.5px] uppercase tracking-wider text-muted-foreground font-semibold">
-            Reconstructed Clauses ({bt.reconstructed_clauses.length}):
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-xs font-medium text-[#082738]">
+            Reconstructed clauses ({bt.reconstructed_clauses.length})
           </span>
           <button
             type="button"
             onClick={() => setShowPrompt(!showPrompt)}
-            className="font-mono text-[10px] text-[var(--brass)] hover:underline cursor-pointer"
+            className="text-xs font-medium text-[#082738] underline underline-offset-4 hover:opacity-75 cursor-pointer"
           >
-            {showPrompt ? "Hide Scenario Prompt" : "View Scenario Prompt"}
+            {showPrompt ? "Hide scenario prompt" : "View scenario prompt"}
           </button>
         </div>
 
         {showPrompt && (
-          <div className="rounded-xl border border-white/5 bg-black/40 p-3.5 font-mono text-[11.5px] leading-relaxed text-muted-foreground italic border-l-2 border-[var(--brass)]">
-            "{bt.reconstructed_prompt}"
+          <div className="rounded-[20px] bg-[#F4E5C3] p-4 font-mono text-xs leading-relaxed text-[#082738]">
+            &ldquo;{bt.reconstructed_prompt}&rdquo;
           </div>
         )}
 
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           {bt.reconstructed_clauses.map((c) => (
             <div
               key={c.id}
-              className="rounded-xl border border-white/5 bg-white/[0.02] p-3 text-[12.5px] leading-relaxed text-foreground/90 transition-colors hover:border-white/10"
+              className="rounded-[20px] border border-[#DEDBD1] bg-[#EEEBE5]/50 p-4 text-xs leading-relaxed text-[#082738]"
             >
-              <span className="mr-2 font-mono text-[10px] text-[var(--brass)] font-semibold">{c.id}</span>
+              <span className="mr-2 rounded-full bg-[#C4E0EB] px-2 py-0.5 font-mono text-[10px] font-medium text-[#082738]">
+                {c.id}
+              </span>
               {c.text}
             </div>
           ))}
@@ -146,92 +139,89 @@ export function BacktestCard({ bt }: { bt: BacktestCaseRow }) {
       </div>
 
       {/* ── Live Pipeline Trigger Button ── */}
-      <div className="pt-2">
+      <div className="pt-1">
         <button
           onClick={onRun}
           disabled={status === "loading"}
-          className="relative inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--brass)] px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-[var(--primary-foreground)] shadow-[0_10px_30px_-10px_rgba(94,234,212,0.45)] hover:bg-[var(--brass-strong)] active:scale-[0.98] disabled:opacity-40 transition-all cursor-pointer"
+          className="coastal-pill-btn w-full min-h-[48px] text-sm"
         >
           {status === "loading" ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} />
-              <span>Running Backtest Validation…</span>
+              <span>Running backtest validation...</span>
             </>
           ) : (
             <>
               <Play className="h-4 w-4 fill-current" strokeWidth={2} />
-              <span>{status === "done" ? "Re-Run Live Pipeline" : "Run Live Pipeline Validation"}</span>
+              <span>{status === "done" ? "Re-run live pipeline" : "Run live pipeline validation"}</span>
             </>
           )}
         </button>
 
         {error && (
-          <div className="mt-3 flex items-center gap-2 rounded-xl border border-[var(--risk)]/20 bg-[var(--risk)]/10 px-3 py-2 text-xs text-[var(--risk)] font-mono">
+          <div className="mt-3 flex items-center gap-2 rounded-[16px] bg-[#F4E5C3] px-4 py-3 text-xs font-medium text-[#082738]">
             <AlertTriangle className="h-4 w-4 shrink-0" />
             <span>{error}</span>
           </div>
         )}
       </div>
 
-      {/* ── Live Analysis Output: The "Breach vs Remediation" Split Card ── */}
+      {/* ── Live Analysis Output: Breach vs Remediation ── */}
       {result && (
-        <div className="rounded-[20px] border border-[var(--hairline)] bg-gradient-to-br from-black/40 to-white/[0.02] p-5 space-y-4">
-          <div className="flex items-center justify-between gap-2 pb-3 border-b border-white/5">
+        <div className="space-y-4 rounded-[24px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DEDBD1] pb-3">
             <div className="flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="font-mono text-[10.5px] uppercase tracking-wider text-foreground font-semibold">
-                Live Validation Assessment
+              <span className="h-2 w-2 rounded-full bg-[#082738]" />
+              <span className="text-xs font-medium text-[#082738]">
+                Live validation assessment
               </span>
             </div>
-            <span className="font-mono text-[9.5px] uppercase tracking-wider text-muted-foreground border border-white/10 rounded-full px-2.5 py-0.5">
-              {result.fallback ? "Demo Fallback" : "Live GPT-4o Model"}
+            <span className="rounded-full bg-[#FDF8EC] px-3 py-0.5 text-xs font-medium text-[#082738]">
+              {result.fallback ? "Demo fallback" : "Live AI model"}
             </span>
           </div>
 
           {result.summary && (
-            <p className="text-[13px] leading-relaxed text-muted-foreground">
+            <p className="text-xs leading-relaxed text-[#082738]/75">
               {result.summary}
             </p>
           )}
 
-          {/* Vulnerability vs Fix Split list */}
           <div className="space-y-3">
             {result.impacts.map((i) => (
               <div
                 key={i.contract_id}
-                className="rounded-xl border border-white/5 bg-white/[0.02] p-4 space-y-3 transition-colors hover:border-white/10"
+                className="space-y-3 rounded-[20px] border border-[#DEDBD1] bg-[#FDF8EC] p-4"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10.5px] uppercase tracking-wider text-[var(--brass)] font-semibold">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-xs font-medium text-[#082738]">
                     Target: {i.contract_id}
                   </span>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-wider font-semibold ${
+                    className={`rounded-full px-3 py-0.5 text-xs font-medium ${
                       i.severity === "high"
-                        ? "bg-[var(--risk)]/20 text-[var(--risk)] border border-[var(--risk)]/40"
-                        : "bg-[var(--brass)]/20 text-[var(--brass)] border border-[var(--brass)]/40"
+                        ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                        : "bg-[#F4E5C3] text-[#082738]"
                     }`}
                   >
-                    {SEV_LABEL[i.severity]} Severity Exposure
+                    {SEV_LABEL[i.severity]} severity exposure
                   </span>
                 </div>
 
-                {/* Original Flaw */}
-                <div className="rounded-lg bg-black/40 p-3 border-l-2 border-[var(--risk)]">
-                  <span className="font-mono text-[9.5px] uppercase tracking-wider text-[var(--risk)] block mb-1">
-                    Vulnerable Provision (Actual Pattern):
+                <div className="rounded-2xl bg-[#F4E5C3] p-3.5">
+                  <span className="mb-1 block text-xs font-medium text-[#082738]">
+                    Vulnerable provision (actual pattern):
                   </span>
-                  <p className="text-[12px] leading-relaxed text-muted-foreground">
+                  <p className="text-xs leading-relaxed text-[#082738]/90">
                     {clauseById.get(i.contract_id)}
                   </p>
                 </div>
 
-                {/* ClauseGraph Automated Fix */}
-                <div className="rounded-lg bg-[var(--brass)]/5 p-3 border-l-2 border-[var(--brass)]">
-                  <span className="font-mono text-[9.5px] uppercase tracking-wider text-[var(--brass)] block mb-1">
-                    ClauseGraph Proposed Remediation:
+                <div className="rounded-2xl bg-[#C7E3DE] p-3.5">
+                  <span className="mb-1 block text-xs font-medium text-[#082738]">
+                    ClauseGraph proposed remediation:
                   </span>
-                  <p className="text-[12px] leading-relaxed text-foreground font-medium">
+                  <p className="text-xs leading-relaxed font-medium text-[#082738]">
                     {i.suggested_amendment}
                   </p>
                 </div>

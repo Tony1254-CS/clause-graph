@@ -7,7 +7,6 @@ import {
   ExternalLink,
   ChevronDown,
   ChevronUp,
-  FileText,
   Clock,
   CheckCircle2,
   XCircle,
@@ -28,32 +27,32 @@ const STATUS_CONFIG: Record<
   }
 > = {
   VERIFIED: {
-    label: "VERIFIED",
-    badgeClass: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
+    label: "Verified",
+    badgeClass: "bg-[#C7E3DE] text-[#082738]",
     icon: CheckCircle2,
     description: "Statute confirmed in active force in official gazette/records.",
   },
   AMENDED: {
-    label: "AMENDED",
-    badgeClass: "bg-amber-500/15 text-amber-400 border-amber-500/30",
+    label: "Amended",
+    badgeClass: "bg-[#F4E5C3] text-[#082738]",
     icon: Clock,
     description: "Subsequent legislative amendments enacted. Review current amendment text.",
   },
   REPEALED: {
-    label: "REPEALED",
-    badgeClass: "bg-rose-500/15 text-rose-400 border-rose-500/30",
+    label: "Repealed",
+    badgeClass: "on-navy bg-[#082738] text-[#FDF8EC]",
     icon: XCircle,
     description: "Statute formally repealed or rescinded. High legal liability risk.",
   },
   SUPERSEDED: {
-    label: "SUPERSEDED",
-    badgeClass: "bg-purple-500/15 text-purple-400 border-purple-500/30",
+    label: "Superseded",
+    badgeClass: "bg-[#C4E0EB] text-[#082738]",
     icon: AlertTriangle,
     description: "Replaced by a successor legal instrument or court decision.",
   },
   UNVERIFIED: {
-    label: "UNVERIFIED",
-    badgeClass: "bg-slate-500/15 text-slate-400 border-slate-500/30",
+    label: "Unverified",
+    badgeClass: "bg-[#EEEBE5] text-[#082738]",
     icon: HelpCircle,
     description: "No authoritative official gazette record found. Verify before reliance.",
   },
@@ -71,10 +70,10 @@ export function CitationVerificationBadge({
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium border uppercase tracking-wider ${conf.badgeClass} ${className}`}
+      className={`inline-flex items-center gap-1.5 rounded-full px-3 py-0.5 text-xs font-medium ${conf.badgeClass} ${className}`}
       title={conf.description}
     >
-      <Icon className="h-3 w-3 shrink-0" strokeWidth={2} />
+      <Icon className="h-3.5 w-3.5 shrink-0" strokeWidth={1.75} />
       {conf.label}
     </span>
   );
@@ -91,38 +90,36 @@ export function CitationFindingCard({
 
   return (
     <div
-      className={`rounded-xl border p-4 transition-all duration-200 ${
-        status === "REPEALED" || status === "SUPERSEDED"
-          ? "border-rose-500/30 bg-rose-950/10"
-          : status === "AMENDED"
-            ? "border-amber-500/30 bg-amber-950/10"
-            : status === "UNVERIFIED"
-              ? "border-slate-700/50 bg-slate-900/20"
-              : "border-emerald-500/20 bg-emerald-950/5"
+      className={`rounded-[20px] border border-[#DEDBD1] p-4 transition-colors ${
+        status === "REPEALED" || status === "SUPERSEDED" || status === "AMENDED"
+          ? "bg-[#F4E5C3]/55"
+          : status === "UNVERIFIED"
+            ? "bg-[#EEEBE5]/70"
+            : "bg-[#C7E3DE]/55"
       }`}
     >
       <div className="flex items-start justify-between gap-3 flex-wrap">
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 flex-wrap">
             <CitationVerificationBadge status={status} />
-            <h4 className="text-[13.5px] font-medium text-foreground">
+            <h4 className="text-sm font-medium text-[#082738]">
               {citation.actTitle}
               {citation.section && (
-                <span className="ml-1 text-[var(--brass)] font-mono text-xs">
+                <span className="ml-1.5 font-mono text-xs text-[#082738]/70">
                   ({citation.section})
                 </span>
               )}
             </h4>
             {citation.jurisdiction && (
-              <span className="font-mono text-[10px] text-muted-foreground uppercase border border-white/10 px-1.5 py-0.5 rounded">
+              <span className="rounded-full bg-[#FDF8EC] px-2.5 py-0.5 text-xs text-[#082738]">
                 {citation.jurisdiction}
               </span>
             )}
           </div>
 
           {warningMessage && (
-            <p className="mt-2 text-xs font-medium text-amber-300/90 leading-relaxed bg-black/20 p-2.5 rounded-lg border border-amber-500/20">
-              ⚠️ {warningMessage}
+            <p className="mt-3 rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC] p-3 text-xs leading-relaxed text-[#082738]">
+              {warningMessage}
             </p>
           )}
         </div>
@@ -130,33 +127,33 @@ export function CitationFindingCard({
         <button
           type="button"
           onClick={() => setExpanded(!expanded)}
-          className="text-xs text-muted-foreground hover:text-foreground inline-flex items-center gap-1 font-mono transition-colors"
+          className="min-h-[38px] rounded-full border border-[#DEDBD1] bg-[#FDF8EC] px-3.5 py-1 text-xs font-medium text-[#082738] hover:bg-[#EEEBE5] inline-flex items-center gap-1 cursor-pointer"
         >
-          {expanded ? "Hide Audit" : "Audit Details"}
+          {expanded ? "Hide audit" : "Audit details"}
           {expanded ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
         </button>
       </div>
 
       {expanded && (
-        <div className="mt-3.5 pt-3.5 border-t border-white/5 space-y-2.5 text-xs text-muted-foreground">
+        <div className="mt-3.5 space-y-3 rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC] p-4 text-xs text-[#082738]">
           {citation.contextSnippet && (
             <div>
-              <span className="font-mono text-[10px] uppercase text-muted-foreground/80 block mb-0.5">
-                Cited in context:
+              <span className="mb-1 block text-xs font-medium text-[#082738]/70">
+                Cited in context
               </span>
-              <p className="font-serif italic text-foreground/80 bg-white/[0.02] p-2 rounded border border-white/5">
+              <p className="rounded-xl bg-[#EEEBE5] p-3 italic text-[#082738]">
                 &ldquo;{citation.contextSnippet}&rdquo;
               </p>
             </div>
           )}
 
           <div>
-            <span className="font-mono text-[10px] uppercase text-muted-foreground/80 block mb-0.5">
-              Verification Evidence:
+            <span className="mb-1 block text-xs font-medium text-[#082738]/70">
+              Verification evidence
             </span>
-            <ul className="list-disc pl-4 space-y-1">
+            <ul className="list-disc space-y-1 pl-4">
               {reasons.map((r, i) => (
-                <li key={i} className="text-foreground/85">
+                <li key={i} className="text-[#082738]">
                   {r}
                 </li>
               ))}
@@ -167,42 +164,41 @@ export function CitationFindingCard({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1 font-mono text-[11px]">
               {matchedAuthority.effectiveDate && (
                 <div>
-                  <span className="text-muted-foreground">Effective Date: </span>
-                  <span className="text-foreground">{matchedAuthority.effectiveDate}</span>
+                  <span className="text-[#082738]/65">Effective date: </span>
+                  <span className="font-medium text-[#082738]">{matchedAuthority.effectiveDate}</span>
                 </div>
               )}
               {matchedAuthority.amendedDate && (
                 <div>
-                  <span className="text-amber-400">Last Amended: </span>
-                  <span className="text-foreground">{matchedAuthority.amendedDate}</span>
+                  <span className="text-[#082738]/65">Last amended: </span>
+                  <span className="font-medium text-[#082738]">{matchedAuthority.amendedDate}</span>
                 </div>
               )}
               {matchedAuthority.repealedDate && (
                 <div>
-                  <span className="text-rose-400">Repealed Date: </span>
-                  <span className="text-foreground">{matchedAuthority.repealedDate}</span>
+                  <span className="text-[#082738]/65">Repealed date: </span>
+                  <span className="font-medium text-[#082738]">{matchedAuthority.repealedDate}</span>
                 </div>
               )}
               {matchedAuthority.supersededBy && (
                 <div className="sm:col-span-2">
-                  <span className="text-purple-400">Superseded By: </span>
-                  <span className="text-foreground font-semibold">{matchedAuthority.supersededBy}</span>
+                  <span className="text-[#082738]/65">Superseded by: </span>
+                  <span className="font-medium text-[#082738]">{matchedAuthority.supersededBy}</span>
                 </div>
               )}
             </div>
           )}
 
-          {/* Official Source Link */}
           {(officialSourceUrl || citation.sourceUrl) && (
-            <div className="pt-2 flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-4 pt-2">
               {officialSourceUrl && (
                 <a
                   href={officialSourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[var(--brass)] hover:underline font-mono text-[11px]"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#082738] underline underline-offset-4 hover:opacity-75"
                 >
-                  <ExternalLink className="h-3 w-3" />
+                  <ExternalLink className="h-3.5 w-3.5" />
                   Official Legislative Gazette
                 </a>
               )}
@@ -211,9 +207,9 @@ export function CitationFindingCard({
                   href={citation.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-muted-foreground hover:underline font-mono text-[11px]"
+                  className="inline-flex items-center gap-1.5 text-xs text-[#082738]/70 underline underline-offset-4 hover:text-[#082738]"
                 >
-                  <ExternalLink className="h-3 w-3" />
+                  <ExternalLink className="h-3.5 w-3.5" />
                   Cited Source Link
                 </a>
               )}
@@ -236,76 +232,74 @@ export function StaleCitationVerificationPanel({
 
   return (
     <div
-      className={`rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/70 p-5 backdrop-blur-xl space-y-4 ${className}`}
+      className={`space-y-4 rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5 sm:p-6 ${className}`}
     >
-      <div className="flex items-center justify-between gap-4 flex-wrap pb-3 border-b border-[var(--hairline)]">
-        <div className="flex items-center gap-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DEDBD1] pb-4">
+        <div className="flex items-center gap-3">
           <div
-            className={`grid h-8 w-8 place-items-center rounded-xl border ${
+            className={`grid h-10 w-10 place-items-center rounded-full ${
               verification.requiresHumanReview
-                ? "border-amber-500/30 bg-amber-500/10 text-amber-400"
-                : "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+                ? "bg-[#F4E5C3] text-[#082738]"
+                : "bg-[#C7E3DE] text-[#082738]"
             }`}
           >
             {verification.requiresHumanReview ? (
-              <ShieldAlert className="h-4 w-4" strokeWidth={2} />
+              <ShieldAlert className="h-5 w-5" strokeWidth={1.75} />
             ) : (
-              <ShieldCheck className="h-4 w-4" strokeWidth={2} />
+              <ShieldCheck className="h-5 w-5" strokeWidth={1.75} />
             )}
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <h3 className="font-display text-[15px] font-semibold text-foreground">
+            <div className="flex flex-wrap items-center gap-2">
+              <h3 className="font-editorial text-lg text-[#082738]">
                 Legal Citation Verification Audit
               </h3>
               {verification.requiresHumanReview && (
-                <span className="font-mono text-[10px] uppercase font-bold text-amber-400 bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 rounded-full">
-                  Human Review Required
+                <span className="rounded-full bg-[#F4E5C3] px-3 py-0.5 text-xs font-medium text-[#082738]">
+                  Human review required
                 </span>
               )}
             </div>
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-[#082738]/70">
               Automated cross-check against authoritative legal gazettes and versioned statutes
             </p>
           </div>
         </div>
 
-        {/* Status Counts Pill Summary */}
-        <div className="flex items-center gap-2 font-mono text-[11px]">
+        <div className="flex flex-wrap items-center gap-1.5 text-xs font-medium">
           {verification.verifiedCount > 0 && (
-            <span className="px-2 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <span className="rounded-full bg-[#C7E3DE] px-3 py-1 text-[#082738]">
               {verification.verifiedCount} Verified
             </span>
           )}
           {verification.amendedCount > 0 && (
-            <span className="px-2 py-1 rounded-md bg-amber-500/10 text-amber-400 border border-amber-500/20">
+            <span className="rounded-full bg-[#F4E5C3] px-3 py-1 text-[#082738]">
               {verification.amendedCount} Amended
             </span>
           )}
           {verification.repealedCount > 0 && (
-            <span className="px-2 py-1 rounded-md bg-rose-500/10 text-rose-400 border border-rose-500/20 font-bold">
+            <span className="on-navy rounded-full bg-[#082738] px-3 py-1 text-[#FDF8EC]">
               {verification.repealedCount} Repealed
             </span>
           )}
           {verification.supersededCount > 0 && (
-            <span className="px-2 py-1 rounded-md bg-purple-500/10 text-purple-400 border border-purple-500/20 font-bold">
+            <span className="rounded-full bg-[#C4E0EB] px-3 py-1 text-[#082738]">
               {verification.supersededCount} Superseded
             </span>
           )}
           {verification.unverifiedCount > 0 && (
-            <span className="px-2 py-1 rounded-md bg-slate-500/10 text-slate-400 border border-slate-500/20">
+            <span className="rounded-full bg-[#EEEBE5] px-3 py-1 text-[#082738]">
               {verification.unverifiedCount} Unverified
             </span>
           )}
         </div>
       </div>
 
-      {/* Human Review Advisory Banner */}
       {verification.requiresHumanReview && (
-        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 flex items-start gap-3">
-          <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
-          <p className="text-xs leading-relaxed text-amber-200">
-            <strong>Legal Notice:</strong> This AI response contains references to legal
+        <div className="flex items-start gap-3 rounded-[20px] bg-[#F4E5C3] p-4">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#082738]" />
+          <p className="text-xs leading-relaxed text-[#082738]">
+            <strong>Legal notice:</strong> This AI response contains references to legal
             authorities that are repealed, superseded, or not positively verified in the official
             repository. Do not execute contract clauses relying on these citations without formal
             counsel review.
@@ -313,8 +307,7 @@ export function StaleCitationVerificationPanel({
         </div>
       )}
 
-      {/* Individual Citation Cards */}
-      <div className="space-y-2.5">
+      <div className="space-y-3">
         {verification.findings.map((f, i) => (
           <CitationFindingCard key={`${f.citation.normalizedKey}-${i}`} finding={f} />
         ))}

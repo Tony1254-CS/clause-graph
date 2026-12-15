@@ -13,14 +13,11 @@ import {
   ListChecks,
   ExternalLink,
   ChevronRight,
-  Activity,
   Globe,
   Sparkles,
   UserCheck,
-  AlertTriangle,
   ArrowRight,
   CheckCircle2,
-  Clock,
   Layers,
   Table as TableIcon,
   LayoutList,
@@ -274,7 +271,7 @@ function Dashboard() {
       }
     });
 
-    const palette = ["#06b6d4", "#c59a3f", "#a855f7", "#10b981", "#3b82f6", "#f59e0b", "#ec4899", "#14b8a6"];
+    const palette = ["#082738", "#BDE1F5", "#C7E3DE", "#F4E5C3", "#C4E0EB", "#EEEBE5"];
     const sorted = Array.from(regExposureMap.entries())
       .map(([id, data]) => ({
         id,
@@ -391,7 +388,7 @@ function Dashboard() {
 
       // Realistic target benchmark curve
       const benchmarkTarget = Math.min(85, Math.max(10, Math.round(riskExposurePct * 1.15 + (idx % 2 === 0 ? 5 : -4))));
-      const barColor = riskExposurePct > 35 ? "#e1524b" : riskExposurePct > 20 ? "#c59a3f" : "#10b981";
+      const barColor = riskExposurePct > 35 ? "#082738" : riskExposurePct > 20 ? "#F4E5C3" : "#C7E3DE";
 
       return {
         name: cat.name,
@@ -422,74 +419,10 @@ function Dashboard() {
     <AppShell>
       <div className="w-full max-w-[1440px] mx-auto space-y-6 pb-16">
         {/* ── Top Executive Header ── */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2 border-b border-[var(--hairline)]">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.6)]" />
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--brass)]">
-                Enterprise Command Center &middot; Live Governance
-              </p>
-            </div>
-            <h1 className="mt-2 text-2xl sm:text-3xl font-display font-semibold tracking-tight text-foreground">
-              Portfolio Intelligence &amp; Exposure Radar
-            </h1>
-            <p className="mt-1 text-xs sm:text-sm leading-relaxed text-muted-foreground max-w-2xl">
-              Cross-jurisdictional contract topology, predictive compliance telemetry, and automated remediation pipelines.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            {/* 1-Click Shock Simulator Trigger */}
-            <button
-              type="button"
-              onClick={() => {
-                if (typeof window !== "undefined") {
-                  window.dispatchEvent(new CustomEvent("clausegraph:open_shock_modal"));
-                }
-              }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 px-3 py-2 text-xs font-mono font-medium text-amber-300 transition-all shadow-[0_0_12px_rgba(245,158,11,0.2)] cursor-pointer"
-              title="Simulate live overnight statutory amendment"
-            >
-              <Zap className="h-3.5 w-3.5 text-amber-400 fill-amber-400/40" />
-              Simulate Live Shock
-            </button>
-
-            {/* Board Dossier PDF Export */}
-            <button
-              type="button"
-              onClick={() => {
-                if (typeof window !== "undefined") {
-                  window.dispatchEvent(new CustomEvent("clausegraph:export_dossier"));
-                }
-              }}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)]/80 hover:bg-white/[0.06] hover:border-emerald-500/40 px-3 py-2 text-xs font-mono font-medium text-foreground transition-all shadow-sm cursor-pointer"
-              title="Export cryptographic compliance audit dossier (PDF)"
-            >
-              <FileText className="h-3.5 w-3.5 text-emerald-400" />
-              Board Dossier PDF
-            </button>
-
-            <Link
-              to="/review-queue"
-              className="inline-flex items-center gap-2 rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)]/80 hover:bg-white/[0.06] hover:border-white/20 px-3.5 py-2 text-xs font-mono font-medium text-foreground transition-all shadow-sm"
-            >
-              <UserCheck className="h-3.5 w-3.5 text-amber-400" />
-              Review Queue
-              {reviewStats.pending > 0 && (
-                <span className="ml-1 rounded-full bg-amber-500/20 text-amber-400 px-1.5 py-0.2 text-[10px] font-bold border border-amber-500/30">
-                  {reviewStats.pending}
-                </span>
-              )}
-            </Link>
-
-            <Link
-              to="/simulate"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[var(--brass)] to-[#c59a3f] px-4 py-2 text-xs font-semibold text-[var(--ink-base)] shadow-lg shadow-[var(--brass)]/15 transition-all hover:brightness-110 active:scale-[0.98]"
-            >
-              <Zap className="h-3.5 w-3.5" />
-              Launch Neural Simulation
-            </Link>
-          </div>
+        <div className="pb-6 border-b border-[#DEDBD1]">
+          <h1 className="font-editorial text-3xl sm:text-4xl text-[#082738]">
+            Portfolio Intelligence &amp; Exposure Radar
+          </h1>
         </div>
 
         {/* ── Executive Compliance Audio Briefing (Natural Voice Podcast) ── */}
@@ -503,7 +436,7 @@ function Dashboard() {
 
         {contracts.length === 0 ? (
           /* ── Clean Enterprise Activation & Getting Started Workbench ── */
-          <div className="space-y-8 animate-in fade-in duration-300">
+          <div className="space-y-6">
             {/* Active Compliance Scope Banner */}
             <div
               data-copilot-context={JSON.stringify({
@@ -518,26 +451,26 @@ function Dashboard() {
                   frameworks: complianceProfile?.active_framework_ids,
                 },
               })}
-              className="rounded-2xl border border-[var(--brass)]/30 bg-gradient-to-r from-[var(--brass)]/15 via-[var(--surface-raised)] to-[var(--brass)]/5 p-6 backdrop-blur-xl flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-sm"
+              className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col md:flex-row md:items-center justify-between gap-5"
             >
               <div className="flex items-start sm:items-center gap-4">
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[var(--brass)] text-black shadow-[var(--glow-brass)]">
+                <div className="on-navy grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#082738] text-[#FDF8EC]">
                   <ShieldCheck className="h-6 w-6" />
                 </div>
                 <div className="space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--brass)] font-semibold">
-                      Organization Scope Active
+                    <span className="text-xs font-medium text-[#082738]/70">
+                      Organization scope active
                     </span>
-                    <span className="inline-flex items-center gap-1 font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border border-[var(--brass)]/40 bg-[var(--brass)]/15 text-[var(--brass)]">
-                      {complianceProfile?.active_framework_ids?.length ?? 0} Statutory Frameworks In-Scope
+                    <span className="inline-flex items-center gap-1 text-xs font-medium px-3 py-0.5 rounded-full bg-[#C7E3DE] text-[#082738]">
+                      {complianceProfile?.active_framework_ids?.length ?? 0} statutory frameworks in-scope
                     </span>
                   </div>
-                  <h2 className="text-xl sm:text-2xl font-display font-bold text-foreground">
+                  <h2 className="font-editorial text-2xl text-[#082738]">
                     {complianceProfile?.entity_name || "Enterprise Workspace"}
                   </h2>
-                  <p className="text-xs text-muted-foreground">
-                    Sector: <span className="font-semibold text-foreground uppercase">{complianceProfile?.industry_vertical || "General SaaS"}</span> &middot; Domicile: <span className="font-semibold text-foreground uppercase">{complianceProfile?.headquarters_country || "BD"}</span> &middot; Cloud: <span className="font-mono text-foreground">{complianceProfile?.cloud_providers?.join(", ").toUpperCase() || "AWS"}</span>
+                  <p className="text-xs text-[#082738]/75">
+                    Sector: <span className="font-medium text-[#082738] uppercase">{complianceProfile?.industry_vertical || "General SaaS"}</span> &middot; Domicile: <span className="font-medium text-[#082738] uppercase">{complianceProfile?.headquarters_country || "BD"}</span> &middot; Cloud: <span className="font-mono font-medium text-[#082738]">{complianceProfile?.cloud_providers?.join(", ").toUpperCase() || "AWS"}</span>
                   </p>
                 </div>
               </div>
@@ -545,10 +478,10 @@ function Dashboard() {
               <div className="flex items-center gap-2 shrink-0">
                 <Link
                   to="/settings/compliance-profile"
-                  className="inline-flex items-center gap-2 rounded-xl border border-[var(--hairline)] bg-[var(--surface-raised)] hover:bg-white/[0.08] px-4 py-2 text-xs font-semibold text-foreground transition-all shadow-sm"
+                  className="coastal-pill-outline min-h-[44px] px-5 text-sm"
                 >
-                  <SettingsIcon className="h-3.5 w-3.5 text-[var(--brass)]" />
-                  Edit Scope Profile
+                  <SettingsIcon className="h-4 w-4" />
+                  Edit scope profile
                 </Link>
               </div>
             </div>
@@ -563,15 +496,15 @@ function Dashboard() {
                   title: "Step 1: Statutory Compliance Scope",
                   content: `Organization profile configured. Current scope encompasses ${complianceProfile?.active_framework_ids?.length || 0} regulatory frameworks mapped to ${complianceProfile?.headquarters_country || "primary"} jurisdiction.`,
                 })}
-                className="rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/70 p-6 flex flex-col justify-between space-y-4 shadow-sm"
+                className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--brass)] font-bold">Step 1 &middot; Active</span>
-                    <CheckCircle2 className="h-5 w-5 text-emerald-400" />
+                    <span className="text-xs font-medium text-[#082738]/70">Step 1 · Active</span>
+                    <CheckCircle2 className="h-5 w-5 text-[#082738]" />
                   </div>
-                  <h3 className="font-display text-base font-bold text-foreground">Compliance Scope Defined</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
+                  <h3 className="font-editorial text-xl text-[#082738]">Compliance Scope Defined</h3>
+                  <p className="text-sm text-[#082738]/75 leading-relaxed">
                     Your legal profile is configured. Applicable regulations across data privacy, payments, and AI are indexed for your organization.
                   </p>
                 </div>
@@ -579,9 +512,9 @@ function Dashboard() {
                   <button
                     type="button"
                     onClick={() => setShowOnboarding(true)}
-                    className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-[var(--hairline)] bg-[var(--surface-glass)] hover:bg-[var(--surface-raised)] px-3 py-2 text-xs font-semibold text-foreground transition-all cursor-pointer"
+                    className="coastal-pill-outline w-full min-h-[44px] text-sm"
                   >
-                    <Sparkles className="h-3.5 w-3.5 text-[var(--brass)]" /> Reconfigure Profile
+                    <Sparkles className="h-4 w-4" /> Reconfigure profile
                   </button>
                 </div>
               </div>
@@ -594,27 +527,24 @@ function Dashboard() {
                   title: "Step 2: Agreement Upload & Clause Parsing",
                   content: "Primary onboarding pipeline step: Upload customer or vendor agreements to extract indemnity, audit, and termination covenants with Gemini AI parsing.",
                 })}
-                className="relative rounded-2xl border-2 border-[var(--brass)]/50 bg-gradient-to-b from-[var(--brass)]/10 via-[var(--surface-raised)] to-[var(--surface-raised)] p-6 flex flex-col justify-between space-y-4 shadow-lg shadow-[var(--brass)]/10"
+                className="rounded-[24px] bg-[#F4E5C3] p-6 flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--brass)] font-bold">Step 2 &middot; Action Required</span>
-                    <span className="relative flex h-2.5 w-2.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--brass)] opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[var(--brass)]"></span>
-                    </span>
+                    <span className="text-xs font-medium text-[#082738]">Step 2 · Action required</span>
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#082738]" />
                   </div>
-                  <h3 className="font-display text-base font-bold text-foreground">Upload Your First Agreement</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    Upload a vendor contract, customer MSA, or DPA (PDF). Gemini AI will extract clauses and cross-reference against your active frameworks.
+                  <h3 className="font-editorial text-xl text-[#082738]">Upload Your First Agreement</h3>
+                  <p className="text-sm text-[#082738]/80 leading-relaxed">
+                    Upload a vendor contract, customer MSA, or DPA. AI will extract clauses and cross-reference against your active frameworks.
                   </p>
                 </div>
                 <div className="pt-2">
                   <Link
                     to="/contracts"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--brass)] text-black font-semibold text-xs py-2.5 px-4 shadow-[var(--glow-brass)] hover:bg-[var(--brass)]/90 transition-all"
+                    className="coastal-pill-btn w-full min-h-[44px] text-sm"
                   >
-                    <Upload className="h-4 w-4" /> Upload Agreement PDF
+                    <Upload className="h-4 w-4" /> Upload agreement
                   </Link>
                 </div>
               </div>
@@ -627,49 +557,49 @@ function Dashboard() {
                   title: "Step 3: What-If Regulatory Simulation",
                   content: "Neural blast radius calculation: Predict indirect exposure and clause conflicts against proposed statutory reforms before regulatory enactment.",
                 })}
-                className="rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/70 p-6 flex flex-col justify-between space-y-4 opacity-75"
+                className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground font-bold">Step 3 &middot; Next</span>
-                    <Radar className="h-5 w-5 text-muted-foreground" />
+                    <span className="text-xs font-medium text-[#082738]/70">Step 3 · Next</span>
+                    <Radar className="h-5 w-5 text-[#082738]" />
                   </div>
-                  <h3 className="font-display text-base font-bold text-foreground">Simulate Blast Radius</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
+                  <h3 className="font-editorial text-xl text-[#082738]">Simulate Blast Radius</h3>
+                  <p className="text-sm text-[#082738]/75 leading-relaxed">
                     Once agreements are added, test draft statutes or what-if scenarios to calculate exact financial exposure across your portfolio.
                   </p>
                 </div>
                 <div className="pt-2">
                   <Link
                     to="/simulate"
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[var(--hairline)] text-muted-foreground hover:text-foreground text-xs py-2 px-3 transition-colors"
+                    className="coastal-pill-outline w-full min-h-[44px] text-sm"
                   >
-                    Explore Simulation Engine <ArrowRight className="h-3.5 w-3.5" />
+                    Explore simulation engine <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               </div>
             </div>
 
             {/* In-Scope Frameworks Preview */}
-            <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-6 space-y-4">
-              <div className="flex items-center justify-between">
+            <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="space-y-0.5">
-                  <h3 className="font-display text-sm font-bold text-foreground">
+                  <h3 className="font-editorial text-xl text-[#082738]">
                     Active Regulatory Frameworks for this Workspace
                   </h3>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs text-[#082738]/70">
                     Contracts uploaded to this workspace will be automatically verified against these statutes:
                   </p>
                 </div>
                 <Link
                   to="/feed"
-                  className="text-xs font-semibold text-[var(--brass)] hover:underline inline-flex items-center gap-1"
+                  className="text-xs font-medium text-[#082738] underline underline-offset-4 inline-flex items-center gap-1"
                 >
-                  View Full Feed <ArrowRight className="h-3 w-3" />
+                  View full feed <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
                 {regulations
                   .filter((r) => complianceProfile?.active_framework_ids?.includes(r.id))
                   .slice(0, 4)
@@ -687,16 +617,16 @@ function Dashboard() {
                           title: reg.title,
                         },
                       })}
-                      className="rounded-xl border border-[var(--hairline)] bg-[var(--surface-glass)] p-3.5 space-y-1.5 transition-all hover:border-[var(--brass)]/50"
+                      className="rounded-[20px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 space-y-1.5"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-mono text-[9px] uppercase font-bold text-[var(--brass)] bg-[var(--brass)]/10 px-1.5 py-0.5 rounded border border-[var(--brass)]/20">
+                        <span className="text-xs font-medium text-[#082738] bg-[#C7E3DE] px-2.5 py-0.5 rounded-full">
                           {reg.jurisdiction}
                         </span>
-                        <CheckCircle2 className="h-3.5 w-3.5 text-[var(--brass)]" />
+                        <CheckCircle2 className="h-4 w-4 text-[#082738]" />
                       </div>
-                      <h4 className="text-xs font-semibold text-foreground line-clamp-1">{reg.title}</h4>
-                      <p className="text-[11px] text-muted-foreground line-clamp-2 leading-relaxed">{reg.summary}</p>
+                      <h4 className="text-sm font-medium text-[#082738] line-clamp-1">{reg.title}</h4>
+                      <p className="text-xs text-[#082738]/70 line-clamp-2 leading-relaxed">{reg.summary}</p>
                     </div>
                   ))}
               </div>
@@ -704,822 +634,742 @@ function Dashboard() {
           </div>
         ) : (
           <>
-            {/* ── Real-Time Intelligence & Attention Banner ── */}
-            <div
-              data-copilot-context={JSON.stringify({
-                type: "risk_exposure",
-                id: "governance-status",
-                title: "Portfolio Governance & Surveillance Status",
-                content: `Governance Surveillance Status: Health score at ${healthScore}%. ${reviewStats.pending} clauses currently require human review. Monitored across SEC, EU GDPR, DORA, and cross-border statutory compliance.`,
-                metadata: {
-                  healthScore,
-                  pendingReviews: reviewStats.pending,
-                  totalExposure: totalExposureSurfaced,
-                },
-              })}
-              className="rounded-2xl border border-[var(--hairline)] bg-gradient-to-r from-[var(--surface-raised)] via-[var(--surface-glass)] to-[var(--surface-raised)] dark:from-[var(--surface-raised)]/90 dark:via-black/40 dark:to-[var(--surface-raised)]/70 p-4 sm:p-5 backdrop-blur-xl flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm"
-            >
-          <div className="flex items-start sm:items-center gap-3.5">
-            <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
-              <AlertTriangle className="h-5 w-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-semibold text-xs text-foreground">
-                  Governance Surveillance Status:
-                </span>
-                <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400">
-                  <CheckCircle2 className="h-3 w-3" />
-                  Health Score: {healthScore}% Optimal
-                </span>
-                {reviewStats.pending > 0 && (
-                  <span className="inline-flex items-center gap-1 font-mono text-[10.5px] font-bold px-2 py-0.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-400">
-                    <Clock className="h-3 w-3" />
-                    {reviewStats.pending} Pending Human Reviews
+            {/* ── Executive KPI Ribbon ── */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {/* Card 1: Total Portfolio Value */}
+              <div
+                data-copilot-context={JSON.stringify({
+                  type: "contract",
+                  id: "portfolio-valuation",
+                  title: "Total Portfolio Valuation",
+                  content: `Total active portfolio value is ${formatUSD(totalPortfolioValue)} across ${contracts.length} active enterprise agreements.`,
+                  metadata: { totalPortfolioValue, contractCount: contracts.length },
+                })}
+                className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5"
+              >
+                <div className="flex items-center justify-between text-[#082738]/70">
+                  <span className="text-xs font-medium">
+                    Portfolio valuation
                   </span>
-                )}
+                  <div className="grid h-9 w-9 place-items-center rounded-full bg-[#C7E3DE] text-[#082738]">
+                    <FileText className="h-4 w-4" />
+                  </div>
+                </div>
+                <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="stat-number !text-2xl">
+                    {formatUSD(totalPortfolioValue)}
+                  </span>
+                  <span className="text-xs font-medium text-[#082738] bg-[#C7E3DE] px-2.5 py-0.5 rounded-full">
+                    {contracts.length} contracts
+                  </span>
+                </div>
               </div>
-              <p className="mt-0.5 text-xs text-muted-foreground leading-relaxed">
-                {reviewStats.pending > 0
-                  ? `There are ${reviewStats.pending} flagged clauses requiring human verification before legal audit closure.`
-                  : "All statutory cross-references verified. Continuous neural monitoring active across SEC, EU GDPR, and DORA."}
-              </p>
-            </div>
-          </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <Link
-              to="/review-queue"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 hover:bg-amber-500/20 px-3.5 py-1.5 text-xs font-mono text-amber-300 font-semibold transition-all"
-            >
-              Resolve Items <ArrowRight className="h-3 w-3" />
-            </Link>
-          </div>
-        </div>
-
-        {/* ── Executive KPI Ribbon ── */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {/* Card 1: Total Portfolio Value */}
-          <div
-            data-copilot-context={JSON.stringify({
-              type: "contract",
-              id: "portfolio-valuation",
-              title: "Total Portfolio Valuation",
-              content: `Total active portfolio value is ${formatUSD(totalPortfolioValue)} across ${contracts.length} active enterprise agreements.`,
-              metadata: { totalPortfolioValue, contractCount: contracts.length },
-            })}
-            className="group relative overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-5 backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[var(--brass)]/50 hover:shadow-[0_20px_40px_-15px_rgba(201,166,107,0.18)]"
-          >
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--brass)] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            <div className="flex items-center justify-between text-muted-foreground">
-              <span className="font-mono text-[10px] uppercase tracking-wider">
-                Total Portfolio Valuation
-              </span>
-              <div className="grid h-8 w-8 place-items-center rounded-xl border border-white/5 bg-white/[0.04] text-[var(--brass)] transition-colors group-hover:border-[var(--brass)]/30 group-hover:bg-[var(--brass)]/10">
-                <FileText className="h-4 w-4" />
+              {/* Card 2: Exposure at Risk */}
+              <div
+                data-copilot-context={JSON.stringify({
+                  type: "risk_exposure",
+                  id: "surfaced-exposure",
+                  title: "Total Surfaced Exposure",
+                  content: `Total exposure surfaced through forensic stress-testing is ${formatUSD(totalExposureSurfaced)}. Impacted contracts represent direct and tier-1 vendor liabilities.`,
+                  metadata: { totalExposureSurfaced },
+                })}
+                className="rounded-[24px] bg-[#F4E5C3] p-5"
+              >
+                <div className="flex items-center justify-between text-[#082738]/80">
+                  <span className="text-xs font-medium">
+                    Exposure surfaced
+                  </span>
+                  <div className="on-navy grid h-9 w-9 place-items-center rounded-full bg-[#082738] text-[#FDF8EC]">
+                    <ShieldAlert className="h-4 w-4" />
+                  </div>
+                </div>
+                <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="stat-number !text-2xl">
+                    {formatUSD(totalExposureSurfaced)}
+                  </span>
+                  <span className="text-xs font-medium text-[#082738] bg-[#FDF8EC] px-2.5 py-0.5 rounded-full">
+                    Stress tested
+                  </span>
+                </div>
               </div>
-            </div>
-            <div className="mt-3 flex items-baseline justify-between">
-              <span className="text-2xl font-bold tracking-tight text-foreground font-mono">
-                {formatUSD(totalPortfolioValue)}
-              </span>
-              <span className="text-[10px] font-mono text-emerald-400 border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                {contracts.length} Active Contracts
-              </span>
-            </div>
-          </div>
 
-          {/* Card 2: Exposure at Risk */}
-          <div
-            data-copilot-context={JSON.stringify({
-              type: "risk_exposure",
-              id: "surfaced-exposure",
-              title: "Total Surfaced Exposure",
-              content: `Total exposure surfaced through forensic stress-testing is ${formatUSD(totalExposureSurfaced)}. Impacted contracts represent direct and tier-1 vendor liabilities.`,
-              metadata: { totalExposureSurfaced },
-            })}
-            className="group relative overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-5 backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[var(--risk)]/50 hover:shadow-[0_20px_40px_-15px_rgba(225,82,75,0.22)]"
-          >
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--risk)] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            <div className="flex items-center justify-between text-muted-foreground">
-              <span className="font-mono text-[10px] uppercase tracking-wider">
-                Total Exposure Surfaced
-              </span>
-              <div className="grid h-8 w-8 place-items-center rounded-xl border border-white/5 bg-white/[0.04] text-[var(--risk)] transition-colors group-hover:border-[var(--risk)]/30 group-hover:bg-[var(--risk)]/10">
-                <ShieldAlert className="h-4 w-4" />
+              {/* Card 3: Monitored Regulations */}
+              <div
+                data-copilot-context={JSON.stringify({
+                  type: "statutory_act",
+                  id: "monitored-frameworks-summary",
+                  title: "Monitored Regulatory Frameworks",
+                  content: `Actively indexing ${regulations.length} regulatory frameworks spanning US Federal, European Union, and UK jurisdictions.`,
+                  metadata: { count: regulations.length },
+                })}
+                className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5"
+              >
+                <div className="flex items-center justify-between text-[#082738]/70">
+                  <span className="text-xs font-medium">
+                    Monitored regulations
+                  </span>
+                  <div className="grid h-9 w-9 place-items-center rounded-full bg-[#C4E0EB] text-[#082738]">
+                    <Landmark className="h-4 w-4" />
+                  </div>
+                </div>
+                <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
+                  <span className="stat-number !text-2xl">
+                    {regulations.length}
+                  </span>
+                  <span className="text-xs font-medium text-[#082738] bg-[#C4E0EB] px-2.5 py-0.5 rounded-full">
+                    US · EU · UK
+                  </span>
+                </div>
               </div>
-            </div>
-            <div className="mt-3 flex items-baseline justify-between">
-              <span className="text-2xl font-bold tracking-tight text-[var(--risk)] font-mono">
-                {formatUSD(totalExposureSurfaced)}
-              </span>
-              <span className="text-[10px] font-mono text-[var(--risk)] border border-[var(--risk)]/20 bg-[var(--risk)]/10 px-2 py-0.5 rounded-full">
-                Stress Tested
-              </span>
-            </div>
-          </div>
 
-          {/* Card 3: Monitored Regulations */}
-          <div
-            data-copilot-context={JSON.stringify({
-              type: "statutory_act",
-              id: "monitored-frameworks-summary",
-              title: "Monitored Regulatory Frameworks",
-              content: `Actively indexing ${regulations.length} regulatory frameworks spanning US Federal, European Union, and UK jurisdictions.`,
-              metadata: { count: regulations.length },
-            })}
-            className="group relative overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-5 backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-cyan-500/50 hover:shadow-[0_20px_40px_-15px_rgba(6,182,212,0.2)]">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            <div className="flex items-center justify-between text-muted-foreground">
-              <span className="font-mono text-[10px] uppercase tracking-wider">
-                Monitored Regulations
-              </span>
-              <div className="grid h-8 w-8 place-items-center rounded-xl border border-white/5 bg-white/[0.04] text-cyan-400 transition-colors group-hover:border-cyan-500/30 group-hover:bg-cyan-500/10">
-                <Landmark className="h-4 w-4" />
-              </div>
-            </div>
-            <div className="mt-3 flex items-baseline justify-between">
-              <span className="text-2xl font-bold tracking-tight text-foreground font-mono">
-                {regulations.length} Frameworks
-              </span>
-              <span className="text-[10px] font-mono text-cyan-400 border border-cyan-500/20 bg-cyan-500/10 px-2 py-0.5 rounded-full">
-                US &middot; EU &middot; UK
-              </span>
-            </div>
-          </div>
-
-          {/* Card 4: Human Review & Compliance Health */}
-          <div
-            data-copilot-context={JSON.stringify({
-              type: "review_item",
-              id: "review-audit-queue",
-              title: "Review & Audit Queue",
-              content: `Human review queue contains ${reviewStats.pending} pending items. Total completed forensic audits: ${runs.length}.`,
-              metadata: { pending: reviewStats.pending, auditsRun: runs.length },
-            })}
-            className="group relative overflow-hidden rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-5 backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-amber-500/50 hover:shadow-[0_20px_40px_-15px_rgba(245,158,11,0.2)]">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-amber-400 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            <div className="flex items-center justify-between text-muted-foreground">
-              <span className="font-mono text-[10px] uppercase tracking-wider">
-                Review &amp; Audit Queue
-              </span>
-              <div className="grid h-8 w-8 place-items-center rounded-xl border border-white/5 bg-white/[0.04] text-amber-400 transition-colors group-hover:border-amber-500/30 group-hover:bg-amber-500/10">
-                <UserCheck className="h-4 w-4" />
+              {/* Card 4: Human Review & Compliance Health */}
+              <div
+                data-copilot-context={JSON.stringify({
+                  type: "review_item",
+                  id: "review-audit-queue",
+                  title: "Review & Audit Queue",
+                  content: `Human review queue contains ${reviewStats.pending} pending items. Total completed forensic audits: ${runs.length}.`,
+                  metadata: { pending: reviewStats.pending, auditsRun: runs.length },
+                })}
+                className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5"
+              >
+                <div className="flex items-center justify-between text-[#082738]/70">
+                  <span className="text-xs font-medium">
+                    Review &amp; audit queue
+                  </span>
+                  <div className="grid h-9 w-9 place-items-center rounded-full bg-[#BDE1F5] text-[#082738]">
+                    <UserCheck className="h-4 w-4" />
+                  </div>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                  <span className="stat-number !text-2xl">
+                    {reviewStats.pending} pending
+                  </span>
+                  <Link
+                    to="/review-queue"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#F4E5C3] px-4 text-xs font-medium text-[#082738] hover:opacity-85 transition-opacity"
+                  >
+                    Resolve items <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
               </div>
             </div>
-            <div className="mt-3 flex items-baseline justify-between">
-              <span className="text-2xl font-bold tracking-tight text-foreground font-mono">
-                {reviewStats.pending} Pending
-              </span>
-              <span className="text-[10px] font-mono text-emerald-400 border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 rounded-full">
-                {runs.length} Audits Run
-              </span>
-            </div>
-          </div>
-        </div>
 
-        {/* ── Main Dual Workbench: Topology Graph (Left) & Risk Watchlist (Right) ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Left: Interactive Topological Graph Medallion */}
-          <div className="lg:col-span-7 flex flex-col justify-between rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/95 dark:bg-gradient-to-br dark:from-[var(--surface-raised)]/80 dark:via-black/40 dark:to-white/[0.02] p-6 backdrop-blur-2xl shadow-xl">
-            <div className="flex items-center justify-between border-b border-[var(--hairline)] dark:border-white/5 pb-4">
-              <div>
-                <div className="flex items-center gap-2">
-                  <Activity className="h-4 w-4 text-[var(--brass)]" />
-                  <h2 className="text-sm font-semibold text-foreground">
+            {/* ── Interactive Risk Analytics & Exposure Charts (recharts) ── */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              {/* Left Chart: Jurisdiction & Framework Exposure Breakdown */}
+              <div className="lg:col-span-6 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 space-y-5 flex flex-col justify-between">
+                <div className="border-b border-[#DEDBD1] pb-4">
+                  <h3 className="font-editorial text-xl text-[#082738]">
+                    Regulatory Framework Breakdown
+                  </h3>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-center flex-1">
+                  <div className="sm:col-span-6 h-48 sm:h-52 flex items-center justify-center relative">
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Tooltip
+                          wrapperStyle={{ zIndex: 100, pointerEvents: "none" }}
+                          content={({ active, payload }: { active?: boolean; payload?: ReadonlyArray<{ payload?: { name?: string; val?: string; pct?: string; contracts?: number } }> }) => {
+                            if (active && payload && payload.length && payload[0]?.payload) {
+                              const data = payload[0].payload;
+                              return (
+                                <div className="rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC] p-3.5 text-xs select-none">
+                                  <p className="font-medium text-[#082738]">{data.name}</p>
+                                  <p className="text-[#082738] mt-1 font-mono">
+                                    Value: {data.val} ({data.pct})
+                                  </p>
+                                  <p className="text-[#082738]/70 text-[11px]">
+                                    {data.contracts} linked contracts
+                                  </p>
+                                </div>
+                              );
+                            }
+                            return null;
+                          }}
+                        />
+                        <Pie
+                          data={frameworkSegments}
+                          dataKey="value"
+                          nameKey="name"
+                          cx="50%"
+                          cy="50%"
+                          innerRadius={46}
+                          outerRadius={78}
+                          paddingAngle={3}
+                          stroke="#FDF8EC"
+                          strokeWidth={2}
+                          onMouseEnter={(_, index) => setActiveDonutIdx(index)}
+                          onMouseLeave={() => setActiveDonutIdx(null)}
+                        >
+                          {frameworkSegments.map((entry, index) => (
+                            <Cell key={`cell-${index}`} fill={entry.color} />
+                          ))}
+                        </Pie>
+                      </PieChart>
+                    </ResponsiveContainer>
+
+                    <div className={`absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center transition-opacity duration-200 ${activeDonutIdx !== null ? "opacity-0" : "opacity-100"}`}>
+                      <span className="text-[10px] text-[#082738]/65">
+                        Monitored
+                      </span>
+                      <span className="stat-number !text-xl !leading-tight">
+                        {regulations.length}
+                      </span>
+                      <span className="text-[10px] text-[#082738]/65">
+                        Frameworks
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="sm:col-span-6 space-y-2">
+                    {frameworkSegments.map((item) => (
+                      <div
+                        key={item.name}
+                        className="flex items-center justify-between p-3 rounded-2xl border border-[#DEDBD1] bg-[#EEEBE5]/50"
+                      >
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span
+                            className="h-3 w-3 rounded-full border border-[#DEDBD1] shrink-0"
+                            style={{ backgroundColor: item.color }}
+                          />
+                          <span className="text-xs text-[#082738] font-medium truncate">
+                            {item.name}
+                          </span>
+                        </div>
+                        <div className="font-mono text-right shrink-0 pl-2">
+                          <span className="text-xs text-[#082738] font-medium block">
+                            {item.val}
+                          </span>
+                          <span className="text-[10px] text-[#082738]/65 block">
+                            {item.pct}
+                          </span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="p-3.5 rounded-2xl bg-[#EEEBE5] flex items-center justify-between text-xs text-[#082738]/75">
+                  <span>Jurisdictions covered</span>
+                  <span className="text-[#082738] font-medium">{coveredJurisdictions}</span>
+                </div>
+              </div>
+
+              {/* Right Chart: Severity Risk Exposure & Provision Health */}
+              <div className="lg:col-span-6 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 space-y-5 flex flex-col justify-between">
+                <div className="border-b border-[#DEDBD1] pb-4">
+                  <h3 className="font-editorial text-xl text-[#082738]">
+                    Portfolio Risk Concentration
+                  </h3>
+                </div>
+
+                <div className="h-48 sm:h-56 w-full pt-2">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <ComposedChart
+                      data={riskTrendData}
+                      margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
+                    >
+                      <CartesianGrid strokeDasharray="3 3" stroke="#DEDBD1" />
+                      <XAxis
+                        dataKey="name"
+                        stroke="#082738"
+                        fontSize={11}
+                        tickLine={false}
+                        axisLine={false}
+                      />
+                      <YAxis
+                        stroke="#082738"
+                        fontSize={11}
+                        tickLine={false}
+                        axisLine={false}
+                        tickFormatter={(v: number | string) => `${v}%`}
+                      />
+                      <Tooltip
+                        wrapperStyle={{ zIndex: 100, pointerEvents: "none" }}
+                        content={({ active, payload, label }: { active?: boolean; payload?: ReadonlyArray<{ value?: number | string }>; label?: string | number }) => {
+                          if (active && payload && payload.length) {
+                            return (
+                              <div className="rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC] p-3 text-xs">
+                                <p className="font-medium text-[#082738]">{label}</p>
+                                <p className="text-[#082738] mt-1 font-mono">
+                                  Exposure: {payload[0]?.value}%
+                                </p>
+                                <p className="text-[#082738]/70 font-mono">
+                                  Stress benchmark: {payload[1]?.value}%
+                                </p>
+                              </div>
+                            );
+                          }
+                          return null;
+                        }}
+                      />
+                      <Bar dataKey="risk" stroke="#082738" strokeWidth={1} radius={[8, 8, 0, 0]}>
+                        {riskTrendData.map((entry, index) => (
+                          <Cell key={`bar-${index}`} fill={entry.fill} />
+                        ))}
+                      </Bar>
+                      <Line
+                        type="monotone"
+                        dataKey="target"
+                        stroke="#082738"
+                        strokeWidth={2}
+                        dot={{ r: 3.5, fill: "#BDE1F5", stroke: "#082738", strokeWidth: 1.5 }}
+                        activeDot={{ r: 5 }}
+                      />
+                    </ComposedChart>
+                  </ResponsiveContainer>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                  <div className="rounded-2xl bg-[#F4E5C3] p-4 space-y-1">
+                    <span className="font-mono text-base font-medium text-[#082738]">
+                      {formatUSD(totalExposureSurfaced > 0 ? totalExposureSurfaced * 0.42 : totalPortfolioValue * 0.15)}
+                    </span>
+                    <span className="text-xs text-[#082738]/75 block">
+                      {highRiskContractsCount} priority {highRiskContractsCount === 1 ? "contract" : "contracts"} flagged
+                    </span>
+                  </div>
+
+                  <div className="rounded-2xl bg-[#C7E3DE] p-4 space-y-1">
+                    <span className="font-mono text-base font-medium text-[#082738]">
+                      {autonomousRemediationRate} success
+                    </span>
+                    <span className="text-xs text-[#082738]/75 block">
+                      Neural clause diff pass rate
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* ── Main Dual Workbench: Topology Graph (Left) & Risk Watchlist (Right) ── */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              {/* Left: Interactive Topological Graph Medallion */}
+              <div className="lg:col-span-7 relative z-20 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col">
+                <div className="border-b border-[#DEDBD1] pb-4">
+                  <h2 className="font-editorial text-xl text-[#082738]">
                     Regulatory-Contract Portfolio Topology
                   </h2>
                 </div>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Live citation linkages between indexed contracts (inner ring) and statutory frameworks (outer ring).
-                </p>
-              </div>
-              <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--brass)] border border-[var(--brass)]/20 bg-[var(--brass)]/10 px-2.5 py-1 rounded-full">
-                <Sparkles className="h-3 w-3" /> Live Dynamic Graph
-              </span>
-            </div>
 
-            <div className="py-2 sm:py-4 flex items-center justify-center min-h-[320px] sm:min-h-[420px] lg:min-h-[460px] overflow-hidden">
-              <GraphMedallion
-                contracts={contracts}
-                regulations={regulations}
-                impacts={dashboardImpacts.size > 0 ? dashboardImpacts : undefined}
-              />
-            </div>
-          </div>
-
-          {/* Right: Portfolio Exposure Watchlist */}
-          <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/95 dark:bg-gradient-to-br dark:from-[var(--surface-raised)]/80 dark:via-black/40 dark:to-white/[0.02] p-6 backdrop-blur-2xl shadow-xl space-y-5">
-            <div className="flex items-center justify-between border-b border-[var(--hairline)] dark:border-white/5 pb-4">
-              <div>
-                <div className="flex items-center gap-2">
-                  <ShieldAlert className="h-4 w-4 text-[var(--risk)]" />
-                  <h2 className="text-sm font-semibold text-foreground">
-                    Top High-Valuation Watchlist
-                  </h2>
+                <div className="pt-5 pb-2 flex items-start justify-center overflow-x-hidden sm:overflow-visible">
+                  <GraphMedallion
+                    contracts={contracts}
+                    regulations={regulations}
+                    impacts={dashboardImpacts.size > 0 ? dashboardImpacts : undefined}
+                  />
                 </div>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Key commercial agreements requiring regulatory surveillance.
-                </p>
               </div>
-              <Link
-                to="/contracts"
-                className="text-xs font-mono uppercase tracking-wider text-[var(--brass)] hover:underline flex items-center gap-1"
-              >
-                All ({contracts.length}) <ChevronRight className="h-3 w-3" />
-              </Link>
-            </div>
 
-            <div className="space-y-3 flex-1">
-              {topValuedContracts.map((c) => {
-                const uniqueRegs = Array.from(
-                  new Set((c.clauses || []).flatMap((cl) => cl.linked_regs || []))
-                );
-                return (
+              {/* Right: Portfolio Exposure Watchlist */}
+              <div className="lg:col-span-5 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col justify-between space-y-5">
+                <div className="flex items-center justify-between gap-2 border-b border-[#DEDBD1] pb-4">
+                  <h2 className="font-editorial text-xl text-[#082738]">
+                    High-Valuation Watchlist
+                  </h2>
                   <Link
-                    key={c.id}
-                    to="/contracts/$contractId"
-                    params={{ contractId: c.id }}
-                    className="group relative flex flex-col justify-between overflow-hidden rounded-xl border border-[var(--hairline)] dark:border-white/5 bg-[var(--paper-soft)]/60 dark:bg-white/[0.02] p-4 backdrop-blur-xl transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[var(--brass)]/40 hover:bg-[var(--paper-soft)] dark:hover:bg-white/[0.04] hover:shadow-[0_16px_36px_-12px_rgba(201,166,107,0.16)] space-y-3"
+                    to="/contracts"
+                    className="text-xs font-medium text-[#082738] hover:underline underline-offset-4 flex items-center gap-1 shrink-0"
                   >
-                    {/* Glowing Top Hairline on hover */}
-                    <div className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[var(--brass)] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                    All ({contracts.length}) <ChevronRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
 
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-[9.5px] uppercase tracking-wider text-muted-foreground border border-[var(--hairline)] dark:border-white/5 bg-[var(--paper-soft)] dark:bg-white/[0.04] px-1.5 py-0.5 rounded">
-                            {c.id.slice(0, 8)}
+                <div className="space-y-3 flex-1">
+                  {topValuedContracts.map((c) => (
+                      <Link
+                        key={c.id}
+                        to="/contracts/$contractId"
+                        params={{ contractId: c.id }}
+                        className="group flex flex-col justify-between rounded-[20px] border border-[#DEDBD1] bg-[#EEEBE5]/40 hover:bg-[#C4E0EB]/40 p-4 transition-colors space-y-3"
+                      >
+                        <div className="flex items-center justify-between gap-2 min-w-0">
+                          <span
+                            className="text-sm font-medium text-[#082738] truncate"
+                            title={c.name}
+                          >
+                            {c.name.split(/\s+[—–]\s+/)[0]}
                           </span>
-                          <span className="text-sm font-semibold text-foreground group-hover:text-[var(--brass)] flex items-center gap-1.5 truncate transition-colors">
-                            <span className="truncate">{c.name}</span>
-                            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-40 group-hover:opacity-100 transition-opacity" />
+                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#082738]" />
+                        </div>
+
+                        <div className="pt-2 border-t border-[#DEDBD1] text-xs text-[#082738]">
+                          <span className="font-mono text-xs font-medium text-[#082738]">
+                            {formatUSD(c.value)}
                           </span>
                         </div>
-                        <p className="text-xs text-muted-foreground truncate mt-1">
-                          Counterparty: <strong className="text-foreground/90 font-medium">{c.counterparty}</strong>
-                        </p>
-                      </div>
+                      </Link>
+                  ))}
+                </div>
 
-                      <div className="text-right shrink-0">
-                        <span className="font-mono text-xs font-bold text-[var(--brass)] block">
-                          {formatUSD(c.value)}
-                        </span>
-                        <span className="font-mono text-[10px] text-muted-foreground">
-                          {c.clauses?.length ?? 0} Clauses
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between pt-1 border-t border-[var(--hairline)] dark:border-white/5 text-[11px] font-mono text-muted-foreground">
-                      <div className="flex items-center gap-1.5">
-                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400" />
-                        <span>Ready</span>
-                        {uniqueRegs.length > 0 && (
-                          <span className="ml-1 rounded-full border border-[var(--brass)]/20 bg-[var(--brass)]/10 px-2 py-0.2 text-[9.5px] text-[var(--brass)] font-semibold">
-                            {uniqueRegs.length} Regs Mapped
-                          </span>
-                        )}
-                      </div>
-                      <span className="text-xs text-muted-foreground group-hover:text-[var(--brass)] flex items-center gap-1 transition-colors">
-                        Inspect <ChevronRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
-                      </span>
-                    </div>
-                  </Link>
-                );
-              })}
-            </div>
-
-            <div className="p-3.5 rounded-xl border border-[var(--hairline)] dark:border-white/10 bg-[var(--paper-soft)]/80 dark:bg-black/40 flex items-center justify-between text-xs">
-              <span className="text-muted-foreground">Total Indexed Capital:</span>
-              <strong className="font-mono text-foreground font-semibold">
-                {formatUSD(totalPortfolioValue)}
-              </strong>
-            </div>
-          </div>
-        </div>
-
-        {/* ── Interactive Risk Analytics & Exposure Charts (shadcn / recharts) ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Left Chart: Jurisdiction & Framework Exposure Breakdown (shadcn Pie/Donut Chart) */}
-          <div className="lg:col-span-6 rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-4 sm:p-6 backdrop-blur-xl space-y-4 sm:space-y-5 transition-all hover:border-[var(--hairline-strong)] flex flex-col justify-between">
-            <div className="flex items-center justify-between border-b border-white/5 pb-3">
-              <div>
-                <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-                  <Landmark className="h-4 w-4 text-cyan-400" />
-                  Regulatory Framework Exposure Breakdown
-                </h3>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Portfolio capital distribution across monitored compliance jurisdictions.
-                </p>
-              </div>
-              <span className="font-mono text-[10px] text-cyan-400 bg-cyan-500/10 border border-cyan-500/20 px-2.5 py-0.5 rounded-full font-semibold">
-                Framework Capital
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-6 items-center flex-1">
-              {/* shadcn Recharts Pie Chart with callout style */}
-              <div className="sm:col-span-6 h-48 sm:h-52 flex items-center justify-center relative">
-                <ResponsiveContainer width="100%" height="100%">
-                  <PieChart>
-                    <Tooltip
-                      wrapperStyle={{ zIndex: 100, pointerEvents: "none" }}
-                      content={({ active, payload }: any) => {
-                        if (active && payload && payload.length) {
-                          const data = payload[0].payload;
-                          return (
-                            <div className="rounded-xl border border-[var(--hairline)] dark:border-white/20 bg-[var(--surface-raised)] dark:bg-[#090e15] p-3.5 shadow-xl text-xs font-mono select-none">
-                              <p className="font-semibold text-foreground text-[12px]">{data.name}</p>
-                              <p className="text-[var(--brass)] mt-1 font-bold">
-                                Value: {data.val} ({data.pct})
-                              </p>
-                              <p className="text-muted-foreground text-[10px]">
-                                {data.contracts} Linked Contracts
-                              </p>
-                            </div>
-                          );
-                        }
-                        return null;
-                      }}
-                    />
-                    <Pie
-                      data={frameworkSegments}
-                      dataKey="value"
-                      nameKey="name"
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={46}
-                      outerRadius={78}
-                      paddingAngle={4}
-                      stroke="rgba(0,0,0,0.4)"
-                      strokeWidth={2}
-                      onMouseEnter={(_, index) => setActiveDonutIdx(index)}
-                      onMouseLeave={() => setActiveDonutIdx(null)}
-                    >
-                      {frameworkSegments.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={entry.color} />
-                      ))}
-                    </Pie>
-                  </PieChart>
-                </ResponsiveContainer>
-
-                <div className={`absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center transition-opacity duration-200 ${activeDonutIdx !== null ? "opacity-0" : "opacity-100"}`}>
-                  <span className="font-mono text-[9px] uppercase tracking-wider text-muted-foreground">
-                    Monitored
-                  </span>
-                  <span className="font-mono text-xl font-bold text-foreground">
-                    {regulations.length}
-                  </span>
-                  <span className="font-mono text-[9px] text-muted-foreground">
-                    Frameworks
-                  </span>
+                <div className="p-3.5 rounded-2xl bg-[#EEEBE5] flex items-center justify-between text-xs">
+                  <span className="text-[#082738]/75">Total indexed capital</span>
+                  <strong className="font-mono text-[#082738] font-medium">
+                    {formatUSD(totalPortfolioValue)}
+                  </strong>
                 </div>
               </div>
+            </div>
 
-              {/* Legend Callout Breakdown */}
-              <div className="sm:col-span-6 space-y-2">
-                {frameworkSegments.map((item) => (
-                  <div
-                    key={item.name}
-                    className="flex items-center justify-between p-2 rounded-xl border border-[var(--hairline)] dark:border-white/5 bg-[var(--paper-soft)]/50 dark:bg-white/[0.02] hover:bg-[var(--paper-soft)] dark:hover:bg-white/[0.05] transition-colors"
-                  >
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span
-                        className="h-2.5 w-2.5 rounded-full shrink-0"
-                        style={{ backgroundColor: item.color }}
-                      />
-                      <span className="text-xs text-foreground font-medium truncate">
-                        {item.name}
-                      </span>
-                    </div>
-                    <div className="font-mono text-right shrink-0 pl-2">
-                      <span className="text-xs text-foreground font-semibold block">
-                        {item.val}
-                      </span>
-                      <span className="text-[10px] text-muted-foreground block">
-                        {item.pct}
-                      </span>
-                    </div>
-                  </div>
-                ))}
+            {/* ── Quick-Launch Command Palette ── */}
+            <div className="space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-sm font-medium text-[#082738]">
+                  Intelligence engines
+                </span>
+                <span className="text-xs text-[#082738]/70">
+                  Direct pipeline execution
+                </span>
               </div>
-            </div>
 
-            <div className="p-3 rounded-xl border border-[var(--hairline)] dark:border-white/5 bg-[var(--paper-soft)]/80 dark:bg-black/30 flex items-center justify-between text-xs font-mono text-muted-foreground">
-              <span>Jurisdictions covered:</span>
-              <span className="text-foreground font-semibold">{coveredJurisdictions}</span>
-            </div>
-          </div>
-
-          {/* Right Chart: Severity Risk Exposure & Provision Health (shadcn Bar + Line Composed Chart) */}
-          <div className="lg:col-span-6 rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-4 sm:p-6 backdrop-blur-xl space-y-4 sm:space-y-5 transition-all hover:border-[var(--hairline-strong)] flex flex-col justify-between">
-            <div className="flex items-center justify-between border-b border-white/5 pb-3">
-              <div>
-                <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-                  <ShieldAlert className="h-4 w-4 text-[var(--risk)]" />
-                  Portfolio Risk Concentration &amp; Health Trend
-                </h3>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  Severity tier distribution across all stress-tested provisions with trend trajectory.
-                </p>
-              </div>
-              <span className="font-mono text-[10px] text-[var(--risk)] bg-[var(--risk)]/10 border border-[var(--risk)]/20 px-2.5 py-0.5 rounded-full font-semibold">
-                Risk Distribution
-              </span>
-            </div>
-
-            {/* shadcn Recharts Composed Bar + Line Graph (Matching real dynamic data) */}
-            <div className="h-48 sm:h-56 w-full pt-2">
-              <ResponsiveContainer width="100%" height="100%">
-                <ComposedChart
-                  data={riskTrendData}
-                  margin={{ top: 10, right: 10, left: -20, bottom: 0 }}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <Link
+                  to="/simulate"
+                  className="group rounded-[24px] bg-[#C7E3DE] p-6 flex flex-col justify-between space-y-4"
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-                  <XAxis
-                    dataKey="name"
-                    stroke="#888888"
-                    fontSize={10}
-                    tickLine={false}
-                    axisLine={false}
-                  />
-                  <YAxis
-                    stroke="#888888"
-                    fontSize={10}
-                    tickLine={false}
-                    axisLine={false}
-                    tickFormatter={(v: number | string) => `${v}%`}
-                  />
-                  <Tooltip
-                    wrapperStyle={{ zIndex: 100, pointerEvents: "none" }}
-                    content={({ active, payload, label }: any) => {
-                      if (active && payload && payload.length) {
-                        return (
-                          <div className="rounded-xl border border-[var(--hairline)] dark:border-white/20 bg-[var(--surface-raised)] dark:bg-[#090e15] p-3 shadow-xl backdrop-blur-xl text-xs font-mono">
-                            <p className="font-semibold text-foreground text-[12px]">{label}</p>
-                            <p className="text-[var(--risk)] mt-1 font-medium">
-                              Exposure: {payload[0]?.value}%
-                            </p>
-                            <p className="text-cyan-600 dark:text-cyan-400 font-medium">
-                              Stress Benchmark: {payload[1]?.value}%
-                            </p>
-                          </div>
-                        );
-                      }
-                      return null;
-                    }}
-                  />
-                  <Bar dataKey="risk" radius={[6, 6, 0, 0]}>
-                    {riskTrendData.map((entry, index) => (
-                      <Cell key={`bar-${index}`} fill={entry.fill} />
-                    ))}
-                  </Bar>
-                  <Line
-                    type="monotone"
-                    dataKey="target"
-                    stroke="#38bdf8"
-                    strokeWidth={2.5}
-                    dot={{ r: 3, fill: "#38bdf8" }}
-                    activeDot={{ r: 5 }}
-                  />
-                </ComposedChart>
-              </ResponsiveContainer>
-            </div>
-
-            {/* Bottom Key Metric Indicators */}
-            <div className="grid grid-cols-2 gap-3 pt-1">
-              <div className="rounded-xl border border-[var(--risk)]/30 bg-[var(--risk)]/10 p-3 space-y-1">
-                <span className="font-mono text-[9.5px] uppercase tracking-wider text-muted-foreground block">
-                  High Risk Exposure
-                </span>
-                <span className="font-mono text-base font-bold text-[var(--risk)]">
-                  {formatUSD(totalExposureSurfaced > 0 ? totalExposureSurfaced * 0.42 : totalPortfolioValue * 0.15)}
-                </span>
-                <span className="text-[10px] text-muted-foreground block">
-                  {highRiskContractsCount} priority {highRiskContractsCount === 1 ? "contract" : "contracts"} flagged
-                </span>
-              </div>
-
-              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 space-y-1">
-                <span className="font-mono text-[9.5px] uppercase tracking-wider text-muted-foreground block">
-                  Autonomous Remediation
-                </span>
-                <span className="font-mono text-base font-bold text-emerald-400">
-                  {autonomousRemediationRate} Success
-                </span>
-                <span className="text-[10px] text-muted-foreground block">
-                  Neural clause diff pass rate
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* ── Quick-Launch Command Palette ── */}
-        <div className="space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground font-semibold">
-              Mission Control Intelligence Engines
-            </span>
-            <span className="font-mono text-[10.5px] text-[var(--brass)]">
-              Direct Pipeline Execution
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <Link
-              to="/simulate"
-              className="group rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-5 backdrop-blur-xl transition-all duration-300 hover:border-emerald-500/40 hover:shadow-[0_12px_30px_-10px_rgba(16,185,129,0.15)] flex flex-col justify-between space-y-4"
-            >
-              <div className="flex items-center justify-between">
-                <div className="h-10 w-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 grid place-items-center text-emerald-400 group-hover:scale-105 transition-transform">
-                  <Zap className="h-5 w-5" />
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-emerald-400 transition-colors" />
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold text-foreground group-hover:text-emerald-400 transition-colors">
-                  Impact Blast-Radius
-                </h3>
-                <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                  Stress-test draft regulatory mandates against all contracts with automated clause diffing.
-                </p>
-              </div>
-            </Link>
-
-            <Link
-              to="/predictive"
-              className="group rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-5 backdrop-blur-xl transition-all duration-300 hover:border-cyan-500/40 hover:shadow-[0_12px_30px_-10px_rgba(6,182,212,0.15)] flex flex-col justify-between space-y-4"
-            >
-              <div className="flex items-center justify-between">
-                <div className="h-10 w-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 grid place-items-center text-cyan-400 group-hover:scale-105 transition-transform">
-                  <Radar className="h-5 w-5" />
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-cyan-400 transition-colors" />
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold text-foreground group-hover:text-cyan-400 transition-colors">
-                  Predictive Horizon Radar
-                </h3>
-                <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                  Forensic timeline forecasting upcoming compliance obligations and amendment deadlines.
-                </p>
-              </div>
-            </Link>
-
-            <Link
-              to="/simulate"
-              search={{ tab: "what-if" }}
-              className="group rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-5 backdrop-blur-xl transition-all duration-300 hover:border-amber-500/40 hover:shadow-[0_12px_30px_-10px_rgba(245,158,11,0.15)] flex flex-col justify-between space-y-4"
-            >
-              <div className="flex items-center justify-between">
-                <div className="h-10 w-10 rounded-xl bg-amber-500/10 border border-amber-500/20 grid place-items-center text-amber-400 group-hover:scale-105 transition-transform">
-                  <FlaskConical className="h-5 w-5" />
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-amber-400 transition-colors" />
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold text-foreground group-hover:text-amber-400 transition-colors">
-                  What-If Sandbox Lab
-                </h3>
-                <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                  Synthesize zero-consequence regulatory amendments and inspect downstream balance-sheet exposure.
-                </p>
-              </div>
-            </Link>
-
-            <Link
-              to="/supply-chain"
-              className="group rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/60 p-5 backdrop-blur-xl transition-all duration-300 hover:border-purple-500/40 hover:shadow-[0_12px_30px_-10px_rgba(168,85,247,0.15)] flex flex-col justify-between space-y-4"
-            >
-              <div className="flex items-center justify-between">
-                <div className="h-10 w-10 rounded-xl bg-purple-500/10 border border-purple-500/20 grid place-items-center text-purple-400 group-hover:scale-105 transition-transform">
-                  <Network className="h-5 w-5" />
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-muted-foreground group-hover:text-purple-400 transition-colors" />
-              </div>
-              <div>
-                <h3 className="text-sm font-semibold text-foreground group-hover:text-purple-400 transition-colors">
-                  Supply Chain Contagion
-                </h3>
-                <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                  Multi-hop cascading breach analysis across Tier-1 and Tier-2 vendor sub-processors.
-                </p>
-              </div>
-            </Link>
-          </div>
-        </div>
-
-        {/* ── Twin Columns: Federal Register Live Radar (Left) & Audit Trail Ledger (Right) ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-          {/* Left: Federal Register Live Feed (Compact Table & Card Switcher) */}
-          <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/95 dark:bg-[var(--surface-raised)]/60 p-6 backdrop-blur-xl space-y-4 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--hairline)] dark:border-white/5 pb-3">
-              <div className="flex items-center gap-2">
-                <Globe className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-                <h3 className="text-sm font-semibold text-foreground">
-                  Federal Register Live Regulatory Feed
-                </h3>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <div className="flex items-center rounded-lg border border-[var(--hairline)] bg-[var(--paper-soft)]/60 dark:bg-white/[0.03] p-0.5">
-                  <button
-                    type="button"
-                    onClick={() => setFedViewMode("table")}
-                    className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-sans font-medium transition-all cursor-pointer ${
-                      fedViewMode === "table"
-                        ? "bg-white dark:bg-emerald-500/15 border border-[var(--hairline)] dark:border-emerald-500/40 text-emerald-700 dark:text-emerald-400 font-semibold shadow-xs"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                    title="Compact Table View"
-                  >
-                    <TableIcon className="h-3 w-3" />
-                    Table
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setFedViewMode("feed")}
-                    className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-sans font-medium transition-all cursor-pointer ${
-                      fedViewMode === "feed"
-                        ? "bg-white dark:bg-emerald-500/15 border border-[var(--hairline)] dark:border-emerald-500/40 text-emerald-700 dark:text-emerald-400 font-semibold shadow-xs"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                    title="Feed Card View"
-                  >
-                    <LayoutList className="h-3 w-3" />
-                    Cards
-                  </button>
-                </div>
+                  <div className="flex items-center justify-between">
+                    <div className="on-navy h-11 w-11 rounded-full bg-[#082738] grid place-items-center text-[#FDF8EC]">
+                      <Zap className="h-5 w-5" />
+                    </div>
+                    <ArrowUpRight className="h-5 w-5 text-[#082738] transition-transform duration-200 group-hover:rotate-45" />
+                  </div>
+                  <div>
+                    <h3 className="font-editorial text-xl text-[#082738]">
+                      Impact Blast-Radius
+                    </h3>
+                    <p className="text-xs text-[#082738]/80 mt-1.5 leading-relaxed">
+                      Stress-test draft regulatory mandates against all contracts with automated clause diffing.
+                    </p>
+                  </div>
+                </Link>
 
                 <Link
-                  to="/feed"
-                  className="text-xs font-sans font-semibold text-[var(--brass)] hover:underline flex items-center gap-1"
+                  to="/predictive"
+                  className="group rounded-[24px] bg-[#BDE1F5] p-6 flex flex-col justify-between space-y-4"
                 >
-                  Full Feed <ChevronRight className="h-3 w-3" />
+                  <div className="flex items-center justify-between">
+                    <div className="on-navy h-11 w-11 rounded-full bg-[#082738] grid place-items-center text-[#FDF8EC]">
+                      <Radar className="h-5 w-5" />
+                    </div>
+                    <ArrowUpRight className="h-5 w-5 text-[#082738] transition-transform duration-200 group-hover:rotate-45" />
+                  </div>
+                  <div>
+                    <h3 className="font-editorial text-xl text-[#082738]">
+                      Predictive Radar
+                    </h3>
+                    <p className="text-xs text-[#082738]/80 mt-1.5 leading-relaxed">
+                      Forensic timeline forecasting upcoming compliance obligations and amendment deadlines.
+                    </p>
+                  </div>
+                </Link>
+
+                <Link
+                  to="/simulate"
+                  search={{ tab: "what-if" }}
+                  className="group rounded-[24px] bg-[#F4E5C3] p-6 flex flex-col justify-between space-y-4"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="on-navy h-11 w-11 rounded-full bg-[#082738] grid place-items-center text-[#FDF8EC]">
+                      <FlaskConical className="h-5 w-5" />
+                    </div>
+                    <ArrowUpRight className="h-5 w-5 text-[#082738] transition-transform duration-200 group-hover:rotate-45" />
+                  </div>
+                  <div>
+                    <h3 className="font-editorial text-xl text-[#082738]">
+                      What-If Sandbox Lab
+                    </h3>
+                    <p className="text-xs text-[#082738]/80 mt-1.5 leading-relaxed">
+                      Synthesize zero-consequence regulatory amendments and inspect downstream exposure.
+                    </p>
+                  </div>
+                </Link>
+
+                <Link
+                  to="/supply-chain"
+                  className="group rounded-[24px] bg-[#C4E0EB] p-6 flex flex-col justify-between space-y-4"
+                >
+                  <div className="flex items-center justify-between">
+                    <div className="on-navy h-11 w-11 rounded-full bg-[#082738] grid place-items-center text-[#FDF8EC]">
+                      <Network className="h-5 w-5" />
+                    </div>
+                    <ArrowUpRight className="h-5 w-5 text-[#082738] transition-transform duration-200 group-hover:rotate-45" />
+                  </div>
+                  <div>
+                    <h3 className="font-editorial text-xl text-[#082738]">
+                      Supply Chain Contagion
+                    </h3>
+                    <p className="text-xs text-[#082738]/80 mt-1.5 leading-relaxed">
+                      Multi-hop cascading breach analysis across Tier-1 and Tier-2 vendor sub-processors.
+                    </p>
+                  </div>
                 </Link>
               </div>
             </div>
 
-            {fedData.results.length === 0 ? (
-              <div className="p-8 text-center text-xs text-muted-foreground">
-                No active federal register items detected at this moment.
-              </div>
-            ) : fedViewMode === "table" ? (
-              /* Compact Mini Table View for Federal Register */
-              <div className="overflow-x-auto rounded-xl border border-[var(--hairline)] dark:border-white/5 bg-white/40 dark:bg-transparent">
-                <table className="w-full text-left text-xs">
-                  <thead>
-                    <tr className="border-b border-[var(--hairline)] dark:border-white/5 bg-[var(--paper-soft)]/60 dark:bg-white/[0.02] text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      <th className="px-3.5 py-2.5">Document Title &amp; Agency</th>
-                      <th className="px-3 py-2.5">Type</th>
-                      <th className="px-3 py-2.5">Published</th>
-                      <th className="px-3.5 py-2.5 text-right">Stress Test</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[var(--hairline)] dark:divide-white/5 text-[12px]">
-                    {fedData.results.slice(0, 5).map((doc) => (
-                      <tr
-                        key={doc.document_number}
-                        className="group hover:bg-[var(--paper-soft)]/50 dark:hover:bg-white/[0.03] transition-colors"
-                      >
-                        <td className="px-3.5 py-2.5 max-w-[220px]">
-                          <span className="font-medium text-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-400 truncate block transition-colors leading-snug">
-                            {doc.title}
-                          </span>
-                          <span className="text-[11px] text-muted-foreground block truncate mt-0.5">
-                            {doc.agencies?.[0]?.name ?? "Federal Agency"} &middot; <span className="font-mono text-[10px]">{doc.document_number}</span>
-                          </span>
-                        </td>
+            {/* ── Twin Columns: Federal Register Live Radar (Left) & Audit Trail Ledger (Right) ── */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+              {/* Left: Federal Register Live Feed */}
+              <div className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DEDBD1] pb-4">
+                  <div className="flex items-center gap-2">
+                    <Globe className="h-4 w-4 text-[#082738]" />
+                    <h3 className="font-editorial text-xl text-[#082738]">
+                      Federal Register Live Feed
+                    </h3>
+                  </div>
 
-                        <td className="px-3 py-2.5 whitespace-nowrap">
-                          <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border border-emerald-500/25 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <div className="inline-flex items-center rounded-full bg-[#EEEBE5] p-1">
+                      <button
+                        type="button"
+                        onClick={() => setFedViewMode("table")}
+                        className={`flex items-center gap-1 px-3 py-1 min-h-[34px] rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                          fedViewMode === "table"
+                            ? "bg-[#082738] text-[#FDF8EC]"
+                            : "text-[#082738] hover:bg-[#FDF8EC]"
+                        }`}
+                        title="Compact Table View"
+                      >
+                        <TableIcon className="h-3.5 w-3.5" />
+                        Table
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setFedViewMode("feed")}
+                        className={`flex items-center gap-1 px-3 py-1 min-h-[34px] rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                          fedViewMode === "feed"
+                            ? "bg-[#082738] text-[#FDF8EC]"
+                            : "text-[#082738] hover:bg-[#FDF8EC]"
+                        }`}
+                        title="Feed Card View"
+                      >
+                        <LayoutList className="h-3.5 w-3.5" />
+                        Cards
+                      </button>
+                    </div>
+
+                    <Link
+                      to="/feed"
+                      className="text-xs font-medium text-[#082738] hover:underline underline-offset-4 flex items-center gap-1"
+                    >
+                      Full feed <ChevronRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
+                </div>
+
+                {fedData.results.length === 0 ? (
+                  <div className="p-8 text-center text-sm text-[#082738]/70">
+                    No active federal register items detected at this moment.
+                  </div>
+                ) : fedViewMode === "table" ? (
+                  <div className="overflow-x-auto rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC]">
+                    <table className="w-full text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5] text-xs font-medium text-[#082738]">
+                          <th className="px-4 py-3">Document</th>
+                          <th className="px-3 py-3">Type</th>
+                          <th className="px-3 py-3">Published</th>
+                          <th className="px-4 py-3 text-right">Test</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#DEDBD1] text-xs">
+                        {fedData.results.slice(0, 5).map((doc) => (
+                          <tr
+                            key={doc.document_number}
+                            className="group hover:bg-[#EEEBE5]/50 transition-colors"
+                          >
+                            <td className="px-4 py-3 max-w-[220px]">
+                              <span className="font-medium text-[#082738] truncate block leading-snug">
+                                {doc.title}
+                              </span>
+                            </td>
+
+                            <td className="px-3 py-3 whitespace-nowrap">
+                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#C7E3DE] text-[#082738]">
+                                {doc.type ?? "RULE"}
+                              </span>
+                            </td>
+
+                            <td className="px-3 py-3 whitespace-nowrap text-[#082738]/70 font-mono text-[11px]">
+                              {doc.publication_date}
+                            </td>
+
+                            <td className="px-4 py-3 whitespace-nowrap text-right">
+                              <Link
+                                to="/simulate"
+                                className="coastal-pill-outline min-h-[34px] px-3 text-xs inline-flex items-center gap-1"
+                              >
+                                Test
+                                <ArrowUpRight className="h-3 w-3" />
+                              </Link>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {fedData.results.slice(0, 4).map((doc) => (
+                      <div
+                        key={doc.document_number}
+                        className="rounded-2xl border border-[#DEDBD1] bg-[#EEEBE5]/50 p-4 space-y-2"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-medium text-[#082738] bg-[#C7E3DE] px-2.5 py-0.5 rounded-full">
                             {doc.type ?? "RULE"}
                           </span>
-                        </td>
-
-                        <td className="px-3 py-2.5 whitespace-nowrap text-muted-foreground text-[11px] font-mono">
-                          {doc.publication_date}
-                        </td>
-
-                        <td className="px-3.5 py-2.5 whitespace-nowrap text-right">
+                          <span className="font-mono text-[11px] text-[#082738]/65">
+                            {doc.publication_date}
+                          </span>
+                        </div>
+                        <h4 className="text-sm font-medium text-[#082738] line-clamp-2 leading-relaxed">
+                          {doc.title}
+                        </h4>
+                        <div className="flex items-center justify-between pt-1">
+                          <span className="text-xs text-[#082738]/70 truncate max-w-[200px]">
+                            {doc.agencies?.[0]?.name ?? "Federal Agency"}
+                          </span>
                           <Link
                             to="/simulate"
-                            className="inline-flex items-center gap-1 rounded-lg border border-[var(--hairline)] dark:border-white/10 bg-[var(--paper-soft)]/80 dark:bg-white/[0.04] px-2.5 py-1 text-[11px] font-sans font-medium text-foreground/80 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-500/40 hover:bg-emerald-50 dark:hover:bg-emerald-500/10 transition-all cursor-pointer shadow-xs"
+                            className="inline-flex items-center gap-1 text-xs font-medium text-[#082738] hover:underline underline-offset-4"
                           >
-                            Test
-                            <ArrowUpRight className="h-3 w-3" />
+                            Test on portfolio <ArrowUpRight className="h-3.5 w-3.5" />
                           </Link>
-                        </td>
-                      </tr>
+                        </div>
+                      </div>
                     ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : (
-              /* Feed Cards View */
-              <div className="space-y-3">
-                {fedData.results.slice(0, 4).map((doc) => (
-                  <div
-                    key={doc.document_number}
-                    className="rounded-xl border border-[var(--hairline)] dark:border-white/5 bg-[var(--paper-soft)]/40 dark:bg-white/[0.02] p-3.5 space-y-2 hover:border-[var(--hairline-strong)] hover:bg-[var(--paper-soft)] dark:hover:bg-white/[0.03] transition-colors"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 bg-emerald-50 dark:bg-emerald-500/10 px-2 py-0.5 rounded-md">
-                        {doc.type ?? "RULE"}
-                      </span>
-                      <span className="font-mono text-[10px] text-muted-foreground">
-                        {doc.publication_date}
-                      </span>
-                    </div>
-                    <h4 className="text-xs font-medium text-foreground line-clamp-2 leading-relaxed">
-                      {doc.title}
-                    </h4>
-                    <div className="flex items-center justify-between pt-1">
-                      <span className="text-[11px] text-muted-foreground truncate max-w-[200px]">
-                        {doc.agencies?.[0]?.name ?? "Federal Agency"}
-                      </span>
-                      <Link
-                        to="/simulate"
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-400 hover:underline"
-                      >
-                        Test On Portfolio <ArrowUpRight className="h-3 w-3" />
-                      </Link>
-                    </div>
                   </div>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Right: Recent Forensic Audit Runs (Compact Table & Card Switcher) */}
-          <div className="rounded-2xl border border-[var(--hairline)] bg-[var(--surface-raised)]/95 dark:bg-[var(--surface-raised)]/60 p-6 backdrop-blur-xl space-y-4 shadow-sm">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--hairline)] dark:border-white/5 pb-3">
-              <div className="flex items-center gap-2">
-                <ListChecks className="h-4 w-4 text-[var(--brass)]" />
-                <h3 className="text-sm font-semibold text-foreground">
-                  Recent Forensic Action Plans &amp; Audits
-                </h3>
+                )}
               </div>
 
-              <div className="flex items-center gap-3">
-                <div className="flex items-center rounded-lg border border-[var(--hairline)] bg-[var(--paper-soft)]/60 dark:bg-white/[0.03] p-0.5">
-                  <button
-                    type="button"
-                    onClick={() => setRunsViewMode("table")}
-                    className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-sans font-medium transition-all cursor-pointer ${
-                      runsViewMode === "table"
-                        ? "bg-white dark:bg-[var(--brass)]/15 border border-[var(--hairline)] dark:border-[var(--brass)]/40 text-[var(--brass)] font-semibold shadow-xs"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                    title="Compact Table View"
-                  >
-                    <TableIcon className="h-3 w-3" />
-                    Table
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setRunsViewMode("feed")}
-                    className={`flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-sans font-medium transition-all cursor-pointer ${
-                      runsViewMode === "feed"
-                        ? "bg-white dark:bg-[var(--brass)]/15 border border-[var(--hairline)] dark:border-[var(--brass)]/40 text-[var(--brass)] font-semibold shadow-xs"
-                        : "text-muted-foreground hover:text-foreground"
-                    }`}
-                    title="Feed Card View"
-                  >
-                    <LayoutList className="h-3 w-3" />
-                    Cards
-                  </button>
+              {/* Right: Recent Forensic Audit Runs */}
+              <div className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DEDBD1] pb-4">
+                  <div className="flex items-center gap-2">
+                    <ListChecks className="h-4 w-4 text-[#082738]" />
+                    <h3 className="font-editorial text-xl text-[#082738]">
+                      Recent Forensic Action Plans
+                    </h3>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <div className="inline-flex items-center rounded-full bg-[#EEEBE5] p-1">
+                      <button
+                        type="button"
+                        onClick={() => setRunsViewMode("table")}
+                        className={`flex items-center gap-1 px-3 py-1 min-h-[34px] rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                          runsViewMode === "table"
+                            ? "bg-[#082738] text-[#FDF8EC]"
+                            : "text-[#082738] hover:bg-[#FDF8EC]"
+                        }`}
+                        title="Compact Table View"
+                      >
+                        <TableIcon className="h-3.5 w-3.5" />
+                        Table
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setRunsViewMode("feed")}
+                        className={`flex items-center gap-1 px-3 py-1 min-h-[34px] rounded-full text-xs font-medium transition-colors cursor-pointer ${
+                          runsViewMode === "feed"
+                            ? "bg-[#082738] text-[#FDF8EC]"
+                            : "text-[#082738] hover:bg-[#FDF8EC]"
+                        }`}
+                        title="Feed Card View"
+                      >
+                        <LayoutList className="h-3.5 w-3.5" />
+                        Cards
+                      </button>
+                    </div>
+
+                    <Link
+                      to="/actions"
+                      className="text-xs font-medium text-[#082738] hover:underline underline-offset-4 flex items-center gap-1"
+                    >
+                      All ({runs.length}) <ChevronRight className="h-3.5 w-3.5" />
+                    </Link>
+                  </div>
                 </div>
 
-                <Link
-                  to="/actions"
-                  className="text-xs font-sans font-semibold text-[var(--brass)] hover:underline flex items-center gap-1"
-                >
-                  All ({runs.length}) <ChevronRight className="h-3 w-3" />
-                </Link>
-              </div>
-            </div>
+                {recentRuns.length === 0 ? (
+                  <div className="p-8 text-center text-sm text-[#082738]/70">
+                    No simulations executed yet. Run your first simulation to generate an immutable forensic record.
+                  </div>
+                ) : runsViewMode === "table" ? (
+                  <div className="overflow-x-auto rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC]">
+                    <table className="w-full text-left text-xs">
+                      <thead>
+                        <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5] text-xs font-medium text-[#082738]">
+                          <th className="px-4 py-3">Execution &amp; Trigger</th>
+                          <th className="px-3 py-3">Mode</th>
+                          <th className="px-3 py-3">Impacted</th>
+                          <th className="px-3 py-3">Exposure</th>
+                          <th className="px-4 py-3 text-right">Inspect</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#DEDBD1] text-xs">
+                        {recentRuns.map((r) => {
+                          const impactCount = (r.result.impacts ?? []).length;
+                          let exposure = 0;
+                          if (r.run_type === "supply_chain") {
+                            exposure = r.result.total_indirect_exposure ?? 0;
+                          } else {
+                            (r.result.impacts ?? []).forEach((i) => {
+                              exposure += contractsById.get(i.contract_id)?.value ?? 0;
+                            });
+                          }
 
-            {recentRuns.length === 0 ? (
-              <div className="p-8 text-center text-xs text-muted-foreground">
-                No simulations executed yet. Run your first simulation to generate an immutable forensic record.
-              </div>
-            ) : runsViewMode === "table" ? (
-              /* Compact Mini Table View */
-              <div className="overflow-x-auto rounded-xl border border-[var(--hairline)] dark:border-white/5 bg-white/40 dark:bg-transparent">
-                <table className="w-full text-left text-xs">
-                  <thead>
-                    <tr className="border-b border-[var(--hairline)] dark:border-white/5 bg-[var(--paper-soft)]/60 dark:bg-white/[0.02] text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                      <th className="px-3.5 py-2.5">Execution &amp; Trigger</th>
-                      <th className="px-3 py-2.5">Mode</th>
-                      <th className="px-3 py-2.5">Impacted</th>
-                      <th className="px-3 py-2.5">Exposure</th>
-                      <th className="px-3.5 py-2.5 text-right">Inspect</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[var(--hairline)] dark:divide-white/5 text-[12px]">
+                          return (
+                            <tr
+                              key={r.id}
+                              onClick={() => setSelectedRunForModal(r)}
+                              className="group hover:bg-[#EEEBE5]/50 transition-colors cursor-pointer"
+                            >
+                              <td className="px-4 py-3 max-w-[200px]">
+                                <span className="font-medium text-[#082738] truncate block leading-snug">
+                                  {r.result.summary || r.input_regulation_text || "Simulation Run"}
+                                </span>
+                              </td>
+
+                              <td className="px-3 py-3 whitespace-nowrap">
+                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#F4E5C3] text-[#082738]">
+                                  {r.run_type.replace('_', ' ')}
+                                </span>
+                              </td>
+
+                              <td className="px-3 py-3 whitespace-nowrap text-[#082738] font-medium">
+                                {impactCount} inst.
+                              </td>
+
+                              <td className="px-3 py-3 whitespace-nowrap font-mono font-medium text-[#082738]">
+                                {formatUSD(exposure)}
+                              </td>
+
+                              <td className="px-4 py-3 whitespace-nowrap text-right">
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    setSelectedRunForModal(r);
+                                  }}
+                                  className="coastal-pill-outline min-h-[34px] px-3 text-xs inline-flex items-center gap-1 cursor-pointer"
+                                >
+                                  Inspect
+                                  <ArrowRight className="h-3 w-3" />
+                                </button>
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : (
+                  <div className="space-y-3">
                     {recentRuns.map((r) => {
                       const impactCount = (r.result.impacts ?? []).length;
                       let exposure = 0;
@@ -1532,154 +1382,89 @@ function Dashboard() {
                       }
 
                       return (
-                        <tr
+                        <div
                           key={r.id}
                           onClick={() => setSelectedRunForModal(r)}
-                          className="group hover:bg-[var(--paper-soft)]/50 dark:hover:bg-white/[0.03] transition-colors cursor-pointer"
+                          className="rounded-2xl border border-[#DEDBD1] bg-[#EEEBE5]/50 hover:bg-[#C4E0EB]/40 p-4 space-y-2 transition-colors cursor-pointer"
                         >
-                          <td className="px-3.5 py-2.5 max-w-[200px]">
-                            <span className="font-medium text-foreground group-hover:text-[var(--brass)] truncate block transition-colors leading-snug">
-                              {r.result.summary || r.input_regulation_text || "Simulation Run"}
-                            </span>
-                            <span className="text-[11px] text-muted-foreground block truncate mt-0.5">
-                              ID: <span className="font-mono text-[10px]">{r.id.slice(0, 8)}</span> &middot; {new Date(r.created_at).toLocaleDateString()}
-                            </span>
-                          </td>
-
-                          <td className="px-3 py-2.5 whitespace-nowrap">
-                            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-semibold border border-[var(--hairline)] dark:border-white/10 bg-[var(--paper-soft)] dark:bg-white/5 text-foreground/80 dark:text-muted-foreground">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-medium text-[#082738] bg-[#FDF8EC] px-2.5 py-0.5 rounded-full">
                               {r.run_type.replace('_', ' ')}
                             </span>
-                          </td>
-
-                          <td className="px-3 py-2.5 whitespace-nowrap text-foreground/90 font-medium">
-                            {impactCount} inst.
-                          </td>
-
-                          <td className="px-3 py-2.5 whitespace-nowrap font-mono font-bold">
-                            <span className={exposure > 0 ? "text-[var(--risk)]" : "text-muted-foreground"}>
-                              {formatUSD(exposure)}
+                            <span className="font-mono text-[11px] text-[#082738]/65">
+                              {new Date(r.created_at).toLocaleDateString()}
                             </span>
-                          </td>
-
-                          <td className="px-3.5 py-2.5 whitespace-nowrap text-right">
-                            <button
-                              type="button"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setSelectedRunForModal(r);
-                              }}
-                              className="inline-flex items-center gap-1 rounded-lg border border-[var(--hairline)] dark:border-white/10 bg-[var(--paper-soft)]/80 dark:bg-white/[0.04] px-2.5 py-1 text-[11px] font-sans font-medium text-foreground/80 hover:text-[var(--brass)] hover:border-[var(--brass)]/40 hover:bg-[var(--brass)]/10 transition-all cursor-pointer shadow-xs"
-                            >
-                              Inspect
-                              <ArrowRight className="h-3 w-3" />
-                            </button>
-                          </td>
-                        </tr>
+                          </div>
+                          <p className="text-sm text-[#082738] font-medium line-clamp-2 leading-relaxed">
+                            {r.result.summary || r.input_regulation_text || "Simulation execution"}
+                          </p>
+                          <div className="flex items-center justify-between pt-1 text-xs">
+                            <span className="font-mono font-medium text-[#082738]">
+                              {impactCount} contracts &middot; {formatUSD(exposure)}
+                            </span>
+                            <span className="text-[#082738] font-medium flex items-center gap-1 hover:underline underline-offset-4">
+                              Inspect run <ArrowRight className="h-3.5 w-3.5" />
+                            </span>
+                          </div>
+                        </div>
                       );
                     })}
-                  </tbody>
-                </table>
+                  </div>
+                )}
               </div>
-            ) : (
-              /* Feed Cards View */
-              <div className="space-y-3">
-                {recentRuns.map((r) => {
-                  const impactCount = (r.result.impacts ?? []).length;
-                  let exposure = 0;
-                  if (r.run_type === "supply_chain") {
-                    exposure = r.result.total_indirect_exposure ?? 0;
-                  } else {
-                    (r.result.impacts ?? []).forEach((i) => {
-                      exposure += contractsById.get(i.contract_id)?.value ?? 0;
-                    });
-                  }
-
-                  return (
-                    <div
-                      key={r.id}
-                      onClick={() => setSelectedRunForModal(r)}
-                      className="rounded-xl border border-[var(--hairline)] dark:border-white/5 bg-[var(--paper-soft)]/40 dark:bg-white/[0.02] p-3.5 space-y-2 hover:border-[var(--hairline-strong)] hover:bg-[var(--paper-soft)] dark:hover:bg-white/[0.03] transition-colors cursor-pointer"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[10px] font-semibold text-[var(--brass)] border border-[var(--brass)]/30 bg-[var(--brass)]/10 px-2 py-0.5 rounded-md">
-                          {r.run_type.toUpperCase().replace('_', ' ')}
-                        </span>
-                        <span className="font-mono text-[10px] text-muted-foreground">
-                          {new Date(r.created_at).toLocaleDateString()}
-                        </span>
-                      </div>
-                      <p className="text-xs text-foreground/90 font-medium line-clamp-2 leading-relaxed">
-                        {r.result.summary || r.input_regulation_text || "Simulation execution"}
-                      </p>
-                      <div className="flex items-center justify-between pt-1 text-[11px] font-mono text-muted-foreground">
-                        <span className="text-[var(--risk)] font-semibold">
-                          {impactCount} Contracts &middot; {formatUSD(exposure)}
-                        </span>
-                        <span className="text-[var(--brass)] flex items-center gap-1 hover:underline">
-                          Inspect Run <ArrowRight className="h-3 w-3" />
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        </div>
-        </>
-      )}
+            </div>
+          </>
+        )}
 
         {/* ── Inspection Modal (via React Portal) ── */}
         {selectedRunForModal && typeof document !== "undefined" && createPortal(
           <div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-black/80 backdrop-blur-md animate-in fade-in duration-200"
+            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/40"
             onClick={() => setSelectedRunForModal(null)}
             role="dialog"
             aria-modal="true"
           >
             <div
-              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl border border-[var(--hairline)] bg-[var(--shell-bg)] p-6 sm:p-8 shadow-[var(--shadow-lift)] space-y-5"
+              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8 space-y-5"
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Close Button with Esc hint */}
               <button
                 type="button"
                 onClick={() => setSelectedRunForModal(null)}
-                className="absolute top-5 right-5 z-20 flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] hover:bg-white/[0.12] hover:border-white/25 px-3 py-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-all duration-150 shadow-md cursor-pointer group active:scale-95"
+                className="coastal-pill-outline min-h-[40px] px-4 text-xs absolute top-5 right-5 z-20 flex items-center gap-1.5 cursor-pointer"
                 aria-label="Close run inspection"
                 title="Close (or press Esc)"
               >
-                <span className="hidden sm:inline text-[11px] font-medium text-muted-foreground/80 group-hover:text-foreground">Close</span>
-                <X className="h-4 w-4 transition-transform group-hover:rotate-90" />
+                <span className="hidden sm:inline font-medium">Close</span>
+                <X className="h-4 w-4" />
               </button>
 
               {/* Modal Header */}
-              <div className="border-b border-[var(--hairline)] pb-4">
-                <div className="flex items-center gap-2">
-                  <span className="rounded-md border px-2 py-0.5 font-mono text-[10px] uppercase font-bold tracking-wider bg-[var(--brass)]/15 border-[var(--brass)]/30 text-[var(--brass)]">
-                    {selectedRunForModal.run_type.toUpperCase()}
+              <div className="border-b border-[#DEDBD1] pb-5 pr-20">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-full bg-[#F4E5C3] px-3 py-0.5 text-xs font-medium text-[#082738]">
+                    {selectedRunForModal.run_type}
                   </span>
-                  <span className="font-mono text-xs text-muted-foreground">
+                  <span className="font-mono text-xs text-[#082738]/65">
                     Logged: {new Date(selectedRunForModal.created_at).toLocaleString()}
                   </span>
                 </div>
-                <h2 className="mt-2 text-xl font-display font-semibold text-foreground">
+                <h2 className="font-editorial mt-3 text-2xl text-[#082738]">
                   {selectedRunForModal.result.summary || "Simulation Impact Report"}
                 </h2>
-                <div className="mt-1 font-mono text-xs text-muted-foreground">
+                <div className="mt-1 font-mono text-xs text-[#082738]/65">
                   ID: {selectedRunForModal.id}
                 </div>
               </div>
 
               {/* Modal Body */}
-              <div className="space-y-4 text-xs font-mono">
+              <div className="space-y-4 text-sm">
                 {selectedRunForModal.input_regulation_text && (
                   <div>
-                    <span className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold block mb-1">
-                      Trigger Mandate
+                    <span className="text-xs font-medium text-[#082738]/70 block mb-1.5">
+                      Trigger mandate
                     </span>
-                    <div className="rounded-xl border inspect-code-box p-3 leading-relaxed whitespace-pre-wrap max-h-36 overflow-y-auto">
+                    <div className="rounded-2xl bg-[#EEEBE5] p-4 font-mono text-xs leading-relaxed text-[#082738] whitespace-pre-wrap max-h-36 overflow-y-auto">
                       {selectedRunForModal.input_regulation_text}
                     </div>
                   </div>
@@ -1687,16 +1472,16 @@ function Dashboard() {
 
                 {(selectedRunForModal.result.remediation ?? []).length > 0 && (
                   <div>
-                    <span className="text-[10px] uppercase tracking-wider text-[var(--brass)] font-semibold block mb-1.5">
-                      Sequential Action Plan
+                    <span className="text-xs font-medium text-[#082738]/70 block mb-1.5">
+                      Sequential action plan
                     </span>
-                    <div className="space-y-2 rounded-xl border border-white/10 bg-white/[0.02] p-3 text-xs font-sans">
+                    <div className="space-y-2.5 rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC] p-4 text-xs">
                       {(selectedRunForModal.result.remediation ?? []).map((step, idx) => (
-                        <div key={idx} className="flex items-start gap-2.5 text-foreground/90">
-                          <span className="font-mono text-[10.5px] font-bold text-[var(--brass)] bg-[var(--brass)]/10 px-1.5 py-0.5 rounded border border-[var(--brass)]/20 shrink-0">
+                        <div key={idx} className="flex items-start gap-2.5 text-[#082738]">
+                          <span className="font-mono text-[11px] font-medium text-[#082738] bg-[#C4E0EB] px-2.5 py-0.5 rounded-full shrink-0">
                             {String(idx + 1).padStart(2, "0")}
                           </span>
-                          <span className="leading-relaxed">{step}</span>
+                          <span className="leading-relaxed pt-0.5">{step}</span>
                         </div>
                       ))}
                     </div>
@@ -1706,10 +1491,10 @@ function Dashboard() {
                 <div className="flex justify-end pt-2">
                   <Link
                     to="/actions"
-                    className="inline-flex items-center gap-2 rounded-xl bg-[var(--brass)] px-4 py-2 font-mono text-xs font-semibold text-[var(--ink-base)] hover:brightness-110 transition-all shadow-sm"
+                    className="coastal-pill-btn text-sm"
                   >
-                    View in Full Audit Trail
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    View in full audit trail
+                    <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               </div>
@@ -1717,6 +1502,7 @@ function Dashboard() {
           </div>,
           document.body
         )}
+
         {/* Compliance Onboarding Wizard Modal */}
         <OnboardingModal
           open={showOnboarding}
