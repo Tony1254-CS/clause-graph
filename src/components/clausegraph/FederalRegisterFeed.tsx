@@ -8,7 +8,7 @@ export function FederalRegisterFeed() {
   const isEmpty = !hasError && data.results.length === 0;
 
   return (
-    <section className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6">
+    <section className="liquid-glass-card p-6">
       <header className="mb-5 flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
           <span className="inline-block h-2 w-2 rounded-full bg-[#082738]" />
@@ -84,7 +84,7 @@ export function FederalRegisterFeed() {
 
 export function FederalRegisterFeedSkeleton() {
   return (
-    <section className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6">
+    <section className="liquid-glass-card p-6">
       <header className="mb-5 flex items-center gap-2.5">
         <span className="h-2 w-2 rounded-full bg-[#BDE1F5]" />
         <span className="text-xs font-medium text-[#082738]/70">

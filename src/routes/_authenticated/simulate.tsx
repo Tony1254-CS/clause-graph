@@ -1400,8 +1400,8 @@ function SimulatePage() {
                         <div
                           key={h.node_id}
                           onClick={() => setSelectedChainNode(n)}
-                          className={`coastal-card flex flex-col justify-between p-5 cursor-pointer transition-colors ${
-                            isSelected ? "bg-[#C7E3DE]/40 border-[#082738]" : "hover:border-[#082738]/40"
+                          className={`coastal-card liquid-glass-interactive flex flex-col justify-between p-5 cursor-pointer ${
+                            isSelected ? "liquid-glass-mint !border-[#082738]" : ""
                           }`}
                         >
                           <div>

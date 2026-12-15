@@ -451,7 +451,7 @@ function Dashboard() {
                   frameworks: complianceProfile?.active_framework_ids,
                 },
               })}
-              className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col md:flex-row md:items-center justify-between gap-5"
+              className="liquid-glass-card p-6 flex flex-col md:flex-row md:items-center justify-between gap-5"
             >
               <div className="flex items-start sm:items-center gap-4">
                 <div className="on-navy grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#082738] text-[#FDF8EC]">
@@ -496,7 +496,7 @@ function Dashboard() {
                   title: "Step 1: Statutory Compliance Scope",
                   content: `Organization profile configured. Current scope encompasses ${complianceProfile?.active_framework_ids?.length || 0} regulatory frameworks mapped to ${complianceProfile?.headquarters_country || "primary"} jurisdiction.`,
                 })}
-                className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col justify-between space-y-4"
+                className="liquid-glass-card p-6 flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -527,7 +527,7 @@ function Dashboard() {
                   title: "Step 2: Agreement Upload & Clause Parsing",
                   content: "Primary onboarding pipeline step: Upload customer or vendor agreements to extract indemnity, audit, and termination covenants with Gemini AI parsing.",
                 })}
-                className="rounded-[24px] bg-[#F4E5C3] p-6 flex flex-col justify-between space-y-4"
+                className="liquid-glass-card liquid-glass-sand p-6 flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -557,7 +557,7 @@ function Dashboard() {
                   title: "Step 3: What-If Regulatory Simulation",
                   content: "Neural blast radius calculation: Predict indirect exposure and clause conflicts against proposed statutory reforms before regulatory enactment.",
                 })}
-                className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col justify-between space-y-4"
+                className="liquid-glass-card p-6 flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
@@ -581,7 +581,7 @@ function Dashboard() {
             </div>
 
             {/* In-Scope Frameworks Preview */}
-            <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 space-y-4">
+            <div className="liquid-glass-card p-6 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="space-y-0.5">
                   <h3 className="font-editorial text-xl text-[#082738]">
@@ -645,7 +645,7 @@ function Dashboard() {
                   content: `Total active portfolio value is ${formatUSD(totalPortfolioValue)} across ${contracts.length} active enterprise agreements.`,
                   metadata: { totalPortfolioValue, contractCount: contracts.length },
                 })}
-                className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5"
+                className="liquid-glass-card p-5"
               >
                 <div className="flex items-center justify-between text-[#082738]/70">
                   <span className="text-xs font-medium">
@@ -674,7 +674,7 @@ function Dashboard() {
                   content: `Total exposure surfaced through forensic stress-testing is ${formatUSD(totalExposureSurfaced)}. Impacted contracts represent direct and tier-1 vendor liabilities.`,
                   metadata: { totalExposureSurfaced },
                 })}
-                className="rounded-[24px] bg-[#F4E5C3] p-5"
+                className="liquid-glass-card liquid-glass-sand p-5"
               >
                 <div className="flex items-center justify-between text-[#082738]/80">
                   <span className="text-xs font-medium">
@@ -703,7 +703,7 @@ function Dashboard() {
                   content: `Actively indexing ${regulations.length} regulatory frameworks spanning US Federal, European Union, and UK jurisdictions.`,
                   metadata: { count: regulations.length },
                 })}
-                className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5"
+                className="liquid-glass-card p-5"
               >
                 <div className="flex items-center justify-between text-[#082738]/70">
                   <span className="text-xs font-medium">
@@ -732,7 +732,7 @@ function Dashboard() {
                   content: `Human review queue contains ${reviewStats.pending} pending items. Total completed forensic audits: ${runs.length}.`,
                   metadata: { pending: reviewStats.pending, auditsRun: runs.length },
                 })}
-                className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5"
+                className="liquid-glass-card p-5"
               >
                 <div className="flex items-center justify-between text-[#082738]/70">
                   <span className="text-xs font-medium">
@@ -759,7 +759,7 @@ function Dashboard() {
             {/* ── Interactive Risk Analytics & Exposure Charts (recharts) ── */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               {/* Left Chart: Jurisdiction & Framework Exposure Breakdown */}
-              <div className="lg:col-span-6 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 space-y-5 flex flex-col justify-between">
+              <div className="lg:col-span-6 liquid-glass-card-lg p-6 space-y-5 flex flex-col justify-between">
                 <div className="border-b border-[#DEDBD1] pb-4">
                   <h3 className="font-editorial text-xl text-[#082738]">
                     Regulatory Framework Breakdown
@@ -859,7 +859,7 @@ function Dashboard() {
               </div>
 
               {/* Right Chart: Severity Risk Exposure & Provision Health */}
-              <div className="lg:col-span-6 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 space-y-5 flex flex-col justify-between">
+              <div className="lg:col-span-6 liquid-glass-card-lg p-6 space-y-5 flex flex-col justify-between">
                 <div className="border-b border-[#DEDBD1] pb-4">
                   <h3 className="font-editorial text-xl text-[#082738]">
                     Portfolio Risk Concentration
@@ -948,7 +948,7 @@ function Dashboard() {
             {/* ── Main Dual Workbench: Topology Graph (Left) & Risk Watchlist (Right) ── */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               {/* Left: Interactive Topological Graph Medallion */}
-              <div className="lg:col-span-7 relative z-10 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col">
+              <div className="lg:col-span-7 relative z-10 liquid-glass-card-lg p-6 flex flex-col">
                 <div className="border-b border-[#DEDBD1] pb-4">
                   <h2 className="font-editorial text-xl text-[#082738]">
                     Regulatory-Contract Portfolio Topology
@@ -965,7 +965,7 @@ function Dashboard() {
               </div>
 
               {/* Right: Portfolio Exposure Watchlist */}
-              <div className="lg:col-span-5 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col justify-between space-y-5">
+              <div className="lg:col-span-5 liquid-glass-card-lg p-6 flex flex-col justify-between space-y-5">
                 <div className="flex items-center justify-between gap-2 border-b border-[#DEDBD1] pb-4">
                   <h2 className="font-editorial text-xl text-[#082738]">
                     High-Valuation Watchlist
@@ -1028,7 +1028,7 @@ function Dashboard() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <Link
                   to="/simulate"
-                  className="group rounded-[24px] bg-[#C7E3DE] p-6 flex flex-col justify-between space-y-4"
+                  className="group liquid-glass-card liquid-glass-mint liquid-glass-interactive p-6 flex flex-col justify-between space-y-4"
                 >
                   <div className="flex items-center justify-between">
                     <div className="on-navy h-11 w-11 rounded-full bg-[#082738] grid place-items-center text-[#FDF8EC]">
@@ -1048,7 +1048,7 @@ function Dashboard() {
 
                 <Link
                   to="/predictive"
-                  className="group rounded-[24px] bg-[#BDE1F5] p-6 flex flex-col justify-between space-y-4"
+                  className="group liquid-glass-card liquid-glass-sky liquid-glass-interactive p-6 flex flex-col justify-between space-y-4"
                 >
                   <div className="flex items-center justify-between">
                     <div className="on-navy h-11 w-11 rounded-full bg-[#082738] grid place-items-center text-[#FDF8EC]">
@@ -1069,7 +1069,7 @@ function Dashboard() {
                 <Link
                   to="/simulate"
                   search={{ tab: "what-if" }}
-                  className="group rounded-[24px] bg-[#F4E5C3] p-6 flex flex-col justify-between space-y-4"
+                  className="group liquid-glass-card liquid-glass-sand liquid-glass-interactive p-6 flex flex-col justify-between space-y-4"
                 >
                   <div className="flex items-center justify-between">
                     <div className="on-navy h-11 w-11 rounded-full bg-[#082738] grid place-items-center text-[#FDF8EC]">
@@ -1089,7 +1089,7 @@ function Dashboard() {
 
                 <Link
                   to="/supply-chain"
-                  className="group rounded-[24px] bg-[#C4E0EB] p-6 flex flex-col justify-between space-y-4"
+                  className="group liquid-glass-card liquid-glass-mist liquid-glass-interactive p-6 flex flex-col justify-between space-y-4"
                 >
                   <div className="flex items-center justify-between">
                     <div className="on-navy h-11 w-11 rounded-full bg-[#082738] grid place-items-center text-[#FDF8EC]">

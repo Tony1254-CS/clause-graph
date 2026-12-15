@@ -34,7 +34,7 @@ export function ContractCard({ contract }: { contract: Contract }) {
           linked_regs: uniqueRegs,
         },
       })}
-      className="group flex flex-col justify-between rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 text-[#082738] transition-colors hover:border-[#082738]"
+      className="group liquid-glass-card liquid-glass-interactive flex flex-col justify-between p-6"
     >
       <div className="min-w-0">
         <h3

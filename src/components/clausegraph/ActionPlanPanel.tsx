@@ -170,7 +170,7 @@ export function ActionPlanPanel({ regulationText, summary, impacts, variant = "r
 
   if (status === "idle") {
     return (
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6">
+      <div className="flex flex-wrap items-center justify-between gap-4 liquid-glass-card p-6">
         <div className="min-w-0">
           <p className="text-xs font-medium text-[#082738]/70">
             {isForecast ? "Anticipatory step" : "Next step"}
@@ -194,7 +194,7 @@ export function ActionPlanPanel({ regulationText, summary, impacts, variant = "r
 
   if (status === "loading") {
     return (
-      <div className="flex items-center gap-3 rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6">
+      <div className="flex items-center gap-3 liquid-glass-card p-6">
         <Loader2 className="h-4 w-4 animate-spin text-[#082738]" strokeWidth={2} />
         <p className="text-sm text-[#082738]/75">
           Drafting policy, amendments, and technical checklist...
@@ -205,7 +205,7 @@ export function ActionPlanPanel({ regulationText, summary, impacts, variant = "r
 
   if (status === "error") {
     return (
-      <div className="rounded-[24px] border border-[#DEDBD1] bg-[#F4E5C3] p-6">
+      <div className="liquid-glass-card liquid-glass-sand p-6">
         <p className="flex items-center gap-2 text-sm font-medium text-[#082738]">
           <span className="inline-block h-2 w-2 rounded-full bg-[#082738]" />
           {error}
@@ -223,7 +223,7 @@ export function ActionPlanPanel({ regulationText, summary, impacts, variant = "r
   if (!plan) return null;
 
   return (
-    <div className="flex flex-col gap-6 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8 text-[#082738]">
+    <div className="flex flex-col gap-6 liquid-glass-card-lg p-6 sm:p-8">
       <header className="flex flex-wrap items-start justify-between gap-4 border-b border-[#DEDBD1] pb-5">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C7E3DE] px-3 py-1 text-xs font-medium text-[#082738]">

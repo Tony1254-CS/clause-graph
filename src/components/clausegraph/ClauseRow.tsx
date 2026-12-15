@@ -13,7 +13,7 @@ export function ClauseRow({ clause, index }: { clause: Clause; index?: number })
   }
 
   return (
-    <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5 sm:p-6">
+    <div className="liquid-glass-card p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
           {typeof index === "number" && (

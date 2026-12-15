@@ -51,7 +51,7 @@ export function ExecutiveBriefingCard({
   };
 
   return (
-    <div className="rounded-[32px] bg-[#C7E3DE] p-6 text-[#082738]">
+    <div className="liquid-glass-card-lg liquid-glass-mint p-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         {/* Left: Radio Badge & Info */}
         <div className="flex items-center gap-4 min-w-0">

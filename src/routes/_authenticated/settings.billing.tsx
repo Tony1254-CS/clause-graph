@@ -434,10 +434,10 @@ function PlanCard({
 
   return (
     <div
-      className={`rounded-[14px] border p-6 flex flex-col gap-4 ${
+      className={`p-6 flex flex-col gap-4 !rounded-[14px] ${
         current
-          ? "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
-          : "bg-[#FDF8EC] text-[#082738] border-[#DEDBD1]"
+          ? "on-navy liquid-glass-navy"
+          : "liquid-glass-card liquid-glass-interactive"
       }`}
     >
       <div>

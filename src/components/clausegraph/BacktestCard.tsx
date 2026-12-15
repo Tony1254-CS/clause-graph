@@ -51,7 +51,7 @@ export function BacktestCard({ bt }: { bt: BacktestCaseRow }) {
   });
 
   return (
-    <article className="flex flex-col justify-between space-y-6 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8 text-[#082738]">
+    <article className="liquid-glass-card-lg flex flex-col justify-between space-y-6 p-6 sm:p-8">
       {/* ── Case Header & Statutory Fine ── */}
       <header className="space-y-4 border-b border-[#DEDBD1] pb-5">
         <div className="flex flex-wrap items-center justify-between gap-2">

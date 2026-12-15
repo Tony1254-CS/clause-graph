@@ -145,7 +145,7 @@ function ContractsIndex() {
 
       {/* 4 Executive KPI Metric Cards */}
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
+        <div className="liquid-glass-card p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-[#082738]/70">
               Total portfolio value
@@ -159,7 +159,7 @@ function ContractsIndex() {
           </div>
         </div>
 
-        <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
+        <div className="liquid-glass-card p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-[#082738]/70">
               Instruments indexed
@@ -174,7 +174,7 @@ function ContractsIndex() {
           </div>
         </div>
 
-        <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
+        <div className="liquid-glass-card p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-[#082738]/70">
               Indexed obligations
@@ -189,7 +189,7 @@ function ContractsIndex() {
           </div>
         </div>
 
-        <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
+        <div className="liquid-glass-card p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium text-[#082738]/70">
               Average instrument

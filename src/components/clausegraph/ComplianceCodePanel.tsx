@@ -111,7 +111,7 @@ export function ComplianceCodePanel({ regulationText, gap, regulationId, simulat
 
   if (status === "idle") {
     return (
-      <div className={`flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 ${className ?? ""}`}>
+      <div className={`flex flex-wrap items-center justify-between gap-4 liquid-glass-card p-6 ${className ?? ""}`}>
         <div className="min-w-0">
           <p className="flex items-center gap-1.5 text-xs font-medium text-[#082738]/70">
             <Terminal className="h-3.5 w-3.5" strokeWidth={1.75} /> Compliance-as-Code
@@ -151,7 +151,7 @@ export function ComplianceCodePanel({ regulationText, gap, regulationId, simulat
 
   if (status === "loading") {
     return (
-      <div className={`flex items-center gap-3 rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 ${className ?? ""}`}>
+      <div className={`flex items-center gap-3 liquid-glass-card p-6 ${className ?? ""}`}>
         <Loader2 className="h-4 w-4 animate-spin text-[#082738]" strokeWidth={2} />
         <p className="text-sm text-[#082738]/75">Compiling audit script and remediation IaC...</p>
       </div>
@@ -160,7 +160,7 @@ export function ComplianceCodePanel({ regulationText, gap, regulationId, simulat
 
   if (status === "error") {
     return (
-      <div className={`rounded-[24px] border border-[#DEDBD1] bg-[#F4E5C3] p-6 ${className ?? ""}`}>
+      <div className={`liquid-glass-card liquid-glass-sand p-6 ${className ?? ""}`}>
         <p className="text-sm font-medium text-[#082738]">{error}</p>
         <button
           onClick={onGenerate}
@@ -175,7 +175,7 @@ export function ComplianceCodePanel({ regulationText, gap, regulationId, simulat
   if (!artifact) return null;
 
   return (
-    <div className={`flex flex-col gap-5 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8 ${className ?? ""}`}>
+    <div className={`flex flex-col gap-5 liquid-glass-card-lg p-6 sm:p-8 ${className ?? ""}`}>
       <header className="flex items-start justify-between gap-4 flex-wrap border-b border-[#DEDBD1] pb-5">
         <div>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#C4E0EB] px-3 py-1 text-xs font-medium text-[#082738]">
