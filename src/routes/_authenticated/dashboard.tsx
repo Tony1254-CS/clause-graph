@@ -1170,7 +1170,7 @@ function Dashboard() {
                       <thead>
                         <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5] text-xs font-medium text-[#082738]">
                           <th className="px-3 py-2.5">Document</th>
-                          <th className="w-[136px] sm:w-[154px] px-2 py-2.5">Type</th>
+                          <th className="hidden sm:table-cell sm:w-[154px] px-2 py-2.5">Type</th>
                           <th className="hidden sm:table-cell w-[86px] px-2 py-2.5">Published</th>
                           <th className="w-[88px] px-2.5 py-2.5 text-right">Test</th>
                         </tr>
@@ -1188,9 +1188,17 @@ function Dashboard() {
                               >
                                 {doc.title}
                               </span>
+                              <div className="mt-1 flex items-center gap-2 sm:hidden">
+                                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#C7E3DE] text-[#082738]">
+                                  {doc.type ?? "RULE"}
+                                </span>
+                                <span className="font-mono text-[10px] text-[#082738]/65">
+                                  {doc.publication_date}
+                                </span>
+                              </div>
                             </td>
 
-                            <td className="px-2 py-2.5">
+                            <td className="hidden sm:table-cell px-2 py-2.5">
                               <span
                                 title={doc.type ?? "RULE"}
                                 className="inline-flex max-w-full items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#C7E3DE] text-[#082738]"
@@ -1206,7 +1214,7 @@ function Dashboard() {
                             <td className="px-2.5 py-2.5 whitespace-nowrap text-right">
                               <Link
                                 to="/simulate"
-                                className="coastal-pill-outline min-h-[30px] px-2.5 py-1 text-xs inline-flex items-center justify-center gap-1"
+                                className="coastal-pill-outline min-h-[38px] sm:min-h-[30px] px-2.5 py-1 text-xs inline-flex items-center justify-center gap-1"
                               >
                                 Test
                                 <ArrowUpRight className="h-3 w-3 shrink-0" />
@@ -1311,9 +1319,9 @@ function Dashboard() {
                       <thead>
                         <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5] text-xs font-medium text-[#082738]">
                           <th className="px-3 py-2.5">Execution &amp; Trigger</th>
-                          <th className="w-[96px] sm:w-[102px] px-2 py-2.5">Mode</th>
+                          <th className="hidden sm:table-cell sm:w-[102px] px-2 py-2.5">Mode</th>
                           <th className="hidden sm:table-cell w-[66px] px-2 py-2.5">Impacted</th>
-                          <th className="w-[62px] sm:w-[68px] px-2 py-2.5">Exposure</th>
+                          <th className="hidden sm:table-cell sm:w-[68px] px-2 py-2.5">Exposure</th>
                           <th className="w-[98px] px-2.5 py-2.5 text-right">Inspect</th>
                         </tr>
                       </thead>
@@ -1343,9 +1351,17 @@ function Dashboard() {
                                 >
                                   {runTitle}
                                 </span>
+                                <div className="mt-1 flex flex-wrap items-center gap-1.5 sm:hidden">
+                                  <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-[#F4E5C3] text-[#082738]">
+                                    {r.run_type.replace('_', ' ')}
+                                  </span>
+                                  <span className="font-mono text-[10px] font-medium text-[#082738]/75">
+                                    {impactCount} inst. · {formatUSD(exposure)}
+                                  </span>
+                                </div>
                               </td>
 
-                              <td className="px-2 py-2.5">
+                              <td className="hidden sm:table-cell px-2 py-2.5">
                                 <span className="inline-flex max-w-full items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#F4E5C3] text-[#082738]">
                                   <span className="truncate">{r.run_type.replace('_', ' ')}</span>
                                 </span>
@@ -1355,7 +1371,7 @@ function Dashboard() {
                                 {impactCount} inst.
                               </td>
 
-                              <td className="px-2 py-2.5 whitespace-nowrap font-mono font-medium text-[#082738]">
+                              <td className="hidden sm:table-cell px-2 py-2.5 whitespace-nowrap font-mono font-medium text-[#082738]">
                                 {formatUSD(exposure)}
                               </td>
 
@@ -1366,7 +1382,7 @@ function Dashboard() {
                                     e.stopPropagation();
                                     setSelectedRunForModal(r);
                                   }}
-                                  className="coastal-pill-outline min-h-[30px] px-2.5 py-1 text-xs inline-flex items-center justify-center gap-1 cursor-pointer"
+                                  className="coastal-pill-outline min-h-[38px] sm:min-h-[30px] px-2.5 py-1 text-xs inline-flex items-center justify-center gap-1 cursor-pointer"
                                 >
                                   Inspect
                                   <ArrowRight className="h-3 w-3 shrink-0" />

@@ -293,14 +293,14 @@ function AuthPage() {
           </div>
         </div>
 
-        <footer className="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm text-[#082738]/70">
-          <Link to="/terms" className="hover:text-[#082738] hover:underline underline-offset-4">
+        <footer className="mt-8 flex flex-wrap items-center justify-center gap-4 text-sm text-[#082738]/70 sm:gap-6">
+          <Link to="/terms" className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center hover:text-[#082738] hover:underline underline-offset-4 sm:min-h-0 sm:min-w-0">
             Terms
           </Link>
-          <Link to="/privacy" className="hover:text-[#082738] hover:underline underline-offset-4">
+          <Link to="/privacy" className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center hover:text-[#082738] hover:underline underline-offset-4 sm:min-h-0 sm:min-w-0">
             Privacy
           </Link>
-          <Link to="/refund" className="hover:text-[#082738] hover:underline underline-offset-4">
+          <Link to="/refund" className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center hover:text-[#082738] hover:underline underline-offset-4 sm:min-h-0 sm:min-w-0">
             Refunds
           </Link>
         </footer>

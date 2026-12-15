@@ -153,7 +153,7 @@ function RegulationDetail() {
           </p>
 
           {/* KPI Metrics Grid */}
-          <div className="mt-7 grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-4 gap-3.5 border-t border-[#DEDBD1] pt-6">
+          <div className="mt-7 grid grid-cols-1 min-[420px]:grid-cols-2 sm:grid-cols-4 gap-3.5 border-t border-[#DEDBD1] pt-6">
             <div className="rounded-[20px] bg-[#EEEBE5]/60 p-4 space-y-1">
               <span className="text-xs font-medium text-[#082738]/70 block">
                 Total valuation linked

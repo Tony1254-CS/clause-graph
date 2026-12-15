@@ -348,7 +348,7 @@ function ReviewQueuePage() {
         </div>
 
         {/* KPI Metric Ribbon */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+        <div className="grid grid-cols-1 min-[380px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
           <div className="rounded-[12px] border border-[#DEDBD1] bg-[#F4E5C3] p-4">
             <div className="flex items-center justify-between text-[#082738]">
               <span className="text-[12px] font-medium">Pending review</span>
@@ -403,7 +403,7 @@ function ReviewQueuePage() {
         {/* Search & Filter Strip */}
         <div className="coastal-card flex flex-wrap items-center justify-between gap-3 p-4">
           <div className="flex flex-wrap items-center gap-3 flex-1">
-            <div className="relative min-w-[200px] flex-1 max-w-sm">
+            <div className="relative w-full sm:w-auto sm:min-w-[200px] sm:flex-1 sm:max-w-sm">
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#082738]/55" />
               <input
                 type="text"
@@ -417,7 +417,7 @@ function ReviewQueuePage() {
             <div className="flex items-center gap-1.5 text-[12px]">
               <Filter className="h-4 w-4 text-[#082738]/60 mr-1" />
               <Select value={statusFilter} onValueChange={(val) => setStatusFilter(val as any)}>
-                <SelectTrigger className="min-h-[40px] rounded-full border border-[#DEDBD1] bg-[#FDF8EC] px-3.5 text-[12px] font-medium text-[#082738] cursor-pointer">
+                <SelectTrigger className="min-h-[44px] sm:min-h-[40px] rounded-full border border-[#DEDBD1] bg-[#FDF8EC] px-3.5 text-[12px] font-medium text-[#082738] cursor-pointer">
                   <SelectValue placeholder="All Statuses" />
                 </SelectTrigger>
                 <SelectContent className="border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] text-[12px]">
@@ -433,7 +433,7 @@ function ReviewQueuePage() {
 
             <div className="flex items-center gap-1.5 text-[12px]">
               <Select value={riskFilter} onValueChange={(val) => setRiskFilter(val as any)}>
-                <SelectTrigger className="min-h-[40px] rounded-full border border-[#DEDBD1] bg-[#FDF8EC] px-3.5 text-[12px] font-medium text-[#082738] cursor-pointer">
+                <SelectTrigger className="min-h-[44px] sm:min-h-[40px] rounded-full border border-[#DEDBD1] bg-[#FDF8EC] px-3.5 text-[12px] font-medium text-[#082738] cursor-pointer">
                   <SelectValue placeholder="All Risk Levels" />
                 </SelectTrigger>
                 <SelectContent className="border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] text-[12px]">

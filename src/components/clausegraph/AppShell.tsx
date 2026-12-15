@@ -56,7 +56,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   </div>
                 </main>
 
-                <footer className="flex min-h-[48px] flex-wrap items-center justify-between gap-3 border-t border-[#DEDBD1] bg-[#FDF8EC] px-4 py-3 text-sm text-[#082738]/70 sm:px-6 lg:px-10">
+                <footer className="flex min-h-[56px] flex-wrap items-center justify-between gap-3 border-t border-[#DEDBD1] bg-[#FDF8EC] px-4 pt-3.5 pb-20 text-sm text-[#082738]/70 sm:px-6 sm:py-3.5 sm:pr-28 lg:px-10 lg:pr-32">
                   <span>© {new Date().getFullYear()} ClauseGraph</span>
                   <nav className="flex items-center gap-6">
                     <Link to="/terms" className="hover:text-[#082738] hover:underline underline-offset-4">

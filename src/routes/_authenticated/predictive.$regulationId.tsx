@@ -219,7 +219,7 @@ function ForecastDetail() {
             </div>
 
             {/* Metric Gauge Card */}
-            <div className="shrink-0 rounded-[12px] border border-[#DEDBD1] bg-[#F4E5C3] p-5 min-w-[260px] space-y-3">
+            <div className="w-full sm:w-auto sm:min-w-[260px] shrink-0 rounded-[12px] border border-[#DEDBD1] bg-[#F4E5C3] p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-medium text-[#082738]/75">
                   Amendment probability
@@ -379,7 +379,7 @@ function ForecastDetail() {
                           {formatUSD(totalExposure)} at risk
                         </span>
                       </div>
-                      <div className="grid grid-cols-2 gap-2.5 text-center text-[12px]">
+                      <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-2.5 text-center text-[12px]">
                         <div className="rounded-[8px] bg-[#FDF8EC] p-2.5 border border-[#DEDBD1]">
                           <span className="text-[11px] text-[#082738]/65 block">Exposed Contracts</span>
                           <span className="font-semibold text-[#082738] text-[14px]">{sortedImpacts.length} contracts</span>

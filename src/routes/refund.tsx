@@ -85,10 +85,10 @@ function RefundPage() {
           </div>
         </article>
 
-        <div className="mx-auto mt-8 flex max-w-[820px] flex-wrap gap-6 text-sm text-[#082738]/70">
-          <Link to="/terms" className="hover:text-[#082738] hover:underline underline-offset-4">Terms</Link>
-          <Link to="/privacy" className="hover:text-[#082738] hover:underline underline-offset-4">Privacy</Link>
-          <Link to="/" className="hover:text-[#082738] hover:underline underline-offset-4">Home</Link>
+        <div className="mx-auto mt-8 flex max-w-[820px] flex-wrap gap-4 text-sm text-[#082738]/70 sm:gap-6">
+          <Link to="/terms" className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center hover:text-[#082738] hover:underline underline-offset-4 sm:min-h-0 sm:min-w-0">Terms</Link>
+          <Link to="/privacy" className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center hover:text-[#082738] hover:underline underline-offset-4 sm:min-h-0 sm:min-w-0">Privacy</Link>
+          <Link to="/" className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center hover:text-[#082738] hover:underline underline-offset-4 sm:min-h-0 sm:min-w-0">Home</Link>
         </div>
       </main>
     </div>

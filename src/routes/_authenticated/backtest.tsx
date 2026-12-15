@@ -181,7 +181,7 @@ function BacktestPage() {
 
         {/* Toolbar */}
         <div className="coastal-card flex flex-wrap items-center justify-between gap-3 p-4">
-          <div className="relative min-w-[220px] flex-1 max-w-md">
+          <div className="relative w-full sm:w-auto sm:min-w-[220px] sm:flex-1 sm:max-w-md">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#082738]/55" />
             <input
               type="text"
@@ -201,7 +201,7 @@ function BacktestPage() {
               <button
                 type="button"
                 onClick={() => setViewMode("table")}
-                className={`flex min-h-[38px] items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
+                className={`flex min-h-[44px] sm:min-h-[38px] items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
                   viewMode === "table"
                     ? "on-navy bg-[#082738] text-[#FDF8EC]"
                     : "text-[#082738] hover:bg-[#FDF8EC]"
@@ -214,7 +214,7 @@ function BacktestPage() {
               <button
                 type="button"
                 onClick={() => setViewMode("grid")}
-                className={`flex min-h-[38px] items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
+                className={`flex min-h-[44px] sm:min-h-[38px] items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-colors cursor-pointer ${
                   viewMode === "grid"
                     ? "on-navy bg-[#082738] text-[#FDF8EC]"
                     : "text-[#082738] hover:bg-[#FDF8EC]"
