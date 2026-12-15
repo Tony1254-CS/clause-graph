@@ -21,6 +21,8 @@ import {
   FlaskConical,
   Scale,
   Server,
+  BookOpen,
+  Pin,
   X,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
@@ -29,21 +31,22 @@ type NavItem = {
   label: string;
   icon: LucideIcon;
   to:
-    | "/dashboard"
-    | "/contracts"
-    | "/feed"
-    | "/simulate"
-    | "/backtest"
-    | "/actions"
-    | "/predictive"
-    | "/what-if"
-    | "/review-queue"
-    | "/jobs"
-    | "/legal-sources"
-    | "/settings/compliance-profile"
-    | "/settings/team"
-    | "/settings/billing"
-    | "/settings/account";
+  | "/dashboard"
+  | "/contracts"
+  | "/feed"
+  | "/simulate"
+  | "/backtest"
+  | "/actions"
+  | "/predictive"
+  | "/what-if"
+  | "/review-queue"
+  | "/jobs"
+  | "/legal-sources"
+  | "/settings/compliance-profile"
+  | "/settings/team"
+  | "/settings/billing"
+  | "/settings/account"
+  | "/docs";
   match?: string;
 };
 
@@ -98,6 +101,12 @@ const ACTION_PLANS_ITEM: NavItem = {
   label: "Action Plans",
   icon: ListChecks,
   to: "/actions",
+};
+
+const DOCS_ITEM: NavItem = {
+  label: "Product & Technical Docs",
+  icon: BookOpen,
+  to: "/docs",
 };
 
 const SETTINGS_GROUP: NavGroup = {
@@ -161,21 +170,18 @@ function RailLink({
       onClick={onNavigate}
       aria-label={item.label}
       title={item.label}
-      className={`group relative grid min-w-0 items-center rounded-full transition-colors duration-150 ${
-        compact ? "min-h-[42px] grid-cols-[38px_minmax(0,1fr)]" : "min-h-[44px] grid-cols-[42px_minmax(0,1fr)]"
-      } ${
-        isActive
+      className={`group relative grid min-w-0 items-center rounded-full transition-colors duration-150 ${compact ? "min-h-[42px] grid-cols-[38px_minmax(0,1fr)]" : "min-h-[44px] grid-cols-[42px_minmax(0,1fr)]"
+        } ${isActive
           ? "on-navy bg-[#082738] text-[#FDF8EC]"
           : "text-[#082738] hover:bg-[#C4E0EB]"
-      }`}
+        }`}
     >
       <span className={`grid shrink-0 place-items-center ${compact ? "h-[38px] w-[38px]" : "h-[42px] w-[42px]"}`}>
         <Icon className="h-[18px] w-[18px]" strokeWidth={1.75} />
       </span>
       <span
-        className={`min-w-0 truncate pr-3 text-sm font-medium transition-opacity duration-150 ${
-          expanded ? "opacity-100" : "pointer-events-none opacity-0"
-        }`}
+        className={`min-w-0 truncate pr-3 text-sm font-medium transition-opacity duration-150 ${expanded ? "opacity-100" : "pointer-events-none opacity-0"
+          }`}
       >
         {item.label}
       </span>
@@ -209,27 +215,24 @@ function CollapsibleNavSection({
         aria-expanded={isOpen}
         aria-label={group.title}
         title={group.title}
-        className={`group relative grid min-h-[44px] w-full min-w-0 grid-cols-[42px_minmax(0,1fr)] items-center rounded-full transition-colors duration-150 cursor-pointer ${
-          highlightParent
-            ? "bg-[#C7E3DE] text-[#082738]"
-            : isOpen && expanded
-              ? "bg-[#EEEBE5] text-[#082738]"
-              : "text-[#082738] hover:bg-[#C4E0EB]"
-        }`}
+        className={`group relative grid min-h-[44px] w-full min-w-0 grid-cols-[42px_minmax(0,1fr)] items-center rounded-full transition-colors duration-150 cursor-pointer ${highlightParent
+          ? "bg-[#C7E3DE] text-[#082738]"
+          : isOpen && expanded
+            ? "bg-[#EEEBE5] text-[#082738]"
+            : "text-[#082738] hover:bg-[#C4E0EB]"
+          }`}
       >
         <span className="grid h-[42px] w-[42px] shrink-0 place-items-center">
           <GroupIcon className="h-[18px] w-[18px]" strokeWidth={1.75} />
         </span>
         <span
-          className={`flex min-w-0 items-center justify-between gap-2 pr-3 text-sm font-medium transition-opacity duration-150 ${
-            expanded ? "opacity-100" : "pointer-events-none opacity-0"
-          }`}
+          className={`flex min-w-0 items-center justify-between gap-2 pr-3 text-sm font-medium transition-opacity duration-150 ${expanded ? "opacity-100" : "pointer-events-none opacity-0"
+            }`}
         >
           <span className="truncate">{group.title}</span>
           <ChevronDown
-            className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
-              isOpen ? "rotate-180" : "rotate-0"
-            }`}
+            className={`h-4 w-4 shrink-0 transition-transform duration-200 ${isOpen ? "rotate-180" : "rotate-0"
+              }`}
             strokeWidth={1.75}
           />
         </span>
@@ -252,13 +255,43 @@ function CollapsibleNavSection({
   );
 }
 
+const SIDEBAR_PIN_KEY = "clausegraph-sidebar-pinned";
+
 export function Sidebar() {
+  const [pinned, setPinned] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [openSections, setOpenSections] = useState<Record<string, boolean>>({});
   const asideRef = useRef<HTMLElement | null>(null);
 
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(SIDEBAR_PIN_KEY) === "true") {
+        setPinned(true);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  const isOpen = pinned || expanded;
+
+  function togglePin() {
+    setPinned((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(SIDEBAR_PIN_KEY, String(next));
+      } catch {
+        // ignore storage errors
+      }
+      if (!next) {
+        setExpanded(false);
+      }
+      return next;
+    });
+  }
+
   function toggleSection(title: string) {
-    if (!expanded) {
+    if (!isOpen) {
       setExpanded(true);
       setOpenSections((prev) => ({ ...prev, [title]: true }));
     } else {
@@ -267,65 +300,120 @@ export function Sidebar() {
   }
 
   function onBlur(e: FocusEvent<HTMLElement>) {
+    if (pinned) return;
     const next = e.relatedTarget;
     if (next instanceof Node && asideRef.current?.contains(next)) return;
     setExpanded(false);
   }
 
   return (
-    <div className="relative hidden w-[68px] shrink-0 md:block">
+    <div
+      className={`relative hidden shrink-0 transition-[width] duration-200 ease-out md:block ${
+        pinned ? "w-[256px]" : "w-[68px]"
+      }`}
+    >
       <aside
         ref={asideRef}
-        onMouseEnter={() => setExpanded(true)}
-        onMouseLeave={() => setExpanded(false)}
-        onFocus={() => setExpanded(true)}
+        onMouseEnter={() => {
+          if (!pinned) setExpanded(true);
+        }}
+        onMouseLeave={() => {
+          if (!pinned) setExpanded(false);
+        }}
+        onFocus={() => {
+          if (!pinned) setExpanded(true);
+        }}
         onBlur={onBlur}
         className={`fixed inset-y-0 left-0 z-30 flex flex-col border-r border-[#DEDBD1] bg-[#FDF8EC] px-3 py-4 transition-[width] duration-200 ease-out ${
-          expanded ? "w-[256px]" : "w-[68px]"
+          isOpen ? "w-[256px]" : "w-[68px]"
         }`}
       >
-        <Link
-          to="/dashboard"
-          aria-label="ClauseGraph home"
-          className="mb-5 grid h-11 min-w-0 grid-cols-[42px_minmax(0,1fr)] items-center text-[#082738]"
-        >
-          <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-[#082738]">
-            <CoastalRailMark />
-          </span>
-          <span
-            className={`font-editorial min-w-0 truncate pl-2.5 text-xl transition-opacity duration-150 ${
-              expanded ? "opacity-100" : "pointer-events-none opacity-0"
-            }`}
+        <div className="mb-5 flex h-11 min-w-0 items-center justify-between gap-2">
+          <Link
+            to="/dashboard"
+            aria-label="ClauseGraph home"
+            className="grid min-w-0 flex-1 grid-cols-[42px_minmax(0,1fr)] items-center text-[#082738]"
           >
-            ClauseGraph
-          </span>
-        </Link>
+            <span className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-full bg-[#082738]">
+              <CoastalRailMark />
+            </span>
+            <span
+              className={`font-editorial min-w-0 truncate pl-2.5 text-xl transition-opacity duration-150 ${
+                isOpen ? "opacity-100" : "pointer-events-none opacity-0"
+              }`}
+            >
+              ClauseGraph
+            </span>
+          </Link>
+
+          {isOpen && (
+            <button
+              type="button"
+              onClick={togglePin}
+              aria-pressed={pinned}
+              aria-label={pinned ? "Unpin sidebar" : "Pin sidebar"}
+              title={pinned ? "Unpin sidebar" : "Pin sidebar"}
+              className={`grid h-9 w-9 shrink-0 place-items-center rounded-full border transition-colors cursor-pointer ${
+                pinned
+                  ? "border-[#082738]/25 bg-[#C7E3DE] text-[#082738]"
+                  : "border-[#DEDBD1] bg-[#EEEBE5]/70 text-[#082738] hover:bg-[#C4E0EB]"
+              }`}
+            >
+              <Pin className={`h-4 w-4 ${pinned ? "rotate-0" : "rotate-45"}`} strokeWidth={1.85} />
+            </button>
+          )}
+        </div>
 
         <nav className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto no-scrollbar py-1">
-          <RailLink item={DASHBOARD_ITEM} expanded={expanded} />
+          <RailLink item={DASHBOARD_ITEM} expanded={isOpen} />
 
           {NAV_GROUPS.map((group) => (
             <CollapsibleNavSection
               key={group.title}
               group={group}
-              expanded={expanded}
+              expanded={isOpen}
               isOpen={Boolean(openSections[group.title])}
               onToggle={() => toggleSection(group.title)}
             />
           ))}
 
           <div className="mt-2 border-t border-[#DEDBD1] pt-2">
-            <RailLink item={ACTION_PLANS_ITEM} expanded={expanded} />
+            <RailLink item={ACTION_PLANS_ITEM} expanded={isOpen} />
+            <RailLink item={DOCS_ITEM} expanded={isOpen} />
           </div>
         </nav>
 
         <div className="mt-auto shrink-0 border-t border-[#DEDBD1] pt-2">
           <CollapsibleNavSection
             group={SETTINGS_GROUP}
-            expanded={expanded}
+            expanded={isOpen}
             isOpen={Boolean(openSections[SETTINGS_GROUP.title])}
             onToggle={() => toggleSection(SETTINGS_GROUP.title)}
           />
+
+          <button
+            type="button"
+            onClick={togglePin}
+            aria-pressed={pinned}
+            aria-label={pinned ? "Pinned Open" : "Pin Sidebar"}
+            title={pinned ? "Unpin sidebar" : "Pin sidebar"}
+            className={`mt-2 grid min-h-[44px] w-full min-w-0 grid-cols-[42px_minmax(0,1fr)] items-center rounded-full border text-sm font-medium transition-colors duration-150 cursor-pointer ${
+              pinned
+                ? "border-[#082738]/25 bg-[#C7E3DE] text-[#082738] hover:bg-[#C7E3DE]/85"
+                : "border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] hover:bg-[#C4E0EB]/60"
+            }`}
+          >
+            <span className="grid h-[42px] w-[42px] shrink-0 place-items-center">
+              <Pin className={`h-[17px] w-[17px] ${pinned ? "rotate-0" : "rotate-45"}`} strokeWidth={1.85} />
+            </span>
+            <span
+              className={`min-w-0 truncate pr-3 text-left transition-opacity duration-150 ${
+                isOpen ? "opacity-100" : "pointer-events-none opacity-0"
+              }`}
+            >
+              {pinned ? "Pinned Open" : "Pin Sidebar"}
+            </span>
+          </button>
         </div>
       </aside>
     </div>
@@ -398,6 +486,7 @@ export function MobileSidebarDrawer({
 
           <div className="mt-2 border-t border-[#DEDBD1] pt-2">
             <RailLink item={ACTION_PLANS_ITEM} expanded onNavigate={onClose} />
+            <RailLink item={DOCS_ITEM} expanded onNavigate={onClose} />
           </div>
         </nav>
 

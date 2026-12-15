@@ -319,6 +319,9 @@ function Landing() {
             <a href="#plans" className="px-1 py-1 transition-opacity hover:opacity-75">
               Plans
             </a>
+            <Link to="/docs" className="px-1 py-1 transition-opacity hover:opacity-75">
+              Docs
+            </Link>
           </nav>
 
           {/* Right controls: two 48px cream circles on >= 640px + menu button < 640px */}
@@ -371,6 +374,13 @@ function Landing() {
                 {item.label}
               </a>
             ))}
+            <Link
+              to="/docs"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex min-h-[48px] items-center rounded-2xl px-4 text-base font-medium text-[#082738] hover:bg-[#EEEBE5]"
+            >
+              Docs
+            </Link>
             <Link
               to="/auth"
               onClick={() => setMobileMenuOpen(false)}
@@ -978,6 +988,11 @@ function Landing() {
                   <a href="#plans" className="hover:underline underline-offset-4">
                     Plans
                   </a>
+                </li>
+                <li>
+                  <Link to="/docs" className="hover:underline underline-offset-4">
+                    Product &amp; Technical Docs
+                  </Link>
                 </li>
               </ul>
             </div>

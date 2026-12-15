@@ -47,10 +47,10 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <TopBar onOpenMobileNav={() => setMobileNavOpen(true)} />
                 <PlanStatusBanner />
 
-                <main className="flex-1 px-4 py-6 sm:px-6 md:px-8 lg:px-10 lg:py-8">
+                <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
                   <div
                     key={pathname}
-                    className="mx-auto w-full max-w-[1200px]"
+                    className="mx-auto w-full max-w-[1360px]"
                   >
                     {children}
                   </div>

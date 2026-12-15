@@ -948,7 +948,7 @@ function Dashboard() {
             {/* ── Main Dual Workbench: Topology Graph (Left) & Risk Watchlist (Right) ── */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
               {/* Left: Interactive Topological Graph Medallion */}
-              <div className="lg:col-span-7 relative z-20 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col">
+              <div className="lg:col-span-7 relative z-10 rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col">
                 <div className="border-b border-[#DEDBD1] pb-4">
                   <h2 className="font-editorial text-xl text-[#082738]">
                     Regulatory-Contract Portfolio Topology
@@ -1110,9 +1110,9 @@ function Dashboard() {
             </div>
 
             {/* ── Twin Columns: Federal Register Live Radar (Left) & Audit Trail Ledger (Right) ── */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 items-start">
               {/* Left: Federal Register Live Feed */}
-              <div className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 space-y-4">
+              <div className="min-w-0 rounded-[28px] border border-[#DEDBD1] bg-[#FDF8EC] p-4 sm:p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DEDBD1] pb-4">
                   <div className="flex items-center gap-2">
                     <Globe className="h-4 w-4 text-[#082738]" />
@@ -1165,14 +1165,14 @@ function Dashboard() {
                     No active federal register items detected at this moment.
                   </div>
                 ) : fedViewMode === "table" ? (
-                  <div className="overflow-x-auto rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC]">
-                    <table className="w-full text-left text-xs">
+                  <div className="rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC] overflow-hidden">
+                    <table className="w-full table-fixed text-left text-xs">
                       <thead>
                         <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5] text-xs font-medium text-[#082738]">
-                          <th className="px-4 py-3">Document</th>
-                          <th className="px-3 py-3">Type</th>
-                          <th className="px-3 py-3">Published</th>
-                          <th className="px-4 py-3 text-right">Test</th>
+                          <th className="px-3 py-2.5">Document</th>
+                          <th className="w-[136px] sm:w-[154px] px-2 py-2.5">Type</th>
+                          <th className="hidden sm:table-cell w-[86px] px-2 py-2.5">Published</th>
+                          <th className="w-[88px] px-2.5 py-2.5 text-right">Test</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#DEDBD1] text-xs">
@@ -1181,29 +1181,35 @@ function Dashboard() {
                             key={doc.document_number}
                             className="group hover:bg-[#EEEBE5]/50 transition-colors"
                           >
-                            <td className="px-4 py-3 max-w-[220px]">
-                              <span className="font-medium text-[#082738] truncate block leading-snug">
+                            <td className="px-3 py-2.5 min-w-0">
+                              <span
+                                title={doc.title}
+                                className="font-medium text-[#082738] truncate block leading-snug"
+                              >
                                 {doc.title}
                               </span>
                             </td>
 
-                            <td className="px-3 py-3 whitespace-nowrap">
-                              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#C7E3DE] text-[#082738]">
-                                {doc.type ?? "RULE"}
+                            <td className="px-2 py-2.5">
+                              <span
+                                title={doc.type ?? "RULE"}
+                                className="inline-flex max-w-full items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#C7E3DE] text-[#082738]"
+                              >
+                                <span className="truncate">{doc.type ?? "RULE"}</span>
                               </span>
                             </td>
 
-                            <td className="px-3 py-3 whitespace-nowrap text-[#082738]/70 font-mono text-[11px]">
+                            <td className="hidden sm:table-cell px-2 py-2.5 whitespace-nowrap text-[#082738]/70 font-mono text-[11px]">
                               {doc.publication_date}
                             </td>
 
-                            <td className="px-4 py-3 whitespace-nowrap text-right">
+                            <td className="px-2.5 py-2.5 whitespace-nowrap text-right">
                               <Link
                                 to="/simulate"
-                                className="coastal-pill-outline min-h-[34px] px-3 text-xs inline-flex items-center gap-1"
+                                className="coastal-pill-outline min-h-[30px] px-2.5 py-1 text-xs inline-flex items-center justify-center gap-1"
                               >
                                 Test
-                                <ArrowUpRight className="h-3 w-3" />
+                                <ArrowUpRight className="h-3 w-3 shrink-0" />
                               </Link>
                             </td>
                           </tr>
@@ -1247,7 +1253,7 @@ function Dashboard() {
               </div>
 
               {/* Right: Recent Forensic Audit Runs */}
-              <div className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 space-y-4">
+              <div className="min-w-0 rounded-[28px] border border-[#DEDBD1] bg-[#FDF8EC] p-4 sm:p-5 space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DEDBD1] pb-4">
                   <div className="flex items-center gap-2">
                     <ListChecks className="h-4 w-4 text-[#082738]" />
@@ -1300,15 +1306,15 @@ function Dashboard() {
                     No simulations executed yet. Run your first simulation to generate an immutable forensic record.
                   </div>
                 ) : runsViewMode === "table" ? (
-                  <div className="overflow-x-auto rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC]">
-                    <table className="w-full text-left text-xs">
+                  <div className="rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC] overflow-hidden">
+                    <table className="w-full table-fixed text-left text-xs">
                       <thead>
                         <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5] text-xs font-medium text-[#082738]">
-                          <th className="px-4 py-3">Execution &amp; Trigger</th>
-                          <th className="px-3 py-3">Mode</th>
-                          <th className="px-3 py-3">Impacted</th>
-                          <th className="px-3 py-3">Exposure</th>
-                          <th className="px-4 py-3 text-right">Inspect</th>
+                          <th className="px-3 py-2.5">Execution &amp; Trigger</th>
+                          <th className="w-[96px] sm:w-[102px] px-2 py-2.5">Mode</th>
+                          <th className="hidden sm:table-cell w-[66px] px-2 py-2.5">Impacted</th>
+                          <th className="w-[62px] sm:w-[68px] px-2 py-2.5">Exposure</th>
+                          <th className="w-[98px] px-2.5 py-2.5 text-right">Inspect</th>
                         </tr>
                       </thead>
                       <tbody className="divide-y divide-[#DEDBD1] text-xs">
@@ -1322,6 +1328,7 @@ function Dashboard() {
                               exposure += contractsById.get(i.contract_id)?.value ?? 0;
                             });
                           }
+                          const runTitle = r.result.summary || r.input_regulation_text || "Simulation Run";
 
                           return (
                             <tr
@@ -1329,37 +1336,40 @@ function Dashboard() {
                               onClick={() => setSelectedRunForModal(r)}
                               className="group hover:bg-[#EEEBE5]/50 transition-colors cursor-pointer"
                             >
-                              <td className="px-4 py-3 max-w-[200px]">
-                                <span className="font-medium text-[#082738] truncate block leading-snug">
-                                  {r.result.summary || r.input_regulation_text || "Simulation Run"}
+                              <td className="px-3 py-2.5 min-w-0">
+                                <span
+                                  title={runTitle}
+                                  className="font-medium text-[#082738] truncate block leading-snug"
+                                >
+                                  {runTitle}
                                 </span>
                               </td>
 
-                              <td className="px-3 py-3 whitespace-nowrap">
-                                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#F4E5C3] text-[#082738]">
-                                  {r.run_type.replace('_', ' ')}
+                              <td className="px-2 py-2.5">
+                                <span className="inline-flex max-w-full items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#F4E5C3] text-[#082738]">
+                                  <span className="truncate">{r.run_type.replace('_', ' ')}</span>
                                 </span>
                               </td>
 
-                              <td className="px-3 py-3 whitespace-nowrap text-[#082738] font-medium">
+                              <td className="hidden sm:table-cell px-2 py-2.5 whitespace-nowrap text-[#082738] font-medium">
                                 {impactCount} inst.
                               </td>
 
-                              <td className="px-3 py-3 whitespace-nowrap font-mono font-medium text-[#082738]">
+                              <td className="px-2 py-2.5 whitespace-nowrap font-mono font-medium text-[#082738]">
                                 {formatUSD(exposure)}
                               </td>
 
-                              <td className="px-4 py-3 whitespace-nowrap text-right">
+                              <td className="px-2.5 py-2.5 whitespace-nowrap text-right">
                                 <button
                                   type="button"
                                   onClick={(e) => {
                                     e.stopPropagation();
                                     setSelectedRunForModal(r);
                                   }}
-                                  className="coastal-pill-outline min-h-[34px] px-3 text-xs inline-flex items-center gap-1 cursor-pointer"
+                                  className="coastal-pill-outline min-h-[30px] px-2.5 py-1 text-xs inline-flex items-center justify-center gap-1 cursor-pointer"
                                 >
                                   Inspect
-                                  <ArrowRight className="h-3 w-3" />
+                                  <ArrowRight className="h-3 w-3 shrink-0" />
                                 </button>
                               </td>
                             </tr>
