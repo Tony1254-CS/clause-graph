@@ -31,7 +31,7 @@ export default defineConfig({
   server: {
     host: "0.0.0.0",
     watch: {
-      ignored: ["**/recordings/**", "**/*.webm"],
+      ignored: ["**/recordings/**", "**/*.webm", "**/.output/**"],
     },
     allowedHosts,
   },

@@ -302,10 +302,10 @@ function Landing() {
             </span>
           </Link>
 
-          {/* Centered Nav Pill (desktop / tablet >= 640px) */}
+          {/* Centered Nav Pill (desktop / tablet >= 768px) */}
           <nav
             aria-label="Primary"
-            className="on-navy hidden h-12 items-center gap-4 rounded-full bg-[#082738] px-8 text-base font-normal text-[#FDF8EC] sm:inline-flex"
+            className="on-navy hidden h-12 items-center gap-3 rounded-full bg-[#082738] px-5 text-base font-normal text-[#FDF8EC] md:inline-flex lg:gap-4 lg:px-8"
           >
             <a href="#top" className="px-1 py-1 transition-opacity hover:opacity-75">
               Home
@@ -319,6 +319,9 @@ function Landing() {
             <a href="#plans" className="px-1 py-1 transition-opacity hover:opacity-75">
               Plans
             </a>
+            <Link to="/docs" className="px-1 py-1 transition-opacity hover:opacity-75">
+              Docs
+            </Link>
           </nav>
 
           {/* Right controls: two 48px cream circles on >= 640px + menu button < 640px */}
@@ -342,7 +345,7 @@ function Landing() {
               onClick={() => setMobileMenuOpen((v) => !v)}
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
-              className="on-navy grid h-12 w-12 place-items-center rounded-full bg-[#082738] text-[#FDF8EC] cursor-pointer sm:hidden"
+              className="on-navy grid h-12 w-12 place-items-center rounded-full bg-[#082738] text-[#FDF8EC] cursor-pointer md:hidden"
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -353,7 +356,7 @@ function Landing() {
         {mobileMenuOpen && (
           <nav
             aria-label="Mobile navigation"
-            className="mx-auto mt-4 flex max-w-[1280px] flex-col gap-1 rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-3 sm:hidden"
+            className="mx-auto mt-4 flex max-w-[1280px] flex-col gap-1 rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-3 md:hidden"
           >
             {[
               { label: "Home", href: "#top" },
@@ -371,6 +374,13 @@ function Landing() {
                 {item.label}
               </a>
             ))}
+            <Link
+              to="/docs"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex min-h-[48px] items-center rounded-2xl px-4 text-base font-medium text-[#082738] hover:bg-[#EEEBE5]"
+            >
+              Documentation
+            </Link>
             <Link
               to="/auth"
               onClick={() => setMobileMenuOpen(false)}

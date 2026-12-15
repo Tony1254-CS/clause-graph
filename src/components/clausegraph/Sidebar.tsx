@@ -3,6 +3,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   LayoutDashboard,
   FileText,
+  BookOpen,
   Rss,
   Zap,
   ListChecks,
@@ -29,6 +30,7 @@ type NavItem = {
   label: string;
   icon: LucideIcon;
   to:
+    | "/docs"
     | "/dashboard"
     | "/contracts"
     | "/feed"
@@ -90,6 +92,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { label: "Background Jobs", icon: Activity, to: "/jobs", match: "/jobs" },
       { label: "Sources & Backups", icon: Database, to: "/legal-sources", match: "/legal-sources" },
+      { label: "Documentation", icon: BookOpen, to: "/docs", match: "/docs" },
     ],
   },
 ];
