@@ -1,6 +1,6 @@
 import { useMemo, useState, useEffect } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
+import { useQuery, useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
 import {
@@ -26,7 +26,7 @@ import { AppShell } from "@/components/clausegraph/AppShell";
 import { GraphMedallion } from "@/components/clausegraph/GraphMedallion";
 import { SupplyChainGraph } from "@/components/clausegraph/SupplyChainGraph";
 import { ComplianceCodePanel } from "@/components/clausegraph/ComplianceCodePanel";
-import { contractsQuery, regulationsQuery, formatUSD } from "@/data/queries";
+import { contractsQuery, regulationsQuery, simulationRunsQuery, formatUSD } from "@/data/queries";
 import { simulateImpact } from "@/lib/simulate.functions";
 import type { ClauseEvidence, ImpactEntry, Severity, SimulationResult } from "@/lib/simulate-types";
 import {
@@ -222,6 +222,12 @@ function SimulatePage() {
   const [portStatus, setPortStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
   const [portResult, setPortResult] = useState<SimulationResult | null>(null);
   const [portError, setPortError] = useState<string | null>(null);
+  /** When a stored result is on screen, the time it was made. */
+  const [portSavedAt, setPortSavedAt] = useState<string | null>(null);
+  const { data: savedRuns } = useQuery(simulationRunsQuery);
+  const lastSavedRun = savedRuns?.find(
+    (run) => run.run_type !== "supply_chain" && !run.result.fallback && run.result.impacts?.length,
+  );
   const [portViewMode, setPortViewMode] = useState<"table" | "cards">("table");
   const [severityFilter, setSeverityFilter] = useState<"all" | Severity>("all");
 
@@ -362,6 +368,16 @@ function SimulatePage() {
     setActiveScenarioId(preset.id);
   }
 
+  function handleOpenSavedRun() {
+    if (!lastSavedRun) return;
+    setText(lastSavedRun.input_regulation_text);
+    setActiveScenarioId(null);
+    setPortError(null);
+    setPortResult(lastSavedRun.result);
+    setPortSavedAt(lastSavedRun.created_at);
+    setPortStatus("done");
+  }
+
   // Execute Direct Portfolio Simulation
   async function handleSimulatePortfolio(textInput?: string) {
     const targetText = (textInput || text).trim();
@@ -369,6 +385,7 @@ function SimulatePage() {
     setPortStatus("loading");
     setPortError(null);
     setPortResult(null);
+    setPortSavedAt(null);
     const startedAt = Date.now();
     try {
       const res = await runSimulate({ data: { regulationText: targetText } });
@@ -787,6 +804,11 @@ function SimulatePage() {
                       <span className="font-mono text-[11px] font-medium text-[#082738] border border-[#DEDBD1] rounded-full px-2.5 py-0.5 bg-[#C7E3DE]">
                         AI-generated analysis
                       </span>
+                      {portSavedAt && (
+                        <span className="font-mono text-[11px] font-medium text-[#082738] border border-[#DEDBD1] rounded-full px-2.5 py-0.5 bg-[#EEEBE5]">
+                          Saved {new Date(portSavedAt).toLocaleDateString("en-US")}
+                        </span>
+                      )}
                     </div>
                   </div>
 
@@ -918,6 +940,15 @@ function SimulatePage() {
                     Click a preset scenario above or paste statutory text to compute direct
                     contractual blast radius.
                   </p>
+                  {lastSavedRun && (
+                    <button
+                      type="button"
+                      onClick={handleOpenSavedRun}
+                      className="coastal-pill-btn mt-5 px-4 py-2 text-[13px] font-medium min-h-[44px] cursor-pointer"
+                    >
+                      Open the last saved result
+                    </button>
+                  )}
                   <button
                     type="button"
                     onClick={() => handleSelectPreset(PRESET_SCENARIOS[0])}
