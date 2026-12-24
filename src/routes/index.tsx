@@ -316,9 +316,9 @@ function Landing() {
             <a href="#workflow" className="px-1 py-1 transition-opacity hover:opacity-75">
               Workflow
             </a>
-            <a href="#plans" className="px-1 py-1 transition-opacity hover:opacity-75">
-              Plans
-            </a>
+            <Link to="/pricing" className="px-1 py-1 transition-opacity hover:opacity-75">
+              Pricing
+            </Link>
             <Link to="/docs" className="px-1 py-1 transition-opacity hover:opacity-75">
               Docs
             </Link>
@@ -362,7 +362,6 @@ function Landing() {
               { label: "Home", href: "#top" },
               { label: "Explore", href: "#capabilities" },
               { label: "Workflow", href: "#workflow" },
-              { label: "Plans", href: "#plans" },
               { label: "FAQ", href: "#faq" },
             ].map((item) => (
               <a
@@ -374,6 +373,13 @@ function Landing() {
                 {item.label}
               </a>
             ))}
+            <Link
+              to="/pricing"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex min-h-[48px] items-center rounded-2xl px-4 text-base font-medium text-[#082738] hover:bg-[#EEEBE5]"
+            >
+              Pricing
+            </Link>
             <Link
               to="/docs"
               onClick={() => setMobileMenuOpen(false)}
@@ -472,6 +478,10 @@ function Landing() {
                 </Link>
                 <Link to="/auth" className="coastal-pill-outline">
                   1-Click Demo
+                </Link>
+                <Link to="/pricing" className="coastal-pill-outline">
+                  View pricing
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
               </div>
             </div>
@@ -985,9 +995,9 @@ function Landing() {
                   </a>
                 </li>
                 <li>
-                  <a href="#plans" className="hover:underline underline-offset-4">
-                    Plans
-                  </a>
+                  <Link to="/pricing" className="hover:underline underline-offset-4">
+                    Pricing
+                  </Link>
                 </li>
               </ul>
             </div>
