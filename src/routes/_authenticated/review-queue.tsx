@@ -186,7 +186,8 @@ function ReviewQueuePage() {
       const updated = await assignTaskAction({
         data: {
           taskId,
-          assigneeId: isClaim ? undefined : null,
+          // Leaving it out assigns the task to the signed-in user.
+          ...(isClaim ? {} : { assigneeId: null }),
         },
       });
       setTasks((prev) => prev.map((t) => (t.id === taskId ? updated : t)));

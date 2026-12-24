@@ -13,6 +13,7 @@ const migrations = [
   "supabase/migrations/20260726140000_legal_doc_versioning_and_backups.sql",
   "supabase/migrations/20260726150000_organization_compliance_profile.sql",
   "supabase/migrations/20261215000000_workspace_invitations.sql",
+  "supabase/migrations/20261225120000_blind_backtest_and_live_sources.sql",
 ];
 try {
   await client.connect();
@@ -40,7 +41,12 @@ try {
     }
   }
 } catch (e) {
-  console.error("Database migration failed:", e.message || e.code || "Cannot connect to PostgreSQL. Check DATABASE_URL and start the database.");
+  console.error(
+    "Database migration failed:",
+    e.message ||
+      e.code ||
+      "Cannot connect to PostgreSQL. Check DATABASE_URL and start the database.",
+  );
   process.exitCode = 1;
 } finally {
   await client.end();

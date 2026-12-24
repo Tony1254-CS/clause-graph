@@ -1,7 +1,8 @@
 import { useState, useMemo, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { createFileRoute } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
+import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
 import {
   ShieldAlert,
   Search,
@@ -21,7 +22,8 @@ import {
   Sparkles,
 } from "lucide-react";
 import { AppShell } from "@/components/clausegraph/AppShell";
-import { BacktestCard } from "@/components/clausegraph/BacktestCard";
+import { BacktestCard, BACKTEST_TOTALS_KEY } from "@/components/clausegraph/BacktestCard";
+import { getBacktestTotalsFn } from "@/lib/backtest.functions";
 import { backtestCasesQuery, type BacktestCaseRow, formatUSD } from "@/data/queries";
 import { RouteError } from "@/components/clausegraph/RouteError";
 
@@ -52,6 +54,11 @@ export const Route = createFileRoute("/_authenticated/backtest")({
 
 function BacktestPage() {
   const { data: cases } = useSuspenseQuery(backtestCasesQuery);
+  const fetchTotals = useServerFn(getBacktestTotalsFn);
+  const { data: totals } = useQuery({
+    queryKey: BACKTEST_TOTALS_KEY,
+    queryFn: () => fetchTotals(),
+  });
   const [viewMode, setViewMode] = useState<"table" | "grid">("table");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCase, setSelectedCase] = useState<BacktestCaseRow | null>(null);
@@ -113,8 +120,13 @@ function BacktestPage() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#DEDBD1]">
           <div>
             <h1 className="font-editorial text-[28px] sm:text-[34px] leading-[1.12] tracking-tight text-[#082738]">
-              Real Enforcement, Reconstructed Live
+              Would it have caught the real cases?
             </h1>
+            <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-[#082738]/75">
+              Each case starts from a real fine. We wrote a contract that repeats the same mistakes,
+              mixed them with safe clauses, and removed the company name and the outcome before the
+              engine reads it.
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
@@ -162,10 +174,19 @@ function BacktestPage() {
 
           <div className="rounded-[12px] border border-[#DEDBD1] bg-[#C7E3DE] p-5">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-medium text-[#082738]/80">Model accuracy</span>
+              <span className="text-[12px] font-medium text-[#082738]/80">
+                Your blind test score
+              </span>
               <Sparkles className="h-4 w-4 text-[#082738]" />
             </div>
-            <div className="mt-2 stat-number text-[28px] text-[#082738]">Not measured</div>
+            <div className="mt-2 stat-number text-[28px] text-[#082738]">
+              {totals?.cases ? `${totals.caught} / ${totals.risky}` : "Not run"}
+            </div>
+            <p className="mt-1 text-[12px] text-[#082738]/75">
+              {totals?.cases
+                ? `risky clauses caught, ${totals.falseAlarms} of ${totals.safe} safe ones flagged by mistake`
+                : "Run a case to see how many risky clauses it catches"}
+            </p>
           </div>
         </div>
 

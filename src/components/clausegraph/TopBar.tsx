@@ -13,7 +13,12 @@ import {
   FileText,
   Menu,
 } from "lucide-react";
-import { profileQuery, contractsQuery } from "@/data/queries";
+import {
+  profileQuery,
+  contractsQuery,
+  regulationsQuery,
+  simulationRunsQuery,
+} from "@/data/queries";
 import { signOut } from "@/lib/auth-client";
 import { useCopilot } from "./CopilotContext";
 import { NotificationBell } from "./NotificationBell";
@@ -43,6 +48,43 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
 
+  async function exportDossier() {
+    toast.info("Preparing the risk report...");
+    try {
+      const [allContracts, laws, runs] = await Promise.all([
+        queryClient.fetchQuery(contractsQuery),
+        queryClient.fetchQuery(regulationsQuery),
+        queryClient.fetchQuery(simulationRunsQuery),
+      ]);
+      const byId = new Map(allContracts.map((c) => [c.id, c]));
+      const latest = runs.find((r) => r.run_type !== "supply_chain");
+      generateExecutiveComplianceDossier({
+        orgName,
+        contractCount: allContracts.length,
+        totalValuation: allContracts.reduce((sum, c) => sum + (Number(c.value) || 0), 0),
+        frameworkCount: laws.length,
+        checkedOn: latest?.created_at,
+        findings: (latest?.result.impacts ?? []).flatMap((i) => {
+          const c = byId.get(i.contract_id);
+          return c
+            ? [
+                {
+                  contractName: c.name,
+                  counterparty: c.counterparty,
+                  value: Number(c.value) || 0,
+                  severity: i.severity,
+                  clause: i.clauses?.map((x) => x.text).join(" / "),
+                  suggestedWording: i.suggested_amendment,
+                },
+              ]
+            : [];
+        }),
+      });
+    } catch {
+      toast.error("The report could not be created. Please try again.");
+    }
+  }
+
   useEffect(() => {
     function onDoc(e: MouseEvent) {
       if (!menuRef.current) return;
@@ -60,15 +102,7 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
       setRedlineModalOpen(true);
     }
     function handleExportDossier() {
-      toast.info("Generating Board Compliance Dossier...");
-      void generateExecutiveComplianceDossier({
-        orgName,
-        contractCount,
-        totalValuation: contracts?.reduce((sum, c) => sum + c.value, 0) ?? 0,
-        frameworkCount: new Set(
-          contracts?.flatMap((c) => c.clauses.flatMap((cl) => cl.linked_regs)) ?? [],
-        ).size,
-      }).catch(() => toast.error("Could not generate the workspace snapshot."));
+      void exportDossier();
     }
 
     window.addEventListener("clausegraph:open_shock_modal", handleOpenShock);
@@ -152,17 +186,9 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
           <button
             type="button"
             onClick={() => {
-              toast.info("Generating Board Compliance Dossier...");
-              void generateExecutiveComplianceDossier({
-                orgName,
-                contractCount,
-                totalValuation: contracts?.reduce((sum, c) => sum + c.value, 0) ?? 0,
-                frameworkCount: new Set(
-                  contracts?.flatMap((c) => c.clauses.flatMap((cl) => cl.linked_regs)) ?? [],
-                ).size,
-              }).catch(() => toast.error("Could not generate the workspace snapshot."));
+              void exportDossier();
             }}
-            title="Export Board Compliance Dossier (PDF)"
+            title="Download the risk report (PDF)"
             className="hidden lg:inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#FDF8EC] px-4 py-2 text-sm font-medium text-[#082738] transition-opacity hover:opacity-85 cursor-pointer"
           >
             <FileText className="h-4 w-4" strokeWidth={1.75} />

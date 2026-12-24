@@ -1,110 +1,114 @@
 import { jsPDF } from "jspdf";
+import type { Severity } from "./simulate-types";
 
-export interface DossierData {
-  orgName?: string;
-  totalValuation?: number;
-  contractCount?: number;
-  frameworkCount?: number;
-  healthScore?: number;
-  totalExposure?: number;
-}
+export type DossierFinding = {
+  contractName: string;
+  counterparty: string;
+  value: number;
+  severity: Severity;
+  clause?: string;
+  suggestedWording: string;
+};
 
-export function buildDossierSnapshot(data: DossierData, generatedAt = new Date().toISOString()) {
-  const observed = (value: number | undefined) =>
-    value !== undefined && Number.isFinite(value) && value >= 0 ? value : null;
-  return {
-    orgName: data.orgName || "Workspace",
-    generatedAt,
-    totalValuation: observed(data.totalValuation),
-    contractCount: observed(data.contractCount),
-    frameworkCount: observed(data.frameworkCount),
-    healthScore: observed(data.healthScore),
-    totalExposure: observed(data.totalExposure),
-  };
-}
+export type DossierData = {
+  orgName: string;
+  contractCount: number;
+  totalValuation: number;
+  frameworkCount: number;
+  /** Findings of the latest simulation. Empty when none has been run. */
+  findings: DossierFinding[];
+  checkedOn?: string;
+};
 
-export async function createDossierPdf(data: DossierData = {}) {
-  const snapshot = buildDossierSnapshot(data);
-  const canonical = JSON.stringify(snapshot);
-  const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(canonical));
-  const digest = Array.from(new Uint8Array(bytes), (b) => b.toString(16).padStart(2, "0")).join("");
+const LEFT = 15;
+const WIDTH = 180;
+const PAGE_END = 272;
+const NAVY: [number, number, number] = [8, 39, 56];
+const MUTED: [number, number, number] = [90, 104, 114];
+
+const usd = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
+const longDate = (d: Date) =>
+  d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+
+/** Builds a PDF from the workspace's own contracts and latest simulation. */
+export function buildComplianceDossier(data: DossierData): jsPDF {
   const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-  doc.setProperties({
-    title: "ClauseGraph workspace snapshot",
-    subject: canonical,
-    keywords: `snapshot-sha256:${digest}`,
-  });
-  doc.setFillColor(253, 248, 236);
-  doc.rect(0, 0, 210, 297, "F");
-  doc.setFillColor(189, 225, 245);
-  doc.rect(0, 0, 210, 42, "F");
-  doc.setTextColor(8, 39, 56);
-  doc.setFont("times", "normal");
-  doc.setFontSize(23);
-  doc.text("ClauseGraph workspace snapshot", 16, 21);
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(9);
-  doc.text("Operational data for review. Not a legal opinion or compliance certification.", 16, 31);
-  doc.setFontSize(14);
-  doc.text(doc.splitTextToSize(snapshot.orgName, 175), 16, 55);
-  doc.setFontSize(9);
-  doc.text(`Generated: ${snapshot.generatedAt}`, 16, 65);
-  const money = (v: number | null) =>
-    v === null
-      ? "Not measured"
-      : new Intl.NumberFormat("en-US", {
-          style: "currency",
-          currency: "USD",
-          maximumFractionDigits: 0,
-        }).format(v);
-  const rows = [
-    [
-      "Contracts in this workspace",
-      snapshot.contractCount === null ? "Not measured" : String(snapshot.contractCount),
-    ],
-    ["Portfolio valuation", money(snapshot.totalValuation)],
-    [
-      "Regulations linked by stored clauses",
-      snapshot.frameworkCount === null ? "Not measured" : String(snapshot.frameworkCount),
-    ],
-    ["Observed exposure", money(snapshot.totalExposure)],
-    [
-      "Observed review score",
-      snapshot.healthScore === null ? "Not measured" : `${snapshot.healthScore}%`,
-    ],
-  ];
-  let y = 81;
-  for (const [label, value] of rows) {
-    doc.setDrawColor(222, 219, 209);
-    doc.line(16, y + 7, 194, y + 7);
-    doc.text(label, 16, y);
-    doc.setFont("helvetica", "bold");
-    doc.text(value, 192, y, { align: "right" });
-    doc.setFont("helvetica", "normal");
-    y += 15;
-  }
-  doc.text(
-    doc.splitTextToSize(
-      "Missing measurements remain unmeasured. This export contains no inferred legal findings, sample exposures, or claims that a document has passed legal review.",
-      176,
-    ),
-    16,
-    165,
+  let y = 20;
+
+  // jsPDF's built-in fonts only cover Latin text.
+  const clean = (text: string) =>
+    text
+      .replace(/[‘’]/g, "'")
+      .replace(/[“”]/g, '"')
+      .replace(/[\u2010-\u2015]/g, "-")
+      .replace(/[^\x20-\x7e\u00a0-\u00ff]/g, " ");
+  const write = (
+    text: string,
+    size: number,
+    opts: { bold?: boolean; color?: [number, number, number]; gap?: number } = {},
+  ) => {
+    doc.setFont("helvetica", opts.bold ? "bold" : "normal");
+    doc.setFontSize(size);
+    doc.setTextColor(...(opts.color ?? NAVY));
+    const lineHeight = size * 0.46;
+    for (const line of doc.splitTextToSize(clean(text), WIDTH) as string[]) {
+      if (y + lineHeight > PAGE_END) {
+        doc.addPage();
+        y = 20;
+      }
+      doc.text(line, LEFT, y);
+      y += lineHeight;
+    }
+    y += opts.gap ?? 2;
+  };
+
+  write("Contract risk report", 20, { bold: true, gap: 1 });
+  write(`${data.orgName} | ${longDate(new Date())}`, 10, { color: MUTED, gap: 8 });
+
+  const atRisk = data.findings.reduce((sum, f) => sum + f.value, 0);
+  write(
+    `${data.contractCount} contracts worth ${usd(data.totalValuation)}, checked against ${data.frameworkCount} laws.`,
+    11,
   );
-  doc.setFontSize(9);
-  doc.text("SHA-256 of the snapshot data below (integrity only)", 16, 190);
-  doc.setFontSize(7);
-  doc.text(digest, 16, 198);
-  doc.text(doc.splitTextToSize(canonical, 176), 16, 211);
-  doc.setFontSize(8);
-  doc.text("A checksum is not a digital signature or an independent audit attestation.", 16, 267);
-  doc.text("ClauseGraph | Workspace-scoped operational snapshot", 16, 282);
-  return { doc, snapshot, digest };
+  if (!data.checkedOn) {
+    write("No simulation has been run yet, so there are no findings to report.", 11);
+  } else if (data.findings.length === 0) {
+    write(`The simulation of ${longDate(new Date(data.checkedOn))} found no contract at risk.`, 11);
+  } else {
+    write(
+      `The simulation of ${longDate(new Date(data.checkedOn))} found ${data.findings.length} of them at risk, worth ${usd(atRisk)}.`,
+      11,
+      { gap: 8 },
+    );
+    for (const f of data.findings) {
+      write(`${f.contractName} (${f.counterparty})`, 12, { bold: true, gap: 0.5 });
+      write(`${f.severity.toUpperCase()} risk | ${usd(f.value)}`, 9, { color: MUTED });
+      if (f.clause) write(`Clause: "${f.clause}"`, 10);
+      write(`Suggested wording: ${f.suggestedWording}`, 10, { gap: 7 });
+    }
+  }
+  write(
+    "Drafted by software from the stored contract text. A lawyer should review it before use.",
+    8,
+    {
+      color: MUTED,
+    },
+  );
+
+  const pages = doc.getNumberOfPages();
+  for (let page = 1; page <= pages; page++) {
+    doc.setPage(page);
+    doc.setFontSize(8);
+    doc.setTextColor(...MUTED);
+    doc.text(`ClauseGraph | Page ${page} of ${pages}`, LEFT, 287);
+  }
+
+  return doc;
 }
 
-export async function generateExecutiveComplianceDossier(data: DossierData = {}) {
-  const { doc } = await createDossierPdf(data);
-  const filename = `ClauseGraph_Workspace_Snapshot_${Date.now()}.pdf`;
+export function generateExecutiveComplianceDossier(data: DossierData): string {
+  const doc = buildComplianceDossier(data);
+  const filename = `ClauseGraph_Risk_Report_${new Date().toISOString().slice(0, 10)}.pdf`;
   doc.save(filename);
   return filename;
 }

@@ -64,16 +64,9 @@ ${JSON.stringify(data.impacts)}`;
         temperature: 0.3,
       });
 
-      if (!content) throw new Error("AI provider unavailable. No action plan was generated.");
-
-      let parsed: unknown;
-      try {
-        parsed = JSON.parse(content);
-      } catch {
-        throw new Error("AI returned an invalid action plan. Please retry.");
-      }
-      const finalPlan = coerceActionPlan(parsed);
-      if (!finalPlan) throw new Error("AI returned an incomplete action plan. Please retry.");
+      // A canned plan must never pass for a plan about the user's own contracts.
+      const finalPlan = content ? coerceActionPlan(JSON.parse(content)) : null;
+      if (!finalPlan) throw new Error("no usable answer from the model");
 
       // Verify citations in generated policy draft and amendments
       try {
@@ -137,6 +130,6 @@ ${JSON.stringify(data.impacts)}`;
       return finalPlan;
     } catch (err) {
       console.error("[action-plan] exception", err);
-      throw new Error(err instanceof Error ? err.message : "Action plan generation failed.");
+      throw new Error("The analysis engine did not respond. Please try again in a minute.");
     }
   });

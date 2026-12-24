@@ -6,11 +6,13 @@ services:
     environment:
       POSTGRES_DB: clausegraph
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    # Reachable from this machine only, never from the internet.
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
-      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      # Runs only when the database is created. The web service applies the migrations.
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/00_init.sql:ro
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres -d clausegraph"]
@@ -22,43 +24,45 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
+    image: clausegraph-app
     container_name: clausegraph-web
     restart: always
     ports:
       - "3000:3000"
-    environment:
-      - NODE_ENV=production
-      - PORT=3000
-      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/clausegraph
-      - JWT_SECRET=${JWT_SECRET:?Set a unique random JWT_SECRET of at least 32 characters}
-      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
-      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
-      - GROQ_API_KEY=${GROQ_API_KEY:-}
-      - LEGAL_DATA_ADMIN_USER_IDS=${LEGAL_DATA_ADMIN_USER_IDS:-}
-      - LEGAL_DATA_ADMIN_ORG_ID=${LEGAL_DATA_ADMIN_ORG_ID:-}
+    environment: &app-env
+      NODE_ENV: production
+      PORT: 3000
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/clausegraph
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      LEGAL_DATA_ADMIN_USER_IDS: ${LEGAL_DATA_ADMIN_USER_IDS:-}
+      LEGAL_DATA_ADMIN_ORG_ID: ${LEGAL_DATA_ADMIN_ORG_ID:-}
     volumes:
       - backup_data:/app/storage/backups
-    command: ["sh", "-c", "npm run db:migrate && npm run preview -- --host 0.0.0.0 --port 3000"]
+    command:
+      ["sh", "-c", "npm run db:migrate && npm run preview -- --host 0.0.0.0 --port 3000"]
     depends_on:
       postgres:
         condition: service_healthy
 
+  # Reads uploaded contracts and checks the official law sources on a schedule.
   worker:
-    build: .
-    restart: unless-stopped
-    command: ["sh", "-c", "npm run db:migrate && npm run worker"]
-    environment:
-      NODE_ENV: production
-      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/clausegraph
-      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GROQ_API_KEY: ${GROQ_API_KEY:-}
-    depends_on:
-      postgres:
-        condition: service_healthy
+    image: clausegraph-app
+    container_name: clausegraph-worker
+    restart: always
+    command: ["npx", "tsx", "src/scripts/run-worker.ts"]
+    environment: *app-env
     volumes:
       - backup_data:/app/storage/backups
+    depends_on:
+      web:
+        condition: service_started
+      postgres:
+        condition: service_healthy
 
 volumes:
   backup_data:

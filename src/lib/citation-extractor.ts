@@ -38,7 +38,8 @@ const CITATION_PATTERNS: Array<{
 }> = [
   // GDPR Article X (e.g. GDPR Article 5, GDPR Art. 33, Regulation (EU) 2016/679 Article 44)
   {
-    regex: /\b(?:GDPR|General\s+Data\s+Protection\s+Regulation|(?:Regulation\s*\(EU\)\s*2016\/679))\s*,?\s*(?:Article|Art\.?|§)\s*(\d+[a-z]?(?:\(\d+\))?)\b/gi,
+    regex:
+      /\b(?:GDPR|General\s+Data\s+Protection\s+Regulation|(?:Regulation\s*\(EU\)\s*2016\/679))\s*,?\s*(?:Article|Art\.?|§)\s*(\d+[a-z]?(?:\(\d+\))?)\b/gi,
     extract: (m) => ({
       actTitle: "General Data Protection Regulation (GDPR)",
       section: `Article ${m[1]}`,
@@ -48,7 +49,8 @@ const CITATION_PATTERNS: Array<{
   },
   // CCPA / CPRA Sections (e.g. CCPA §1798.120, Cal. Civ. Code § 1798.100, California Consumer Privacy Act Section 1798.120)
   {
-    regex: /\b(?:CCPA|CPRA|Cal(?:ifornia)?\.?\s*Civ(?:il)?\.?\s*Code|California\s+Consumer\s+Privacy\s+Act)\s*,?\s*(?:§|Section|Sec\.?)\s*(\d+(?:\.\d+)?(?:\([a-z0-9]+\))*)\b/gi,
+    regex:
+      /\b(?:CCPA|CPRA|Cal(?:ifornia)?\.?\s*Civ(?:il)?\.?\s*Code|California\s+Consumer\s+Privacy\s+Act)\s*,?\s*(?:§|Section|Sec\.?)\s*(\d+(?:\.\d+)?(?:\([a-z0-9]+\))*)\b/gi,
     extract: (m) => ({
       actTitle: "California Consumer Privacy Act (CCPA)",
       section: `§${m[1]}`,
@@ -58,7 +60,8 @@ const CITATION_PATTERNS: Array<{
   },
   // SEC Rules (e.g. SEC Rule 17a-4, 17 CFR § 240.17a-4, SEC Rule 13a-14)
   {
-    regex: /\b(?:SEC\s+Rule|17\s+CFR\s*(?:§|Section)?)\s*([0-9]+[a-z]?-[0-9]+(?:\([a-z0-9]+\))?|240\.[0-9]+[a-z]?-[0-9]+)\b/gi,
+    regex:
+      /\b(?:SEC\s+Rule|17\s+CFR\s*(?:§|Section)?)\s*([0-9]+[a-z]?-[0-9]+(?:\([a-z0-9]+\))?|240\.[0-9]+[a-z]?-[0-9]+)\b/gi,
     extract: (m) => ({
       actTitle: "Securities Exchange Act of 1934 / SEC Rules",
       section: `Rule ${m[1]}`,
@@ -88,7 +91,8 @@ const CITATION_PATTERNS: Array<{
   },
   // Bangladesh Acts (e.g. Bangladesh Labour Act 2006 §26, BLA 2006 Section 26, Digital Security Act 2018 §26, Cyber Security Act 2023)
   {
-    regex: /\b(?:Bangladesh\s+Labour\s+Act|BLA)\s*(?:,?\s*(\d{4}))?\s*,?\s*(?:§|Section|Sec\.?)\s*(\d+)\b/gi,
+    regex:
+      /\b(?:Bangladesh\s+Labour\s+Act|BLA)\s*(?:,?\s*(\d{4}))?\s*,?\s*(?:§|Section|Sec\.?)\s*(\d+)\b/gi,
     extract: (m) => ({
       actTitle: "Bangladesh Labour Act",
       year: m[1] ? parseInt(m[1], 10) : 2006,
@@ -97,17 +101,23 @@ const CITATION_PATTERNS: Array<{
     }),
   },
   {
-    regex: /\b(Digital\s+Security\s+Act|Cyber\s+Security\s+Act)\s*(?:,?\s*(\d{4}))?(?:\s*,?\s*(?:§|Section|Sec\.?)\s*(\d+))?\b/gi,
+    regex:
+      /\b(Digital\s+Security\s+Act|Cyber\s+Security\s+Act)\s*(?:,?\s*(\d{4}))?(?:\s*,?\s*(?:§|Section|Sec\.?)\s*(\d+))?\b/gi,
     extract: (m) => ({
-      actTitle: m[1].includes("Digital") ? "Digital Security Act 2018" : "Cyber Security Act 2023",
-      year: m[2] ? parseInt(m[2], 10) : m[1].includes("Digital") ? 2018 : 2023,
+      actTitle: /digital/i.test(m[1])
+        ? "Digital Security Act 2018"
+        : m[2] === "2026"
+          ? "Cyber Security Act 2026"
+          : "Cyber Security Act 2023",
+      year: m[2] ? parseInt(m[2], 10) : /digital/i.test(m[1]) ? 2018 : 2023,
       section: m[3] ? `Section ${m[3]}` : undefined,
       jurisdiction: "BD",
     }),
   },
   // Bangladesh Acts in Bangla script (e.g. বাংলাদেশ শ্রম আইন ২০০৬ এর ২৬ ধারা, ডিজিটাল নিরাপত্তা আইন ২০১৮, সাইবার নিরাপত্তা আইন ২০২৩)
   {
-    regex: /(?:বাংলাদেশ\s+)?(শ্রম\s+আইন|ডিজিটাল\s+নিরাপত্তা\s+আইন|সাইবার\s+নিরাপত্তা\s+আইন)\s*(?:২০০৬|২০১৮|২০২৩)?(?:\s*এর\s*([০-৯0-9]+)\s*ধারা)?/gi,
+    regex:
+      /(?:বাংলাদেশ\s+)?(শ্রম\s+আইন|ডিজিটাল\s+নিরাপত্তা\s+আইন|সাইবার\s+নিরাপত্তা\s+আইন)\s*(?:২০০৬|২০১৮|২০২৩)?(?:\s*এর\s*([০-৯0-9]+)\s*ধারা)?/gi,
     extract: (m) => {
       const isLabour = m[1].includes("শ্রম");
       const isDsa = m[1].includes("ডিজিটাল");
@@ -138,7 +148,8 @@ const CITATION_PATTERNS: Array<{
   },
   // Bangladesh Bank Circulars / Directives
   {
-    regex: /\bBangladesh\s+Bank\s+(?:Digital\s+Payment\s+Security\s+Circular|PSD\s+Circular(?:\s+Letter)?\s*No\.?\s*(\d+))\s*(?:\(?(\d{4})\)?)?\b/gi,
+    regex:
+      /\bBangladesh\s+Bank\s+(?:Digital\s+Payment\s+Security\s+Circular|PSD\s+Circular(?:\s+Letter)?\s*No\.?\s*(\d+))\s*(?:\(?(\d{4})\)?)?\b/gi,
     extract: (m) => ({
       actTitle: "Bangladesh Bank Digital Payment Security Circular",
       section: m[1] ? `Circular ${m[1]}` : undefined,
@@ -148,7 +159,8 @@ const CITATION_PATTERNS: Array<{
   },
   // EU Commission Decisions / Directives (e.g. Commission Decision 2021/914, Directive 95/46/EC)
   {
-    regex: /\b(?:Commission\s+(?:Implementing\s+)?Decision\s*\(?EU\)?\s*(\d{4}\/\d+)|Directive\s*(\d{2,4}\/\d+\/(?:EC|EU)))\b/gi,
+    regex:
+      /\b(?:Commission\s+(?:Implementing\s+)?Decision\s*\(?EU\)?\s*(\d{4}\/\d+)|Directive\s*(\d{2,4}\/\d+\/(?:EC|EU)))\b/gi,
     extract: (m) => ({
       actTitle: m[1] ? `Commission Decision (EU) ${m[1]}` : `Directive ${m[2]}`,
       jurisdiction: "EU",
@@ -157,7 +169,8 @@ const CITATION_PATTERNS: Array<{
   },
   // Transatlantic Data Transfer Frameworks (EU-US Privacy Shield, Safe Harbor, EU-US Data Privacy Framework)
   {
-    regex: /\b(?:EU[- ]US\s+)?(Privacy\s+Shield|Safe\s+Harbor|Data\s+Privacy\s+Framework)(?:\s+(?:Framework|Decision|Agreement))?\b/gi,
+    regex:
+      /\b(?:EU[- ]US\s+)?(Privacy\s+Shield|Safe\s+Harbor|Data\s+Privacy\s+Framework)(?:\s+(?:Framework|Decision|Agreement))?\b/gi,
     extract: (m) => ({
       actTitle: `EU-US ${m[1].trim()}`,
       jurisdiction: "EU",
@@ -165,7 +178,8 @@ const CITATION_PATTERNS: Array<{
   },
   // Generic legal citation format: "[Act Name] [Year] [Section/§ X]" or "[Act Name] § [Number]"
   {
-    regex: /\b([A-Z][A-Za-z0-9\s,'-]{2,45})\s+(?:Act|Code|Statute|Regulation|Directive|Rule)\s+(?:of\s+)?(\d{4})?\s*,?\s*(?:§|Section|Sec\.?|Art\.?|Article)\s*(\d+[a-z]?(?:\.[0-9]+)?(?:\([a-z0-9]+\))*)\b/gi,
+    regex:
+      /\b([A-Z][A-Za-z0-9\s,'-]{2,45})\s+(?:Act|Code|Statute|Regulation|Directive|Rule)\s+(?:of\s+)?(\d{4})?\s*,?\s*(?:§|Section|Sec\.?|Art\.?|Article)\s*(\d+[a-z]?(?:\.[0-9]+)?(?:\([a-z0-9]+\))*)\b/gi,
     extract: (m) => ({
       actTitle: `${m[1].trim()} Act`,
       year: m[2] ? parseInt(m[2], 10) : undefined,
@@ -217,9 +231,7 @@ export function extractCitations(text: string): ExtractedCitation[] {
       const jurisdiction = extracted.jurisdiction;
 
       // Find nearest source URL within 250 characters of this citation if any
-      const nearbyUrl = extractedUrls.find(
-        (u) => Math.abs(u.index - matchIndex) < 300,
-      )?.url;
+      const nearbyUrl = extractedUrls.find((u) => Math.abs(u.index - matchIndex) < 300)?.url;
 
       const normAct = normalizeActName(actTitle);
       const normSec = normalizeSection(section);

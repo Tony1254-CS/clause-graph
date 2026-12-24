@@ -26,9 +26,7 @@ export interface DatabaseRegulationRow {
  * Maps database regulations into LegalCitationMetadata items so verification checks
  * against both live DB regulations and the curated statutory registry.
  */
-export function mapDbRegulationToMetadata(
-  reg: DatabaseRegulationRow,
-): LegalCitationMetadata {
+export function mapDbRegulationToMetadata(reg: DatabaseRegulationRow): LegalCitationMetadata {
   const amendments = Array.isArray(reg.amendments) ? reg.amendments : [];
   const latestAmendment = amendments.length > 0 ? amendments[0] : undefined;
 
@@ -95,14 +93,19 @@ export function matchCitationAgainstCorpus(
       (normTargetAct.includes("cyber security") && itemActNorm.includes("cyber security")) ||
       (normTargetAct.includes("privacy shield") && itemActNorm.includes("privacy shield")) ||
       (normTargetAct.includes("directive 95/46") && itemActNorm.includes("95/46")) ||
-      (normTargetAct.includes("official regulatory source") && citation.sourceUrl && (
-        item.officialSourceUrl?.includes(safeGetDomain(citation.sourceUrl) || "___") ||
-        (citation.sourceUrl.includes("eur-lex") && item.jurisdiction === "EU") ||
-        (citation.sourceUrl.includes("ecfr.gov") && item.jurisdiction === "US") ||
-        (citation.sourceUrl.includes("bdlaws.minlaw") && item.jurisdiction === "BD")
-      ));
+      (normTargetAct.includes("official regulatory source") &&
+        citation.sourceUrl &&
+        (item.officialSourceUrl?.includes(safeGetDomain(citation.sourceUrl) || "___") ||
+          (citation.sourceUrl.includes("eur-lex") && item.jurisdiction === "EU") ||
+          (citation.sourceUrl.includes("ecfr.gov") && item.jurisdiction === "US") ||
+          (citation.sourceUrl.includes("bdlaws.minlaw") && item.jurisdiction === "BD")));
 
     if (!actMatches) continue;
+
+    // "Act 2023" and "Act 2026" are different laws even when their names are otherwise equal.
+    const citedYear = citation.actTitle.match(/\b(?:19|20)\d{2}\b/)?.[0];
+    const itemYear = item.actTitle.match(/\b(?:19|20)\d{2}\b/)?.[0];
+    if (citedYear && itemYear && citedYear !== itemYear) continue;
 
     // Jurisdiction check (if both specify jurisdiction, they must match)
     if (
@@ -158,7 +161,24 @@ export function verifySingleCitation(
     };
   }
 
-  const matched = matchCitationAgainstCorpus(citation, corpus);
+  let matched = matchCitationAgainstCorpus(citation, corpus);
+
+  // A database row carries no repeal status. If the registry records a repeal, the repeal wins.
+  if (
+    matched &&
+    matched.amendmentStatus !== "repealed" &&
+    matched.amendmentStatus !== "superseded"
+  ) {
+    const ended = matchCitationAgainstCorpus(
+      citation,
+      AUTHORITATIVE_LEGAL_CORPUS.filter(
+        (item) =>
+          (item.amendmentStatus === "repealed" || item.amendmentStatus === "superseded") &&
+          (!item.year || !citation.year || item.year === citation.year),
+      ),
+    );
+    if (ended) matched = ended;
+  }
 
   // If no authoritative record exists in the corpus:
   // STATUS = UNVERIFIED (Never REPEALED or AMENDED without evidence)

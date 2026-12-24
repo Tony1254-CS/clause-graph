@@ -2,17 +2,19 @@ import { Play, Pause, RotateCcw, Volume2, Radio } from "lucide-react";
 import { useVoice } from "@/lib/voice.context";
 
 interface ExecutiveBriefingProps {
-  contractCount?: number;
-  totalValuationUsd?: number;
-  criticalIssuesCount?: number;
-  exposureUsd?: number;
-  healthScore?: number;
+  contractCount: number;
+  totalValuationUsd: number;
+  criticalIssuesCount: number;
+  exposureUsd: number;
+  atRiskCount: number;
 }
 
 export function ExecutiveBriefingCard({
-  contractCount = 9,
-  criticalIssuesCount = 1,
-  healthScore = 95,
+  contractCount,
+  totalValuationUsd,
+  criticalIssuesCount,
+  exposureUsd,
+  atRiskCount,
 }: ExecutiveBriefingProps) {
   const { speak, stop, pause, resume, playbackState, activeSpeechId } = useVoice();
 
@@ -20,12 +22,17 @@ export function ExecutiveBriefingCard({
   const isPlayingThis = activeSpeechId === BRIEFING_ID && playbackState === "speaking";
   const isPausedThis = activeSpeechId === BRIEFING_ID && playbackState === "paused";
 
-  const briefingText =
-    `Welcome to your ClauseGraph Executive Compliance Briefing. ` +
-    `Today, ${contractCount} enterprise contracts are actively monitored across 66.9 million dollars in portfolio valuation. ` +
-    `Critical attention: ${criticalIssuesCount} contract violates the Bangladesh Cyber Security Act framework by referencing the repealed Digital Security Act 2018 with 450 thousand dollars in direct financial exposure. ` +
-    `On the statutory radar: EUR-Lex released a candidate update for DORA Article 30 ICT subcontracting rules overnight. ` +
-    `Overall portfolio compliance health stands optimal at ${healthScore} percent. All automated surveillance feeds remain operational.`;
+  const dollars = (n: number) => `${Math.round(n).toLocaleString("en-US")} dollars`;
+  const briefingText = [
+    "Welcome to your ClauseGraph briefing.",
+    `You have ${contractCount} ${contractCount === 1 ? "contract" : "contracts"} worth ${dollars(totalValuationUsd)}.`,
+    atRiskCount > 0
+      ? `Your latest simulation found ${atRiskCount} at risk, worth ${dollars(exposureUsd)}.`
+      : "No contract is currently flagged as at risk.",
+    criticalIssuesCount > 0
+      ? `${criticalIssuesCount} ${criticalIssuesCount === 1 ? "item is" : "items are"} waiting for your review.`
+      : "Nothing is waiting for your review.",
+  ].join(" ");
 
   const handlePlayToggle = () => {
     if (isPlayingThis) {
@@ -56,11 +63,7 @@ export function ExecutiveBriefingCard({
         {/* Left: Radio Badge & Info */}
         <div className="flex items-center gap-4 min-w-0">
           <div className="on-navy flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#082738] text-[#FDF8EC]">
-            {isPlayingThis ? (
-              <Radio className="h-5 w-5" />
-            ) : (
-              <Volume2 className="h-5 w-5" />
-            )}
+            {isPlayingThis ? <Radio className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
           </div>
 
           <div className="min-w-0">
@@ -83,9 +86,7 @@ export function ExecutiveBriefingCard({
             type="button"
             onClick={handlePlayToggle}
             className={`min-h-[48px] inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition-opacity hover:opacity-90 cursor-pointer ${
-              isPlayingThis
-                ? "on-navy bg-[#082738] text-[#FDF8EC]"
-                : "bg-[#FDF8EC] text-[#082738]"
+              isPlayingThis ? "on-navy bg-[#082738] text-[#FDF8EC]" : "bg-[#FDF8EC] text-[#082738]"
             }`}
           >
             {isPlayingThis ? (

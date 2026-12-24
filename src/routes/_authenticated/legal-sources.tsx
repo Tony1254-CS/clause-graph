@@ -31,6 +31,7 @@ import {
   Check,
 } from "lucide-react";
 import { AppShell } from "@/components/clausegraph/AppShell";
+import { regulationsQuery } from "@/data/queries";
 import {
   getLegalSourcesFn,
   getCandidateVersionsFn,
@@ -65,6 +66,8 @@ function LegalSourcesAndBackupsPage() {
   const queryClient = useQueryClient();
   const [activeTab, setActiveTab] = useState<"sources" | "candidates" | "backups">("sources");
   const [selectedCandidate, setSelectedCandidate] = useState<LegalDocVersionRecord | null>(null);
+  const { data: regulations } = useQuery(regulationsQuery);
+  const currentLaw = regulations?.find((r) => r.id === selectedCandidate?.regulation_id);
   const [selectedSource, setSelectedSource] = useState<LegalSourceRecord | null>(null);
   const [reviewNotes, setReviewNotes] = useState("");
   const [feedbackMsg, setFeedbackMsg] = useState<{
@@ -142,6 +145,7 @@ function LegalSourcesAndBackupsPage() {
       setReviewNotes("");
       queryClient.invalidateQueries({ queryKey: ["candidate-versions"] });
       queryClient.invalidateQueries({ queryKey: ["legal-sources"] });
+      queryClient.invalidateQueries({ queryKey: ["regulations"] });
     },
     onError: (err: any) => {
       setFeedbackMsg({ type: "error", text: err.message || "Approval failed." });
@@ -955,25 +959,38 @@ function LegalSourcesAndBackupsPage() {
                   <div className="mt-1 text-[12px] text-[#082738]/65 flex flex-wrap items-center gap-3 font-mono">
                     <span>Publication: {selectedCandidate.publication_date || "N/A"}</span>
                     <span>&middot;</span>
-                    <span>Effective: {selectedCandidate.effective_date || "Immediate"}</span>
+                    <span>Effective: {selectedCandidate.effective_date || "Not stated"}</span>
                   </div>
                 </div>
 
                 <div className="space-y-4 text-[13px]">
                   <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 sm:p-5 space-y-3">
                     <h3 className="text-[12px] font-semibold text-[#082738]">
-                      Structured version diff
+                      What changes if you approve
                     </h3>
                     <div className="space-y-2">
-                      <p className="text-[#082738]">
-                        <strong className="text-[#082738]/70">Summary changes:</strong>{" "}
-                        {selectedCandidate.diff_summary?.summaryChanges ||
-                          "Executive summary updated."}
-                      </p>
-                      <p className="text-[#082738]">
-                        <strong className="text-[#082738]/70">Amendment relationship:</strong>{" "}
-                        {selectedCandidate.amendment_relationship || "Statutory clarification"}
-                      </p>
+                      <div className="grid gap-3 sm:grid-cols-2">
+                        <div className="rounded-[10px] border border-[#DEDBD1] bg-[#FDF8EC] p-3.5">
+                          <p className="text-[12px] font-semibold text-[#082738]/70">In use now</p>
+                          <p className="mt-1.5 font-medium text-[#082738]">
+                            {currentLaw?.title ?? "Not found"}
+                          </p>
+                          <p className="mt-1.5 leading-relaxed text-[#082738]/80">
+                            {currentLaw?.summary}
+                          </p>
+                        </div>
+                        <div className="rounded-[10px] border border-[#082738]/40 bg-[#C7E3DE] p-3.5">
+                          <p className="text-[12px] font-semibold text-[#082738]/80">
+                            New from the official source
+                          </p>
+                          <p className="mt-1.5 font-medium text-[#082738]">
+                            {selectedCandidate.amendment_relationship}
+                          </p>
+                          <p className="mt-1.5 whitespace-pre-line leading-relaxed text-[#082738]">
+                            {selectedCandidate.summary}
+                          </p>
+                        </div>
+                      </div>
                       {selectedCandidate.diff_summary?.addedObligations?.length > 0 && (
                         <div className="pt-2 rounded-[10px] border border-[#DEDBD1] bg-[#C7E3DE] p-3">
                           <span className="text-[#082738] font-semibold">+ Added Obligations:</span>
@@ -1066,7 +1083,7 @@ function LegalSourcesAndBackupsPage() {
                         onClick={() =>
                           approveMutation.mutate({
                             versionId: selectedCandidate.id,
-                            notes: reviewNotes || "Verified against official gazette publication",
+                            notes: reviewNotes || "Approved without a note",
                           })
                         }
                         disabled={approveMutation.isPending || rejectMutation.isPending}
@@ -1075,7 +1092,7 @@ function LegalSourcesAndBackupsPage() {
                         {approveMutation.isPending && (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
                         )}
-                        Approve &amp; Synchronize Ontology
+                        Approve and update the graph
                       </button>
                     </div>
                   </div>

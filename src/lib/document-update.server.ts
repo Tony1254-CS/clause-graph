@@ -24,6 +24,7 @@ import type {
   VersionDiffSummary,
 } from "./document-update.types";
 import { PermanentJobError } from "./jobs.server";
+import { FEDERAL_REGISTER_SOURCE_ID, fetchFederalRegisterUpdates } from "./federal-register";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 1. Legal Sources Registry Operations
@@ -268,7 +269,8 @@ export async function listLegalDocVersions(
 
   const whereClause = where.length > 0 ? `WHERE ${where.join(" AND ")}` : "";
   return await query<LegalDocVersionRecord>(
-    `SELECT * FROM public.legal_document_versions
+    `SELECT *, publication_date::text AS publication_date, effective_date::text AS effective_date
+     FROM public.legal_document_versions
      ${whereClause}
      ORDER BY created_at DESC`,
     params,
@@ -386,6 +388,67 @@ export interface SourceCheckResult {
   errorMessage?: string;
 }
 
+/** Fetches new official notices and stores them for human review. Nothing goes live here. */
+async function checkFederalRegister(source: LegalSourceRecord): Promise<SourceCheckResult> {
+  const base = { sourceId: source.id, sourceName: source.source_name };
+  try {
+    const { candidates, documentsChecked } = await fetchFederalRegisterUpdates(
+      async (regulationId) => {
+        const row = await queryOne<{ obligations: string[] | null }>(
+          `SELECT obligations FROM public.regulations WHERE id = $1`,
+          [regulationId],
+        );
+        return row ? (row.obligations ?? []) : null;
+      },
+    );
+    let discovered = 0;
+    for (const { candidate, bytes } of candidates) {
+      const saved = await ingestCandidateUpdate(candidate, {
+        sourceUrl: candidate.officialUrl,
+        httpStatus: 200,
+        rawPayloadSize: bytes,
+      });
+      if (!saved.isDuplicate) discovered++;
+    }
+    await updateLegalSourceStatus(source.id, "VERIFIED", null);
+    return {
+      ...base,
+      success: true,
+      httpStatus: 200,
+      documentsChecked,
+      candidatesDiscovered: discovered,
+      duplicatesSkipped: candidates.length - discovered,
+    };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    const status = (err as { status?: number }).status;
+    await updateLegalSourceStatus(source.id, status === 429 ? "RATE_LIMITED" : "DEGRADED", message);
+    return {
+      ...base,
+      success: false,
+      httpStatus: status,
+      documentsChecked: 0,
+      candidatesDiscovered: 0,
+      duplicatesSkipped: 0,
+      errorMessage: message,
+    };
+  }
+}
+
+/** Runs every source whose daily or weekly check is due. Called by the worker on a timer. */
+export async function runDueSourceChecks(): Promise<SourceCheckResult[]> {
+  const due = await query<{ id: string }>(
+    `SELECT id FROM public.legal_sources
+     WHERE last_successful_check IS NULL AND consecutive_failures = 0
+        OR GREATEST(updated_at, last_successful_check)
+           < NOW() - CASE WHEN update_frequency = 'weekly' THEN INTERVAL '7 days' ELSE INTERVAL '1 day' END
+     ORDER BY id`,
+  );
+  const results: SourceCheckResult[] = [];
+  for (const { id } of due) results.push(await executeLegalSourceCheck(id));
+  return results;
+}
+
 /**
  * Checks an authoritative source for legal updates.
  * Safe failure handling: Outages or rate limits NEVER repeal or delete laws.
@@ -461,6 +524,10 @@ export async function executeLegalSourceCheck(
       candidatesDiscovered: ingestRes.isDuplicate ? 0 : 1,
       duplicatesSkipped: ingestRes.isDuplicate ? 1 : 0,
     };
+  }
+
+  if (sourceId === FEDERAL_REGISTER_SOURCE_ID) {
+    return await checkFederalRegister(source);
   }
 
   // Standard live check (Verify URL reachable or return clean status)

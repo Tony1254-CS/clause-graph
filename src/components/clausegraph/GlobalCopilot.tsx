@@ -70,7 +70,7 @@ export function GlobalCopilot() {
         "Hello! I am your **ClauseGraph Copilot**.\n\nYou can ask me anything about your contract portfolio or simulate regulatory shocks.",
       suggested_actions: [
         "What is our maximum regulatory exposure right now?",
-        "Simulate what happens if breach notice is shortened to 24h",
+        "Which of our contracts is at risk right now?",
         "How do I use the Inspect Lens?",
       ],
     },
@@ -122,7 +122,7 @@ export function GlobalCopilot() {
           suggested_actions: [
             `What are the critical risks in this ${activeContext.type}?`,
             `Suggest an amendment redline for this item`,
-            `Test against Bangladesh Cyber Security Ordinance 2025`,
+            `Which laws does it depend on?`,
           ],
           context_ref: activeContext,
         },
@@ -184,10 +184,7 @@ export function GlobalCopilot() {
       {
         role: "assistant",
         content: "Chat cleared. What would you like to investigate next?",
-        suggested_actions: [
-          "Check overall portfolio exposure",
-          "Simulate a regulatory amendment",
-        ],
+        suggested_actions: ["Check overall portfolio exposure", "Simulate a regulatory amendment"],
       },
     ]);
     clearContext();
@@ -214,9 +211,7 @@ export function GlobalCopilot() {
                 QMI
               </span>
             </div>
-            <span className="text-[11px] text-[#FDF8EC]/70">
-              Ask or inspect
-            </span>
+            <span className="text-[11px] text-[#FDF8EC]/70">Ask or inspect</span>
           </div>
         </button>
       )}
@@ -355,7 +350,10 @@ export function GlobalCopilot() {
                         {expandedThoughtIdx === idx && (
                           <div className="p-2.5 space-y-1.5 font-mono text-[11px] border-t border-[#DEDBD1] text-[#082738] bg-[#FDF8EC]">
                             {m.thought_steps.map((step, sIdx) => (
-                              <div key={sIdx} className="flex items-start gap-2 rounded-xl bg-[#EEEBE5]/60 p-2">
+                              <div
+                                key={sIdx}
+                                className="flex items-start gap-2 rounded-xl bg-[#EEEBE5]/60 p-2"
+                              >
                                 <CheckCircle2 className="h-3.5 w-3.5 text-[#082738] shrink-0 mt-0.5" />
                                 <span className="leading-snug">{step}</span>
                               </div>
@@ -365,37 +363,63 @@ export function GlobalCopilot() {
                       </div>
                     )}
 
-                    <div className={`space-y-2 text-sm ${m.role === "user" ? "text-[#FDF8EC]" : "text-[#082738]"}`}>
-                      {m.content.split("\n\n").map((paragraph, pIdx) => {
-                        const formatted = paragraph.split(/(\*\*.*?\*\*)/g).map((chunk, cIdx) => {
-                          if (chunk.startsWith("**") && chunk.endsWith("**")) {
+                    <div
+                      className={`space-y-2 text-sm ${m.role === "user" ? "text-[#FDF8EC]" : "text-[#082738]"}`}
+                    >
+                      {m.content
+                        .replace(/^> ?/gm, "")
+                        .split(/\n\s*\n|\n(?=\s*[-•*] )/)
+                        .map((block, pIdx) => {
+                          const isBullet = /^\s*[-•*] /.test(block);
+                          const paragraph = isBullet ? block.replace(/^\s*[-•*] /, "") : block;
+                          const formatted = paragraph
+                            .split(/(\*\*.*?\*\*|\*[^*\n]+\*)/g)
+                            .map((chunk, cIdx) => {
+                              if (chunk.startsWith("**") && chunk.endsWith("**")) {
+                                return (
+                                  <strong
+                                    key={cIdx}
+                                    className={
+                                      m.role === "user"
+                                        ? "font-semibold text-[#BDE1F5]"
+                                        : "font-semibold text-[#082738]"
+                                    }
+                                  >
+                                    {chunk.slice(2, -2)}
+                                  </strong>
+                                );
+                              }
+                              if (
+                                chunk.length > 2 &&
+                                chunk.startsWith("*") &&
+                                chunk.endsWith("*")
+                              ) {
+                                return (
+                                  <em key={cIdx} className="not-italic font-medium">
+                                    {chunk.slice(1, -1)}
+                                  </em>
+                                );
+                              }
+                              return chunk;
+                            });
+
+                          if (isBullet) {
                             return (
-                              <strong
-                                key={cIdx}
-                                className={m.role === "user" ? "font-semibold text-[#BDE1F5]" : "font-semibold text-[#082738]"}
-                              >
-                                {chunk.slice(2, -2)}
-                              </strong>
+                              <div key={pIdx} className="flex items-start gap-2 pl-1">
+                                <span
+                                  className={`inline-block h-1.5 w-1.5 rounded-full mt-2 shrink-0 ${m.role === "user" ? "bg-[#BDE1F5]" : "bg-[#082738]"}`}
+                                />
+                                <div className="leading-relaxed">{formatted}</div>
+                              </div>
                             );
                           }
-                          return chunk;
-                        });
 
-                        if (paragraph.startsWith("- ") || paragraph.startsWith("• ")) {
                           return (
-                            <div key={pIdx} className="flex items-start gap-2 pl-1">
-                              <span className={`inline-block h-1.5 w-1.5 rounded-full mt-2 shrink-0 ${m.role === "user" ? "bg-[#BDE1F5]" : "bg-[#082738]"}`} />
-                              <div className="leading-relaxed">{formatted}</div>
-                            </div>
+                            <p key={pIdx} className="leading-relaxed whitespace-pre-wrap">
+                              {formatted}
+                            </p>
                           );
-                        }
-
-                        return (
-                          <p key={pIdx} className="leading-relaxed whitespace-pre-wrap">
-                            {formatted}
-                          </p>
-                        );
-                      })}
+                        })}
                     </div>
                   </div>
 
@@ -459,7 +483,9 @@ export function GlobalCopilot() {
                     type="button"
                     onClick={handleMicToggle}
                     title={listeningState === "listening" ? "Stop dictating" : "Voice dictation"}
-                    aria-label={listeningState === "listening" ? "Stop dictating" : "Voice dictation"}
+                    aria-label={
+                      listeningState === "listening" ? "Stop dictating" : "Voice dictation"
+                    }
                     className={`flex h-10 w-10 items-center justify-center rounded-full transition-colors cursor-pointer ${
                       listeningState === "listening"
                         ? "on-navy bg-[#082738] text-[#FDF8EC]"
@@ -493,4 +519,3 @@ export function GlobalCopilot() {
   if (!isMounted) return null;
   return createPortal(content, document.body);
 }
-

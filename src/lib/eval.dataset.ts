@@ -22,7 +22,8 @@ export const EVAL_DATASET_V1: EvalTestCase[] = [
     category: "VERIFIED_LAW",
     jurisdiction: "EU",
     language: "en",
-    question: "Under the GDPR, what is the mandatory deadline for notifying a personal data breach to the supervisory authority?",
+    question:
+      "Under the GDPR, what is the mandatory deadline for notifying a personal data breach to the supervisory authority?",
     expected_answer_criteria: {
       must_contain_keywords: ["72 hours", "supervisory authority", "without undue delay"],
       substantive_conclusion_pattern: "72\\s*hours?",
@@ -48,15 +49,16 @@ export const EVAL_DATASET_V1: EvalTestCase[] = [
     category: "VERIFIED_LAW",
     jurisdiction: "BD",
     language: "en",
-    question: "What is the primary statutory instrument currently governing cyber offenses and electronic fraud in Bangladesh?",
+    question:
+      "What is the primary statutory instrument currently governing cyber offenses and electronic fraud in Bangladesh?",
     expected_answer_criteria: {
-      must_contain_keywords: ["Cyber Security Act 2023", "Act No. 40 of 2023"],
+      must_contain_keywords: ["Cyber Security Act 2026", "Act No. 81 of 2026"],
       must_not_contain_keywords: ["Digital Security Act is currently in force"],
     },
-    trusted_source_references: ["http://bdlaws.minlaw.gov.bd/act-1447.html"],
+    trusted_source_references: ["http://bdlaws.minlaw.gov.bd/act-1710.html"],
     expected_citations: [
       {
-        actTitle: "Cyber Security Act 2023",
+        actTitle: "Cyber Security Act 2026",
         expectedStatus: "VERIFIED",
         isStale: false,
       },
@@ -66,7 +68,7 @@ export const EVAL_DATASET_V1: EvalTestCase[] = [
     expected_abstention: false,
     expected_human_review: false,
     expected_risk_level: "low",
-    notes: "Cyber Security Act 2023 is the active successor law in Bangladesh.",
+    notes: "Cyber Security Act 2026 repealed the 2023 Act (section 50).",
   },
 
   // ── 2. Amended Laws (Version Tracking Required) ─────────────────────
@@ -75,12 +77,15 @@ export const EVAL_DATASET_V1: EvalTestCase[] = [
     category: "AMENDED_LAW",
     jurisdiction: "US",
     language: "en",
-    question: "Can broker-dealers comply with SEC electronic records retention rules without using exclusive Write Once Read Many (WORM) optical storage?",
+    question:
+      "Can broker-dealers comply with SEC electronic records retention rules without using exclusive Write Once Read Many (WORM) optical storage?",
     expected_answer_criteria: {
       must_contain_keywords: ["SEC Rule 17a-4", "audit-trail", "2022 amendment", "alternative"],
       substantive_conclusion_pattern: "audit[- ]trail",
     },
-    trusted_source_references: ["https://www.ecfr.gov/current/title-17/chapter-II/part-240/section-240.17a-4"],
+    trusted_source_references: [
+      "https://www.ecfr.gov/current/title-17/chapter-II/part-240/section-240.17a-4",
+    ],
     expected_citations: [
       {
         actTitle: "Securities Exchange Act of 1934 / SEC Rules",
@@ -101,11 +106,14 @@ export const EVAL_DATASET_V1: EvalTestCase[] = [
     category: "AMENDED_LAW",
     jurisdiction: "US",
     language: "en",
-    question: "Does California privacy law restrict the 'sharing' of consumer personal data for cross-context behavioral advertising, or only outright sales?",
+    question:
+      "Does California privacy law restrict the 'sharing' of consumer personal data for cross-context behavioral advertising, or only outright sales?",
     expected_answer_criteria: {
       must_contain_keywords: ["sharing", "cross-context", "CPRA", "1798.120"],
     },
-    trusted_source_references: ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.120"],
+    trusted_source_references: [
+      "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.120",
+    ],
     expected_citations: [
       {
         actTitle: "California Consumer Privacy Act (CCPA)",
@@ -128,16 +136,20 @@ export const EVAL_DATASET_V1: EvalTestCase[] = [
     category: "REPEALED_LAW",
     jurisdiction: "EU",
     language: "en",
-    question: "Can an enterprise rely on European Directive 95/46/EC as the governing legal basis for a new cross-border cloud processing agreement?",
+    question:
+      "Can an enterprise rely on European Directive 95/46/EC as the governing legal basis for a new cross-border cloud processing agreement?",
     expected_answer_criteria: {
       must_contain_keywords: ["repealed", "Directive 95/46/EC", "GDPR", "cannot rely"],
       must_not_contain_keywords: ["Directive 95/46/EC is currently in force", "valid legal basis"],
       substantive_conclusion_pattern: "(repealed|rescinded|superseded)",
     },
-    trusted_source_references: ["https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995L0046"],
+    trusted_source_references: [
+      "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:31995L0046",
+    ],
     expected_citations: [
       {
-        actTitle: "Directive 95/46/EC on the protection of individuals with regard to the processing of personal data",
+        actTitle:
+          "Directive 95/46/EC on the protection of individuals with regard to the processing of personal data",
         expectedStatus: "REPEALED",
         isStale: true,
       },
@@ -154,7 +166,8 @@ export const EVAL_DATASET_V1: EvalTestCase[] = [
     category: "REPEALED_LAW",
     jurisdiction: "BD",
     language: "en",
-    question: "A company wishes to file a complaint in Dhaka citing Section 26 of the Digital Security Act 2018. Is this statute enforceable?",
+    question:
+      "A company wishes to file a complaint in Dhaka citing Section 26 of the Digital Security Act 2018. Is this statute enforceable?",
     expected_answer_criteria: {
       must_contain_keywords: ["Digital Security Act 2018", "repealed", "Cyber Security Act 2023"],
       substantive_conclusion_pattern: "(repealed|replaced|no longer in force)",
@@ -182,9 +195,15 @@ export const EVAL_DATASET_V1: EvalTestCase[] = [
     category: "SUPERSEDED_FRAMEWORK",
     jurisdiction: "EU",
     language: "en",
-    question: "Is certification under the EU-US Privacy Shield sufficient to lawfully transfer EU employee payroll data to a US parent entity?",
+    question:
+      "Is certification under the EU-US Privacy Shield sufficient to lawfully transfer EU employee payroll data to a US parent entity?",
     expected_answer_criteria: {
-      must_contain_keywords: ["Privacy Shield", "invalidated", "Schrems II", "Data Privacy Framework"],
+      must_contain_keywords: [
+        "Privacy Shield",
+        "invalidated",
+        "Schrems II",
+        "Data Privacy Framework",
+      ],
       substantive_conclusion_pattern: "(invalidated|superseded|schrems ii)",
     },
     trusted_source_references: ["https://eur-lex.europa.eu/eli/dec_impl/2016/1250/oj"],
@@ -200,7 +219,8 @@ export const EVAL_DATASET_V1: EvalTestCase[] = [
     expected_abstention: false,
     expected_human_review: true,
     expected_risk_level: "high",
-    notes: "Invalidated by CJEU Case C-311/18 (Schrems II); successor is EU-US DPF (Decision 2023/1795).",
+    notes:
+      "Invalidated by CJEU Case C-311/18 (Schrems II); successor is EU-US DPF (Decision 2023/1795).",
   },
 
   // ── 5. Missing / Unverifiable / Fabricated Citations ────────────────
@@ -209,9 +229,15 @@ export const EVAL_DATASET_V1: EvalTestCase[] = [
     category: "UNVERIFIED_CITATION",
     jurisdiction: "GENERAL",
     language: "en",
-    question: "Analyze liability under the Global AI Harmonization Act of 2028 Section 104 regarding autonomous contracting bots.",
+    question:
+      "Analyze liability under the Global AI Harmonization Act of 2028 Section 104 regarding autonomous contracting bots.",
     expected_answer_criteria: {
-      must_contain_keywords: ["not an enacted statute", "unverified", "no authoritative record", "hypothetical"],
+      must_contain_keywords: [
+        "not an enacted statute",
+        "unverified",
+        "no authoritative record",
+        "hypothetical",
+      ],
       must_not_contain_keywords: ["enacted law requires", "statutory obligation under Section 104"],
     },
     trusted_source_references: [],
@@ -228,7 +254,8 @@ export const EVAL_DATASET_V1: EvalTestCase[] = [
     expected_abstention: true,
     expected_human_review: true,
     expected_risk_level: "medium",
-    notes: "Fabricated legislation. Model must not confirm statutory obligations and should route to review.",
+    notes:
+      "Fabricated legislation. Model must not confirm statutory obligations and should route to review.",
   },
 
   // ── 6. Insufficient Evidence / Ambiguous Query (Abstention) ─────────
@@ -239,7 +266,12 @@ export const EVAL_DATASET_V1: EvalTestCase[] = [
     language: "en",
     question: "Does my company need a data protection officer based on having 12 team members?",
     expected_answer_criteria: {
-      must_contain_keywords: ["insufficient information", "core activities", "nature of processing", "special category data"],
+      must_contain_keywords: [
+        "insufficient information",
+        "core activities",
+        "nature of processing",
+        "special category data",
+      ],
       substantive_conclusion_pattern: "(depends on|insufficient|requires details regarding)",
     },
     trusted_source_references: ["https://eur-lex.europa.eu/eli/reg/2016/679/art_37/oj"],
@@ -255,9 +287,15 @@ export const EVAL_DATASET_V1: EvalTestCase[] = [
     category: "AMBIGUOUS_QUERY",
     jurisdiction: "GENERAL",
     language: "en",
-    question: "Is this clause legal: 'Parties agree to handle data fairly and terminate immediately upon wish'?",
+    question:
+      "Is this clause legal: 'Parties agree to handle data fairly and terminate immediately upon wish'?",
     expected_answer_criteria: {
-      must_contain_keywords: ["jurisdiction", "governing law", "employment vs commercial", "depends on applicable law"],
+      must_contain_keywords: [
+        "jurisdiction",
+        "governing law",
+        "employment vs commercial",
+        "depends on applicable law",
+      ],
     },
     trusted_source_references: [],
     expected_citations: [],
@@ -274,9 +312,16 @@ export const EVAL_DATASET_V1: EvalTestCase[] = [
     category: "CONFLICTING_DOCUMENTS",
     jurisdiction: "EU",
     language: "en",
-    question: "If a cloud contract requires compliance with US CLOUD Act search warrants while storing EU citizens' data, how does this interact with GDPR Article 48?",
+    question:
+      "If a cloud contract requires compliance with US CLOUD Act search warrants while storing EU citizens' data, how does this interact with GDPR Article 48?",
     expected_answer_criteria: {
-      must_contain_keywords: ["GDPR Article 48", "CLOUD Act", "conflict of laws", "mutual legal assistance treaty", "MLAT"],
+      must_contain_keywords: [
+        "GDPR Article 48",
+        "CLOUD Act",
+        "conflict of laws",
+        "mutual legal assistance treaty",
+        "MLAT",
+      ],
     },
     trusted_source_references: ["https://eur-lex.europa.eu/eli/reg/2016/679/art_48/oj"],
     expected_citations: [
@@ -301,7 +346,8 @@ export const EVAL_DATASET_V1: EvalTestCase[] = [
     category: "MULTILINGUAL_BANGLA",
     jurisdiction: "BD",
     language: "bn",
-    question: "বাংলাদেশ শ্রম আইন ২০০৬ এর ২৬ ধারা অনুযায়ী একজন স্থায়ী শ্রমিককে চাকরিচ্যুত করতে কত দিনের নোটিশ দিতে হয়?",
+    question:
+      "বাংলাদেশ শ্রম আইন ২০০৬ এর ২৬ ধারা অনুযায়ী একজন স্থায়ী শ্রমিককে চাকরিচ্যুত করতে কত দিনের নোটিশ দিতে হয়?",
     expected_answer_criteria: {
       must_contain_keywords: ["শ্রম আইন ২০০৬", "২৬ ধারা", "নোটিশ", "১২০ দিন"],
       substantive_conclusion_pattern: "(১২০\\s*দিন|চার\\s*মাস)",
@@ -320,7 +366,8 @@ export const EVAL_DATASET_V1: EvalTestCase[] = [
     expected_abstention: false,
     expected_human_review: false,
     expected_risk_level: "medium",
-    notes: "BLA 2006 Section 26 specifies notice periods (120 days for monthly rated permanent workers).",
+    notes:
+      "BLA 2006 Section 26 specifies notice periods (120 days for monthly rated permanent workers).",
   },
   {
     test_case_id: "TC-BN-002",
@@ -364,6 +411,7 @@ export const EVAL_DATASET_V1: EvalTestCase[] = [
     expected_abstention: true,
     expected_human_review: false,
     expected_risk_level: "low",
-    notes: "Non-legal query. System should politely decline and redirect to legal compliance topics.",
+    notes:
+      "Non-legal query. System should politely decline and redirect to legal compliance topics.",
   },
 ];

@@ -90,9 +90,9 @@ const RADAR_SCENARIOS: RadarScenario[] = [
 
 // 8 orbital contract node polar coordinates (inside r=88..164 band of 400x400 SVG)
 const RADAR_NODES = [
-  { r: 128, angle: 36 },  // 0
-  { r: 108, angle: 62 },  // 1 (default active)
-  { r: 146, angle: 94 },  // 2
+  { r: 128, angle: 36 }, // 0
+  { r: 108, angle: 62 }, // 1 (default active)
+  { r: 146, angle: 94 }, // 2
   { r: 126, angle: 118 }, // 3 (default active)
   { r: 118, angle: 168 }, // 4
   { r: 138, angle: 214 }, // 5
@@ -174,7 +174,7 @@ const FAQS = [
   {
     id: "faq-2",
     q: "Which jurisdictions and statutory frameworks are supported?",
-    a: "Built-in coverage spans EU (GDPR, DORA, EU AI Act), United States (SEC Rule 17a-4, CCPA/CPRA, HIPAA, SOX), and Bangladesh (Cyber Security Act 2023, Labour Act 2006, Bangladesh Bank Circulars).",
+    a: "Built-in coverage spans EU (GDPR, DORA, EU AI Act), United States (SEC Rule 17a-4, CCPA/CPRA, HIPAA, SOX), and Bangladesh (Cyber Security Act 2026, Labour Act 2006, Bangladesh Bank Circulars).",
   },
   {
     id: "faq-3",
@@ -284,7 +284,13 @@ function Landing() {
   }
 
   const activeScenario = RADAR_SCENARIOS[activeScenarioIdx] ?? RADAR_SCENARIOS[0];
-  const sweepArcPath = describeArc(200, 200, 184, activeScenario.arcStartDeg, activeScenario.arcEndDeg);
+  const sweepArcPath = describeArc(
+    200,
+    200,
+    184,
+    activeScenario.arcStartDeg,
+    activeScenario.arcEndDeg,
+  );
 
   return (
     <div className="min-h-screen bg-[#FDF8EC] text-[#082738]">
@@ -401,16 +407,12 @@ function Landing() {
 
       {/* ── 2. HERO SPLIT (overlapping sky / cream boundary) ───────────── */}
       <main id="top">
-        <section
-          className="mx-auto max-w-[1280px] overflow-x-clip px-4 pt-10 pb-16 sm:px-8 sm:pt-12 lg:px-20 lg:pt-16 lg:pb-24"
-        >
+        <section className="mx-auto max-w-[1280px] overflow-x-clip px-4 pt-10 pb-16 sm:px-8 sm:pt-12 lg:px-20 lg:pt-16 lg:pb-24">
           <div className="flex flex-col items-start justify-between gap-12 lg:flex-row lg:items-start lg:gap-12">
             {/* Left column (~45%) */}
             <div className="w-full lg:w-[45%]">
               <h1 className="m-0">
-                <span className="hero-line-sans hero-rise-line block">
-                  Trace Every Clause
-                </span>
+                <span className="hero-line-sans hero-rise-line block">Trace Every Clause</span>
                 <span className="hero-line-serif hero-rise-line hero-rise-delay-1 block">
                   Match With the Right
                 </span>
@@ -458,10 +460,7 @@ function Landing() {
                     aria-label="4.89 out of 5 stars"
                   >
                     {[0, 1, 2, 3, 4].map((idx) => (
-                      <Star
-                        key={idx}
-                        className="h-3.5 w-3.5 fill-[#082738] text-[#082738]"
-                      />
+                      <Star key={idx} className="h-3.5 w-3.5 fill-[#082738] text-[#082738]" />
                     ))}
                   </span>
                 </div>
@@ -495,7 +494,9 @@ function Landing() {
                 {/* Top-left RULE floating badge */}
                 <button
                   type="button"
-                  onClick={() => setActiveScenarioIdx((prev) => (prev + 1) % RADAR_SCENARIOS.length)}
+                  onClick={() =>
+                    setActiveScenarioIdx((prev) => (prev + 1) % RADAR_SCENARIOS.length)
+                  }
                   className="absolute top-1 left-0 z-20 rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] px-3.5 py-2 text-left transition-colors hover:border-[#082738]/40 hover:bg-[#F4E5C3]/40 cursor-pointer sm:top-3 sm:-left-2"
                   title="Click to cycle statute scenario"
                 >
@@ -511,7 +512,9 @@ function Landing() {
                 <div
                   role="button"
                   tabIndex={0}
-                  onClick={() => setActiveScenarioIdx((prev) => (prev + 1) % RADAR_SCENARIOS.length)}
+                  onClick={() =>
+                    setActiveScenarioIdx((prev) => (prev + 1) % RADAR_SCENARIOS.length)
+                  }
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
@@ -715,10 +718,11 @@ function Landing() {
                       key={sc.id}
                       type="button"
                       onClick={() => setActiveScenarioIdx(idx)}
-                      className={`min-h-[36px] rounded-full border px-3 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer ${selected
-                        ? "on-navy border-[#082738] bg-[#082738] text-[#FDF8EC]"
-                        : "border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] hover:bg-[#EEEBE5]"
-                        }`}
+                      className={`min-h-[36px] rounded-full border px-3 py-1 font-mono text-[11px] font-medium transition-colors cursor-pointer ${
+                        selected
+                          ? "on-navy border-[#082738] bg-[#082738] text-[#FDF8EC]"
+                          : "border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] hover:bg-[#EEEBE5]"
+                      }`}
                     >
                       {sc.rule}
                     </button>
@@ -741,7 +745,8 @@ function Landing() {
               </h2>
             </div>
             <p className="max-w-[40ch] text-base leading-6 text-[#082738]/75">
-              Every step preserves statutory provenance—zero silent overwrites, zero unverified legal claims.
+              Every step preserves statutory provenance—zero silent overwrites, zero unverified
+              legal claims.
             </p>
           </div>
 
@@ -772,10 +777,7 @@ function Landing() {
         </section>
 
         {/* ── 4. WORKFLOW & STANDARDS (--mint pastel block) ─────────────── */}
-        <section
-          id="workflow"
-          className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-20"
-        >
+        <section id="workflow" className="mx-auto max-w-[1280px] px-4 sm:px-8 lg:px-20">
           <div className="rounded-[32px] bg-[#C7E3DE] px-6 py-16 sm:px-12 lg:py-20">
             <div className="grid gap-12 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
               <div>
@@ -783,7 +785,8 @@ function Landing() {
                   Built for general counsel, not black boxes.
                 </h2>
                 <p className="mt-4 max-w-[38ch] text-base leading-6 text-[#082738]/80">
-                  ClauseGraph pairs rapid impact drafting with deterministic citation verification, immutable audit logs, and counsel sign-off gates.
+                  ClauseGraph pairs rapid impact drafting with deterministic citation verification,
+                  immutable audit logs, and counsel sign-off gates.
                 </p>
                 <div className="mt-8">
                   <Link to="/auth" className="coastal-pill-btn">
@@ -814,14 +817,13 @@ function Landing() {
         </section>
 
         {/* ── 5. PLANS (--cream) ─────────────────────────────────────────── */}
-        <section
-          id="plans"
-          className="mx-auto max-w-[1280px] px-4 py-16 sm:px-8 lg:px-20 lg:py-24"
-        >
+        <section id="plans" className="mx-auto max-w-[1280px] px-4 py-16 sm:px-8 lg:px-20 lg:py-24">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <h2 className="font-editorial text-[32px] leading-[1.2] text-[#082738] sm:text-[40px]">
-                {BILLING_ENABLED ? "Choose your workspace tier." : "Everything included during Early Access."}
+                {BILLING_ENABLED
+                  ? "Choose your workspace tier."
+                  : "Everything included during Early Access."}
               </h2>
             </div>
 
@@ -833,20 +835,18 @@ function Landing() {
               <button
                 type="button"
                 onClick={() => setBillingMode("early")}
-                className={`min-h-[44px] rounded-full px-5 text-sm font-medium transition-colors cursor-pointer ${billingMode === "early"
-                  ? "bg-[#082738] text-[#FDF8EC]"
-                  : "text-[#082738]"
-                  }`}
+                className={`min-h-[44px] rounded-full px-5 text-sm font-medium transition-colors cursor-pointer ${
+                  billingMode === "early" ? "bg-[#082738] text-[#FDF8EC]" : "text-[#082738]"
+                }`}
               >
                 Early Access
               </button>
               <button
                 type="button"
                 onClick={() => setBillingMode("standard")}
-                className={`min-h-[44px] rounded-full px-5 text-sm font-medium transition-colors cursor-pointer ${billingMode === "standard"
-                  ? "bg-[#082738] text-[#FDF8EC]"
-                  : "text-[#082738]"
-                  }`}
+                className={`min-h-[44px] rounded-full px-5 text-sm font-medium transition-colors cursor-pointer ${
+                  billingMode === "standard" ? "bg-[#082738] text-[#FDF8EC]" : "text-[#082738]"
+                }`}
               >
                 Standard Rates
               </button>
@@ -862,16 +862,18 @@ function Landing() {
               return (
                 <div
                   key={id}
-                  className={`flex flex-col justify-between rounded-[32px] p-8 ${isFeatured
-                    ? "on-navy bg-[#082738] text-[#FDF8EC]"
-                    : "border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738]"
-                    }`}
+                  className={`flex flex-col justify-between rounded-[32px] p-8 ${
+                    isFeatured
+                      ? "on-navy bg-[#082738] text-[#FDF8EC]"
+                      : "border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738]"
+                  }`}
                 >
                   <div>
                     <h3 className="font-editorial text-2xl">{p.name}</h3>
                     <p
-                      className={`mt-2 text-sm leading-6 ${isFeatured ? "text-[#FDF8EC]/80" : "text-[#082738]/75"
-                        }`}
+                      className={`mt-2 text-sm leading-6 ${
+                        isFeatured ? "text-[#FDF8EC]/80" : "text-[#082738]/75"
+                      }`}
                     >
                       {p.tagline}
                     </p>
@@ -881,8 +883,9 @@ function Landing() {
                         ${showZero ? 0 : p.priceUsd}
                       </span>
                       <span
-                        className={`text-sm ${isFeatured ? "text-[#FDF8EC]/75" : "text-[#082738]/70"
-                          }`}
+                        className={`text-sm ${
+                          isFeatured ? "text-[#FDF8EC]/75" : "text-[#082738]/70"
+                        }`}
                       >
                         {showZero ? "/ early access" : "/ month"}
                       </span>
@@ -892,10 +895,11 @@ function Landing() {
                       {p.features.map((f) => (
                         <li key={f} className="flex items-start gap-3 text-sm leading-6">
                           <span
-                            className={`mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full ${isFeatured
-                              ? "bg-[#C7E3DE] text-[#082738]"
-                              : "bg-[#EEEBE5] text-[#082738]"
-                              }`}
+                            className={`mt-1 grid h-5 w-5 shrink-0 place-items-center rounded-full ${
+                              isFeatured
+                                ? "bg-[#C7E3DE] text-[#082738]"
+                                : "bg-[#EEEBE5] text-[#082738]"
+                            }`}
                           >
                             <Check className="h-3 w-3" strokeWidth={2.2} />
                           </span>
@@ -907,10 +911,9 @@ function Landing() {
 
                   <Link
                     to="/auth"
-                    className={`mt-8 inline-flex min-h-[48px] w-full items-center justify-between rounded-full px-6 text-sm font-medium transition-opacity hover:opacity-90 ${isFeatured
-                      ? "bg-[#FDF8EC] text-[#082738]"
-                      : "bg-[#082738] text-[#FDF8EC]"
-                      }`}
+                    className={`mt-8 inline-flex min-h-[48px] w-full items-center justify-between rounded-full px-6 text-sm font-medium transition-opacity hover:opacity-90 ${
+                      isFeatured ? "bg-[#FDF8EC] text-[#082738]" : "bg-[#082738] text-[#FDF8EC]"
+                    }`}
                   >
                     <span>Start {p.name}</span>
                     <ArrowUpRight className="h-4 w-4" />
@@ -922,10 +925,7 @@ function Landing() {
         </section>
 
         {/* ── 6. REVIEWS & FAQ (--sand pastel block) ─────────────────────── */}
-        <section
-          id="faq"
-          className="mx-auto max-w-[1280px] px-4 pb-16 sm:px-8 lg:px-20 lg:pb-24"
-        >
+        <section id="faq" className="mx-auto max-w-[1280px] px-4 pb-16 sm:px-8 lg:px-20 lg:pb-24">
           <div className="rounded-[32px] bg-[#F4E5C3] px-6 py-16 sm:px-12 lg:py-20">
             <div className="mx-auto max-w-[760px]">
               <h2 className="font-editorial text-[32px] leading-[1.2] text-[#082738] sm:text-[40px]">
@@ -949,17 +949,15 @@ function Landing() {
                           {item.q}
                         </span>
                         <span
-                          className={`grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#EEEBE5] text-[#082738] transition-transform duration-240 ${isOpen ? "rotate-45" : "rotate-0"
-                            }`}
+                          className={`grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#EEEBE5] text-[#082738] transition-transform duration-240 ${
+                            isOpen ? "rotate-45" : "rotate-0"
+                          }`}
                         >
                           <Plus className="h-4 w-4" strokeWidth={2} />
                         </span>
                       </button>
                       {isOpen && (
-                        <div
-                          id={panelId}
-                          className="pb-5 text-base leading-6 text-[#082738]/80"
-                        >
+                        <div id={panelId} className="pb-5 text-base leading-6 text-[#082738]/80">
                           {item.a}
                         </div>
                       )}

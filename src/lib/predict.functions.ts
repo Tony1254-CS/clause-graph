@@ -40,14 +40,22 @@ export const predictAmendmentRisk = createServerFn({ method: "GET" })
         title: string;
         summary: string;
         news_signal_boost: number;
-      }>(`SELECT id, jurisdiction, title, summary, news_signal_boost FROM public.regulations`),
+        pending_notice: boolean;
+      }>(
+        // A draft law, or an official notice waiting for review, means a change is already on its way.
+        `SELECT r.id, r.jurisdiction, r.title, r.summary, r.news_signal_boost,
+                (r.title ILIKE 'Draft %' OR EXISTS (
+                  SELECT 1 FROM public.legal_document_versions v
+                  WHERE v.regulation_id = r.id AND v.status = 'DISCOVERED')) AS pending_notice
+         FROM public.regulations r`,
+      ),
       query<{
         regulation_id: string;
-        amended_on: string | Date;
+        amended_on: string;
         summary: string;
         direction: string;
       }>(
-        `SELECT regulation_id, amended_on, summary, direction 
+        `SELECT regulation_id, amended_on::text AS amended_on, summary, direction 
          FROM public.regulation_amendments 
          ORDER BY amended_on DESC`,
       ),
@@ -56,12 +64,8 @@ export const predictAmendmentRisk = createServerFn({ method: "GET" })
     const byReg = new Map<string, Amendment[]>();
     for (const a of amends ?? []) {
       const list = byReg.get(a.regulation_id) ?? [];
-      const dateStr =
-        a.amended_on instanceof Date
-          ? a.amended_on.toISOString().slice(0, 10)
-          : String(a.amended_on ?? "");
       list.push({
-        amended_on: dateStr,
+        amended_on: a.amended_on,
         summary: a.summary,
         direction: a.direction as Amendment["direction"],
       });
@@ -103,9 +107,11 @@ export const predictAmendmentRisk = createServerFn({ method: "GET" })
         baseProb = 0.35;
       }
 
+      if (r.pending_notice) baseProb = 0.85;
+
       const probability = Math.min(0.95, Math.max(0.05, baseProb + boost));
       const band = bandFor(probability);
-      const window_months = windowFor(avgIntervalDays, daysSinceLast);
+      const window_months = r.pending_notice ? 3 : windowFor(avgIntervalDays, daysSinceLast);
 
       out.push({
         regulation_id: r.id,
@@ -154,8 +160,8 @@ export const generateHypotheticalAmendment = createServerFn({ method: "POST" })
         `SELECT id, title, summary, jurisdiction FROM public.regulations WHERE id = $1`,
         [data.regulationId],
       ),
-      query<{ amended_on: string | Date; summary: string; direction: string }>(
-        `SELECT amended_on, summary, direction 
+      query<{ amended_on: string; summary: string; direction: string }>(
+        `SELECT amended_on::text AS amended_on, summary, direction 
          FROM public.regulation_amendments 
          WHERE regulation_id = $1 
          ORDER BY amended_on DESC`,
@@ -166,10 +172,7 @@ export const generateHypotheticalAmendment = createServerFn({ method: "POST" })
     if (!reg) throw new Error("Regulation not found");
 
     const history: Amendment[] = (amends ?? []).map((a) => ({
-      amended_on:
-        a.amended_on instanceof Date
-          ? a.amended_on.toISOString().slice(0, 10)
-          : String(a.amended_on ?? ""),
+      amended_on: a.amended_on,
       summary: a.summary,
       direction: a.direction as Amendment["direction"],
     }));

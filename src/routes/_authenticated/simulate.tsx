@@ -28,7 +28,7 @@ import { SupplyChainGraph } from "@/components/clausegraph/SupplyChainGraph";
 import { ComplianceCodePanel } from "@/components/clausegraph/ComplianceCodePanel";
 import { contractsQuery, regulationsQuery, formatUSD } from "@/data/queries";
 import { simulateImpact } from "@/lib/simulate.functions";
-import type { ImpactEntry, Severity, SimulationResult } from "@/lib/simulate-types";
+import type { ClauseEvidence, ImpactEntry, Severity, SimulationResult } from "@/lib/simulate-types";
 import {
   getSupplyChain,
   simulateSupplyChainImpact,
@@ -98,12 +98,12 @@ export const Route = createFileRoute("/_authenticated/simulate")({
 const SEV_ORDER: Record<Severity, number> = { high: 0, medium: 1, low: 2 };
 const SEV_LABEL: Record<Severity, string> = { high: "High", medium: "Medium", low: "Low" };
 const SEV_DOT: Record<Severity, string> = {
-  high: "bg-[#FDF8EC]",
+  high: "bg-white",
   medium: "bg-[#082738]",
   low: "bg-[#082738]/60",
 };
 const SEV_BADGE: Record<Severity, string> = {
-  high: "on-navy text-[#FDF8EC] border-[#082738] bg-[#082738]",
+  high: "bg-[#C0392B] text-white border-[#C0392B]",
   medium: "text-[#082738] border-[#DEDBD1] bg-[#F4E5C3]",
   low: "text-[#082738] border-[#DEDBD1] bg-[#C7E3DE]",
 };
@@ -176,6 +176,25 @@ const PRESET_SCENARIOS: PresetScenario[] = [
   },
 ];
 
+/** The exact contract lines behind a finding, quoted from the stored document. */
+function ClauseEvidenceList({ clauses }: { clauses?: ClauseEvidence[] }) {
+  if (!clauses?.length) return null;
+  return (
+    <ul className="mb-3 space-y-2">
+      {clauses.map((c, index) => (
+        <li key={c.clause_id}>
+          <blockquote className="border-l-[3px] border-[#C0392B] bg-[#F4E5C3]/60 px-3 py-2 text-[13px] leading-relaxed text-[#082738]">
+            {c.text}
+          </blockquote>
+          {c.reason && c.reason !== clauses[index + 1]?.reason && (
+            <p className="mt-1 text-[12px] font-medium text-[#082738]">Why: {c.reason}</p>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function SimulatePage() {
   const { data: contracts } = useSuspenseQuery(contractsQuery);
   const { data: regulations } = useSuspenseQuery(regulationsQuery);
@@ -247,12 +266,9 @@ function SimulatePage() {
   }, [contracts]);
 
   const resolveContract = useMemo(() => {
-    return (contractId: string) => {
-      const direct = contractsById.get(contractId) || contractsById.get(contractId.toLowerCase());
-      if (direct) return direct;
-      return undefined;
-    };
-  }, [contractsById, contracts]);
+    return (contractId: string) =>
+      contractsById.get(contractId) ?? contractsById.get(contractId.toLowerCase());
+  }, [contractsById]);
 
   // Direct Portfolio Computations with robust ID mapping
   const impactMap = useMemo(() => {
@@ -812,12 +828,18 @@ function SimulatePage() {
                           Executive diagnosis
                         </p>
                         <span className="text-[11px] font-mono text-[#082738]/60">
-                          Vector Alignment
+                          Clause checks
                         </span>
                       </div>
                       <p className="text-[13px] leading-relaxed text-[#082738]/85 line-clamp-3">
                         {portResult.summary}
                       </p>
+                      {portResult.backup_model && (
+                        <p className="mt-2 rounded-lg bg-[#F4E5C3] px-3 py-2 text-[12px] font-medium text-[#082738]">
+                          The main model was busy, so a smaller one ({portResult.backup_model}) did
+                          this check and may have missed something. Run it again in a minute.
+                        </p>
+                      )}
                     </div>
                   )}
 
@@ -845,7 +867,7 @@ function SimulatePage() {
                           >
                             <div className="flex items-center justify-between gap-2 text-[12px]">
                               <span className="font-mono font-medium text-[#082738] truncate">
-                                {c.id}
+                                {formatUSD(c.value)}
                               </span>
                               <span
                                 className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-medium border shrink-0 ${SEV_BADGE[i.severity]}`}
@@ -1123,11 +1145,10 @@ function SimulatePage() {
                       <table className="w-full text-left border-collapse text-[13px]">
                         <thead>
                           <tr className="border-b border-[#DEDBD1] bg-[#EEEBE5]/70 text-[12px] font-medium text-[#082738]/75">
-                            <th className="py-3.5 px-4">Contract ID</th>
-                            <th className="py-3.5 px-4">Title &amp; Type</th>
+                            <th className="py-3.5 px-4">Contract</th>
                             <th className="py-3.5 px-4">Severity</th>
                             <th className="py-3.5 px-4 text-right">Exposure Value</th>
-                            <th className="py-3.5 px-4">Suggested Action / Amendment</th>
+                            <th className="py-3.5 px-4">Clause at risk &amp; suggested fix</th>
                             <th className="py-3.5 px-4 text-right">Action</th>
                           </tr>
                         </thead>
@@ -1140,22 +1161,19 @@ function SimulatePage() {
                                 key={i.contract_id}
                                 className="group hover:bg-[#F4E5C3]/25 transition-colors"
                               >
-                                <td className="py-3.5 px-4 font-mono text-[12px] font-medium text-[#082738] whitespace-nowrap">
+                                <td className="py-3.5 px-4 align-top min-w-[190px]">
                                   <Link
                                     to="/contracts/$contractId"
                                     params={{ contractId: c.id }}
-                                    className="hover:underline"
+                                    className="font-medium text-[#082738] hover:underline"
                                   >
-                                    {c.id}
+                                    {c.counterparty || c.name}
                                   </Link>
-                                </td>
-                                <td className="py-3.5 px-4">
-                                  <div className="font-medium text-[#082738]">{c.name}</div>
-                                  <div className="font-mono text-[11px] text-[#082738]/60">
-                                    Commercial agreement
+                                  <div className="mt-0.5 font-mono text-[11px] text-[#082738]/60">
+                                    {c.name}
                                   </div>
                                 </td>
-                                <td className="py-3.5 px-4 whitespace-nowrap">
+                                <td className="py-3.5 px-4 align-top whitespace-nowrap">
                                   <span
                                     className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${SEV_BADGE[i.severity]}`}
                                   >
@@ -1165,13 +1183,14 @@ function SimulatePage() {
                                     {SEV_LABEL[i.severity]}
                                   </span>
                                 </td>
-                                <td className="py-3.5 px-4 text-right font-mono font-semibold text-[#082738] whitespace-nowrap tabular-nums">
+                                <td className="py-3.5 px-4 align-top text-right font-mono font-semibold text-[#082738] whitespace-nowrap tabular-nums">
                                   {formatUSD(c.value)}
                                 </td>
-                                <td className="py-3.5 px-4 max-w-md text-[#082738]/75 leading-relaxed">
+                                <td className="py-3.5 px-4 min-w-[420px] text-[#082738]/75 leading-relaxed">
+                                  <ClauseEvidenceList clauses={i.clauses} />
                                   {i.suggested_amendment}
                                 </td>
-                                <td className="py-3.5 px-4 text-right whitespace-nowrap">
+                                <td className="py-3.5 px-4 align-top text-right whitespace-nowrap">
                                   <Link
                                     to="/contracts/$contractId"
                                     params={{ contractId: c.id }}
@@ -1224,6 +1243,7 @@ function SimulatePage() {
                               </span>
                             </div>
                             <div className="mt-3 rounded-[10px] border border-[#DEDBD1] bg-[#EEEBE5]/50 p-3 text-[13px] text-[#082738]/85">
+                              <ClauseEvidenceList clauses={i.clauses} />
                               {i.suggested_amendment}
                             </div>
                           </div>

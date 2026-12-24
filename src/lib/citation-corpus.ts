@@ -10,7 +10,7 @@ import type { LegalCitationMetadata } from "./citation-verify.types";
  * - Safe Harbor (Decision 2000/520) -> REPEALED / Invalidated by Schrems I (C-362/14)
  * - SEC Rule 17a-4 -> AMENDED in 2022 to allow audit-trail alternative to WORM
  * - CCPA §1798.120 -> AMENDED by California Privacy Rights Act (CPRA) effective 2023
- * - Digital Security Act 2018 (BD) -> REPEALED and replaced by Cyber Security Act 2023
+ * - Digital Security Act 2018 (BD) -> REPEALED by Cyber Security Act 2023, itself repealed by Cyber Security Act 2026
  * - Bangladesh Labour Act 2006 §26 -> AMENDED in 2013, 2018, and 2022
  * - HIPAA Security Rule (45 CFR §164.306-312) -> AMENDED by HITECH and upcoming updates
  * - SOX §302 (15 U.S.C. § 7241) -> In force / Amended periodically
@@ -73,11 +73,13 @@ export const AUTHORITATIVE_LEGAL_CORPUS: LegalCitationMetadata[] = [
     officialSourceUrl: "https://eur-lex.europa.eu/eli/reg/2016/679/art_44/oj",
     version: "EDPB 2024 Update",
     lastAuditedAt: "2026-03-01",
-    notes: "International data transfers framework. Governed by Commission Decision 2021/914 (SCCs) and EU-US DPF.",
+    notes:
+      "International data transfers framework. Governed by Commission Decision 2021/914 (SCCs) and EU-US DPF.",
   },
   {
     id: "AUTH-EU-DIR-95-46",
-    actTitle: "Directive 95/46/EC on the protection of individuals with regard to the processing of personal data",
+    actTitle:
+      "Directive 95/46/EC on the protection of individuals with regard to the processing of personal data",
     shortTitle: "Data Protection Directive 95/46/EC",
     jurisdiction: "EU",
     year: 1995,
@@ -137,10 +139,12 @@ export const AUTHORITATIVE_LEGAL_CORPUS: LegalCitationMetadata[] = [
     effectiveDate: "1934-06-06",
     amendedDate: "2022-10-12",
     amendmentStatus: "amended",
-    officialSourceUrl: "https://www.ecfr.gov/current/title-17/chapter-II/part-240/section-240.17a-4",
+    officialSourceUrl:
+      "https://www.ecfr.gov/current/title-17/chapter-II/part-240/section-240.17a-4",
     version: "SEC Release No. 34-96034 (Audit-trail amendment)",
     lastAuditedAt: "2026-02-15",
-    notes: "Amended Oct 2022 to permit electronic records management using an audit-trail alternative alongside WORM.",
+    notes:
+      "Amended Oct 2022 to permit electronic records management using an audit-trail alternative alongside WORM.",
   },
   {
     id: "AUTH-US-CCPA-1798.120",
@@ -152,10 +156,12 @@ export const AUTHORITATIVE_LEGAL_CORPUS: LegalCitationMetadata[] = [
     effectiveDate: "2020-01-01",
     amendedDate: "2023-01-01",
     amendmentStatus: "amended",
-    officialSourceUrl: "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.120",
+    officialSourceUrl:
+      "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1798.120",
     version: "Amended by Proposition 24 (CPRA)",
     lastAuditedAt: "2026-02-10",
-    notes: "Broadened by CPRA to cover 'sharing' for cross-context behavioral advertising and GPC signals.",
+    notes:
+      "Broadened by CPRA to cover 'sharing' for cross-context behavioral advertising and GPC signals.",
   },
   {
     id: "AUTH-US-HIPAA-SEC",
@@ -167,7 +173,8 @@ export const AUTHORITATIVE_LEGAL_CORPUS: LegalCitationMetadata[] = [
     effectiveDate: "2003-04-21",
     amendedDate: "2024-12-27",
     amendmentStatus: "amended",
-    officialSourceUrl: "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C",
+    officialSourceUrl:
+      "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-C",
     version: "NPRM proposed update / HITECH Omnibus",
     lastAuditedAt: "2026-01-20",
     notes: "Safeguards for electronic protected health information (ePHI).",
@@ -185,7 +192,8 @@ export const AUTHORITATIVE_LEGAL_CORPUS: LegalCitationMetadata[] = [
     officialSourceUrl: "https://www.sec.gov/rules/final/33-8124.htm",
     version: "Post-Cybersecurity Disclosure Alignment",
     lastAuditedAt: "2026-01-25",
-    notes: "Requires corporate officer certification of internal financial and cybersecurity disclosure controls.",
+    notes:
+      "Requires corporate officer certification of internal financial and cybersecurity disclosure controls.",
   },
 
   // --- BANGLADESH LAW ---
@@ -199,7 +207,7 @@ export const AUTHORITATIVE_LEGAL_CORPUS: LegalCitationMetadata[] = [
     repealedDate: "2023-09-18",
     amendmentStatus: "repealed",
     officialSourceUrl: "http://bdlaws.minlaw.gov.bd/act-1264.html",
-    supersededBy: "Cyber Security Act 2023 (Act No. 40 of 2023)",
+    supersededBy: "Cyber Security Act 2023 (Act No. 39 of 2023)",
     notes: "Repealed by Section 61 of the Cyber Security Act 2023 on 18 September 2023.",
   },
   {
@@ -209,11 +217,26 @@ export const AUTHORITATIVE_LEGAL_CORPUS: LegalCitationMetadata[] = [
     jurisdiction: "BD",
     year: 2023,
     effectiveDate: "2023-09-18",
+    repealedDate: "2025-05-21",
+    amendmentStatus: "repealed",
+    officialSourceUrl: "https://bdlaws.minlaw.gov.bd/act-1710.html",
+    supersededBy: "Cyber Security Act 2026 (Act No. 81 of 2026)",
+    lastAuditedAt: "2026-12-25",
+    notes:
+      "Repealed by section 50 of the Cyber Security Act 2026, which is deemed effective from 21 May 2025.",
+  },
+  {
+    id: "AUTH-BD-CSA-2026",
+    actTitle: "Cyber Security Act 2026",
+    shortTitle: "CSA 2026",
+    jurisdiction: "BD",
+    year: 2026,
+    effectiveDate: "2025-05-21",
     amendmentStatus: "in_force",
-    officialSourceUrl: "http://bdlaws.minlaw.gov.bd/act-1447.html",
-    version: "Original Act No. 40 of 2023",
-    lastAuditedAt: "2026-03-01",
-    notes: "Successor act to the Digital Security Act 2018.",
+    officialSourceUrl: "https://bdlaws.minlaw.gov.bd/act-1710.html",
+    version: "Act No. 81 of 2026",
+    lastAuditedAt: "2026-12-25",
+    notes: "Replaced the Cyber Security Act 2023. Deemed effective from 21 May 2025.",
   },
   {
     id: "AUTH-BD-LA-2006",
@@ -223,12 +246,12 @@ export const AUTHORITATIVE_LEGAL_CORPUS: LegalCitationMetadata[] = [
     jurisdiction: "BD",
     year: 2006,
     effectiveDate: "2006-10-11",
-    amendedDate: "2022-01-20",
+    amendedDate: "2026-04-10",
     amendmentStatus: "amended",
     officialSourceUrl: "http://bdlaws.minlaw.gov.bd/act-952.html",
-    version: "Labour Rules 2022 consolidated",
-    lastAuditedAt: "2026-02-28",
-    notes: "Termination notice period and dues-deposit procedures amended multiple times.",
+    version: "Labour (Amendment) Act 2026 (Act No. 43 of 2026)",
+    lastAuditedAt: "2026-12-25",
+    notes: "Amended multiple times, most recently by the Labour (Amendment) Act 2026.",
   },
   {
     id: "AUTH-BD-BB-DPS-2023",

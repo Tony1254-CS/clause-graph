@@ -263,7 +263,9 @@ function ForecastDetail() {
                 </div>
 
                 <span className="rounded-full border border-[#DEDBD1] bg-[#EEEBE5] px-3 py-1 font-mono text-[11px] font-medium text-[#082738]">
-                  Avg: ~{entry.window_months} mo
+                  {entry.avg_interval_days
+                    ? `About every ${Math.round(entry.avg_interval_days / 30.4)} months`
+                    : `${entry.amendment_count} on record`}
                 </span>
               </div>
 

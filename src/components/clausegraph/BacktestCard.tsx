@@ -1,9 +1,12 @@
 import { useMemo, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { AlertTriangle, Loader2, Play, ShieldAlert } from "lucide-react";
 import { type BacktestCaseRow } from "@/data/queries";
 import { simulateBacktest } from "@/lib/backtest.functions";
-import type { SimulationResult, Severity } from "@/lib/simulate-types";
+import type { BacktestResult, Severity } from "@/lib/simulate-types";
+
+export const BACKTEST_TOTALS_KEY = ["backtest-totals"];
 
 function formatFine(usd: number): string {
   if (usd >= 1_000_000_000) return `$${(usd / 1_000_000_000).toFixed(1)}B`;
@@ -14,9 +17,10 @@ function formatFine(usd: number): string {
 const SEV_LABEL: Record<Severity, string> = { high: "High", medium: "Medium", low: "Low" };
 
 export function BacktestCard({ bt }: { bt: BacktestCaseRow }) {
+  const queryClient = useQueryClient();
   const runBacktest = useServerFn(simulateBacktest);
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
-  const [result, setResult] = useState<SimulationResult | null>(null);
+  const [result, setResult] = useState<BacktestResult | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showPrompt, setShowPrompt] = useState(false);
 
@@ -31,13 +35,11 @@ export function BacktestCard({ bt }: { bt: BacktestCaseRow }) {
     setStatus("loading");
     setError(null);
     setResult(null);
-    const started = Date.now();
     try {
       const res = await runBacktest({ data: { caseId: bt.id } });
-      const elapsed = Date.now() - started;
-      if (elapsed < 1200) await new Promise((r) => setTimeout(r, 1200 - elapsed));
       setResult(res);
       setStatus("done");
+      void queryClient.invalidateQueries({ queryKey: BACKTEST_TOTALS_KEY });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Analysis failed");
       setStatus("error");
@@ -58,9 +60,7 @@ export function BacktestCard({ bt }: { bt: BacktestCaseRow }) {
           <span className="rounded-full bg-[#F4E5C3] px-3 py-1 text-xs font-medium text-[#082738]">
             {bt.regulation}
           </span>
-          <span className="font-mono text-xs text-[#082738]/65">
-            Enforced: {dateLabel}
-          </span>
+          <span className="font-mono text-xs text-[#082738]/65">Enforced: {dateLabel}</span>
         </div>
 
         <div className="flex flex-wrap items-end justify-between gap-4">
@@ -68,36 +68,30 @@ export function BacktestCard({ bt }: { bt: BacktestCaseRow }) {
             <h3 className="font-editorial text-2xl sm:text-3xl leading-tight text-[#082738]">
               {bt.company}
             </h3>
-            <p className="mt-1 text-xs text-[#082738]/70 line-clamp-2">
-              {bt.source}
-            </p>
+            <p className="mt-1 text-xs text-[#082738]/70 line-clamp-2">{bt.source}</p>
           </div>
 
           <div className="sm:text-right">
-            <span className="block text-xs font-medium text-[#082738]/65">
-              Historical penalty
-            </span>
+            <span className="block text-xs font-medium text-[#082738]/65">Historical penalty</span>
             <span className="stat-number mt-1 block !text-3xl sm:!text-4xl">
               {formatFine(bt.fine_usd)}
             </span>
           </div>
         </div>
 
-        <p className="text-sm leading-6 text-[#082738]/80">
-          {bt.summary}
-        </p>
+        <p className="text-sm leading-6 text-[#082738]/80">{bt.summary}</p>
       </header>
 
       {/* ── Synthetic Reconstruction Notice ── */}
       <div className="flex items-start gap-3 rounded-[20px] bg-[#C4E0EB]/60 p-4">
         <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#082738]" strokeWidth={1.75} />
         <div className="space-y-1">
-          <p className="text-xs font-medium text-[#082738]">
-            Reconstructed contract corpus
-          </p>
+          <p className="text-xs font-medium text-[#082738]">A blind test</p>
           <p className="text-xs leading-relaxed text-[#082738]/75">
-            Clauses below are synthetic reconstructions designed to mirror the actual legal vulnerability.
-            The analysis runs live through the production ClauseGraph pipeline.
+            We wrote these clauses to repeat the mistakes in the real case, mixed with safe ones.
+            The engine sees only the rule and the clauses. It is not told the company, the fine or
+            how many clauses are risky. The underlying model may still have read about this case in
+            the news.
           </p>
         </div>
       </div>
@@ -113,7 +107,7 @@ export function BacktestCard({ bt }: { bt: BacktestCaseRow }) {
             onClick={() => setShowPrompt(!showPrompt)}
             className="text-xs font-medium text-[#082738] underline underline-offset-4 hover:opacity-75 cursor-pointer"
           >
-            {showPrompt ? "Hide scenario prompt" : "View scenario prompt"}
+            {showPrompt ? "Hide the rule" : "Show the rule the engine gets"}
           </button>
         </div>
 
@@ -148,12 +142,12 @@ export function BacktestCard({ bt }: { bt: BacktestCaseRow }) {
           {status === "loading" ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" strokeWidth={2} />
-              <span>Running backtest validation...</span>
+              <span>Reading the clauses...</span>
             </>
           ) : (
             <>
               <Play className="h-4 w-4 fill-current" strokeWidth={2} />
-              <span>{status === "done" ? "Re-run live pipeline" : "Run live pipeline validation"}</span>
+              <span>{status === "done" ? "Run again" : "Run blind test"}</span>
             </>
           )}
         </button>
@@ -172,19 +166,36 @@ export function BacktestCard({ bt }: { bt: BacktestCaseRow }) {
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DEDBD1] pb-3">
             <div className="flex items-center gap-2">
               <span className="h-2 w-2 rounded-full bg-[#082738]" />
-              <span className="text-xs font-medium text-[#082738]">
-                Live validation assessment
-              </span>
+              <span className="text-xs font-medium text-[#082738]">Result</span>
             </div>
             <span className="rounded-full bg-[#FDF8EC] px-3 py-0.5 text-xs font-medium text-[#082738]">
-              {result.fallback ? "Demo fallback" : "Live AI model"}
+              Live answer
             </span>
           </div>
 
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            <div className="rounded-[16px] bg-[#C7E3DE] p-4">
+              <p className="stat-number !text-3xl">
+                {result.score.caught.length} /{" "}
+                {result.score.caught.length + result.score.missed.length}
+              </p>
+              <p className="mt-1 text-xs">
+                risky clauses caught
+                {result.score.missed.length > 0 && `, missed ${result.score.missed.join(", ")}`}
+              </p>
+            </div>
+            <div className="rounded-[16px] bg-[#F4E5C3] p-4">
+              <p className="stat-number !text-3xl">{result.score.falseAlarms.length}</p>
+              <p className="mt-1 text-xs">
+                false alarms among {result.score.cleared.length + result.score.falseAlarms.length}{" "}
+                safe clauses
+                {result.score.falseAlarms.length > 0 && `: ${result.score.falseAlarms.join(", ")}`}
+              </p>
+            </div>
+          </div>
+
           {result.summary && (
-            <p className="text-xs leading-relaxed text-[#082738]/75">
-              {result.summary}
-            </p>
+            <p className="text-xs leading-relaxed text-[#082738]/75">{result.summary}</p>
           )}
 
           <div className="space-y-3">
@@ -195,7 +206,7 @@ export function BacktestCard({ bt }: { bt: BacktestCaseRow }) {
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono text-xs font-medium text-[#082738]">
-                    Target: {i.contract_id}
+                    Clause {i.contract_id}
                   </span>
                   <span
                     className={`rounded-full px-3 py-0.5 text-xs font-medium ${
@@ -210,7 +221,7 @@ export function BacktestCard({ bt }: { bt: BacktestCaseRow }) {
 
                 <div className="rounded-2xl bg-[#F4E5C3] p-3.5">
                   <span className="mb-1 block text-xs font-medium text-[#082738]">
-                    Vulnerable provision (actual pattern):
+                    Risky clause:
                   </span>
                   <p className="text-xs leading-relaxed text-[#082738]/90">
                     {clauseById.get(i.contract_id)}
@@ -219,7 +230,7 @@ export function BacktestCard({ bt }: { bt: BacktestCaseRow }) {
 
                 <div className="rounded-2xl bg-[#C7E3DE] p-3.5">
                   <span className="mb-1 block text-xs font-medium text-[#082738]">
-                    ClauseGraph proposed remediation:
+                    Suggested wording:
                   </span>
                   <p className="text-xs leading-relaxed font-medium text-[#082738]">
                     {i.suggested_amendment}

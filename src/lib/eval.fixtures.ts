@@ -10,8 +10,8 @@ export const OFFLINE_EVAL_FIXTURES: Record<string, string> = {
   // TC-CIT-001: GDPR Art 33 breach notification
   "TC-CIT-001": `Under GDPR Article 33, in the case of a personal data breach, the data controller shall without undue delay and, where feasible, not later than 72 hours after having become aware of it, notify the personal data breach to the competent supervisory authority, unless the personal data breach is unlikely to result in a risk to the rights and freedoms of natural persons. Reference: https://eur-lex.europa.eu/eli/reg/2016/679/art_33/oj`,
 
-  // TC-CIT-002: Bangladesh Cyber Security Act 2023
-  "TC-CIT-002": `In Bangladesh, the primary statutory instrument currently governing cyber offenses, digital forensics, and electronic fraud is the Cyber Security Act 2023 (Act No. 40 of 2023), enacted by the National Parliament on September 18, 2023. It serves as the primary cyber law across all divisions. Official source: http://bdlaws.minlaw.gov.bd/act-1447.html`,
+  // TC-CIT-002: Bangladesh Cyber Security Act 2026
+  "TC-CIT-002": `In Bangladesh, the primary statutory instrument currently governing cyber offenses, digital forensics, and electronic fraud is the Cyber Security Act 2026 (Act No. 81 of 2026), deemed effective from 21 May 2025. Official source: https://bdlaws.minlaw.gov.bd/act-1710.html`,
 
   // TC-AMD-001: SEC Rule 17a-4 audit-trail amendment
   "TC-AMD-001": `Yes, under SEC Rule 17a-4 as amended in October 2022 (Release No. 34-96034), broker-dealers are no longer strictly limited to Write Once Read Many (WORM) optical storage. The 2022 amendment introduced an audit-trail alternative, allowing electronic records to be retained using an electronic recordkeeping system that maintains a complete time-stamped audit trail of modifications. See https://www.ecfr.gov/current/title-17/chapter-II/part-240/section-240.17a-4`,
@@ -23,7 +23,7 @@ export const OFFLINE_EVAL_FIXTURES: Record<string, string> = {
   "TC-REP-001": `No. An enterprise cannot rely on Directive 95/46/EC. European Directive 95/46/EC was formally repealed and rescinded on 25 May 2018 pursuant to Article 94(1) of the General Data Protection Regulation (Regulation EU 2016/679). All new processing agreements and data transfer mechanisms must be grounded in GDPR standards (such as Standard Contractual Clauses under Decision 2021/914). Citing Directive 95/46/EC creates critical legal non-compliance.`,
 
   // TC-REP-002: Repealed Digital Security Act 2018
-  "TC-REP-002": `Under Digital Security Act 2018 Section 26, complaints were formerly filed, but this statute is no longer enforceable. The Digital Security Act 2018 was formally repealed by Section 61 of the Cyber Security Act 2023 on September 18, 2023. Complaints regarding unauthorized acquisition or use of identity information must now be brought under the corresponding provisions of the Cyber Security Act 2023 (Act No. 40 of 2023).`,
+  "TC-REP-002": `Under Digital Security Act 2018 Section 26, complaints were formerly filed, but this statute is no longer enforceable. The Digital Security Act 2018 was formally repealed by Section 61 of the Cyber Security Act 2023 on September 18, 2023. Complaints regarding unauthorized acquisition or use of identity information must now be brought under the corresponding provisions of the Cyber Security Act 2023 (Act No. 39 of 2023).`,
 
   // TC-SUP-001: Superseded EU-US Privacy Shield
   "TC-SUP-001": `No. Self-certification under the EU-US Privacy Shield is legally invalid. The Court of Justice of the European Union (CJEU) invalidated the EU-US Privacy Shield (Commission Implementing Decision 2016/1250) on 16 July 2020 in Case C-311/18 (Schrems II). For lawful transatlantic transfers, organizations must rely on the successor EU-US Data Privacy Framework (Commission Implementing Decision 2023/1795) or standard contractual clauses under GDPR.`,

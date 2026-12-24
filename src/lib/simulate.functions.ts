@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireAuth } from "./auth-middleware";
-import type { SimulationResult, SimulateInput } from "./simulate-types";
+import type { ImpactEntry, SimulationResult, SimulateInput } from "./simulate-types";
+import type { ClauseIndex } from "./simulate.server";
 
 export const simulateImpact = createServerFn({ method: "POST" })
   .middleware([requireAuth])
@@ -17,7 +18,15 @@ export const simulateImpact = createServerFn({ method: "POST" })
   .handler(async ({ data, context }): Promise<SimulationResult> => {
     const { userId, orgId } = context;
     const { query } = await import("./db.server");
-    const { coerceImpacts } = await import("./simulate.server");
+    const {
+      batchBySize,
+      checksAreComplete,
+      impactsFromChecks,
+      readableText,
+      readsWrongSide,
+      IMPACT_PROMPT,
+      MAX_BATCH_CHARS,
+    } = await import("./simulate.server");
     const { chatCompletion } = await import("./ai.server");
 
     // Enforce simulation quota against caller's org in PostgreSQL
@@ -42,6 +51,7 @@ export const simulateImpact = createServerFn({ method: "POST" })
           COALESCE(
             json_agg(
               json_build_object('text', cl.text, 'linked_regs', cl.linked_regs)
+              ORDER BY cl.position
             ) FILTER (WHERE cl.id IS NOT NULL),
             '[]'::json
           ) AS clauses
@@ -55,64 +65,103 @@ export const simulateImpact = createServerFn({ method: "POST" })
     ]);
 
     const contracts = contractRows ?? [];
-    const validIds = new Set(contracts.map((c) => c.id));
+    const orgRows = await query<{ name: string }>(
+      `SELECT name FROM public.organizations WHERE id = $1`,
+      [orgId],
+    );
+    const ourCompany = orgRows?.[0]?.name ?? "";
+    const contractKeys = new Map(contracts.map((c, i) => [`K${i + 1}`, c.id]));
+    const contractNames = new Map(
+      contracts.map((c, i) => [`K${i + 1}`, (c.counterparty || c.name).replace(/\.$/, "")]),
+    );
 
-    if (contracts.length === 0)
-      return { impacts: [], summary: "No contracts are available to analyze.", fallback: false };
-
-    const contractContext = contracts.map((c) => ({
-      id: c.id,
-      name: c.name,
-      counterparty: c.counterparty,
-      value: typeof c.value === "string" ? Number(c.value) : c.value,
-      clauses: (c.clauses ?? []).map((cl) => ({
-        text: cl.text,
-        linked_regs: cl.linked_regs ?? [],
-      })),
-    }));
-
-    const system = `You are a legal compliance analyst. Given a proposed regulation and a portfolio of contracts, identify which contracts are materially impacted. Return STRICT JSON only, matching this schema:
-{"summary": string, "impacts": [{"contract_id": string, "severity": "low"|"medium"|"high", "suggested_amendment": string}]}
-Rules:
-- contract_id MUST match an id from the provided contracts list.
-- Include only contracts with a real, defensible impact (skip contracts that are clearly unaffected).
-- suggested_amendment MUST be exactly one sentence of amendment language.
-- summary is one sentence describing the regulation's overall thrust.
-- Output JSON only, no prose, no code fences.`;
-
-    const user = `PROPOSED REGULATION:
-${data.regulationText}
-
-REGULATORY ONTOLOGY (for cross-reference):
-${JSON.stringify(regRows ?? [])}
-
-CONTRACT PORTFOLIO:
-${JSON.stringify(contractContext)}`;
-
-    const content = await chatCompletion({
-      model: "gpt-4o",
-      messages: [
-        { role: "system", content: system },
-        { role: "user", content: user },
-      ],
-      response_format: { type: "json_object" },
-      temperature: 0.2,
-    });
-    if (!content) throw new Error("AI provider unavailable. No simulation was saved.");
-    let parsed: { impacts?: unknown[]; summary?: string };
-    try {
-      parsed = JSON.parse(content);
-    } catch {
-      throw new Error("AI returned invalid simulation JSON.");
+    if (contracts.length === 0) {
+      return {
+        impacts: [],
+        summary: "There are no contracts in this workspace yet. Upload one to see its exposure.",
+        fallback: false,
+      };
     }
-    const impacts = coerceImpacts(parsed, validIds);
-    if (!impacts || impacts.length !== parsed.impacts?.length)
-      throw new Error("AI returned invalid contract references. No simulation was saved.");
-    const result: SimulationResult = {
-      impacts,
-      summary: typeof parsed.summary === "string" ? parsed.summary : undefined,
-      fallback: false,
-    };
+    const clauseIndex: ClauseIndex = new Map();
+
+    // Plain text costs far fewer tokens than JSON, which matters on small rate limits.
+    const contractTexts = contracts.map((c, ci) => {
+      const clauses = (c.clauses ?? []).map((cl, i) => {
+        const clauseId = `K${ci + 1}-${i + 1}`;
+        clauseIndex.set(clauseId, { contractId: c.id, text: cl.text });
+        const laws = cl.linked_regs?.length ? ` {laws: ${cl.linked_regs.join(", ")}}` : "";
+        return `<${clauseId}>${laws} ${cl.text}`;
+      });
+      return `CONTRACT K${ci + 1}\nName: ${c.name}. OTHER SIDE (not us): ${c.counterparty || "not given"}. Value: USD ${Number(c.value)}\n${clauses.join("\n")}`;
+    });
+
+    let result: SimulationResult | null = null;
+    let backupModel: string | undefined;
+    try {
+      const impacts: ImpactEntry[] = [];
+      const summaries: string[] = [];
+      for (const batch of batchBySize(contractTexts, MAX_BATCH_CHARS)) {
+        const batchKeys = batch.map((text) => text.match(/^CONTRACT (K\d+)/)![1]);
+        const otherSides = new Map(
+          batchKeys.map((key) => [key, contracts[Number(key.slice(1)) - 1].counterparty ?? ""]),
+        );
+        let parsed: { summary?: unknown } | null = null;
+        // Ask once more if a contract or a change was skipped, so a risk is not missed quietly.
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const content = await chatCompletion({
+            model: "gpt-4o",
+            messages: [
+              { role: "system", content: IMPACT_PROMPT },
+              {
+                role: "user",
+                content: `${ourCompany ? `OUR COMPANY: ${ourCompany}\n\n` : ""}PROPOSED REGULATION:\n${data.regulationText}\n\nCONTRACTS:\n${batch.join("\n\n")}`,
+              },
+            ],
+            response_format: { type: "json_object" },
+            temperature: 0.1,
+            // The backup models miss risks more often, so wait out a one-minute rate limit first.
+            maxWaitMs: 62_000,
+            timeoutMs: 150_000,
+            onAnswer: (info) => {
+              backupModel = info.backup ? info.model : backupModel;
+            },
+          });
+          if (!content) break;
+          parsed = JSON.parse(content);
+          if (
+            !readsWrongSide(parsed, otherSides) &&
+            checksAreComplete(parsed, batchKeys, clauseIndex)
+          )
+            break;
+        }
+        if (readsWrongSide(parsed, otherSides))
+          throw new Error("the model read a contract from the wrong side");
+        const found = impactsFromChecks(parsed, contractKeys, clauseIndex);
+        if (!found) throw new Error("the model gave no usable answer");
+        impacts.push(...found);
+        if (typeof parsed?.summary === "string") summaries.push(parsed.summary);
+      }
+      const readable = (text: string) => readableText(text, contractNames, clauseIndex);
+      for (const impact of impacts) {
+        impact.suggested_amendment = readable(impact.suggested_amendment);
+        for (const clause of impact.clauses ?? []) clause.reason = readable(clause.reason);
+      }
+      result = {
+        impacts,
+        summary: readable(summaries.join(" ")) || undefined,
+        fallback: false,
+        backup_model: backupModel,
+      };
+    } catch (err) {
+      console.error("[simulate] analysis failed:", err);
+    }
+
+    // Never show canned output as if it were an analysis of the user's own contracts.
+    if (!result) {
+      throw new Error(
+        "The analysis engine did not respond. Nothing was changed. Please try again in a minute.",
+      );
+    }
 
     // Citation Verification Step: Extract and verify references without modifying original text
     try {

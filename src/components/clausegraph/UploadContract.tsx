@@ -2,11 +2,15 @@ import { useState, useRef } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { startContractExtraction } from "@/lib/upload.functions";
+import { extractPdfText, MAX_PDF_BYTES } from "@/lib/pdf-text";
 import { profileQuery } from "@/data/queries";
 import { useQuery } from "@tanstack/react-query";
 import { handlePlanLimitError } from "@/components/PlanLimitDialog";
 
 type Props = { onClose: () => void };
+
+/** The server refuses anything longer. */
+const MAX_TEXT_CHARS = 120_000;
 
 export function UploadContract({ onClose }: Props) {
   const [name, setName] = useState("");
@@ -15,8 +19,7 @@ export function UploadContract({ onClose }: Props) {
   const [rawText, setRawText] = useState("");
   const [fileName, setFileName] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [readingFile, setReadingFile] = useState(false);
-  const fileReadVersion = useRef(0);
+  const [reading, setReading] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const start = useServerFn(startContractExtraction);
   const qc = useQueryClient();
@@ -52,32 +55,43 @@ export function UploadContract({ onClose }: Props) {
   async function onFileChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
-    const version = ++fileReadVersion.current;
+    setFileName(file.name);
     setError(null);
     setRawText("");
-    setFileName(file.name);
-    setReadingFile(true);
+    const baseName = file.name.replace(/\.[^.]+$/, "");
+    const isPdf = file.type === "application/pdf" || /\.pdf$/i.test(file.name);
+    const isText = file.type.startsWith("text/") || /\.(txt|md)$/i.test(file.name);
+
+    if (!isPdf && !isText) {
+      setError("Only PDF, .txt and .md files are supported. You can also paste the text below.");
+      return;
+    }
+    if (isPdf && file.size > MAX_PDF_BYTES) {
+      setError("This PDF is larger than 10 MB. Paste the contract text below instead.");
+      return;
+    }
+
+    setReading(true);
     try {
-      if (file.size > 10 * 1024 * 1024) throw new Error("Files must be at most 10 MB.");
-      const filename = file.name.toLowerCase();
-      let text: string;
-      if (filename.endsWith(".pdf")) {
-        const { extractPdfText } = await import("@/lib/pdf-text");
-        text = await extractPdfText(await file.arrayBuffer());
-      } else if (filename.endsWith(".txt") || filename.endsWith(".md")) {
-        text = await file.text();
-      } else {
-        throw new Error("Choose a PDF, TXT or Markdown file.");
+      const text = isPdf
+        ? (await extractPdfText(await file.arrayBuffer())).text
+        : await file.text();
+      if (fileRef.current?.files?.[0] !== file) return;
+      if (text.length > MAX_TEXT_CHARS) {
+        setError("This contract is longer than 120,000 characters. Paste the part you need below.");
+        return;
       }
-      if (text.length > 120_000) throw new Error("Contract text exceeds 120,000 characters.");
-      if (version !== fileReadVersion.current) return;
+      if (isPdf && text.length < 40) {
+        setError("No readable text in this PDF. It may be a scan. Paste the contract text below.");
+        return;
+      }
       setRawText(text);
-      if (!name) setName(file.name.replace(/\.[^.]+$/, ""));
+      if (!name) setName(baseName);
     } catch (err) {
-      if (version === fileReadVersion.current)
-        setError(err instanceof Error ? err.message : "Could not read this file.");
+      console.error("[UploadContract] could not read file", err);
+      setError("This file could not be read. Paste the contract text below instead.");
     } finally {
-      if (version === fileReadVersion.current) setReadingFile(false);
+      setReading(false);
     }
   }
 
@@ -139,7 +153,7 @@ export function UploadContract({ onClose }: Props) {
               <input
                 ref={fileRef}
                 type="file"
-                accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown"
+                accept=".pdf,.txt,.md,application/pdf,text/plain"
                 onChange={onFileChange}
                 className="text-xs font-medium text-[#082738] file:mr-3 file:rounded-full file:border-0 file:bg-[#C4E0EB] file:px-4 file:py-2 file:text-xs file:font-medium file:text-[#082738] hover:file:bg-[#BDE1F5] cursor-pointer"
               />
@@ -150,8 +164,7 @@ export function UploadContract({ onClose }: Props) {
               ) : null}
             </div>
             <p className="mt-1.5 text-xs text-[#082738]/65">
-              PDF, TXT and Markdown · up to 10 MB. Review extracted text before analysis. Scans need
-              OCR.
+              PDF, .txt and .md, up to 10 MB for a PDF. Scanned PDFs need their text pasted below.
             </p>
           </div>
 
@@ -161,7 +174,7 @@ export function UploadContract({ onClose }: Props) {
               className="coastal-input mt-1.5 min-h-[180px] w-full py-3 font-mono text-xs"
               value={rawText}
               onChange={(e) => setRawText(e.target.value)}
-              placeholder="Paste the raw contract text here..."
+              placeholder={reading ? "Reading the file..." : "Paste the raw contract text here..."}
             />
           </label>
 
@@ -183,15 +196,15 @@ export function UploadContract({ onClose }: Props) {
               className="coastal-pill-btn min-h-[44px] px-6 text-sm"
               onClick={() => mutation.mutate()}
               disabled={
-                readingFile ||
                 mutation.isPending ||
+                reading ||
                 !name ||
                 !counterparty ||
                 !value ||
                 rawText.length < 40
               }
             >
-              {readingFile
+              {reading
                 ? "Reading document..."
                 : mutation.isPending
                   ? "Uploading..."

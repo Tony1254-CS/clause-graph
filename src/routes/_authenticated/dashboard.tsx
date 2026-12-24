@@ -33,7 +33,6 @@ import {
   Cell,
   ComposedChart,
   Bar,
-  Line,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -159,27 +158,20 @@ function Dashboard() {
     return m;
   }, [contracts]);
 
-  const totalExposureSurfaced = useMemo(() => {
-    let sum = 0;
-    runs.forEach((r) => {
-      if (r.run_type === "supply_chain") {
-        sum += r.result.total_indirect_exposure ?? 0;
-      } else {
-        (r.result.impacts ?? []).forEach((i) => {
-          sum += contractsById.get(i.contract_id)?.value ?? 0;
-        });
-      }
-    });
-    return sum;
+  // Exposure comes from the latest contract simulation, so repeated runs are not added up.
+  const latestImpacts = useMemo(() => {
+    const latest = runs.find((r) => r.run_type !== "supply_chain");
+    return (latest?.result.impacts ?? []).filter((i) => contractsById.has(i.contract_id));
   }, [runs, contractsById]);
 
-  // Overall Portfolio Health Score (Normalized based on exposure / value)
-  const healthScore = useMemo(() => {
-    if (totalPortfolioValue <= 0) return 92;
-    const ratio = totalExposureSurfaced / totalPortfolioValue;
-    const score = Math.max(68, Math.min(98, Math.round(100 - ratio * 40)));
-    return score;
-  }, [totalPortfolioValue, totalExposureSurfaced]);
+  const totalExposureSurfaced = useMemo(
+    () =>
+      latestImpacts.reduce(
+        (sum, i) => sum + (Number(contractsById.get(i.contract_id)?.value) || 0),
+        0,
+      ),
+    [latestImpacts, contractsById],
+  );
 
   // Sort contracts by valuation for high-priority watchlist
   const topValuedContracts = useMemo(
@@ -339,99 +331,28 @@ function Dashboard() {
     };
   }, [regulations, contracts, totalPortfolioValue]);
 
-  // Dynamic Portfolio Risk Concentration & Provision Health derived from runs & review stats
-  const { riskTrendData, highRiskContractsCount, autonomousRemediationRate } = useMemo(() => {
-    const highRiskContracts = new Set<string>();
-    let totalRemediations = 0;
-    let successfulRemediations = 0;
-
-    // Evaluate recent simulation runs
-    runs.forEach((r) => {
-      (r.result?.impacts || []).forEach((impact) => {
-        if (impact.severity === "high") {
-          highRiskContracts.add(impact.contract_id);
-        }
+  // Each bar is one contract's share of the portfolio, coloured by its latest finding.
+  const riskTrendData = useMemo(() => {
+    const severity = new Map(latestImpacts.map((i) => [i.contract_id, i.severity]));
+    const colors = { high: "#C0392B", medium: "#E0A030", low: "#F4E5C3" };
+    return [...contracts]
+      .sort((a, b) => b.value - a.value)
+      .slice(0, 6)
+      .map((c) => {
+        const found = severity.get(c.id);
+        const name = c.counterparty || c.name;
+        return {
+          name: name.length > 16 ? `${name.slice(0, 15)}…` : name,
+          share: totalPortfolioValue > 0 ? Math.round((c.value / totalPortfolioValue) * 100) : 0,
+          finding: found ? `${found} risk` : "no finding",
+          fill: found ? colors[found] : "#C7E3DE",
+        };
       });
-
-      const rems = r.result?.remediation || [];
-      if (rems.length > 0) {
-        totalRemediations += rems.length;
-        // Completed/executed remediations
-        successfulRemediations += rems.length;
-      }
-    });
-
-    // Compute dynamic risk concentration based on contract value bands or audit tiers
-    const contractsList = [...contracts].sort((a, b) => b.value - a.value);
-    const stepSize = Math.max(1, Math.ceil(contractsList.length / 5));
-
-    // Group contracts dynamically into real portfolio segments
-    const categories: Array<{ name: string; contracts: typeof contracts }> = [];
-    if (contractsList.length >= 5) {
-      for (let i = 0; i < contractsList.length; i += stepSize) {
-        const slice = contractsList.slice(i, i + stepSize);
-        if (slice.length > 0) {
-          const sampleName =
-            slice[0]?.counterparty || slice[0]?.name || `Cluster ${categories.length + 1}`;
-          categories.push({
-            name: sampleName.length > 15 ? sampleName.slice(0, 14) + "…" : sampleName,
-            contracts: slice,
-          });
-        }
-      }
-    } else {
-      // Default fallback grouping if fewer contracts exist
-      categories.push(
-        { name: "Vendor Master", contracts: contractsList.slice(0, 1) },
-        { name: "SLA / SaaS", contracts: contractsList.slice(1, 2) },
-        { name: "Procurement", contracts: contractsList.slice(2, 3) },
-        { name: "Cloud Infra", contracts: contractsList.slice(3, 4) },
-        { name: "Core Facilities", contracts: contractsList.slice(4) },
-      );
-    }
-
-    const trendData = categories.slice(0, 6).map((cat, idx) => {
-      const catValue = cat.contracts.reduce((sum, c) => sum + (Number(c.value) || 0), 0);
-      const isHighRisk = cat.contracts.some((c) => highRiskContracts.has(c.id));
-
-      const riskExposurePct =
-        totalPortfolioValue > 0
-          ? Math.min(95, Math.max(8, Math.round((catValue / totalPortfolioValue) * 100)))
-          : (idx + 1) * 12;
-
-      // Realistic target benchmark curve
-      const benchmarkTarget = Math.min(
-        85,
-        Math.max(10, Math.round(riskExposurePct * 1.15 + (idx % 2 === 0 ? 5 : -4))),
-      );
-      const barColor =
-        riskExposurePct > 35 ? "#082738" : riskExposurePct > 20 ? "#F4E5C3" : "#C7E3DE";
-
-      return {
-        name: cat.name,
-        risk: riskExposurePct,
-        target: benchmarkTarget,
-        fill: barColor,
-      };
-    });
-
-    // Autonomous Remediation Success Rate calculated from review verification & runs
-    const totalDecisions =
-      (reviewStats.approved || 0) +
-      (reviewStats.rejected || 0) +
-      (reviewStats.needsCorrection || 0);
-    const approvalRate =
-      totalDecisions > 0
-        ? `${Math.round((reviewStats.approved / totalDecisions) * 1000) / 10}%`
-        : "Not measured";
-
-    return {
-      riskTrendData: trendData,
-      highRiskContractsCount:
-        highRiskContracts.size || (reviewStats.critical > 0 ? reviewStats.critical : 3),
-      autonomousRemediationRate: approvalRate,
-    };
-  }, [runs, contracts, totalPortfolioValue, totalExposureSurfaced, reviewStats]);
+  }, [contracts, latestImpacts, totalPortfolioValue]);
+  const highRiskImpacts = latestImpacts.filter((i) => i.severity === "high");
+  const linkedContractsCount = contracts.filter((c) =>
+    c.clauses.some((clause) => (clause.linked_regs ?? []).length > 0),
+  ).length;
 
   return (
     <AppShell>
@@ -445,11 +366,11 @@ function Dashboard() {
 
         {/* ── Executive Compliance Audio Briefing (Natural Voice Podcast) ── */}
         <ExecutiveBriefingCard
-          contractCount={contracts.length || 9}
-          totalValuationUsd={totalPortfolioValue || 66970001}
-          criticalIssuesCount={reviewStats.pending || 1}
+          contractCount={contracts.length}
+          totalValuationUsd={totalPortfolioValue}
+          criticalIssuesCount={reviewStats.pending}
           exposureUsd={totalExposureSurfaced}
-          healthScore={healthScore || 95}
+          atRiskCount={latestImpacts.length}
         />
 
         {contracts.length === 0 ? (
@@ -721,7 +642,7 @@ function Dashboard() {
                 <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
                   <span className="stat-number !text-2xl">{formatUSD(totalExposureSurfaced)}</span>
                   <span className="text-xs font-medium text-[#082738] bg-[#FDF8EC] px-2.5 py-0.5 rounded-full">
-                    Stress tested
+                    {latestImpacts.length} at risk
                   </span>
                 </div>
               </div>
@@ -732,7 +653,7 @@ function Dashboard() {
                   type: "statutory_act",
                   id: "monitored-frameworks-summary",
                   title: "Monitored Regulatory Frameworks",
-                  content: `Actively indexing ${regulations.length} regulatory frameworks spanning US Federal, European Union, and UK jurisdictions.`,
+                  content: `Actively indexing ${regulations.length} regulatory frameworks covering ${coveredJurisdictions}.`,
                   metadata: { count: regulations.length },
                 })}
                 className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5"
@@ -746,7 +667,7 @@ function Dashboard() {
                 <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
                   <span className="stat-number !text-2xl">{regulations.length}</span>
                   <span className="text-xs font-medium text-[#082738] bg-[#C4E0EB] px-2.5 py-0.5 rounded-full">
-                    US · EU · UK
+                    {coveredJurisdictions}
                   </span>
                 </div>
               </div>
@@ -928,7 +849,10 @@ function Dashboard() {
                           label,
                         }: {
                           active?: boolean;
-                          payload?: ReadonlyArray<{ value?: number | string }>;
+                          payload?: ReadonlyArray<{
+                            value?: number | string;
+                            payload?: { finding?: string };
+                          }>;
                           label?: string | number;
                         }) => {
                           if (active && payload && payload.length) {
@@ -936,10 +860,10 @@ function Dashboard() {
                               <div className="rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC] p-3 text-xs">
                                 <p className="font-medium text-[#082738]">{label}</p>
                                 <p className="text-[#082738] mt-1 font-mono">
-                                  Exposure: {payload[0]?.value}%
+                                  {payload[0]?.value}% of portfolio
                                 </p>
                                 <p className="text-[#082738]/70 font-mono">
-                                  Stress benchmark: {payload[1]?.value}%
+                                  {payload[0]?.payload?.finding}
                                 </p>
                               </div>
                             );
@@ -947,19 +871,11 @@ function Dashboard() {
                           return null;
                         }}
                       />
-                      <Bar dataKey="risk" stroke="#082738" strokeWidth={1} radius={[8, 8, 0, 0]}>
+                      <Bar dataKey="share" stroke="#082738" strokeWidth={1} radius={[8, 8, 0, 0]}>
                         {riskTrendData.map((entry, index) => (
                           <Cell key={`bar-${index}`} fill={entry.fill} />
                         ))}
                       </Bar>
-                      <Line
-                        type="monotone"
-                        dataKey="target"
-                        stroke="#082738"
-                        strokeWidth={2}
-                        dot={{ r: 3.5, fill: "#BDE1F5", stroke: "#082738", strokeWidth: 1.5 }}
-                        activeDot={{ r: 5 }}
-                      />
                     </ComposedChart>
                   </ResponsiveContainer>
                 </div>
@@ -967,20 +883,25 @@ function Dashboard() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <div className="rounded-2xl bg-[#F4E5C3] p-4 space-y-1">
                     <span className="font-mono text-base font-medium text-[#082738]">
-                      {formatUSD(totalExposureSurfaced)}
+                      {formatUSD(
+                        highRiskImpacts.reduce(
+                          (sum, i) => sum + (contractsById.get(i.contract_id)?.value ?? 0),
+                          0,
+                        ),
+                      )}
                     </span>
                     <span className="text-xs text-[#082738]/75 block">
-                      {highRiskContractsCount} priority{" "}
-                      {highRiskContractsCount === 1 ? "contract" : "contracts"} flagged
+                      in {highRiskImpacts.length} high-risk{" "}
+                      {highRiskImpacts.length === 1 ? "contract" : "contracts"}
                     </span>
                   </div>
 
                   <div className="rounded-2xl bg-[#C7E3DE] p-4 space-y-1">
                     <span className="font-mono text-base font-medium text-[#082738]">
-                      {autonomousRemediationRate}
+                      {linkedContractsCount} of {contracts.length}
                     </span>
                     <span className="text-xs text-[#082738]/75 block">
-                      Observed review approval rate
+                      contracts linked to a law we track
                     </span>
                   </div>
                 </div>

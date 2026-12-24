@@ -1,4 +1,3 @@
-import { validateExtractedClauses } from "./extraction-validation";
 /**
  * Background Job Worker Registry & Execution Engine
  *
@@ -27,100 +26,36 @@ const HANDLERS: Partial<Record<JobType, JobHandler>> = {
       );
     }
 
-    await ctx.updateProgress(15, "Loading regulatory ontology");
-    const { query, transaction } = await import("./db.server");
-    const { chatCompletion } = await import("./ai.server");
-
-    const regs = await query<{
-      id: string;
-      jurisdiction: string;
-      title: string;
-      summary: string;
-    }>(`SELECT id, jurisdiction, title, summary FROM public.regulations`);
-
-    const ontology = (regs ?? []).map((r) => ({
-      id: r.id,
-      jurisdiction: r.jurisdiction,
-      title: r.title,
-      summary: r.summary,
-    }));
-
-    await ctx.updateProgress(35, "Segmenting clauses via AI engine");
-
-    const systemPrompt = `You are a contracts analyst. Copy every clause VERBATIM from the source; never paraphrase or add text. Given a contract's raw text and a regulatory ontology, do TWO things:
-1. Segment the contract into distinct clauses (numbered sections, obligations, definitions — merge tiny fragments; typical contract yields 5-20 clauses).
-2. For each clause, list the IDs of any regulations in the ontology it plausibly cites or is governed by (linked_regs). Only include IDs that exist in the ontology. Empty array is fine.
-
-Return STRICT JSON only:
-{"clauses":[{"text":string,"linked_regs":string[]}]}`;
-
-    const content = await chatCompletion({
-      model: "gpt-4o-mini",
-      messages: [
-        { role: "system", content: systemPrompt },
-        {
-          role: "user",
-          content: `REGULATORY ONTOLOGY:\n${JSON.stringify(ontology)}\n\nCONTRACT TEXT:\n${payload.rawText}`,
-        },
-      ],
-      response_format: { type: "json_object" },
-      temperature: 0.1,
-      timeoutMs: 90_000,
-    });
-
-    if (!content) {
-      throw new Error("AI extraction returned empty response (transient failure)");
-    }
-
-    await ctx.updateProgress(70, "Persisting extracted clauses");
-
-    let parsed: { clauses?: Array<{ text: string; linked_regs?: string[] }> };
+    const { extractAndStoreClauses, NoClausesError } = await import("./upload.server");
+    let clauseCount: number;
     try {
-      parsed = JSON.parse(content);
-    } catch {
-      throw new Error("Failed to parse AI extraction JSON");
-    }
-
-    const validRegIds = new Set(ontology.map((r) => r.id));
-    const clauses = validateExtractedClauses(parsed, payload.rawText, validRegIds);
-
-    // Persist extracted clauses and mark complete
-    await transaction(async (client) => {
-      const state = await client.query(
-        "SELECT status FROM public.background_jobs WHERE id=$1 FOR UPDATE",
-        [ctx.jobId],
-      );
-      if (state.rows[0]?.status !== "RUNNING")
-        throw new PermanentJobError("Extraction job is no longer running.");
-      const owned = await client.query(
-        "SELECT id FROM public.contracts WHERE id=$1 AND org_id=$2 FOR UPDATE",
-        [payload.contractId, ctx.orgId],
-      );
-      if (!owned.rowCount) throw new PermanentJobError("Contract not found in this workspace.");
-      // Clear any prior extraction attempts
-      await client.query(`DELETE FROM public.clauses WHERE contract_id = $1::uuid`, [
+      clauseCount = await extractAndStoreClauses(
         payload.contractId,
-      ]);
-
-      for (let idx = 0; idx < clauses.length; idx++) {
-        const c = clauses[idx];
-        await client.query(
-          `INSERT INTO public.clauses (contract_id, text, linked_regs, position, confidence)
-           VALUES ($1::uuid, $2, $3, $4, NULL)`,
-          [payload.contractId, c.text, c.linked_regs, idx],
-        );
-      }
-
-      await client.query(
-        `UPDATE public.contracts 
-         SET extraction_status = 'complete', extraction_error = null 
-         WHERE id = $1::uuid`,
-        [payload.contractId],
+        payload.rawText,
+        async (percent, step) => {
+          await ctx.updateProgress(percent, step);
+        },
+        async (client) => {
+          const state = await client.query(
+            "SELECT status FROM public.background_jobs WHERE id=$1 FOR UPDATE",
+            [ctx.jobId],
+          );
+          if (state.rows[0]?.status !== "RUNNING")
+            throw new PermanentJobError("Extraction job is no longer running.");
+          const owned = await client.query(
+            "SELECT id FROM public.contracts WHERE id=$1 AND org_id=$2 FOR UPDATE",
+            [payload.contractId, ctx.orgId],
+          );
+          if (!owned.rowCount) throw new PermanentJobError("Contract not found in this workspace.");
+        },
       );
-    });
+    } catch (err) {
+      if (err instanceof NoClausesError) throw new PermanentJobError(err.message);
+      throw err;
+    }
 
     await ctx.updateProgress(100, "Extraction complete");
-    return { extractedClauseCount: clauses.length, contractId: payload.contractId };
+    return { extractedClauseCount: clauseCount, contractId: payload.contractId };
   },
 
   // ── 2. CITATION_REVERIFY ───────────────────────────────────────────
@@ -318,7 +253,24 @@ export async function startWorkerDaemon(
 
   void loop();
 
+  // Check the official law sources that are due, at start and then every 15 minutes.
+  const checkSources = async () => {
+    try {
+      const { runDueSourceChecks } = await import("./document-update.server");
+      for (const r of await runDueSourceChecks()) {
+        console.log(
+          `[Worker] Source ${r.sourceId}: ${r.success ? "ok" : r.errorMessage}, ${r.candidatesDiscovered} new`,
+        );
+      }
+    } catch (err) {
+      console.error("[Worker] Source check failed:", err);
+    }
+  };
+  void checkSources();
+  const sourceTimer = setInterval(checkSources, 15 * 60_000);
+
   return () => {
+    clearInterval(sourceTimer);
     console.log(`[Worker] Stopping worker ${workerId}...`);
     isRunning = false;
   };

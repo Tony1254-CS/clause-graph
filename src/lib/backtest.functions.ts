@@ -1,16 +1,25 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireAuth } from "./auth-middleware";
-import type { SimulationResult, Severity, ImpactEntry } from "./simulate-types";
+import type { BacktestResult } from "./simulate-types";
 
 type BacktestRow = {
   id: string;
-  company: string;
-  regulation: string;
-  summary: string;
   reconstructed_prompt: string;
-  reconstructed_clauses: { id: string; text: string }[];
-  fallback: SimulationResult;
+  reconstructed_clauses: { id: string; text: string; risky?: boolean }[];
 };
+
+/**
+ * Blind test: the model gets only the rule and a mix of risky and safe clauses. It is not told
+ * the company, the fine, the outcome or how many clauses are risky.
+ */
+const SYSTEM = `You are a legal compliance analyst. You get one legal rule and a list of contract clauses.
+Some clauses may conflict with the rule and others may not. Report only the clauses that would breach the rule or leave the parties exposed under it. Do not report clauses that comply or that have nothing to do with it.
+
+Return STRICT JSON only:
+{"summary": string, "impacts": [{"contract_id": string, "severity": "low"|"medium"|"high", "suggested_amendment": string}]}
+- contract_id is the clause id from the input.
+- suggested_amendment is one sentence of replacement contract language.
+- summary is one plain sentence on what the clauses get wrong.`;
 
 export const simulateBacktest = createServerFn({ method: "POST" })
   .middleware([requireAuth])
@@ -19,91 +28,98 @@ export const simulateBacktest = createServerFn({ method: "POST" })
     if (!id) throw new Error("caseId required");
     return { caseId: id };
   })
-  .handler(async ({ data }): Promise<SimulationResult> => {
-    const { queryOne } = await import("./db.server");
+  .handler(async ({ data, context }): Promise<BacktestResult> => {
+    const { query, queryOne } = await import("./db.server");
     const { chatCompletion } = await import("./ai.server");
+    const { coerceImpacts } = await import("./simulate.server");
+    const { scoreBacktest } = await import("./backtest-score");
 
     const row = await queryOne<BacktestRow>(
-      `SELECT id, company, regulation, summary, reconstructed_prompt, reconstructed_clauses, fallback 
-       FROM public.backtest_cases 
-       WHERE id = $1`,
+      `SELECT id, reconstructed_prompt, reconstructed_clauses
+       FROM public.backtest_cases WHERE id = $1`,
       [data.caseId],
     );
-
     if (!row) throw new Error("Unknown case");
-    const bt = row;
 
-    const clauseCtx = (bt.reconstructed_clauses ?? []).map((c) => ({ id: c.id, text: c.text }));
+    const clauses = row.reconstructed_clauses ?? [];
+    const content = await chatCompletion({
+      model: "gpt-4o",
+      messages: [
+        { role: "system", content: SYSTEM },
+        {
+          role: "user",
+          content: `RULE:\n${row.reconstructed_prompt}\n\nCLAUSES:\n${JSON.stringify(
+            clauses.map(({ id, text }) => ({ id, text })),
+          )}`,
+        },
+      ],
+      response_format: { type: "json_object" },
+      temperature: 0,
+      // A busy main model is worth waiting for: a weaker one would make the score meaningless.
+      maxWaitMs: 62_000,
+      timeoutMs: 150_000,
+    });
+    if (!content)
+      throw new Error("The analysis engine did not respond. Please run the test again.");
 
-    const system = `You are a legal compliance analyst. Given a proposed regulation and a small set of RECONSTRUCTED contract clauses (synthetic, drafted to mirror a real enforcement case — NOT the company's actual contracts), identify which clauses are materially impacted. Return STRICT JSON:
-{"summary": string, "impacts": [{"contract_id": string, "severity": "low"|"medium"|"high", "suggested_amendment": string}]}
-- contract_id MUST match a clause id from the input.
-- suggested_amendment is exactly one sentence of amendment language.
-- summary is one sentence on the regulation's thrust.
-- JSON only.`;
-
-    const user = `PROPOSED REGULATION:
-${bt.reconstructed_prompt}
-
-ENFORCEMENT CASE CONTEXT (for grounding, not for reproduction):
-${bt.company} — ${bt.regulation} — ${bt.summary}
-
-RECONSTRUCTED CLAUSES:
-${JSON.stringify(clauseCtx)}`;
-
+    let parsed: { summary?: unknown; impacts?: unknown };
     try {
-      const content = await chatCompletion({
-        model: "gpt-4o",
-        messages: [
-          { role: "system", content: system },
-          { role: "user", content: user },
-        ],
-        response_format: { type: "json_object" },
-        temperature: 0.2,
-      });
-
-      if (!content)
-        throw new Error(
-          "Live AI backtest unavailable or invalid. No fixture result was substituted.",
-        );
-
-      let parsed: unknown;
-      try {
-        parsed = JSON.parse(content);
-      } catch {
-        throw new Error(
-          "Live AI backtest unavailable or invalid. No fixture result was substituted.",
-        );
-      }
-      if (!parsed || typeof parsed !== "object")
-        throw new Error(
-          "Live AI backtest unavailable or invalid. No fixture result was substituted.",
-        );
-      const severities: Severity[] = ["low", "medium", "high"];
-      const rawArr = Array.isArray((parsed as { impacts?: unknown }).impacts)
-        ? (parsed as { impacts: unknown[] }).impacts
-        : [];
-      const validIds = new Set((bt.reconstructed_clauses ?? []).map((c) => c.id));
-      const impacts: ImpactEntry[] = [];
-      for (const item of rawArr) {
-        if (!item || typeof item !== "object") continue;
-        const o = item as Record<string, unknown>;
-        const id = String(o.contract_id ?? "");
-        const sev = String(o.severity ?? "").toLowerCase() as Severity;
-        const fix = String(o.suggested_amendment ?? "");
-        if (!validIds.has(id) || !severities.includes(sev) || !fix) continue;
-        impacts.push({ contract_id: id, severity: sev, suggested_amendment: fix });
-      }
-
-      const summary =
-        typeof (parsed as { summary?: unknown }).summary === "string"
-          ? (parsed as { summary: string }).summary
-          : undefined;
-      return { impacts, summary, fallback: false };
-    } catch (err) {
-      console.error("[backtest] exception", err);
-      throw new Error(
-        "Live AI backtest unavailable or invalid. No fixture result was substituted.",
-      );
+      parsed = JSON.parse(content);
+    } catch {
+      throw new Error("The analysis engine gave an unreadable answer. Please run the test again.");
     }
+
+    const impacts = coerceImpacts(parsed.impacts, new Set(clauses.map((c) => c.id)));
+    if (!impacts) {
+      throw new Error("The analysis engine gave an unreadable answer. Please run the test again.");
+    }
+    const score = scoreBacktest(
+      clauses,
+      impacts.map((i) => i.contract_id),
+    );
+    await query(
+      `INSERT INTO public.backtest_runs (org_id, case_id, risky, safe, caught, false_alarms)
+       VALUES ($1::uuid, $2, $3, $4, $5, $6)`,
+      [
+        context.orgId,
+        row.id,
+        score.caught.length + score.missed.length,
+        score.cleared.length + score.falseAlarms.length,
+        score.caught.length,
+        score.falseAlarms.length,
+      ],
+    );
+
+    return {
+      impacts,
+      summary: typeof parsed.summary === "string" ? parsed.summary : undefined,
+      fallback: false,
+      score,
+    };
+  });
+
+export type BacktestTotals = {
+  cases: number;
+  risky: number;
+  safe: number;
+  caught: number;
+  falseAlarms: number;
+};
+
+/** Adds up this workspace's most recent run of each case. */
+export const getBacktestTotalsFn = createServerFn({ method: "GET" })
+  .middleware([requireAuth])
+  .handler(async ({ context }): Promise<BacktestTotals> => {
+    const { queryOne } = await import("./db.server");
+    const row = await queryOne<BacktestTotals>(
+      `SELECT count(*)::int AS cases,
+              COALESCE(sum(risky), 0)::int AS risky,
+              COALESCE(sum(safe), 0)::int AS safe,
+              COALESCE(sum(caught), 0)::int AS caught,
+              COALESCE(sum(false_alarms), 0)::int AS "falseAlarms"
+       FROM (SELECT DISTINCT ON (case_id) * FROM public.backtest_runs
+             WHERE org_id = $1::uuid ORDER BY case_id, created_at DESC) latest`,
+      [context.orgId],
+    );
+    return row ?? { cases: 0, risky: 0, safe: 0, caught: 0, falseAlarms: 0 };
   });
