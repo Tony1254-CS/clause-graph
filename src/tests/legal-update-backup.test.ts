@@ -1,3 +1,5 @@
+import { after } from "node:test";
+import { getPool } from "../lib/db.server";
 import assert from "node:assert/strict";
 import test from "node:test";
 import crypto from "crypto";
@@ -19,14 +21,10 @@ import { processJob } from "../lib/jobs.worker";
 import type { JobRecord } from "../lib/jobs.types";
 
 async function getTestOrgAndUser() {
-  const org = await queryOne<{ id: string }>(
-    `SELECT id FROM public.organizations LIMIT 1`
-  );
+  const org = await queryOne<{ id: string }>(`SELECT id FROM public.organizations LIMIT 1`);
   assert.ok(org, "Test organization must exist");
 
-  const user = await queryOne<{ id: string }>(
-    `SELECT id FROM auth.users LIMIT 1`
-  );
+  const user = await queryOne<{ id: string }>(`SELECT id FROM auth.users LIMIT 1`);
   assert.ok(user, "Test user must exist");
 
   return { orgId: org.id, userId: user.id };
@@ -56,7 +54,11 @@ test("Legal Sources & Backups: Computes document content hash and structured dif
 
   const diff = computeVersionDiff(
     { summary: "Old summary", obligations: ["data_minimization"] },
-    { summary: "New expanded summary", obligations: ["data_minimization", "ai_risk_assessment"], amendmentDirection: "tightened" }
+    {
+      summary: "New expanded summary",
+      obligations: ["data_minimization", "ai_risk_assessment"],
+      amendmentDirection: "tightened",
+    },
   );
   assert.deepEqual(diff.addedObligations, ["ai_risk_assessment"]);
   assert.deepEqual(diff.removedObligations, []);
@@ -69,7 +71,8 @@ test("Legal Sources & Backups: Ingestion of candidate version preserves current 
     regulationId: "REG-GDPR-5",
     versionTag: "2026-Test-Guideline-v1",
     title: "GDPR Article 5 — EDPB Automated Processing Guidance 2026",
-    summary: "Personal data processed for automated decision-making must adhere to strict contextual minimization.",
+    summary:
+      "Personal data processed for automated decision-making must adhere to strict contextual minimization.",
     obligations: ["data_minimization", "purpose_limitation", "contextual_minimization"],
     rawContent: "Official Gazette text for EDPB 2026 guidance on Art 5...",
     publicationDate: "2026-05-10",
@@ -92,10 +95,14 @@ test("Legal Sources & Backups: Ingestion of candidate version preserves current 
 
   // Verify that active regulation in public.regulations was NOT modified
   const currentReg = await queryOne<{ title: string; summary: string }>(
-    `SELECT title, summary FROM public.regulations WHERE id = 'REG-GDPR-5'`
+    `SELECT title, summary FROM public.regulations WHERE id = 'REG-GDPR-5'`,
   );
   assert.ok(currentReg);
-  assert.equal(currentReg.title.includes("2026-Test"), false, "Active regulation must never be silently overwritten");
+  assert.equal(
+    currentReg.title.includes("2026-Test"),
+    false,
+    "Active regulation must never be silently overwritten",
+  );
 
   // 2. Duplicate Ingestion check
   const duplicateResult = await ingestCandidateUpdate(candidate, {
@@ -116,13 +123,13 @@ test("Legal Sources & Backups: Outage or rate limit does not repeal law or corru
 
   // Check source status was updated to OFFLINE
   const sourceAfter = await queryOne<{ verification_status: string }>(
-    `SELECT verification_status FROM public.legal_sources WHERE id = 'SRC-EUR-LEX'`
+    `SELECT verification_status FROM public.legal_sources WHERE id = 'SRC-EUR-LEX'`,
   );
   assert.equal(sourceAfter?.verification_status, "OFFLINE");
 
   // Check underlying regulation REG-GDPR-5 is still intact and in force
   const reg = await queryOne<{ id: string }>(
-    `SELECT id FROM public.regulations WHERE id = 'REG-GDPR-5'`
+    `SELECT id FROM public.regulations WHERE id = 'REG-GDPR-5'`,
   );
   assert.ok(reg, "Regulation must NEVER be deleted or repealed due to source check outage");
 
@@ -142,7 +149,7 @@ test("Legal Sources & Backups: Human Approval promotes candidate to VERIFIED and
   const approvalRes = await approveDocumentVersion(
     testCandidate.id,
     userId,
-    "Approved following legal counsel review of EDPB 2026 guidance"
+    "Approved following legal counsel review of EDPB 2026 guidance",
   );
   assert.equal(approvalRes.success, true);
   assert.equal(approvalRes.regulationId, "REG-GDPR-5");
@@ -150,14 +157,14 @@ test("Legal Sources & Backups: Human Approval promotes candidate to VERIFIED and
   // Verify version status is now VERIFIED
   const updatedVersion = await queryOne<{ status: string; review_notes: string }>(
     `SELECT status, review_notes FROM public.legal_document_versions WHERE id = $1::uuid`,
-    [testCandidate.id]
+    [testCandidate.id],
   );
   assert.equal(updatedVersion?.status, "VERIFIED");
   assert.equal(updatedVersion?.review_notes.includes("Approved following legal counsel"), true);
 
   // Verify public.regulations was atomically updated with the new title & obligations
   const activeReg = await queryOne<{ title: string; summary: string; obligations: any }>(
-    `SELECT title, summary, obligations FROM public.regulations WHERE id = 'REG-GDPR-5'`
+    `SELECT title, summary, obligations FROM public.regulations WHERE id = 'REG-GDPR-5'`,
   );
   assert.equal(activeReg?.title, testCandidate.title);
   assert.equal(activeReg?.summary, testCandidate.summary);
@@ -168,14 +175,11 @@ test("Legal Sources & Backups: Human Approval promotes candidate to VERIFIED and
      SET title = 'GDPR Article 5 — Principles / Data Minimization',
          summary = 'Personal data must be adequate, relevant, and limited to what is necessary for the purpose it was collected for. Controllers must be able to demonstrate compliance with the principles of lawfulness, purpose limitation, accuracy, storage limitation, and integrity.',
          obligations = '["data_minimization","purpose_limitation","storage_limitation","accountability","accuracy"]'::jsonb
-     WHERE id = 'REG-GDPR-5'`
+     WHERE id = 'REG-GDPR-5'`,
   );
+  await query(`DELETE FROM public.legal_document_versions WHERE id = $1::uuid`, [testCandidate.id]);
   await query(
-    `DELETE FROM public.legal_document_versions WHERE id = $1::uuid`,
-    [testCandidate.id]
-  );
-  await query(
-    `DELETE FROM public.regulation_amendments WHERE regulation_id = 'REG-GDPR-5' AND summary LIKE '%EDPB Guidelines 02/2026%'`
+    `DELETE FROM public.regulation_amendments WHERE regulation_id = 'REG-GDPR-5' AND summary LIKE '%EDPB Guidelines 02/2026%'`,
   );
 });
 
@@ -206,7 +210,7 @@ test("Legal Sources & Backups: Generates ACID backup with SHA-256 manifest and e
   // 3. Verify backup status was updated to RESTORE_VERIFIED
   const backupInDb = await queryOne<{ status: string; restore_test_status: string }>(
     `SELECT status, restore_test_status FROM public.system_backups WHERE id = $1::uuid`,
-    [backup.id]
+    [backup.id],
   );
   assert.equal(backupInDb?.status, "RESTORE_VERIFIED");
   assert.equal(backupInDb?.restore_test_status, "SUCCESS");
@@ -267,5 +271,11 @@ test("Legal Sources & Backups: Background Worker processes LEGAL_SOURCE_CHECK an
   } catch {
     backupJobFailed = true;
   }
-  assert.equal(backupJobFailed, false, "Worker must process SYSTEM_BACKUP_RUN with isolated restore successfully");
+  assert.equal(
+    backupJobFailed,
+    false,
+    "Worker must process SYSTEM_BACKUP_RUN with isolated restore successfully",
+  );
 });
+
+after(async () => getPool().end());

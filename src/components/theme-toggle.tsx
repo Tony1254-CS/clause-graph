@@ -20,11 +20,11 @@ export function ThemeToggle() {
       </button>
       <button
         type="button"
-        aria-label="Dark theme"
-        aria-pressed={theme === "dark"}
-        onClick={() => setTheme("dark")}
+        aria-label="Calm theme"
+        aria-pressed={theme === "calm"}
+        onClick={() => setTheme("calm")}
         className={`grid h-8 w-8 place-items-center rounded-full transition-all duration-200 ease-out ${
-          theme === "dark"
+          theme === "calm"
             ? "bg-[color-mix(in_oklab,var(--brass)_14%,transparent)] text-[var(--brass-strong)] shadow-[var(--glow-brass)]"
             : "text-[var(--text-muted)] hover:text-[var(--ink)]"
         }`}

@@ -1,13 +1,6 @@
 import React, { useState } from "react";
 import { createPortal } from "react-dom";
-import {
-  Mail,
-  Send,
-  X,
-  MessageSquare,
-  Sliders,
-  CheckCircle2,
-} from "lucide-react";
+import { Mail, Send, X, MessageSquare, Sliders, CheckCircle2 } from "lucide-react";
 import { useNotifications } from "@/lib/notifications.context";
 
 export function NotificationChannelsModal() {
@@ -24,7 +17,9 @@ export function NotificationChannelsModal() {
   const [emailDigest, setEmailDigest] = useState(webhookConfig.emailDigestEnabled);
   const [emailRecipient, setEmailRecipient] = useState(webhookConfig.emailRecipient);
   const [criticalOnly, setCriticalOnly] = useState(webhookConfig.notifyOnCriticalOnly);
-  const [notifyCandidates, setNotifyCandidates] = useState(webhookConfig.notifyOnRegulatoryCandidates);
+  const [notifyCandidates, setNotifyCandidates] = useState(
+    webhookConfig.notifyOnRegulatoryCandidates,
+  );
   const [isSendingTest, setIsSendingTest] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
 
@@ -42,7 +37,7 @@ export function NotificationChannelsModal() {
     setSaveSuccess(true);
     showToast({
       title: "Notification Settings Saved",
-      message: "External dispatch preferences and webhook endpoints updated.",
+      message: "Preview preferences saved in this browser. External delivery is not configured.",
       severity: "info",
     });
     setTimeout(() => {
@@ -57,10 +52,10 @@ export function NotificationChannelsModal() {
     setIsSendingTest(false);
 
     showToast({
-      title: "Test Alert Dispatched",
+      title: "Notification preview",
       message: slackUrl.trim()
-        ? `Simulated Slack alert dispatched to webhook: ${slackUrl.substring(0, 32)}...`
-        : "Simulated enterprise compliance alert dispatched to in-app stream.",
+        ? "Preview only. No Slack message was sent."
+        : "Preview only. No external message was sent.",
       severity: "high",
     });
   };
@@ -79,11 +74,9 @@ export function NotificationChannelsModal() {
               <Sliders className="h-5 w-5" />
             </div>
             <div>
-              <h3 className="font-editorial text-xl text-[#082738]">
-                Alert Channels &amp; Dispatch
-              </h3>
+              <h3 className="font-editorial text-xl text-[#082738]">Alert channel preview</h3>
               <p className="text-xs text-[#082738]/70">
-                Connect Slack webhooks, email digests, and incident triggers
+                External Slack and email delivery is not configured.
               </p>
             </div>
           </div>
@@ -133,7 +126,7 @@ export function NotificationChannelsModal() {
 
             <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
               <span className="text-xs text-[#082738]/70">
-                Dispatches high-severity regulatory shocks &amp; blast radius alerts
+                Preview settings only; external dispatch is unavailable.
               </span>
               <button
                 type="button"
@@ -142,7 +135,7 @@ export function NotificationChannelsModal() {
                 className="coastal-pill-outline min-h-[40px] px-4 text-xs"
               >
                 <Send className="h-3.5 w-3.5" />
-                {isSendingTest ? "Sending..." : "Test webhook"}
+                {isSendingTest ? "Sending..." : "Preview alert"}
               </button>
             </div>
           </div>
@@ -181,9 +174,7 @@ export function NotificationChannelsModal() {
 
           {/* Alert Threshold Filters */}
           <div className="rounded-[24px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 space-y-3">
-            <h4 className="text-xs font-medium text-[#082738]/75">
-              Notification triggers
-            </h4>
+            <h4 className="text-xs font-medium text-[#082738]/75">Notification triggers</h4>
 
             <label className="flex items-start gap-2.5 cursor-pointer">
               <input
@@ -237,6 +228,6 @@ export function NotificationChannelsModal() {
         </div>
       </div>
     </div>,
-    document.body
+    document.body,
   );
 }

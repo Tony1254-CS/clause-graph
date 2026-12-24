@@ -25,6 +25,8 @@ export const triggerSourceCheckFn = createServerFn({ method: "POST" })
   .middleware([requireAuth])
   .validator((data: { sourceId: string }) => data)
   .handler(async ({ data, context }) => {
+    const { assertLegalDataAdmin } = await import("./legal-admin.server");
+    await assertLegalDataAdmin(context.userId);
     const { enqueueJob } = await import("./jobs.server");
     const job = await enqueueJob({
       orgId: context.orgId,
@@ -41,6 +43,8 @@ export const approveCandidateVersionFn = createServerFn({ method: "POST" })
   .middleware([requireAuth])
   .validator((data: { versionId: string; reviewNotes: string }) => data)
   .handler(async ({ data, context }) => {
+    const { assertLegalDataAdmin } = await import("./legal-admin.server");
+    await assertLegalDataAdmin(context.userId);
     const { approveDocumentVersion } = await import("./document-update.server");
     return await approveDocumentVersion(data.versionId, context.userId, data.reviewNotes);
   });
@@ -49,6 +53,8 @@ export const rejectCandidateVersionFn = createServerFn({ method: "POST" })
   .middleware([requireAuth])
   .validator((data: { versionId: string; rejectionReason: string }) => data)
   .handler(async ({ data, context }) => {
+    const { assertLegalDataAdmin } = await import("./legal-admin.server");
+    await assertLegalDataAdmin(context.userId);
     const { rejectDocumentVersion } = await import("./document-update.server");
     await rejectDocumentVersion(data.versionId, context.userId, data.rejectionReason);
     return { success: true };
@@ -65,6 +71,8 @@ export const triggerBackupRunFn = createServerFn({ method: "POST" })
   .middleware([requireAuth])
   .validator((data?: { runRestoreTest?: boolean }) => data)
   .handler(async ({ data, context }) => {
+    const { assertAdmin } = await import("./team.server");
+    await assertAdmin(context.userId, context.orgId);
     const { enqueueJob } = await import("./jobs.server");
     const job = await enqueueJob({
       orgId: context.orgId,
@@ -84,7 +92,15 @@ export const triggerBackupRunFn = createServerFn({ method: "POST" })
 export const runRestoreTestFn = createServerFn({ method: "POST" })
   .middleware([requireAuth])
   .validator((data: { backupId: string }) => data)
-  .handler(async ({ data }) => {
+  .handler(async ({ data, context }) => {
+    const { assertAdmin } = await import("./team.server");
+    const { queryOne } = await import("./db.server");
+    await assertAdmin(context.userId, context.orgId);
+    const owned = await queryOne("SELECT id FROM public.system_backups WHERE id=$1 AND org_id=$2", [
+      data.backupId,
+      context.orgId,
+    ]);
+    if (!owned) throw new Error("Backup not found in this workspace.");
     const { runIsolatedRestoreTest } = await import("./document-update.server");
     return await runIsolatedRestoreTest(data.backupId);
   });

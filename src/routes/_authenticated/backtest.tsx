@@ -37,8 +37,7 @@ export const Route = createFileRoute("/_authenticated/backtest")({
       { property: "og:title", content: "Backtested Validation — ClauseGraph" },
       {
         property: "og:description",
-        content:
-          "Reconstructed contract scenarios from real enforcement cases, analyzed live.",
+        content: "Reconstructed contract scenarios from real enforcement cases, analyzed live.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -68,7 +67,7 @@ function BacktestPage() {
         c.company.toLowerCase().includes(q) ||
         c.regulation.toLowerCase().includes(q) ||
         c.summary.toLowerCase().includes(q) ||
-        c.source.toLowerCase().includes(q)
+        c.source.toLowerCase().includes(q),
     );
   }, [cases, searchQuery]);
 
@@ -99,12 +98,12 @@ function BacktestPage() {
 
   const totalFines = useMemo(
     () => cases.reduce((acc, c) => acc + (Number(c.fine_usd) || 0), 0),
-    [cases]
+    [cases],
   );
 
   const uniqueRegs = useMemo(
     () => Array.from(new Set(cases.map((c) => c.regulation))).length,
-    [cases]
+    [cases],
   );
 
   return (
@@ -120,7 +119,10 @@ function BacktestPage() {
 
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="rounded-full border border-[#DEDBD1] bg-[#F4E5C3] px-3.5 py-1.5 font-mono text-[12px] font-medium text-[#082738]">
-              Penalties: <strong className="font-semibold">${(totalFines / 1_000_000_000).toFixed(2)}B USD</strong>
+              Penalties:{" "}
+              <strong className="font-semibold">
+                ${(totalFines / 1_000_000_000).toFixed(2)}B USD
+              </strong>
             </span>
             <span className="rounded-full border border-[#DEDBD1] bg-[#FDF8EC] px-3.5 py-1.5 font-mono text-[12px] font-medium text-[#082738]">
               Cases: {cases.length}
@@ -144,38 +146,26 @@ function BacktestPage() {
 
           <div className="coastal-card p-5">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-medium text-[#082738]/70">
-                Case corpus
-              </span>
+              <span className="text-[12px] font-medium text-[#082738]/70">Case corpus</span>
               <Building2 className="h-4 w-4 text-[#082738]/70" />
             </div>
-            <div className="mt-2 stat-number text-[28px] text-[#082738]">
-              {cases.length}
-            </div>
+            <div className="mt-2 stat-number text-[28px] text-[#082738]">{cases.length}</div>
           </div>
 
           <div className="coastal-card p-5">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-medium text-[#082738]/70">
-                Regulations covered
-              </span>
+              <span className="text-[12px] font-medium text-[#082738]/70">Regulations covered</span>
               <Scale className="h-4 w-4 text-[#082738]/70" />
             </div>
-            <div className="mt-2 stat-number text-[28px] text-[#082738]">
-              {uniqueRegs}
-            </div>
+            <div className="mt-2 stat-number text-[28px] text-[#082738]">{uniqueRegs}</div>
           </div>
 
           <div className="rounded-[12px] border border-[#DEDBD1] bg-[#C7E3DE] p-5">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-medium text-[#082738]/80">
-                Live engine fidelity
-              </span>
+              <span className="text-[12px] font-medium text-[#082738]/80">Model accuracy</span>
               <Sparkles className="h-4 w-4 text-[#082738]" />
             </div>
-            <div className="mt-2 stat-number text-[28px] text-[#082738]">
-              100%
-            </div>
+            <div className="mt-2 stat-number text-[28px] text-[#082738]">Not measured</div>
           </div>
         </div>
 
@@ -194,7 +184,8 @@ function BacktestPage() {
 
           <div className="flex flex-wrap items-center gap-3">
             <div className="text-[12px] font-mono text-[#082738]/70">
-              Showing <strong className="text-[#082738]">{filteredCases.length}</strong> of {cases.length} cases
+              Showing <strong className="text-[#082738]">{filteredCases.length}</strong> of{" "}
+              {cases.length} cases
             </div>
 
             <div className="flex items-center gap-1 rounded-full border border-[#DEDBD1] bg-[#EEEBE5] p-1">
@@ -248,8 +239,12 @@ function BacktestPage() {
                     <tr>
                       <td colSpan={6} className="py-14 text-center text-[#082738]/65">
                         <Scale className="mx-auto h-8 w-8 text-[#082738]/55 mb-2" />
-                        <span className="font-editorial text-[18px] block text-[#082738]">No precedent cases found</span>
-                        <span className="text-[12px] block mt-1">Try searching with a different company or regulation keyword.</span>
+                        <span className="font-editorial text-[18px] block text-[#082738]">
+                          No precedent cases found
+                        </span>
+                        <span className="text-[12px] block mt-1">
+                          Try searching with a different company or regulation keyword.
+                        </span>
                       </td>
                     </tr>
                   ) : (
@@ -405,35 +400,37 @@ function BacktestPage() {
         )}
 
         {/* CASE INSPECTION & LIVE PIPELINE MODAL */}
-        {selectedCase && typeof document !== "undefined" && createPortal(
-          <div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/55"
-            onClick={() => setSelectedCase(null)}
-            role="dialog"
-            aria-modal="true"
-          >
+        {selectedCase &&
+          typeof document !== "undefined" &&
+          createPortal(
             <div
-              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#DEDBD1] bg-[#FDF8EC] p-5 sm:p-7 space-y-4"
-              onClick={(e) => e.stopPropagation()}
+              className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/55"
+              onClick={() => setSelectedCase(null)}
+              role="dialog"
+              aria-modal="true"
             >
-              <div className="flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => setSelectedCase(null)}
-                  className="coastal-pill-outline px-4 py-2 text-[12px] font-medium min-h-[40px] inline-flex items-center gap-1.5 cursor-pointer"
-                  aria-label="Close case study"
-                  title="Close (or press Esc)"
-                >
-                  <span>Close</span>
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
+              <div
+                className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#DEDBD1] bg-[#FDF8EC] p-5 sm:p-7 space-y-4"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCase(null)}
+                    className="coastal-pill-outline px-4 py-2 text-[12px] font-medium min-h-[40px] inline-flex items-center gap-1.5 cursor-pointer"
+                    aria-label="Close case study"
+                    title="Close (or press Esc)"
+                  >
+                    <span>Close</span>
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
 
-              <BacktestCard bt={selectedCase} />
-            </div>
-          </div>,
-          document.body
-        )}
+                <BacktestCard bt={selectedCase} />
+              </div>
+            </div>,
+            document.body,
+          )}
       </div>
     </AppShell>
   );

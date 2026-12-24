@@ -8,10 +8,7 @@ import { GraphMedallion } from "@/components/clausegraph/GraphMedallion";
 import { ActionPlanPanel } from "@/components/clausegraph/ActionPlanPanel";
 import { contractsQuery, regulationsQuery, formatUSD } from "@/data/queries";
 import { simulateImpact } from "@/lib/simulate.functions";
-import {
-  generateHypotheticalAmendment,
-  type HypotheticalAmendment,
-} from "@/lib/predict.functions";
+import { generateHypotheticalAmendment, type HypotheticalAmendment } from "@/lib/predict.functions";
 import type { ImpactEntry, Severity, SimulationResult } from "@/lib/simulate-types";
 import { handlePlanLimitError } from "@/components/PlanLimitDialog";
 import { forecastsQuery } from "./predictive";
@@ -49,7 +46,9 @@ export const Route = createFileRoute("/_authenticated/predictive/$regulationId")
     <AppShell>
       <div className="coastal-card p-6 max-w-lg">
         <p className="text-[11px] font-semibold tracking-wide text-[#082738]/65">Error</p>
-        <p className="mt-2 text-[14px] text-[#082738]">{error.message}</p>
+        <p className="mt-2 text-[14px] text-[#082738]">
+          {error instanceof Error ? error.message : "Unexpected error"}
+        </p>
         <button
           onClick={reset}
           className="mt-4 coastal-pill-outline px-4 py-2 text-[12px] font-medium cursor-pointer"
@@ -80,7 +79,9 @@ function ForecastDetail() {
   const { data: contracts } = useSuspenseQuery(contractsQuery);
   const { data: regulations } = useSuspenseQuery(regulationsQuery);
   const decodedId = decodeURIComponent(regulationId);
-  const entry = forecasts.find((f) => f.regulation_id === regulationId || f.regulation_id === decodedId);
+  const entry = forecasts.find(
+    (f) => f.regulation_id === regulationId || f.regulation_id === decodedId,
+  );
   if (!entry) throw notFound();
 
   const runHypothetical = useServerFn(generateHypotheticalAmendment);
@@ -126,10 +127,7 @@ function ForecastDetail() {
 
   const totalExposure = useMemo(() => {
     if (!result) return 0;
-    return result.impacts.reduce(
-      (sum, i) => sum + (resolveContract(i.contract_id)?.value ?? 0),
-      0,
-    );
+    return result.impacts.reduce((sum, i) => sum + (resolveContract(i.contract_id)?.value ?? 0), 0);
   }, [result, resolveContract]);
 
   const sortedImpacts: ImpactEntry[] = useMemo(() => {
@@ -270,33 +268,35 @@ function ForecastDetail() {
               </div>
 
               <div className="relative space-y-4 pl-6 before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[1px] before:bg-[#DEDBD1] max-h-[460px] overflow-y-auto pr-2">
-                {entry.amendments.map((a: import("@/lib/predict.functions").Amendment, i: number) => (
-                  <div key={i} className="relative">
-                    <div className="absolute -left-[29px] top-2.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#082738] bg-[#F4E5C3]" />
+                {entry.amendments.map(
+                  (a: import("@/lib/predict.functions").Amendment, i: number) => (
+                    <div key={i} className="relative">
+                      <div className="absolute -left-[29px] top-2.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border border-[#082738] bg-[#F4E5C3]" />
 
-                    <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-mono text-[12px] font-semibold text-[#082738] tabular-nums">
-                          {a.amended_on}
-                        </span>
-                        <span
-                          className={`rounded-full border border-[#DEDBD1] px-2.5 py-0.5 font-mono text-[11px] font-medium capitalize ${
-                            a.direction === "tightened"
-                              ? "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
-                              : a.direction === "expanded"
-                                ? "bg-[#F4E5C3] text-[#082738]"
-                                : "bg-[#FDF8EC] text-[#082738]"
-                          }`}
-                        >
-                          {a.direction}
-                        </span>
+                      <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="font-mono text-[12px] font-semibold text-[#082738] tabular-nums">
+                            {a.amended_on}
+                          </span>
+                          <span
+                            className={`rounded-full border border-[#DEDBD1] px-2.5 py-0.5 font-mono text-[11px] font-medium capitalize ${
+                              a.direction === "tightened"
+                                ? "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
+                                : a.direction === "expanded"
+                                  ? "bg-[#F4E5C3] text-[#082738]"
+                                  : "bg-[#FDF8EC] text-[#082738]"
+                            }`}
+                          >
+                            {a.direction}
+                          </span>
+                        </div>
+                        <p className="mt-2 text-[13px] leading-relaxed text-[#082738]/85">
+                          {a.summary}
+                        </p>
                       </div>
-                      <p className="mt-2 text-[13px] leading-relaxed text-[#082738]/85">
-                        {a.summary}
-                      </p>
                     </div>
-                  </div>
-                ))}
+                  ),
+                )}
               </div>
             </div>
 
@@ -334,7 +334,8 @@ function ForecastDetail() {
                       No draft generated yet
                     </h3>
                     <p className="text-[13px] leading-relaxed text-[#082738]/70">
-                      Generate a plausible near-future amendment based on {entry.title}&apos;s historical cadence and regulatory signals.
+                      Generate a plausible near-future amendment based on {entry.title}&apos;s
+                      historical cadence and regulatory signals.
                     </p>
                   </div>
                   <button
@@ -381,12 +382,20 @@ function ForecastDetail() {
                       </div>
                       <div className="grid grid-cols-2 gap-2.5 text-center text-[12px]">
                         <div className="rounded-[8px] bg-[#FDF8EC] p-2.5 border border-[#DEDBD1]">
-                          <span className="text-[11px] text-[#082738]/65 block">Exposed Contracts</span>
-                          <span className="font-semibold text-[#082738] text-[14px]">{sortedImpacts.length} contracts</span>
+                          <span className="text-[11px] text-[#082738]/65 block">
+                            Exposed Contracts
+                          </span>
+                          <span className="font-semibold text-[#082738] text-[14px]">
+                            {sortedImpacts.length} contracts
+                          </span>
                         </div>
                         <div className="rounded-[8px] bg-[#FDF8EC] p-2.5 border border-[#DEDBD1]">
-                          <span className="text-[11px] text-[#082738]/65 block">Primary Severity</span>
-                          <span className="font-semibold text-[#082738] text-[14px]">{sortedImpacts[0] ? SEV_LABEL[sortedImpacts[0].severity] : "None"}</span>
+                          <span className="text-[11px] text-[#082738]/65 block">
+                            Primary Severity
+                          </span>
+                          <span className="font-semibold text-[#082738] text-[14px]">
+                            {sortedImpacts[0] ? SEV_LABEL[sortedImpacts[0].severity] : "None"}
+                          </span>
                         </div>
                       </div>
                     </div>

@@ -25,8 +25,26 @@ import type {
 
 const RETRY_DELAYS_SEC = [5, 25, 120, 600]; // Exponential backoff progression
 
+function extractionContractId(job: { job_type: string; payload: unknown } | null): string | null {
+  if (
+    job?.job_type !== "CONTRACT_EXTRACTION" ||
+    !job.payload ||
+    typeof job.payload !== "object" ||
+    !("contractId" in job.payload)
+  )
+    return null;
+  const id = job.payload.contractId;
+  return typeof id === "string" &&
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)
+    ? id
+    : null;
+}
+
 export class PermanentJobError extends Error {
-  constructor(message: string, public readonly code = "PERMANENT_FAILURE") {
+  constructor(
+    message: string,
+    public readonly code = "PERMANENT_FAILURE",
+  ) {
     super(message);
     this.name = "PermanentJobError";
   }
@@ -36,7 +54,7 @@ export class PermanentJobError extends Error {
  * Enqueue a new background job with optional idempotency key
  */
 export async function enqueueJob<TPayload = unknown>(
-  options: EnqueueJobOptions<TPayload>
+  options: EnqueueJobOptions<TPayload>,
 ): Promise<JobRecord<TPayload>> {
   const {
     orgId,
@@ -56,7 +74,7 @@ export async function enqueueJob<TPayload = unknown>(
        WHERE org_id = $1::uuid AND idempotency_key = $2
          AND status IN ('QUEUED', 'RUNNING', 'RETRYING')
        LIMIT 1`,
-      [orgId, idempotencyKey]
+      [orgId, idempotencyKey],
     );
     if (existing) {
       return existing;
@@ -77,7 +95,7 @@ export async function enqueueJob<TPayload = unknown>(
       maxRetries,
       idempotencyKey,
       runAt.toISOString(),
-    ]
+    ],
   );
 
   if (!inserted) {
@@ -93,7 +111,7 @@ export async function enqueueJob<TPayload = unknown>(
 export async function getJobById(jobId: string, orgId: string): Promise<JobRecord | null> {
   const job = await queryOne<JobRecord>(
     `SELECT * FROM public.background_jobs WHERE id = $1::uuid AND org_id = $2::uuid`,
-    [jobId, orgId]
+    [jobId, orgId],
   );
   return job;
 }
@@ -103,7 +121,7 @@ export async function getJobById(jobId: string, orgId: string): Promise<JobRecor
  */
 export async function listJobs(
   orgId: string,
-  filter: JobFilter = {}
+  filter: JobFilter = {},
 ): Promise<{ jobs: JobRecord[]; totalCount: number }> {
   const conditions: string[] = ["org_id = $1::uuid"];
   const params: unknown[] = [orgId];
@@ -123,7 +141,7 @@ export async function listJobs(
 
   if (filter.search) {
     conditions.push(
-      `(idempotency_key ILIKE $${paramIdx} OR job_type ILIKE $${paramIdx} OR error_message ILIKE $${paramIdx})`
+      `(idempotency_key ILIKE $${paramIdx} OR job_type ILIKE $${paramIdx} OR error_message ILIKE $${paramIdx})`,
     );
     params.push(`%${filter.search}%`);
     paramIdx++;
@@ -136,14 +154,14 @@ export async function listJobs(
   const [countRes, rows] = await Promise.all([
     queryOne<{ count: string }>(
       `SELECT COUNT(*) as count FROM public.background_jobs WHERE ${whereClause}`,
-      params
+      params,
     ),
     query<JobRecord>(
       `SELECT * FROM public.background_jobs
        WHERE ${whereClause}
        ORDER BY created_at DESC
        LIMIT $${paramIdx} OFFSET $${paramIdx + 1}`,
-      [...params, limit, offset]
+      [...params, limit, offset],
     ),
   ]);
 
@@ -159,7 +177,7 @@ export async function listJobs(
 export async function acquireNextJobs(
   workerId: string,
   batchSize = 2,
-  lockTimeoutMinutes = 10
+  lockTimeoutMinutes = 10,
 ): Promise<JobRecord[]> {
   const now = new Date().toISOString();
 
@@ -173,7 +191,7 @@ export async function acquireNextJobs(
          error_message = 'Worker heart-beat lock expired (worker crash recovery)'
      WHERE status = 'RUNNING'
        AND locked_at < NOW() - ($1 || ' minutes')::interval`,
-    [lockTimeoutMinutes]
+    [lockTimeoutMinutes],
   );
 
   // 2. Atomically lock and update next available jobs
@@ -186,7 +204,7 @@ export async function acquireNextJobs(
        ORDER BY priority DESC, created_at ASC
        LIMIT $1
        FOR UPDATE SKIP LOCKED`,
-      [batchSize]
+      [batchSize],
     );
 
     if (!rows || rows.rows.length === 0) {
@@ -201,13 +219,13 @@ export async function acquireNextJobs(
            locked_at = NOW(),
            started_at = COALESCE(started_at, NOW())
        WHERE id = ANY($2::uuid[])`,
-      [workerId, jobIds]
+      [workerId, jobIds],
     );
 
     // Return the full updated records
     const fullRows = await client.query<JobRecord>(
       `SELECT * FROM public.background_jobs WHERE id = ANY($1::uuid[])`,
-      [jobIds]
+      [jobIds],
     );
 
     return fullRows.rows;
@@ -222,7 +240,7 @@ export async function acquireNextJobs(
 export async function updateJobProgress(
   jobId: string,
   progress: number,
-  stage?: string
+  stage?: string,
 ): Promise<void> {
   const boundedProgress = Math.max(0, Math.min(100, Math.round(progress)));
   await query(
@@ -230,7 +248,7 @@ export async function updateJobProgress(
      SET progress = $1,
          progress_stage = COALESCE($2, progress_stage)
      WHERE id = $3::uuid`,
-    [boundedProgress, stage ?? null, jobId]
+    [boundedProgress, stage ?? null, jobId],
   );
 }
 
@@ -239,7 +257,7 @@ export async function updateJobProgress(
  */
 export async function completeJob<TResult = unknown>(
   jobId: string,
-  result?: TResult
+  result?: TResult,
 ): Promise<void> {
   await query(
     `UPDATE public.background_jobs
@@ -251,26 +269,28 @@ export async function completeJob<TResult = unknown>(
          locked_by = NULL,
          locked_at = NULL,
          error_message = NULL
-     WHERE id = $2::uuid`,
-    [JSON.stringify(result ?? null), jobId]
+     WHERE id = $2::uuid AND status = 'RUNNING'`,
+    [JSON.stringify(result ?? null), jobId],
   );
 }
 
 /**
  * Handle job failure with retry backoff or terminal failure
  */
-export async function failJob(
-  jobId: string,
-  err: unknown,
-  isPermanent = false
-): Promise<void> {
+export async function failJob(jobId: string, err: unknown, isPermanent = false): Promise<void> {
   const message = err instanceof Error ? err.message : String(err);
   const stack = err instanceof Error ? err.stack?.slice(0, 1500) : null;
   const isPerm = isPermanent || err instanceof PermanentJobError;
 
-  const job = await queryOne<{ retry_count: number; max_retries: number }>(
-    `SELECT retry_count, max_retries FROM public.background_jobs WHERE id = $1::uuid`,
-    [jobId]
+  const job = await queryOne<{
+    retry_count: number;
+    max_retries: number;
+    org_id: string;
+    job_type: string;
+    payload: { contractId?: string };
+  }>(
+    `SELECT retry_count, max_retries, org_id, job_type, payload FROM public.background_jobs WHERE id = $1::uuid`,
+    [jobId],
   );
 
   const nextAttempt = (job?.retry_count ?? 0) + 1;
@@ -289,11 +309,12 @@ export async function failJob(
            locked_at = NULL,
            next_run_at = NOW() + ($4 || ' seconds')::interval
        WHERE id = $5::uuid`,
-      [nextAttempt, message.slice(0, 500), stack, delaySec, jobId]
+      [nextAttempt, message.slice(0, 500), stack, delaySec, jobId],
     );
   } else {
-    await query(
-      `UPDATE public.background_jobs
+    await transaction(async (client) => {
+      await client.query(
+        `UPDATE public.background_jobs
        SET status = 'FAILED',
            retry_count = $1,
            error_message = $2,
@@ -301,9 +322,17 @@ export async function failJob(
            completed_at = NOW(),
            locked_by = NULL,
            locked_at = NULL
-       WHERE id = $4::uuid`,
-      [nextAttempt, message.slice(0, 500), stack, jobId]
-    );
+       WHERE id = $4::uuid AND status <> 'CANCELLED'`,
+        [nextAttempt, message.slice(0, 500), stack, jobId],
+      );
+      const contractId = extractionContractId(job);
+      if (contractId && job) {
+        await client.query(
+          "UPDATE public.contracts SET extraction_status='failed', extraction_error=$1 WHERE id=$2 AND org_id=$3 AND extraction_status='processing'",
+          [message.slice(0, 500), contractId, job.org_id],
+        );
+      }
+    });
   }
 }
 
@@ -311,47 +340,46 @@ export async function failJob(
  * Manually retry a failed or cancelled job
  */
 export async function retryJob(jobId: string, orgId: string): Promise<JobRecord> {
-  const updated = await queryOne<JobRecord>(
-    `UPDATE public.background_jobs
-     SET status = 'QUEUED',
-         next_run_at = NOW(),
-         error_message = NULL,
-         error_stack = NULL,
-         locked_by = NULL,
-         locked_at = NULL
-     WHERE id = $1::uuid AND org_id = $2::uuid AND status IN ('FAILED', 'CANCELLED')
-     RETURNING *`,
-    [jobId, orgId]
-  );
-
-  if (!updated) {
-    throw new Error("Job not found or not in retryable state");
-  }
-
-  return updated;
+  return transaction(async (client) => {
+    const result = await client.query<JobRecord>(
+      `UPDATE public.background_jobs SET status='QUEUED',retry_count=0,progress=0,started_at=NULL,completed_at=NULL,next_run_at=now(),error_message=NULL,error_stack=NULL,locked_by=NULL,locked_at=NULL
+      WHERE id=$1 AND org_id=$2 AND status IN ('FAILED','CANCELLED') RETURNING *`,
+      [jobId, orgId],
+    );
+    const job = result.rows[0];
+    if (!job) throw new Error("Job not found or not in retryable state");
+    const contractId = extractionContractId(job);
+    if (contractId) {
+      await client.query(
+        "UPDATE public.contracts SET extraction_status='processing',extraction_error=NULL WHERE id=$1 AND org_id=$2",
+        [contractId, orgId],
+      );
+    }
+    return job;
+  });
 }
 
 /**
  * Cancel a queued or running job
  */
 export async function cancelJob(jobId: string, orgId: string): Promise<JobRecord> {
-  const updated = await queryOne<JobRecord>(
-    `UPDATE public.background_jobs
-     SET status = 'CANCELLED',
-         completed_at = NOW(),
-         locked_by = NULL,
-         locked_at = NULL,
-         error_message = 'Cancelled by user/operator'
-     WHERE id = $1::uuid AND org_id = $2::uuid AND status IN ('QUEUED', 'RETRYING', 'RUNNING')
-     RETURNING *`,
-    [jobId, orgId]
-  );
-
-  if (!updated) {
-    throw new Error("Job not found or not cancellable");
-  }
-
-  return updated;
+  return transaction(async (client) => {
+    const result = await client.query<JobRecord>(
+      `UPDATE public.background_jobs SET status='CANCELLED',completed_at=now(),locked_by=NULL,locked_at=NULL,error_message='Cancelled by user/operator'
+      WHERE id=$1 AND org_id=$2 AND status IN ('QUEUED','RETRYING','RUNNING') RETURNING *`,
+      [jobId, orgId],
+    );
+    const job = result.rows[0];
+    if (!job) throw new Error("Job not found or not cancellable");
+    const contractId = extractionContractId(job);
+    if (contractId) {
+      await client.query(
+        "UPDATE public.contracts SET extraction_status='failed',extraction_error='Extraction cancelled. You can retry the job.' WHERE id=$1 AND org_id=$2 AND extraction_status='processing'",
+        [contractId, orgId],
+      );
+    }
+    return job;
+  });
 }
 
 /**
@@ -370,7 +398,7 @@ export async function getJobQueueMetrics(orgId: string): Promise<JobQueueMetrics
      FROM public.background_jobs
      WHERE org_id = $1::uuid
      GROUP BY status`,
-    [orgId]
+    [orgId],
   );
 
   const counts: Record<JobStatus, number> = {

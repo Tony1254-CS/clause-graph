@@ -8,7 +8,7 @@ export function RouteError({
   reset,
 }: {
   title?: string;
-  error: Error;
+  error: unknown;
   reset: () => void;
 }) {
   const router = useRouter();
@@ -21,7 +21,8 @@ export function RouteError({
         </div>
         <h1 className="font-editorial mt-4 text-2xl text-[#082738]">{title}</h1>
         <p className="mt-2 text-base leading-6 text-[#082738]/75">
-          {error?.message || "An unexpected error occurred."}
+          {(error instanceof Error ? error.message : "Unexpected error") ||
+            "An unexpected error occurred."}
         </p>
         <button
           type="button"

@@ -15,6 +15,8 @@ export function UploadContract({ onClose }: Props) {
   const [rawText, setRawText] = useState("");
   const [fileName, setFileName] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [readingFile, setReadingFile] = useState(false);
+  const fileReadVersion = useRef(0);
   const fileRef = useRef<HTMLInputElement>(null);
   const start = useServerFn(startContractExtraction);
   const qc = useQueryClient();
@@ -50,13 +52,32 @@ export function UploadContract({ onClose }: Props) {
   async function onFileChange(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file) return;
+    const version = ++fileReadVersion.current;
+    setError(null);
+    setRawText("");
     setFileName(file.name);
-    if (file.type.startsWith("text/") || file.name.endsWith(".txt") || file.name.endsWith(".md")) {
-      const text = await file.text();
+    setReadingFile(true);
+    try {
+      if (file.size > 10 * 1024 * 1024) throw new Error("Files must be at most 10 MB.");
+      const filename = file.name.toLowerCase();
+      let text: string;
+      if (filename.endsWith(".pdf")) {
+        const { extractPdfText } = await import("@/lib/pdf-text");
+        text = await extractPdfText(await file.arrayBuffer());
+      } else if (filename.endsWith(".txt") || filename.endsWith(".md")) {
+        text = await file.text();
+      } else {
+        throw new Error("Choose a PDF, TXT or Markdown file.");
+      }
+      if (text.length > 120_000) throw new Error("Contract text exceeds 120,000 characters.");
+      if (version !== fileReadVersion.current) return;
       setRawText(text);
       if (!name) setName(file.name.replace(/\.[^.]+$/, ""));
-    } else {
-      setError("Only .txt/.md supported right now. Paste the contract text below.");
+    } catch (err) {
+      if (version === fileReadVersion.current)
+        setError(err instanceof Error ? err.message : "Could not read this file.");
+    } finally {
+      if (version === fileReadVersion.current) setReadingFile(false);
     }
   }
 
@@ -118,7 +139,7 @@ export function UploadContract({ onClose }: Props) {
               <input
                 ref={fileRef}
                 type="file"
-                accept=".txt,.md,text/plain"
+                accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown"
                 onChange={onFileChange}
                 className="text-xs font-medium text-[#082738] file:mr-3 file:rounded-full file:border-0 file:bg-[#C4E0EB] file:px-4 file:py-2 file:text-xs file:font-medium file:text-[#082738] hover:file:bg-[#BDE1F5] cursor-pointer"
               />
@@ -129,7 +150,8 @@ export function UploadContract({ onClose }: Props) {
               ) : null}
             </div>
             <p className="mt-1.5 text-xs text-[#082738]/65">
-              .txt and .md supported now. PDF &amp; DOCX support planned.
+              PDF, TXT and Markdown · up to 10 MB. Review extracted text before analysis. Scans need
+              OCR.
             </p>
           </div>
 
@@ -144,9 +166,7 @@ export function UploadContract({ onClose }: Props) {
           </label>
 
           {error ? (
-            <p className="rounded-2xl bg-[#F4E5C3] px-4 py-3 text-sm text-[#082738]">
-              {error}
-            </p>
+            <p className="rounded-2xl bg-[#F4E5C3] px-4 py-3 text-sm text-[#082738]">{error}</p>
           ) : null}
 
           <div className="flex flex-wrap justify-end gap-3 border-t border-[#DEDBD1] pt-5">
@@ -162,9 +182,20 @@ export function UploadContract({ onClose }: Props) {
               type="button"
               className="coastal-pill-btn min-h-[44px] px-6 text-sm"
               onClick={() => mutation.mutate()}
-              disabled={mutation.isPending || !name || !counterparty || !value || rawText.length < 40}
+              disabled={
+                readingFile ||
+                mutation.isPending ||
+                !name ||
+                !counterparty ||
+                !value ||
+                rawText.length < 40
+              }
             >
-              {mutation.isPending ? "Uploading..." : "Analyze contract"}
+              {readingFile
+                ? "Reading document..."
+                : mutation.isPending
+                  ? "Uploading..."
+                  : "Analyze contract"}
             </button>
           </div>
         </div>

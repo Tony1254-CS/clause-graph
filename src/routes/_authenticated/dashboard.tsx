@@ -105,21 +105,25 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 function Dashboard() {
   const loaderData = Route.useLoaderData() as any;
   const rawReviewStats = loaderData?.reviewStats;
-  const reviewStats = useMemo(() => ({
-    pending: rawReviewStats?.totalPending ?? rawReviewStats?.pending ?? 0,
-    inReview: rawReviewStats?.totalInReview ?? rawReviewStats?.inReview ?? 0,
-    approved: rawReviewStats?.totalApproved ?? rawReviewStats?.approved ?? 0,
-    rejected: rawReviewStats?.totalRejected ?? rawReviewStats?.rejected ?? 0,
-    needsCorrection: rawReviewStats?.totalNeedsCorrection ?? rawReviewStats?.needsCorrection ?? 0,
-    critical: rawReviewStats?.highRiskCount ?? rawReviewStats?.critical ?? 0,
-    high: rawReviewStats?.highRiskCount ?? rawReviewStats?.high ?? 0,
-    medium: rawReviewStats?.medium ?? 0,
-    low: rawReviewStats?.low ?? 0,
-    total: (rawReviewStats?.totalPending ?? 0) + (rawReviewStats?.totalApproved ?? 0),
-  }), [rawReviewStats]);
+  const reviewStats = useMemo(
+    () => ({
+      pending: rawReviewStats?.totalPending ?? rawReviewStats?.pending ?? 0,
+      inReview: rawReviewStats?.totalInReview ?? rawReviewStats?.inReview ?? 0,
+      approved: rawReviewStats?.totalApproved ?? rawReviewStats?.approved ?? 0,
+      rejected: rawReviewStats?.totalRejected ?? rawReviewStats?.rejected ?? 0,
+      needsCorrection: rawReviewStats?.totalNeedsCorrection ?? rawReviewStats?.needsCorrection ?? 0,
+      critical: rawReviewStats?.highRiskCount ?? rawReviewStats?.critical ?? 0,
+      high: rawReviewStats?.highRiskCount ?? rawReviewStats?.high ?? 0,
+      medium: rawReviewStats?.medium ?? 0,
+      low: rawReviewStats?.low ?? 0,
+      total: (rawReviewStats?.totalPending ?? 0) + (rawReviewStats?.totalApproved ?? 0),
+    }),
+    [rawReviewStats],
+  );
   const { data: contracts } = useSuspenseQuery(contractsQuery);
   const { data: regulations } = useSuspenseQuery(regulationsQuery);
-  const { data: runs } = useSuspenseQuery(simulationRunsQuery);
+  const { data: allRuns } = useSuspenseQuery(simulationRunsQuery);
+  const runs = useMemo(() => allRuns.filter((r) => !r.result.fallback), [allRuns]);
   const { data: fedData } = useSuspenseQuery(federalRegisterQuery);
   const { data: complianceProfile } = useQuery(complianceProfileQuery);
   const { data: userProfile } = useQuery(profileQuery);
@@ -127,19 +131,26 @@ function Dashboard() {
   const [hasDismissedOnboarding, setHasDismissedOnboarding] = useState(false);
 
   useEffect(() => {
-    if (!hasDismissedOnboarding && complianceProfile && !complianceProfile.is_onboarded && userProfile?.email !== "judge@clausegraph.ai") {
+    if (
+      !hasDismissedOnboarding &&
+      complianceProfile &&
+      !complianceProfile.is_onboarded &&
+      userProfile?.email !== "judge@clausegraph.ai"
+    ) {
       setShowOnboarding(true);
     }
   }, [complianceProfile, userProfile, hasDismissedOnboarding]);
 
   // Interactive Hover States for Analytics
   const [activeDonutIdx, setActiveDonutIdx] = useState<number | null>(null);
-  const [activeRiskTier, setActiveRiskTier] = useState<"high" | "medium" | "compliant" | null>(null);
+  const [activeRiskTier, setActiveRiskTier] = useState<"high" | "medium" | "compliant" | null>(
+    null,
+  );
 
   // Financial & Risk Metrics
   const totalPortfolioValue = useMemo(
     () => contracts.reduce((acc, c) => acc + (Number(c.value) || 0), 0),
-    [contracts]
+    [contracts],
   );
 
   const contractsById = useMemo(() => {
@@ -173,7 +184,7 @@ function Dashboard() {
   // Sort contracts by valuation for high-priority watchlist
   const topValuedContracts = useMemo(
     () => [...contracts].sort((a, b) => b.value - a.value).slice(0, 5),
-    [contracts]
+    [contracts],
   );
 
   // Left: Federal Register feed state
@@ -181,9 +192,9 @@ function Dashboard() {
 
   // Recent forensic runs state
   const [runsViewMode, setRunsViewMode] = useState<"table" | "feed">("table");
-  const [selectedRunForModal, setSelectedRunForModal] = useState<
-    (typeof runs)[number] | null
-  >(null);
+  const [selectedRunForModal, setSelectedRunForModal] = useState<(typeof runs)[number] | null>(
+    null,
+  );
 
   // Close modal on Escape
   useEffect(() => {
@@ -316,7 +327,7 @@ function Dashboard() {
     }
 
     const uniqueJurisdictions = Array.from(
-      new Set(regulations.map((r) => r.jurisdiction).filter(Boolean))
+      new Set(regulations.map((r) => r.jurisdiction).filter(Boolean)),
     );
 
     return {
@@ -353,14 +364,15 @@ function Dashboard() {
     // Compute dynamic risk concentration based on contract value bands or audit tiers
     const contractsList = [...contracts].sort((a, b) => b.value - a.value);
     const stepSize = Math.max(1, Math.ceil(contractsList.length / 5));
-    
+
     // Group contracts dynamically into real portfolio segments
     const categories: Array<{ name: string; contracts: typeof contracts }> = [];
     if (contractsList.length >= 5) {
       for (let i = 0; i < contractsList.length; i += stepSize) {
         const slice = contractsList.slice(i, i + stepSize);
         if (slice.length > 0) {
-          const sampleName = slice[0]?.counterparty || slice[0]?.name || `Cluster ${categories.length + 1}`;
+          const sampleName =
+            slice[0]?.counterparty || slice[0]?.name || `Cluster ${categories.length + 1}`;
           categories.push({
             name: sampleName.length > 15 ? sampleName.slice(0, 14) + "…" : sampleName,
             contracts: slice,
@@ -374,21 +386,26 @@ function Dashboard() {
         { name: "SLA / SaaS", contracts: contractsList.slice(1, 2) },
         { name: "Procurement", contracts: contractsList.slice(2, 3) },
         { name: "Cloud Infra", contracts: contractsList.slice(3, 4) },
-        { name: "Core Facilities", contracts: contractsList.slice(4) }
+        { name: "Core Facilities", contracts: contractsList.slice(4) },
       );
     }
 
     const trendData = categories.slice(0, 6).map((cat, idx) => {
       const catValue = cat.contracts.reduce((sum, c) => sum + (Number(c.value) || 0), 0);
       const isHighRisk = cat.contracts.some((c) => highRiskContracts.has(c.id));
-      
-      const riskExposurePct = totalPortfolioValue > 0
-        ? Math.min(95, Math.max(8, Math.round((catValue / totalPortfolioValue) * 100)))
-        : (idx + 1) * 12;
+
+      const riskExposurePct =
+        totalPortfolioValue > 0
+          ? Math.min(95, Math.max(8, Math.round((catValue / totalPortfolioValue) * 100)))
+          : (idx + 1) * 12;
 
       // Realistic target benchmark curve
-      const benchmarkTarget = Math.min(85, Math.max(10, Math.round(riskExposurePct * 1.15 + (idx % 2 === 0 ? 5 : -4))));
-      const barColor = riskExposurePct > 35 ? "#082738" : riskExposurePct > 20 ? "#F4E5C3" : "#C7E3DE";
+      const benchmarkTarget = Math.min(
+        85,
+        Math.max(10, Math.round(riskExposurePct * 1.15 + (idx % 2 === 0 ? 5 : -4))),
+      );
+      const barColor =
+        riskExposurePct > 35 ? "#082738" : riskExposurePct > 20 ? "#F4E5C3" : "#C7E3DE";
 
       return {
         name: cat.name,
@@ -399,19 +416,20 @@ function Dashboard() {
     });
 
     // Autonomous Remediation Success Rate calculated from review verification & runs
-    const totalDecisions = (reviewStats.approved || 0) + (reviewStats.rejected || 0) + (reviewStats.needsCorrection || 0);
-    let successRate = 95.8;
-    if (totalDecisions > 0) {
-      successRate = Math.round(((reviewStats.approved) / totalDecisions) * 1000) / 10;
-    } else if (totalExposureSurfaced > 0 && totalPortfolioValue > 0) {
-      successRate = Math.round((1 - totalExposureSurfaced / (totalPortfolioValue * 2)) * 1000) / 10;
-    }
-    successRate = Math.max(82, Math.min(99.4, successRate));
+    const totalDecisions =
+      (reviewStats.approved || 0) +
+      (reviewStats.rejected || 0) +
+      (reviewStats.needsCorrection || 0);
+    const approvalRate =
+      totalDecisions > 0
+        ? `${Math.round((reviewStats.approved / totalDecisions) * 1000) / 10}%`
+        : "Not measured";
 
     return {
       riskTrendData: trendData,
-      highRiskContractsCount: highRiskContracts.size || (reviewStats.critical > 0 ? reviewStats.critical : 3),
-      autonomousRemediationRate: `${successRate}%`,
+      highRiskContractsCount:
+        highRiskContracts.size || (reviewStats.critical > 0 ? reviewStats.critical : 3),
+      autonomousRemediationRate: approvalRate,
     };
   }, [runs, contracts, totalPortfolioValue, totalExposureSurfaced, reviewStats]);
 
@@ -430,7 +448,7 @@ function Dashboard() {
           contractCount={contracts.length || 9}
           totalValuationUsd={totalPortfolioValue || 66970001}
           criticalIssuesCount={reviewStats.pending || 1}
-          exposureUsd={totalExposureSurfaced || 450000}
+          exposureUsd={totalExposureSurfaced}
           healthScore={healthScore || 95}
         />
 
@@ -463,14 +481,26 @@ function Dashboard() {
                       Organization scope active
                     </span>
                     <span className="inline-flex items-center gap-1 text-xs font-medium px-3 py-0.5 rounded-full bg-[#C7E3DE] text-[#082738]">
-                      {complianceProfile?.active_framework_ids?.length ?? 0} statutory frameworks in-scope
+                      {complianceProfile?.active_framework_ids?.length ?? 0} statutory frameworks
+                      in-scope
                     </span>
                   </div>
                   <h2 className="font-editorial text-2xl text-[#082738]">
                     {complianceProfile?.entity_name || "Enterprise Workspace"}
                   </h2>
                   <p className="text-xs text-[#082738]/75">
-                    Sector: <span className="font-medium text-[#082738] uppercase">{complianceProfile?.industry_vertical || "General SaaS"}</span> &middot; Domicile: <span className="font-medium text-[#082738] uppercase">{complianceProfile?.headquarters_country || "BD"}</span> &middot; Cloud: <span className="font-mono font-medium text-[#082738]">{complianceProfile?.cloud_providers?.join(", ").toUpperCase() || "AWS"}</span>
+                    Sector:{" "}
+                    <span className="font-medium text-[#082738] uppercase">
+                      {complianceProfile?.industry_vertical || "General SaaS"}
+                    </span>{" "}
+                    &middot; Domicile:{" "}
+                    <span className="font-medium text-[#082738] uppercase">
+                      {complianceProfile?.headquarters_country || "BD"}
+                    </span>{" "}
+                    &middot; Cloud:{" "}
+                    <span className="font-mono font-medium text-[#082738]">
+                      {complianceProfile?.cloud_providers?.join(", ").toUpperCase() || "AWS"}
+                    </span>
                   </p>
                 </div>
               </div>
@@ -503,9 +533,12 @@ function Dashboard() {
                     <span className="text-xs font-medium text-[#082738]/70">Step 1 · Active</span>
                     <CheckCircle2 className="h-5 w-5 text-[#082738]" />
                   </div>
-                  <h3 className="font-editorial text-xl text-[#082738]">Compliance Scope Defined</h3>
+                  <h3 className="font-editorial text-xl text-[#082738]">
+                    Compliance Scope Defined
+                  </h3>
                   <p className="text-sm text-[#082738]/75 leading-relaxed">
-                    Your legal profile is configured. Applicable regulations across data privacy, payments, and AI are indexed for your organization.
+                    Your legal profile is configured. Applicable regulations across data privacy,
+                    payments, and AI are indexed for your organization.
                   </p>
                 </div>
                 <div className="pt-2">
@@ -525,25 +558,28 @@ function Dashboard() {
                   type: "contract",
                   id: "step-2-upload",
                   title: "Step 2: Agreement Upload & Clause Parsing",
-                  content: "Primary onboarding pipeline step: Upload customer or vendor agreements to extract indemnity, audit, and termination covenants with Gemini AI parsing.",
+                  content:
+                    "Primary onboarding pipeline step: Upload customer or vendor agreements to extract indemnity, audit, and termination covenants with Gemini AI parsing.",
                 })}
                 className="rounded-[24px] bg-[#F4E5C3] p-6 flex flex-col justify-between space-y-4"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-[#082738]">Step 2 · Action required</span>
+                    <span className="text-xs font-medium text-[#082738]">
+                      Step 2 · Action required
+                    </span>
                     <span className="h-2.5 w-2.5 rounded-full bg-[#082738]" />
                   </div>
-                  <h3 className="font-editorial text-xl text-[#082738]">Upload Your First Agreement</h3>
+                  <h3 className="font-editorial text-xl text-[#082738]">
+                    Upload Your First Agreement
+                  </h3>
                   <p className="text-sm text-[#082738]/80 leading-relaxed">
-                    Upload a vendor contract, customer MSA, or DPA. AI will extract clauses and cross-reference against your active frameworks.
+                    Upload a vendor contract, customer MSA, or DPA. AI will extract clauses and
+                    cross-reference against your active frameworks.
                   </p>
                 </div>
                 <div className="pt-2">
-                  <Link
-                    to="/contracts"
-                    className="coastal-pill-btn w-full min-h-[44px] text-sm"
-                  >
+                  <Link to="/contracts" className="coastal-pill-btn w-full min-h-[44px] text-sm">
                     <Upload className="h-4 w-4" /> Upload agreement
                   </Link>
                 </div>
@@ -555,7 +591,8 @@ function Dashboard() {
                   type: "simulation_run",
                   id: "step-3-simulate",
                   title: "Step 3: What-If Regulatory Simulation",
-                  content: "Neural blast radius calculation: Predict indirect exposure and clause conflicts against proposed statutory reforms before regulatory enactment.",
+                  content:
+                    "Neural blast radius calculation: Predict indirect exposure and clause conflicts against proposed statutory reforms before regulatory enactment.",
                 })}
                 className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 flex flex-col justify-between space-y-4"
               >
@@ -566,14 +603,12 @@ function Dashboard() {
                   </div>
                   <h3 className="font-editorial text-xl text-[#082738]">Simulate Blast Radius</h3>
                   <p className="text-sm text-[#082738]/75 leading-relaxed">
-                    Once agreements are added, test draft statutes or what-if scenarios to calculate exact financial exposure across your portfolio.
+                    Once agreements are added, test draft statutes or what-if scenarios to calculate
+                    exact financial exposure across your portfolio.
                   </p>
                 </div>
                 <div className="pt-2">
-                  <Link
-                    to="/simulate"
-                    className="coastal-pill-outline w-full min-h-[44px] text-sm"
-                  >
+                  <Link to="/simulate" className="coastal-pill-outline w-full min-h-[44px] text-sm">
                     Explore simulation engine <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
@@ -588,7 +623,8 @@ function Dashboard() {
                     Active Regulatory Frameworks for this Workspace
                   </h3>
                   <p className="text-xs text-[#082738]/70">
-                    Contracts uploaded to this workspace will be automatically verified against these statutes:
+                    Contracts uploaded to this workspace will be automatically verified against
+                    these statutes:
                   </p>
                 </div>
                 <Link
@@ -625,8 +661,12 @@ function Dashboard() {
                         </span>
                         <CheckCircle2 className="h-4 w-4 text-[#082738]" />
                       </div>
-                      <h4 className="text-sm font-medium text-[#082738] line-clamp-1">{reg.title}</h4>
-                      <p className="text-xs text-[#082738]/70 line-clamp-2 leading-relaxed">{reg.summary}</p>
+                      <h4 className="text-sm font-medium text-[#082738] line-clamp-1">
+                        {reg.title}
+                      </h4>
+                      <p className="text-xs text-[#082738]/70 line-clamp-2 leading-relaxed">
+                        {reg.summary}
+                      </p>
                     </div>
                   ))}
               </div>
@@ -648,17 +688,13 @@ function Dashboard() {
                 className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5"
               >
                 <div className="flex items-center justify-between text-[#082738]/70">
-                  <span className="text-xs font-medium">
-                    Portfolio valuation
-                  </span>
+                  <span className="text-xs font-medium">Portfolio valuation</span>
                   <div className="grid h-9 w-9 place-items-center rounded-full bg-[#C7E3DE] text-[#082738]">
                     <FileText className="h-4 w-4" />
                   </div>
                 </div>
                 <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="stat-number !text-2xl">
-                    {formatUSD(totalPortfolioValue)}
-                  </span>
+                  <span className="stat-number !text-2xl">{formatUSD(totalPortfolioValue)}</span>
                   <span className="text-xs font-medium text-[#082738] bg-[#C7E3DE] px-2.5 py-0.5 rounded-full">
                     {contracts.length} contracts
                   </span>
@@ -677,17 +713,13 @@ function Dashboard() {
                 className="rounded-[24px] bg-[#F4E5C3] p-5"
               >
                 <div className="flex items-center justify-between text-[#082738]/80">
-                  <span className="text-xs font-medium">
-                    Exposure surfaced
-                  </span>
+                  <span className="text-xs font-medium">Exposure surfaced</span>
                   <div className="on-navy grid h-9 w-9 place-items-center rounded-full bg-[#082738] text-[#FDF8EC]">
                     <ShieldAlert className="h-4 w-4" />
                   </div>
                 </div>
                 <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="stat-number !text-2xl">
-                    {formatUSD(totalExposureSurfaced)}
-                  </span>
+                  <span className="stat-number !text-2xl">{formatUSD(totalExposureSurfaced)}</span>
                   <span className="text-xs font-medium text-[#082738] bg-[#FDF8EC] px-2.5 py-0.5 rounded-full">
                     Stress tested
                   </span>
@@ -706,17 +738,13 @@ function Dashboard() {
                 className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5"
               >
                 <div className="flex items-center justify-between text-[#082738]/70">
-                  <span className="text-xs font-medium">
-                    Monitored regulations
-                  </span>
+                  <span className="text-xs font-medium">Monitored regulations</span>
                   <div className="grid h-9 w-9 place-items-center rounded-full bg-[#C4E0EB] text-[#082738]">
                     <Landmark className="h-4 w-4" />
                   </div>
                 </div>
                 <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2">
-                  <span className="stat-number !text-2xl">
-                    {regulations.length}
-                  </span>
+                  <span className="stat-number !text-2xl">{regulations.length}</span>
                   <span className="text-xs font-medium text-[#082738] bg-[#C4E0EB] px-2.5 py-0.5 rounded-full">
                     US · EU · UK
                   </span>
@@ -735,17 +763,13 @@ function Dashboard() {
                 className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5"
               >
                 <div className="flex items-center justify-between text-[#082738]/70">
-                  <span className="text-xs font-medium">
-                    Review &amp; audit queue
-                  </span>
+                  <span className="text-xs font-medium">Review &amp; audit queue</span>
                   <div className="grid h-9 w-9 place-items-center rounded-full bg-[#BDE1F5] text-[#082738]">
                     <UserCheck className="h-4 w-4" />
                   </div>
                 </div>
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                  <span className="stat-number !text-2xl">
-                    {reviewStats.pending} pending
-                  </span>
+                  <span className="stat-number !text-2xl">{reviewStats.pending} pending</span>
                   <Link
                     to="/review-queue"
                     className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#F4E5C3] px-4 text-xs font-medium text-[#082738] hover:opacity-85 transition-opacity"
@@ -772,7 +796,20 @@ function Dashboard() {
                       <PieChart>
                         <Tooltip
                           wrapperStyle={{ zIndex: 100, pointerEvents: "none" }}
-                          content={({ active, payload }: { active?: boolean; payload?: ReadonlyArray<{ payload?: { name?: string; val?: string; pct?: string; contracts?: number } }> }) => {
+                          content={({
+                            active,
+                            payload,
+                          }: {
+                            active?: boolean;
+                            payload?: ReadonlyArray<{
+                              payload?: {
+                                name?: string;
+                                val?: string;
+                                pct?: string;
+                                contracts?: number;
+                              };
+                            }>;
+                          }) => {
                             if (active && payload && payload.length && payload[0]?.payload) {
                               const data = payload[0].payload;
                               return (
@@ -811,16 +848,14 @@ function Dashboard() {
                       </PieChart>
                     </ResponsiveContainer>
 
-                    <div className={`absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center transition-opacity duration-200 ${activeDonutIdx !== null ? "opacity-0" : "opacity-100"}`}>
-                      <span className="text-[10px] text-[#082738]/65">
-                        Monitored
-                      </span>
+                    <div
+                      className={`absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center transition-opacity duration-200 ${activeDonutIdx !== null ? "opacity-0" : "opacity-100"}`}
+                    >
+                      <span className="text-[10px] text-[#082738]/65">Monitored</span>
                       <span className="stat-number !text-xl !leading-tight">
                         {regulations.length}
                       </span>
-                      <span className="text-[10px] text-[#082738]/65">
-                        Frameworks
-                      </span>
+                      <span className="text-[10px] text-[#082738]/65">Frameworks</span>
                     </div>
                   </div>
 
@@ -843,9 +878,7 @@ function Dashboard() {
                           <span className="text-xs text-[#082738] font-medium block">
                             {item.val}
                           </span>
-                          <span className="text-[10px] text-[#082738]/65 block">
-                            {item.pct}
-                          </span>
+                          <span className="text-[10px] text-[#082738]/65 block">{item.pct}</span>
                         </div>
                       </div>
                     ))}
@@ -889,7 +922,15 @@ function Dashboard() {
                       />
                       <Tooltip
                         wrapperStyle={{ zIndex: 100, pointerEvents: "none" }}
-                        content={({ active, payload, label }: { active?: boolean; payload?: ReadonlyArray<{ value?: number | string }>; label?: string | number }) => {
+                        content={({
+                          active,
+                          payload,
+                          label,
+                        }: {
+                          active?: boolean;
+                          payload?: ReadonlyArray<{ value?: number | string }>;
+                          label?: string | number;
+                        }) => {
                           if (active && payload && payload.length) {
                             return (
                               <div className="rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC] p-3 text-xs">
@@ -926,19 +967,20 @@ function Dashboard() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                   <div className="rounded-2xl bg-[#F4E5C3] p-4 space-y-1">
                     <span className="font-mono text-base font-medium text-[#082738]">
-                      {formatUSD(totalExposureSurfaced > 0 ? totalExposureSurfaced * 0.42 : totalPortfolioValue * 0.15)}
+                      {formatUSD(totalExposureSurfaced)}
                     </span>
                     <span className="text-xs text-[#082738]/75 block">
-                      {highRiskContractsCount} priority {highRiskContractsCount === 1 ? "contract" : "contracts"} flagged
+                      {highRiskContractsCount} priority{" "}
+                      {highRiskContractsCount === 1 ? "contract" : "contracts"} flagged
                     </span>
                   </div>
 
                   <div className="rounded-2xl bg-[#C7E3DE] p-4 space-y-1">
                     <span className="font-mono text-base font-medium text-[#082738]">
-                      {autonomousRemediationRate} success
+                      {autonomousRemediationRate}
                     </span>
                     <span className="text-xs text-[#082738]/75 block">
-                      Neural clause diff pass rate
+                      Observed review approval rate
                     </span>
                   </div>
                 </div>
@@ -980,28 +1022,28 @@ function Dashboard() {
 
                 <div className="space-y-3 flex-1">
                   {topValuedContracts.map((c) => (
-                      <Link
-                        key={c.id}
-                        to="/contracts/$contractId"
-                        params={{ contractId: c.id }}
-                        className="group flex flex-col justify-between rounded-[20px] border border-[#DEDBD1] bg-[#EEEBE5]/40 hover:bg-[#C4E0EB]/40 p-4 transition-colors space-y-3"
-                      >
-                        <div className="flex items-center justify-between gap-2 min-w-0">
-                          <span
-                            className="text-sm font-medium text-[#082738] truncate"
-                            title={c.name}
-                          >
-                            {c.name.split(/\s+[—–]\s+/)[0]}
-                          </span>
-                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#082738]" />
-                        </div>
+                    <Link
+                      key={c.id}
+                      to="/contracts/$contractId"
+                      params={{ contractId: c.id }}
+                      className="group flex flex-col justify-between rounded-[20px] border border-[#DEDBD1] bg-[#EEEBE5]/40 hover:bg-[#C4E0EB]/40 p-4 transition-colors space-y-3"
+                    >
+                      <div className="flex items-center justify-between gap-2 min-w-0">
+                        <span
+                          className="text-sm font-medium text-[#082738] truncate"
+                          title={c.name}
+                        >
+                          {c.name.split(/\s+[—–]\s+/)[0]}
+                        </span>
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#082738]" />
+                      </div>
 
-                        <div className="pt-2 border-t border-[#DEDBD1] text-xs text-[#082738]">
-                          <span className="font-mono text-xs font-medium text-[#082738]">
-                            {formatUSD(c.value)}
-                          </span>
-                        </div>
-                      </Link>
+                      <div className="pt-2 border-t border-[#DEDBD1] text-xs text-[#082738]">
+                        <span className="font-mono text-xs font-medium text-[#082738]">
+                          {formatUSD(c.value)}
+                        </span>
+                      </div>
+                    </Link>
                   ))}
                 </div>
 
@@ -1017,12 +1059,8 @@ function Dashboard() {
             {/* ── Quick-Launch Command Palette ── */}
             <div className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="text-sm font-medium text-[#082738]">
-                  Intelligence engines
-                </span>
-                <span className="text-xs text-[#082738]/70">
-                  Direct pipeline execution
-                </span>
+                <span className="text-sm font-medium text-[#082738]">Intelligence engines</span>
+                <span className="text-xs text-[#082738]/70">Direct pipeline execution</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -1037,11 +1075,10 @@ function Dashboard() {
                     <ArrowUpRight className="h-5 w-5 text-[#082738] transition-transform duration-200 group-hover:rotate-45" />
                   </div>
                   <div>
-                    <h3 className="font-editorial text-xl text-[#082738]">
-                      Impact Blast-Radius
-                    </h3>
+                    <h3 className="font-editorial text-xl text-[#082738]">Impact Blast-Radius</h3>
                     <p className="text-xs text-[#082738]/80 mt-1.5 leading-relaxed">
-                      Stress-test draft regulatory mandates against all contracts with automated clause diffing.
+                      Stress-test draft regulatory mandates against all contracts with automated
+                      clause diffing.
                     </p>
                   </div>
                 </Link>
@@ -1057,11 +1094,10 @@ function Dashboard() {
                     <ArrowUpRight className="h-5 w-5 text-[#082738] transition-transform duration-200 group-hover:rotate-45" />
                   </div>
                   <div>
-                    <h3 className="font-editorial text-xl text-[#082738]">
-                      Predictive Radar
-                    </h3>
+                    <h3 className="font-editorial text-xl text-[#082738]">Predictive Radar</h3>
                     <p className="text-xs text-[#082738]/80 mt-1.5 leading-relaxed">
-                      Forensic timeline forecasting upcoming compliance obligations and amendment deadlines.
+                      Forensic timeline forecasting upcoming compliance obligations and amendment
+                      deadlines.
                     </p>
                   </div>
                 </Link>
@@ -1078,11 +1114,10 @@ function Dashboard() {
                     <ArrowUpRight className="h-5 w-5 text-[#082738] transition-transform duration-200 group-hover:rotate-45" />
                   </div>
                   <div>
-                    <h3 className="font-editorial text-xl text-[#082738]">
-                      What-If Sandbox Lab
-                    </h3>
+                    <h3 className="font-editorial text-xl text-[#082738]">What-If Sandbox Lab</h3>
                     <p className="text-xs text-[#082738]/80 mt-1.5 leading-relaxed">
-                      Synthesize zero-consequence regulatory amendments and inspect downstream exposure.
+                      Synthesize zero-consequence regulatory amendments and inspect downstream
+                      exposure.
                     </p>
                   </div>
                 </Link>
@@ -1102,7 +1137,8 @@ function Dashboard() {
                       Supply Chain Contagion
                     </h3>
                     <p className="text-xs text-[#082738]/80 mt-1.5 leading-relaxed">
-                      Multi-hop cascading breach analysis across Tier-1 and Tier-2 vendor sub-processors.
+                      Multi-hop cascading breach analysis across Tier-1 and Tier-2 vendor
+                      sub-processors.
                     </p>
                   </div>
                 </Link>
@@ -1297,7 +1333,8 @@ function Dashboard() {
 
                 {recentRuns.length === 0 ? (
                   <div className="p-8 text-center text-sm text-[#082738]/70">
-                    No simulations executed yet. Run your first simulation to generate an immutable forensic record.
+                    No simulations executed yet. Run your first simulation to generate an immutable
+                    forensic record.
                   </div>
                 ) : runsViewMode === "table" ? (
                   <div className="overflow-x-auto rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC]">
@@ -1337,7 +1374,7 @@ function Dashboard() {
 
                               <td className="px-3 py-3 whitespace-nowrap">
                                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-[#F4E5C3] text-[#082738]">
-                                  {r.run_type.replace('_', ' ')}
+                                  {r.run_type.replace("_", " ")}
                                 </span>
                               </td>
 
@@ -1389,7 +1426,7 @@ function Dashboard() {
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-[11px] font-medium text-[#082738] bg-[#FDF8EC] px-2.5 py-0.5 rounded-full">
-                              {r.run_type.replace('_', ' ')}
+                              {r.run_type.replace("_", " ")}
                             </span>
                             <span className="font-mono text-[11px] text-[#082738]/65">
                               {new Date(r.created_at).toLocaleDateString()}
@@ -1417,91 +1454,90 @@ function Dashboard() {
         )}
 
         {/* ── Inspection Modal (via React Portal) ── */}
-        {selectedRunForModal && typeof document !== "undefined" && createPortal(
-          <div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/40"
-            onClick={() => setSelectedRunForModal(null)}
-            role="dialog"
-            aria-modal="true"
-          >
+        {selectedRunForModal &&
+          typeof document !== "undefined" &&
+          createPortal(
             <div
-              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8 space-y-5"
-              onClick={(e) => e.stopPropagation()}
+              className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/40"
+              onClick={() => setSelectedRunForModal(null)}
+              role="dialog"
+              aria-modal="true"
             >
-              <button
-                type="button"
-                onClick={() => setSelectedRunForModal(null)}
-                className="coastal-pill-outline min-h-[40px] px-4 text-xs absolute top-5 right-5 z-20 flex items-center gap-1.5 cursor-pointer"
-                aria-label="Close run inspection"
-                title="Close (or press Esc)"
+              <div
+                className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8 space-y-5"
+                onClick={(e) => e.stopPropagation()}
               >
-                <span className="hidden sm:inline font-medium">Close</span>
-                <X className="h-4 w-4" />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedRunForModal(null)}
+                  className="coastal-pill-outline min-h-[40px] px-4 text-xs absolute top-5 right-5 z-20 flex items-center gap-1.5 cursor-pointer"
+                  aria-label="Close run inspection"
+                  title="Close (or press Esc)"
+                >
+                  <span className="hidden sm:inline font-medium">Close</span>
+                  <X className="h-4 w-4" />
+                </button>
 
-              {/* Modal Header */}
-              <div className="border-b border-[#DEDBD1] pb-5 pr-20">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-[#F4E5C3] px-3 py-0.5 text-xs font-medium text-[#082738]">
-                    {selectedRunForModal.run_type}
-                  </span>
-                  <span className="font-mono text-xs text-[#082738]/65">
-                    Logged: {new Date(selectedRunForModal.created_at).toLocaleString()}
-                  </span>
+                {/* Modal Header */}
+                <div className="border-b border-[#DEDBD1] pb-5 pr-20">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-[#F4E5C3] px-3 py-0.5 text-xs font-medium text-[#082738]">
+                      {selectedRunForModal.run_type}
+                    </span>
+                    <span className="font-mono text-xs text-[#082738]/65">
+                      Logged: {new Date(selectedRunForModal.created_at).toLocaleString()}
+                    </span>
+                  </div>
+                  <h2 className="font-editorial mt-3 text-2xl text-[#082738]">
+                    {selectedRunForModal.result.summary || "Simulation Impact Report"}
+                  </h2>
+                  <div className="mt-1 font-mono text-xs text-[#082738]/65">
+                    ID: {selectedRunForModal.id}
+                  </div>
                 </div>
-                <h2 className="font-editorial mt-3 text-2xl text-[#082738]">
-                  {selectedRunForModal.result.summary || "Simulation Impact Report"}
-                </h2>
-                <div className="mt-1 font-mono text-xs text-[#082738]/65">
-                  ID: {selectedRunForModal.id}
+
+                {/* Modal Body */}
+                <div className="space-y-4 text-sm">
+                  {selectedRunForModal.input_regulation_text && (
+                    <div>
+                      <span className="text-xs font-medium text-[#082738]/70 block mb-1.5">
+                        Trigger mandate
+                      </span>
+                      <div className="rounded-2xl bg-[#EEEBE5] p-4 font-mono text-xs leading-relaxed text-[#082738] whitespace-pre-wrap max-h-36 overflow-y-auto">
+                        {selectedRunForModal.input_regulation_text}
+                      </div>
+                    </div>
+                  )}
+
+                  {(selectedRunForModal.result.remediation ?? []).length > 0 && (
+                    <div>
+                      <span className="text-xs font-medium text-[#082738]/70 block mb-1.5">
+                        Sequential action plan
+                      </span>
+                      <div className="space-y-2.5 rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC] p-4 text-xs">
+                        {(selectedRunForModal.result.remediation ?? []).map((step, idx) => (
+                          <div key={idx} className="flex items-start gap-2.5 text-[#082738]">
+                            <span className="font-mono text-[11px] font-medium text-[#082738] bg-[#C4E0EB] px-2.5 py-0.5 rounded-full shrink-0">
+                              {String(idx + 1).padStart(2, "0")}
+                            </span>
+                            <span className="leading-relaxed pt-0.5">{step}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="flex justify-end pt-2">
+                    <Link to="/actions" className="coastal-pill-btn text-sm">
+                      View in full audit trail
+                      <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
                 </div>
               </div>
-
-              {/* Modal Body */}
-              <div className="space-y-4 text-sm">
-                {selectedRunForModal.input_regulation_text && (
-                  <div>
-                    <span className="text-xs font-medium text-[#082738]/70 block mb-1.5">
-                      Trigger mandate
-                    </span>
-                    <div className="rounded-2xl bg-[#EEEBE5] p-4 font-mono text-xs leading-relaxed text-[#082738] whitespace-pre-wrap max-h-36 overflow-y-auto">
-                      {selectedRunForModal.input_regulation_text}
-                    </div>
-                  </div>
-                )}
-
-                {(selectedRunForModal.result.remediation ?? []).length > 0 && (
-                  <div>
-                    <span className="text-xs font-medium text-[#082738]/70 block mb-1.5">
-                      Sequential action plan
-                    </span>
-                    <div className="space-y-2.5 rounded-2xl border border-[#DEDBD1] bg-[#FDF8EC] p-4 text-xs">
-                      {(selectedRunForModal.result.remediation ?? []).map((step, idx) => (
-                        <div key={idx} className="flex items-start gap-2.5 text-[#082738]">
-                          <span className="font-mono text-[11px] font-medium text-[#082738] bg-[#C4E0EB] px-2.5 py-0.5 rounded-full shrink-0">
-                            {String(idx + 1).padStart(2, "0")}
-                          </span>
-                          <span className="leading-relaxed pt-0.5">{step}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <div className="flex justify-end pt-2">
-                  <Link
-                    to="/actions"
-                    className="coastal-pill-btn text-sm"
-                  >
-                    View in full audit trail
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </div>,
-          document.body
-        )}
+            </div>,
+            document.body,
+          )}
 
         {/* Compliance Onboarding Wizard Modal */}
         <OnboardingModal
@@ -1516,4 +1552,3 @@ function Dashboard() {
     </AppShell>
   );
 }
-

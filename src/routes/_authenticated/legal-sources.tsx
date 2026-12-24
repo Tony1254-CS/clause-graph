@@ -53,7 +53,8 @@ export const Route = createFileRoute("/_authenticated/legal-sources")({
       { title: "Legal Sources, Document Versions & Backups — ClauseGraph" },
       {
         name: "description",
-        content: "Authoritative legal registry, candidate version approval diffs, and ACID system restore verification.",
+        content:
+          "Authoritative legal registry, candidate version approval diffs, and ACID system restore verification.",
       },
     ],
   }),
@@ -66,7 +67,10 @@ function LegalSourcesAndBackupsPage() {
   const [selectedCandidate, setSelectedCandidate] = useState<LegalDocVersionRecord | null>(null);
   const [selectedSource, setSelectedSource] = useState<LegalSourceRecord | null>(null);
   const [reviewNotes, setReviewNotes] = useState("");
-  const [feedbackMsg, setFeedbackMsg] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [feedbackMsg, setFeedbackMsg] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   // Pagination states for each section
@@ -130,7 +134,10 @@ function LegalSourcesAndBackupsPage() {
     mutationFn: ({ versionId, notes }: { versionId: string; notes: string }) =>
       approveCandidateVersionFn({ data: { versionId, reviewNotes: notes } }),
     onSuccess: () => {
-      setFeedbackMsg({ type: "success", text: "Document version verified and active regulation updated." });
+      setFeedbackMsg({
+        type: "success",
+        text: "Document version verified and active regulation updated.",
+      });
       setSelectedCandidate(null);
       setReviewNotes("");
       queryClient.invalidateQueries({ queryKey: ["candidate-versions"] });
@@ -158,7 +165,10 @@ function LegalSourcesAndBackupsPage() {
   const backupMutation = useMutation({
     mutationFn: () => triggerBackupRunFn({ data: { runRestoreTest: true } }),
     onSuccess: () => {
-      setFeedbackMsg({ type: "success", text: "ACID system backup and restore verification job queued." });
+      setFeedbackMsg({
+        type: "success",
+        text: "ACID system backup and restore verification job queued.",
+      });
       queryClient.invalidateQueries({ queryKey: ["system-backups"] });
     },
     onError: (err: any) => {
@@ -193,13 +203,13 @@ function LegalSourcesAndBackupsPage() {
       (s) =>
         s.source_name.toLowerCase().includes(q) ||
         s.jurisdiction.toLowerCase().includes(q) ||
-        s.document_category.toLowerCase().includes(q)
+        s.document_category.toLowerCase().includes(q),
     );
   }, [rawSources, searchQuery]);
 
   const rawCandidates = useMemo(
     () => (candidates || []).filter((c) => c.status === "DISCOVERED" || c.status === "UNVERIFIED"),
-    [candidates]
+    [candidates],
   );
   const filteredCandidates = useMemo(() => {
     if (!searchQuery) return rawCandidates;
@@ -208,7 +218,7 @@ function LegalSourcesAndBackupsPage() {
       (c) =>
         c.title.toLowerCase().includes(q) ||
         c.regulation_id.toLowerCase().includes(q) ||
-        c.version_tag.toLowerCase().includes(q)
+        c.version_tag.toLowerCase().includes(q),
     );
   }, [rawCandidates, searchQuery]);
 
@@ -220,19 +230,28 @@ function LegalSourcesAndBackupsPage() {
       (b) =>
         b.backup_type.toLowerCase().includes(q) ||
         b.status.toLowerCase().includes(q) ||
-        b.sha256_checksum.toLowerCase().includes(q)
+        b.sha256_checksum.toLowerCase().includes(q),
     );
   }, [rawBackups, searchQuery]);
 
   // Paginated Slices
   const totalSourcesPages = Math.max(1, Math.ceil(filteredSources.length / pageSize));
-  const paginatedSources = filteredSources.slice((sourcesPage - 1) * pageSize, sourcesPage * pageSize);
+  const paginatedSources = filteredSources.slice(
+    (sourcesPage - 1) * pageSize,
+    sourcesPage * pageSize,
+  );
 
   const totalCandidatesPages = Math.max(1, Math.ceil(filteredCandidates.length / pageSize));
-  const paginatedCandidates = filteredCandidates.slice((candidatesPage - 1) * pageSize, candidatesPage * pageSize);
+  const paginatedCandidates = filteredCandidates.slice(
+    (candidatesPage - 1) * pageSize,
+    candidatesPage * pageSize,
+  );
 
   const totalBackupsPages = Math.max(1, Math.ceil(filteredBackups.length / pageSize));
-  const paginatedBackups = filteredBackups.slice((backupsPage - 1) * pageSize, backupsPage * pageSize);
+  const paginatedBackups = filteredBackups.slice(
+    (backupsPage - 1) * pageSize,
+    backupsPage * pageSize,
+  );
 
   return (
     <AppShell>
@@ -250,8 +269,12 @@ function LegalSourcesAndBackupsPage() {
             disabled={backupMutation.isPending}
             className="coastal-pill-btn px-5 py-2.5 text-[13px] font-medium min-h-[44px] self-start md:self-auto inline-flex items-center gap-2 disabled:opacity-50 cursor-pointer"
           >
-            {backupMutation.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Archive className="h-4 w-4" />}
-            Run ACID System Backup
+            {backupMutation.isPending ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Archive className="h-4 w-4" />
+            )}
+            Create data snapshot
           </button>
         </div>
 
@@ -285,21 +308,15 @@ function LegalSourcesAndBackupsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:grid-cols-4">
           <div className="coastal-card p-5">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-medium text-[#082738]/70">
-                Active sources
-              </span>
+              <span className="text-[12px] font-medium text-[#082738]/70">Active sources</span>
               <Database className="h-4 w-4 text-[#082738]/70" />
             </div>
-            <div className="mt-2 stat-number text-[26px] text-[#082738]">
-              {rawSources.length}
-            </div>
+            <div className="mt-2 stat-number text-[26px] text-[#082738]">{rawSources.length}</div>
           </div>
 
           <div className="rounded-[12px] border border-[#DEDBD1] bg-[#F4E5C3] p-5">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-medium text-[#082738]/80">
-                Pending updates
-              </span>
+              <span className="text-[12px] font-medium text-[#082738]/80">Pending updates</span>
               <GitCompare className="h-4 w-4 text-[#082738]" />
             </div>
             <div className="mt-2 stat-number text-[26px] text-[#082738]">
@@ -309,26 +326,20 @@ function LegalSourcesAndBackupsPage() {
 
           <div className="coastal-card p-5">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-medium text-[#082738]/70">
-                ACID backups
-              </span>
+              <span className="text-[12px] font-medium text-[#082738]/70">Data snapshots</span>
               <Archive className="h-4 w-4 text-[#082738]/70" />
             </div>
-            <div className="mt-2 stat-number text-[26px] text-[#082738]">
-              {rawBackups.length}
-            </div>
+            <div className="mt-2 stat-number text-[26px] text-[#082738]">{rawBackups.length}</div>
           </div>
 
           <div className="rounded-[12px] border border-[#DEDBD1] bg-[#C7E3DE] p-5">
             <div className="flex items-center justify-between">
               <span className="text-[12px] font-medium text-[#082738]/80">
-                Restore health
+                Snapshot restore test
               </span>
               <ShieldCheck className="h-4 w-4 text-[#082738]" />
             </div>
-            <div className="mt-2 stat-number text-[26px] text-[#082738]">
-              Verified
-            </div>
+            <div className="mt-2 stat-number text-[26px] text-[#082738]">Verified</div>
           </div>
         </div>
 
@@ -416,15 +427,21 @@ function LegalSourcesAndBackupsPage() {
                     <tr>
                       <td colSpan={6} className="py-14 text-center text-[#082738]/65">
                         <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#082738]" />
-                        <span className="mt-2 block font-mono text-[12px]">Loading authoritative registries...</span>
+                        <span className="mt-2 block font-mono text-[12px]">
+                          Loading authoritative registries...
+                        </span>
                       </td>
                     </tr>
                   ) : filteredSources.length === 0 ? (
                     <tr>
                       <td colSpan={6} className="py-14 text-center text-[#082738]/65">
                         <Database className="mx-auto h-8 w-8 text-[#082738]/55 mb-2" />
-                        <span className="font-editorial text-[18px] block text-[#082738]">No sources found</span>
-                        <span className="text-[12px] block mt-1">Try adjusting your search criteria.</span>
+                        <span className="font-editorial text-[18px] block text-[#082738]">
+                          No sources found
+                        </span>
+                        <span className="text-[12px] block mt-1">
+                          Try adjusting your search criteria.
+                        </span>
                       </td>
                     </tr>
                   ) : (
@@ -435,9 +452,7 @@ function LegalSourcesAndBackupsPage() {
                         className="group cursor-pointer transition-colors hover:bg-[#F4E5C3]/25"
                       >
                         <td className="px-5 py-4">
-                          <div className="font-medium text-[#082738]">
-                            {src.source_name}
-                          </div>
+                          <div className="font-medium text-[#082738]">{src.source_name}</div>
                           <div className="mt-1 text-[11px] text-[#082738]/65 flex flex-wrap items-center gap-1.5">
                             <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-[#EEEBE5] border border-[#DEDBD1] text-[#082738]">
                               {src.document_category}
@@ -455,8 +470,8 @@ function LegalSourcesAndBackupsPage() {
                               src.verification_status === "VERIFIED"
                                 ? "bg-[#C7E3DE] text-[#082738] border-[#DEDBD1]"
                                 : src.verification_status === "RATE_LIMITED"
-                                ? "bg-[#F4E5C3] text-[#082738] border-[#DEDBD1]"
-                                : "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
+                                  ? "bg-[#F4E5C3] text-[#082738] border-[#DEDBD1]"
+                                  : "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
                             }`}
                           >
                             <span className="h-1.5 w-1.5 rounded-full bg-current" />
@@ -469,10 +484,15 @@ function LegalSourcesAndBackupsPage() {
                         </td>
 
                         <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px] text-[#082738]/70">
-                          {src.last_successful_check ? new Date(src.last_successful_check).toLocaleDateString() : "Never"}
+                          {src.last_successful_check
+                            ? new Date(src.last_successful_check).toLocaleDateString()
+                            : "Never"}
                         </td>
 
-                        <td className="px-5 py-4 whitespace-nowrap text-right" onClick={(e) => e.stopPropagation()}>
+                        <td
+                          className="px-5 py-4 whitespace-nowrap text-right"
+                          onClick={(e) => e.stopPropagation()}
+                        >
                           <div className="inline-flex items-center gap-2">
                             <button
                               type="button"
@@ -579,15 +599,21 @@ function LegalSourcesAndBackupsPage() {
                     <tr>
                       <td colSpan={6} className="py-14 text-center text-[#082738]/65">
                         <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#082738]" />
-                        <span className="mt-2 block font-mono text-[12px]">Scanning candidate gazette versions...</span>
+                        <span className="mt-2 block font-mono text-[12px]">
+                          Scanning candidate gazette versions...
+                        </span>
                       </td>
                     </tr>
                   ) : filteredCandidates.length === 0 ? (
                     <tr>
                       <td colSpan={6} className="py-14 text-center text-[#082738]/65">
                         <FileCheck2 className="mx-auto h-8 w-8 text-[#082738] mb-2" />
-                        <span className="font-editorial text-[18px] block text-[#082738]">All regulations synchronized</span>
-                        <span className="text-[12px] block mt-1">No candidate document updates require counsel sign-off.</span>
+                        <span className="font-editorial text-[18px] block text-[#082738]">
+                          All regulations synchronized
+                        </span>
+                        <span className="text-[12px] block mt-1">
+                          No candidate document updates require counsel sign-off.
+                        </span>
                       </td>
                     </tr>
                   ) : (
@@ -601,9 +627,7 @@ function LegalSourcesAndBackupsPage() {
                         className="group cursor-pointer transition-colors hover:bg-[#F4E5C3]/25"
                       >
                         <td className="px-5 py-4">
-                          <div className="font-medium text-[#082738] line-clamp-1">
-                            {c.title}
-                          </div>
+                          <div className="font-medium text-[#082738] line-clamp-1">{c.title}</div>
                           <div className="mt-0.5 text-[11px] text-[#082738]/65 font-mono">
                             {c.regulation_id}
                           </div>
@@ -620,7 +644,10 @@ function LegalSourcesAndBackupsPage() {
                           </span>
                         </td>
 
-                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px] text-[#082738]/65" title={c.content_hash}>
+                        <td
+                          className="px-4 py-4 whitespace-nowrap font-mono text-[12px] text-[#082738]/65"
+                          title={c.content_hash}
+                        >
                           {c.content_hash.slice(0, 12)}...
                         </td>
 
@@ -729,22 +756,31 @@ function LegalSourcesAndBackupsPage() {
                     <tr>
                       <td colSpan={7} className="py-14 text-center text-[#082738]/65">
                         <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#082738]" />
-                        <span className="mt-2 block font-mono text-[12px]">Loading ACID backup snapshots...</span>
+                        <span className="mt-2 block font-mono text-[12px]">
+                          Loading ACID backup snapshots...
+                        </span>
                       </td>
                     </tr>
                   ) : filteredBackups.length === 0 ? (
                     <tr>
                       <td colSpan={7} className="py-14 text-center text-[#082738]/65">
                         <Archive className="mx-auto h-8 w-8 text-[#082738]/55 mb-2" />
-                        <span className="font-editorial text-[18px] block text-[#082738]">No backups found</span>
-                        <span className="text-[12px] block mt-1">Run an ACID system backup above.</span>
+                        <span className="font-editorial text-[18px] block text-[#082738]">
+                          No backups found
+                        </span>
+                        <span className="text-[12px] block mt-1">
+                          Run an ACID system backup above.
+                        </span>
                       </td>
                     </tr>
                   ) : (
                     paginatedBackups.map((b) => (
                       <tr key={b.id} className="hover:bg-[#F4E5C3]/25 transition-colors">
                         <td className="px-5 py-4 font-mono text-[12px] font-medium text-[#082738]">
-                          {new Date(b.created_at).toLocaleString([], { dateStyle: 'short', timeStyle: 'medium' })}
+                          {new Date(b.created_at).toLocaleString([], {
+                            dateStyle: "short",
+                            timeStyle: "medium",
+                          })}
                         </td>
 
                         <td className="px-4 py-4 whitespace-nowrap">
@@ -759,8 +795,8 @@ function LegalSourcesAndBackupsPage() {
                               b.status === "RESTORE_VERIFIED"
                                 ? "bg-[#C7E3DE] text-[#082738] border-[#DEDBD1]"
                                 : b.status === "COMPLETED"
-                                ? "bg-[#C4E0EB] text-[#082738] border-[#DEDBD1]"
-                                : "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
+                                  ? "bg-[#C4E0EB] text-[#082738] border-[#DEDBD1]"
+                                  : "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
                             }`}
                           >
                             <span className="h-1.5 w-1.5 rounded-full bg-current" />
@@ -769,10 +805,15 @@ function LegalSourcesAndBackupsPage() {
                         </td>
 
                         <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px] text-[#082738]/70">
-                          {b.manifest?.recordCounts?.regulations || 0} regs &middot; {b.manifest?.recordCounts?.amendments || 0} ams &middot; {b.manifest?.recordCounts?.contracts || 0} contracts
+                          {b.manifest?.recordCounts?.regulations || 0} regs &middot;{" "}
+                          {b.manifest?.recordCounts?.amendments || 0} ams &middot;{" "}
+                          {b.manifest?.recordCounts?.contracts || 0} contracts
                         </td>
 
-                        <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px] text-[#082738]/65" title={b.sha256_checksum}>
+                        <td
+                          className="px-4 py-4 whitespace-nowrap font-mono text-[12px] text-[#082738]/65"
+                          title={b.sha256_checksum}
+                        >
                           {b.sha256_checksum.slice(0, 14)}...
                         </td>
 
@@ -782,11 +823,13 @@ function LegalSourcesAndBackupsPage() {
                               b.restore_test_status === "SUCCESS"
                                 ? "text-[#082738]"
                                 : b.restore_test_status === "FAILED"
-                                ? "text-[#082738]"
-                                : "text-[#082738]/60"
+                                  ? "text-[#082738]"
+                                  : "text-[#082738]/60"
                             }`}
                           >
-                            {b.restore_test_status === "SUCCESS" && <Check className="h-3.5 w-3.5" />}
+                            {b.restore_test_status === "SUCCESS" && (
+                              <Check className="h-3.5 w-3.5" />
+                            )}
                             {b.restore_test_status || "NOT_TESTED"}
                           </span>
                         </td>
@@ -873,230 +916,270 @@ function LegalSourcesAndBackupsPage() {
         )}
 
         {/* CANDIDATE APPROVAL MODAL */}
-        {selectedCandidate && typeof document !== "undefined" && createPortal(
-          <div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/55"
-            onClick={() => setSelectedCandidate(null)}
-            role="dialog"
-            aria-modal="true"
-          >
+        {selectedCandidate &&
+          typeof document !== "undefined" &&
+          createPortal(
             <div
-              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8 space-y-6"
-              onClick={(e) => e.stopPropagation()}
+              className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/55"
+              onClick={() => setSelectedCandidate(null)}
+              role="dialog"
+              aria-modal="true"
             >
-              <button
-                type="button"
-                onClick={() => setSelectedCandidate(null)}
-                className="coastal-pill-outline absolute top-5 right-5 z-20 px-3.5 py-1.5 text-[12px] font-medium min-h-[40px] inline-flex items-center gap-1.5 cursor-pointer"
-                aria-label="Close candidate review"
-                title="Close (or press Esc)"
+              <div
+                className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8 space-y-6"
+                onClick={(e) => e.stopPropagation()}
               >
-                <span className="hidden sm:inline">Close</span>
-                <X className="h-4 w-4" />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCandidate(null)}
+                  className="coastal-pill-outline absolute top-5 right-5 z-20 px-3.5 py-1.5 text-[12px] font-medium min-h-[40px] inline-flex items-center gap-1.5 cursor-pointer"
+                  aria-label="Close candidate review"
+                  title="Close (or press Esc)"
+                >
+                  <span className="hidden sm:inline">Close</span>
+                  <X className="h-4 w-4" />
+                </button>
 
-              <div className="border-b border-[#DEDBD1] pb-5 pr-20">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium border border-[#DEDBD1] bg-[#F4E5C3] text-[#082738]">
-                    {selectedCandidate.status}
-                  </span>
-                  <span className="font-mono text-[12px] text-[#082738] font-semibold">
-                    {selectedCandidate.regulation_id} &middot; {selectedCandidate.version_tag}
-                  </span>
-                </div>
-                <h2 className="mt-2 font-editorial text-[24px] sm:text-[28px] leading-[1.15] text-[#082738]">
-                  {selectedCandidate.title}
-                </h2>
-                <div className="mt-1 text-[12px] text-[#082738]/65 flex flex-wrap items-center gap-3 font-mono">
-                  <span>Publication: {selectedCandidate.publication_date || "N/A"}</span>
-                  <span>&middot;</span>
-                  <span>Effective: {selectedCandidate.effective_date || "Immediate"}</span>
-                </div>
-              </div>
-
-              <div className="space-y-4 text-[13px]">
-                <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 sm:p-5 space-y-3">
-                  <h3 className="text-[12px] font-semibold text-[#082738]">
-                    Structured version diff
-                  </h3>
-                  <div className="space-y-2">
-                    <p className="text-[#082738]">
-                      <strong className="text-[#082738]/70">Summary changes:</strong>{" "}
-                      {selectedCandidate.diff_summary?.summaryChanges || "Executive summary updated."}
-                    </p>
-                    <p className="text-[#082738]">
-                      <strong className="text-[#082738]/70">Amendment relationship:</strong>{" "}
-                      {selectedCandidate.amendment_relationship || "Statutory clarification"}
-                    </p>
-                    {selectedCandidate.diff_summary?.addedObligations?.length > 0 && (
-                      <div className="pt-2 rounded-[10px] border border-[#DEDBD1] bg-[#C7E3DE] p-3">
-                        <span className="text-[#082738] font-semibold">+ Added Obligations:</span>
-                        <ul className="list-disc list-inside text-[#082738] pl-2 mt-1 space-y-0.5 font-mono text-[12px]">
-                          {selectedCandidate.diff_summary.addedObligations.map((o: string, idx: number) => (
-                            <li key={idx}>{o}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-                    {selectedCandidate.diff_summary?.removedObligations?.length > 0 && (
-                      <div className="pt-2 rounded-[10px] border border-[#082738]/25 bg-[#F4E5C3] p-3">
-                        <span className="text-[#082738] font-semibold">- Removed Obligations:</span>
-                        <ul className="list-disc list-inside text-[#082738] pl-2 mt-1 space-y-0.5 font-mono text-[12px]">
-                          {selectedCandidate.diff_summary.removedObligations.map((o: string, idx: number) => (
-                            <li key={idx}>{o}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
+                <div className="border-b border-[#DEDBD1] pb-5 pr-20">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium border border-[#DEDBD1] bg-[#F4E5C3] text-[#082738]">
+                      {selectedCandidate.status}
+                    </span>
+                    <span className="font-mono text-[12px] text-[#082738] font-semibold">
+                      {selectedCandidate.regulation_id} &middot; {selectedCandidate.version_tag}
+                    </span>
+                  </div>
+                  <h2 className="mt-2 font-editorial text-[24px] sm:text-[28px] leading-[1.15] text-[#082738]">
+                    {selectedCandidate.title}
+                  </h2>
+                  <div className="mt-1 text-[12px] text-[#082738]/65 flex flex-wrap items-center gap-3 font-mono">
+                    <span>Publication: {selectedCandidate.publication_date || "N/A"}</span>
+                    <span>&middot;</span>
+                    <span>Effective: {selectedCandidate.effective_date || "Immediate"}</span>
                   </div>
                 </div>
 
-                <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 space-y-1.5 font-mono text-[12px]">
-                  <h4 className="text-[11px] text-[#082738]/70 font-semibold">
-                    Cryptographic provenance
-                  </h4>
-                  <p className="text-[#082738] truncate">
-                    Source: <a href={selectedCandidate.provenance_evidence?.sourceUrl || selectedCandidate.raw_document_url} target="_blank" rel="noreferrer" className="text-[#082738] font-semibold underline">{selectedCandidate.provenance_evidence?.sourceUrl || selectedCandidate.raw_document_url}</a>
-                  </p>
-                  <p className="text-[#082738]/70">
-                    Content-Length: {selectedCandidate.provenance_evidence?.contentLength || 0} bytes
-                  </p>
-                  <p className="text-[#082738]/70 truncate" title={selectedCandidate.content_hash}>
-                    SHA-256 Hash: {selectedCandidate.content_hash}
-                  </p>
-                </div>
+                <div className="space-y-4 text-[13px]">
+                  <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 sm:p-5 space-y-3">
+                    <h3 className="text-[12px] font-semibold text-[#082738]">
+                      Structured version diff
+                    </h3>
+                    <div className="space-y-2">
+                      <p className="text-[#082738]">
+                        <strong className="text-[#082738]/70">Summary changes:</strong>{" "}
+                        {selectedCandidate.diff_summary?.summaryChanges ||
+                          "Executive summary updated."}
+                      </p>
+                      <p className="text-[#082738]">
+                        <strong className="text-[#082738]/70">Amendment relationship:</strong>{" "}
+                        {selectedCandidate.amendment_relationship || "Statutory clarification"}
+                      </p>
+                      {selectedCandidate.diff_summary?.addedObligations?.length > 0 && (
+                        <div className="pt-2 rounded-[10px] border border-[#DEDBD1] bg-[#C7E3DE] p-3">
+                          <span className="text-[#082738] font-semibold">+ Added Obligations:</span>
+                          <ul className="list-disc list-inside text-[#082738] pl-2 mt-1 space-y-0.5 font-mono text-[12px]">
+                            {selectedCandidate.diff_summary.addedObligations.map(
+                              (o: string, idx: number) => (
+                                <li key={idx}>{o}</li>
+                              ),
+                            )}
+                          </ul>
+                        </div>
+                      )}
+                      {selectedCandidate.diff_summary?.removedObligations?.length > 0 && (
+                        <div className="pt-2 rounded-[10px] border border-[#082738]/25 bg-[#F4E5C3] p-3">
+                          <span className="text-[#082738] font-semibold">
+                            - Removed Obligations:
+                          </span>
+                          <ul className="list-disc list-inside text-[#082738] pl-2 mt-1 space-y-0.5 font-mono text-[12px]">
+                            {selectedCandidate.diff_summary.removedObligations.map(
+                              (o: string, idx: number) => (
+                                <li key={idx}>{o}</li>
+                              ),
+                            )}
+                          </ul>
+                        </div>
+                      )}
+                    </div>
+                  </div>
 
-                <div className="space-y-3 pt-4 border-t border-[#DEDBD1]">
-                  <label className="block text-[13px] font-medium text-[#082738]">
-                    Review notes / counsel approval rationale
-                  </label>
-                  <textarea
-                    value={reviewNotes}
-                    onChange={(e) => setReviewNotes(e.target.value)}
-                    placeholder="State why this candidate version is approved or rejected (required for counsel audit trail)..."
-                    className="coastal-input w-full h-24 rounded-[12px] p-3 text-[13px]"
-                  />
-
-                  <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        rejectMutation.mutate({
-                          versionId: selectedCandidate.id,
-                          reason: reviewNotes || "Rejected due to statutory discrepancy",
-                        })
-                      }
-                      disabled={rejectMutation.isPending || approveMutation.isPending}
-                      className="min-h-[44px] px-5 py-2 bg-[#F4E5C3] hover:bg-[#082738] hover:text-[#FDF8EC] border border-[#DEDBD1] text-[#082738] rounded-full text-[13px] font-medium transition-colors cursor-pointer"
+                  <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 space-y-1.5 font-mono text-[12px]">
+                    <h4 className="text-[11px] text-[#082738]/70 font-semibold">
+                      Cryptographic provenance
+                    </h4>
+                    <p className="text-[#082738] truncate">
+                      Source:{" "}
+                      <a
+                        href={
+                          selectedCandidate.provenance_evidence?.sourceUrl ||
+                          selectedCandidate.raw_document_url ||
+                          undefined
+                        }
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-[#082738] font-semibold underline"
+                      >
+                        {selectedCandidate.provenance_evidence?.sourceUrl ||
+                          selectedCandidate.raw_document_url}
+                      </a>
+                    </p>
+                    <p className="text-[#082738]/70">
+                      Content-Length: {selectedCandidate.provenance_evidence?.contentLength || 0}{" "}
+                      bytes
+                    </p>
+                    <p
+                      className="text-[#082738]/70 truncate"
+                      title={selectedCandidate.content_hash}
                     >
-                      Reject Candidate
-                    </button>
+                      SHA-256 Hash: {selectedCandidate.content_hash}
+                    </p>
+                  </div>
 
-                    <button
-                      type="button"
-                      onClick={() =>
-                        approveMutation.mutate({
-                          versionId: selectedCandidate.id,
-                          notes: reviewNotes || "Verified against official gazette publication",
-                        })
-                      }
-                      disabled={approveMutation.isPending || rejectMutation.isPending}
-                      className="coastal-pill-btn px-6 py-2 text-[13px] font-medium min-h-[44px] inline-flex items-center gap-2 cursor-pointer"
-                    >
-                      {approveMutation.isPending && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
-                      Approve &amp; Synchronize Ontology
-                    </button>
+                  <div className="space-y-3 pt-4 border-t border-[#DEDBD1]">
+                    <label className="block text-[13px] font-medium text-[#082738]">
+                      Review notes / counsel approval rationale
+                    </label>
+                    <textarea
+                      value={reviewNotes}
+                      onChange={(e) => setReviewNotes(e.target.value)}
+                      placeholder="State why this candidate version is approved or rejected (required for counsel audit trail)..."
+                      className="coastal-input w-full h-24 rounded-[12px] p-3 text-[13px]"
+                    />
+
+                    <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          rejectMutation.mutate({
+                            versionId: selectedCandidate.id,
+                            reason: reviewNotes || "Rejected due to statutory discrepancy",
+                          })
+                        }
+                        disabled={rejectMutation.isPending || approveMutation.isPending}
+                        className="min-h-[44px] px-5 py-2 bg-[#F4E5C3] hover:bg-[#082738] hover:text-[#FDF8EC] border border-[#DEDBD1] text-[#082738] rounded-full text-[13px] font-medium transition-colors cursor-pointer"
+                      >
+                        Reject Candidate
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          approveMutation.mutate({
+                            versionId: selectedCandidate.id,
+                            notes: reviewNotes || "Verified against official gazette publication",
+                          })
+                        }
+                        disabled={approveMutation.isPending || rejectMutation.isPending}
+                        className="coastal-pill-btn px-6 py-2 text-[13px] font-medium min-h-[44px] inline-flex items-center gap-2 cursor-pointer"
+                      >
+                        {approveMutation.isPending && (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        )}
+                        Approve &amp; Synchronize Ontology
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>,
-          document.body
-        )}
+            </div>,
+            document.body,
+          )}
 
         {/* SOURCE DETAILS MODAL */}
-        {selectedSource && typeof document !== "undefined" && createPortal(
-          <div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/55"
-            onClick={() => setSelectedSource(null)}
-            role="dialog"
-            aria-modal="true"
-          >
+        {selectedSource &&
+          typeof document !== "undefined" &&
+          createPortal(
             <div
-              className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8 space-y-6"
-              onClick={(e) => e.stopPropagation()}
+              className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/55"
+              onClick={() => setSelectedSource(null)}
+              role="dialog"
+              aria-modal="true"
             >
-              <button
-                type="button"
-                onClick={() => setSelectedSource(null)}
-                className="coastal-pill-outline absolute top-5 right-5 z-20 px-3.5 py-1.5 text-[12px] font-medium min-h-[40px] inline-flex items-center gap-1.5 cursor-pointer"
-                aria-label="Close source details"
-                title="Close (or press Esc)"
+              <div
+                className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8 space-y-6"
+                onClick={(e) => e.stopPropagation()}
               >
-                <span className="hidden sm:inline">Close</span>
-                <X className="h-4 w-4" />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedSource(null)}
+                  className="coastal-pill-outline absolute top-5 right-5 z-20 px-3.5 py-1.5 text-[12px] font-medium min-h-[40px] inline-flex items-center gap-1.5 cursor-pointer"
+                  aria-label="Close source details"
+                  title="Close (or press Esc)"
+                >
+                  <span className="hidden sm:inline">Close</span>
+                  <X className="h-4 w-4" />
+                </button>
 
-              <div className="border-b border-[#DEDBD1] pb-4 pr-20">
-                <span className="inline-block rounded-full border border-[#DEDBD1] bg-[#F4E5C3] px-3 py-1 font-mono text-[11px] font-medium text-[#082738]">
-                  {selectedSource.jurisdiction} &middot; {selectedSource.document_category}
-                </span>
-                <h2 className="mt-2.5 font-editorial text-[24px] text-[#082738]">
-                  {selectedSource.source_name}
-                </h2>
+                <div className="border-b border-[#DEDBD1] pb-4 pr-20">
+                  <span className="inline-block rounded-full border border-[#DEDBD1] bg-[#F4E5C3] px-3 py-1 font-mono text-[11px] font-medium text-[#082738]">
+                    {selectedSource.jurisdiction} &middot; {selectedSource.document_category}
+                  </span>
+                  <h2 className="mt-2.5 font-editorial text-[24px] text-[#082738]">
+                    {selectedSource.source_name}
+                  </h2>
+                </div>
+
+                <div className="space-y-4 text-[13px] font-mono">
+                  <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 space-y-2">
+                    <div className="text-[#082738]/70 font-semibold">
+                      Official Connector Endpoint:
+                    </div>
+                    <a
+                      href={selectedSource.official_url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[#082738] font-medium underline break-all block"
+                    >
+                      {selectedSource.official_url}
+                    </a>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3.5">
+                      <span className="text-[#082738]/65 block text-[11px]">Retrieval Method</span>
+                      <span className="font-semibold text-[#082738]">
+                        {selectedSource.retrieval_method}
+                      </span>
+                    </div>
+                    <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3.5">
+                      <span className="text-[#082738]/65 block text-[11px]">Cadence</span>
+                      <span className="font-semibold text-[#082738]">
+                        {selectedSource.update_frequency}
+                      </span>
+                    </div>
+                    <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3.5">
+                      <span className="text-[#082738]/65 block text-[11px]">Failures</span>
+                      <span className="font-semibold text-[#082738]">
+                        {selectedSource.consecutive_failures}
+                      </span>
+                    </div>
+                    <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3.5">
+                      <span className="text-[#082738]/65 block text-[11px]">Latest Tag</span>
+                      <span className="font-semibold text-[#082738]">
+                        {selectedSource.last_discovered_version || "None"}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex justify-end gap-3 pt-4 border-t border-[#DEDBD1]">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        checkSourceMutation.mutate(selectedSource.id);
+                        setSelectedSource(null);
+                      }}
+                      disabled={checkSourceMutation.isPending}
+                      className="coastal-pill-btn px-5 py-2.5 text-[13px] font-medium font-sans min-h-[44px] inline-flex items-center gap-2 cursor-pointer"
+                    >
+                      <RefreshCw className="h-3.5 w-3.5" />
+                      Trigger Source Verification Job
+                    </button>
+                  </div>
+                </div>
               </div>
-
-              <div className="space-y-4 text-[13px] font-mono">
-                <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 space-y-2">
-                  <div className="text-[#082738]/70 font-semibold">Official Connector Endpoint:</div>
-                  <a
-                    href={selectedSource.official_url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-[#082738] font-medium underline break-all block"
-                  >
-                    {selectedSource.official_url}
-                  </a>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3.5">
-                    <span className="text-[#082738]/65 block text-[11px]">Retrieval Method</span>
-                    <span className="font-semibold text-[#082738]">{selectedSource.retrieval_method}</span>
-                  </div>
-                  <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3.5">
-                    <span className="text-[#082738]/65 block text-[11px]">Cadence</span>
-                    <span className="font-semibold text-[#082738]">{selectedSource.update_frequency}</span>
-                  </div>
-                  <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3.5">
-                    <span className="text-[#082738]/65 block text-[11px]">Failures</span>
-                    <span className="font-semibold text-[#082738]">{selectedSource.consecutive_failures}</span>
-                  </div>
-                  <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3.5">
-                    <span className="text-[#082738]/65 block text-[11px]">Latest Tag</span>
-                    <span className="font-semibold text-[#082738]">{selectedSource.last_discovered_version || "None"}</span>
-                  </div>
-                </div>
-
-                <div className="flex justify-end gap-3 pt-4 border-t border-[#DEDBD1]">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      checkSourceMutation.mutate(selectedSource.id);
-                      setSelectedSource(null);
-                    }}
-                    disabled={checkSourceMutation.isPending}
-                    className="coastal-pill-btn px-5 py-2.5 text-[13px] font-medium font-sans min-h-[44px] inline-flex items-center gap-2 cursor-pointer"
-                  >
-                    <RefreshCw className="h-3.5 w-3.5" />
-                    Trigger Source Verification Job
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>,
-          document.body
-        )}
+            </div>,
+            document.body,
+          )}
       </div>
     </AppShell>
   );

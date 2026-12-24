@@ -43,13 +43,13 @@ export const predictAmendmentRisk = createServerFn({ method: "GET" })
       }>(`SELECT id, jurisdiction, title, summary, news_signal_boost FROM public.regulations`),
       query<{
         regulation_id: string;
-        amended_on: string;
+        amended_on: string | Date;
         summary: string;
         direction: string;
       }>(
         `SELECT regulation_id, amended_on, summary, direction 
          FROM public.regulation_amendments 
-         ORDER BY amended_on DESC`
+         ORDER BY amended_on DESC`,
       ),
     ]);
 
@@ -72,9 +72,9 @@ export const predictAmendmentRisk = createServerFn({ method: "GET" })
     const out: ForecastEntry[] = [];
 
     for (const r of regs ?? []) {
-      const history = (byReg.get(r.id) ?? []).slice().sort((a, b) =>
-        a.amended_on.localeCompare(b.amended_on),
-      );
+      const history = (byReg.get(r.id) ?? [])
+        .slice()
+        .sort((a, b) => a.amended_on.localeCompare(b.amended_on));
       const boost = Number(r.news_signal_boost ?? 0) * 0.3;
 
       let avgIntervalDays: number | null = null;
@@ -147,20 +147,19 @@ export const generateHypotheticalAmendment = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }): Promise<HypotheticalAmendment> => {
     const { queryOne, query } = await import("./db.server");
-    const { fallbackHypothetical } = await import("./predict.server");
     const { chatCompletion } = await import("./ai.server");
 
     const [reg, amends] = await Promise.all([
       queryOne<{ id: string; title: string; summary: string; jurisdiction: string }>(
         `SELECT id, title, summary, jurisdiction FROM public.regulations WHERE id = $1`,
-        [data.regulationId]
+        [data.regulationId],
       ),
-      query<{ amended_on: string; summary: string; direction: string }>(
+      query<{ amended_on: string | Date; summary: string; direction: string }>(
         `SELECT amended_on, summary, direction 
          FROM public.regulation_amendments 
          WHERE regulation_id = $1 
          ORDER BY amended_on DESC`,
-        [data.regulationId]
+        [data.regulationId],
       ),
     ]);
 
@@ -208,7 +207,7 @@ Draft the adversarial what-if amendment.`;
       });
 
       if (!content) {
-        return fallbackHypothetical(reg.id, reg.title, history);
+        throw new Error("AI forecast generation unavailable. No hypothetical text was generated.");
       }
 
       const parsed = JSON.parse(content) as {
@@ -221,7 +220,8 @@ Draft the adversarial what-if amendment.`;
       const patterns = Array.isArray(parsed.based_on_patterns)
         ? parsed.based_on_patterns.filter((s): s is string => typeof s === "string").slice(0, 4)
         : [];
-      if (!text) return fallbackHypothetical(reg.id, reg.title, history);
+      if (!text)
+        throw new Error("AI forecast generation unavailable. No hypothetical text was generated.");
       return {
         regulation_id: reg.id,
         amendment_text: text,
@@ -231,6 +231,6 @@ Draft the adversarial what-if amendment.`;
       };
     } catch (err) {
       console.error("[predict] exception", err);
-      return fallbackHypothetical(reg.id, reg.title, history);
+      throw new Error("AI forecast generation unavailable. No hypothetical text was generated.");
     }
   });

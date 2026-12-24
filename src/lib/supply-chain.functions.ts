@@ -49,7 +49,7 @@ export const getSupplyChain = createServerFn({ method: "GET" })
          FROM public.supply_chain_nodes 
          WHERE org_id = $1 
          ORDER BY tier ASC`,
-        [context.orgId]
+        [context.orgId],
       ),
       query<{
         id: string;
@@ -63,7 +63,7 @@ export const getSupplyChain = createServerFn({ method: "GET" })
         `SELECT id, from_node_id, to_node_id, contract_name, contract_value, key_clauses, depends_on_regs 
          FROM public.supply_chain_edges 
          WHERE org_id = $1`,
-        [context.orgId]
+        [context.orgId],
       ),
     ]);
 
@@ -103,7 +103,7 @@ export const simulateSupplyChainImpact = createServerFn({ method: "POST" })
         `SELECT id, name, role, tier, jurisdiction, description 
          FROM public.supply_chain_nodes 
          WHERE org_id = $1`,
-        [orgId]
+        [orgId],
       ),
       query<{
         id: string;
@@ -117,7 +117,7 @@ export const simulateSupplyChainImpact = createServerFn({ method: "POST" })
         `SELECT id, from_node_id, to_node_id, contract_name, contract_value, key_clauses, depends_on_regs 
          FROM public.supply_chain_edges 
          WHERE org_id = $1`,
-        [orgId]
+        [orgId],
       ),
     ]);
 
@@ -128,43 +128,14 @@ export const simulateSupplyChainImpact = createServerFn({ method: "POST" })
     }));
     const valid = new Set(nodes.map((n) => n.id));
 
-    // Deterministic fallback: heuristic keyword match on depends_on_regs / description.
-    const heuristicHits = (): CascadeHit[] => {
-      const hits: CascadeHit[] = [];
-      const lower = data.regulationText.toLowerCase();
-
-      for (const edge of edges) {
-        const matchesReg = edge.depends_on_regs.some((r) =>
-          lower.includes(r.toLowerCase().replace("reg-", "")),
-        );
-        const matchesKeyword =
-          lower.includes("transfer") ||
-          lower.includes("energy") ||
-          lower.includes("pci") ||
-          lower.includes("payment") ||
-          lower.includes("breach");
-
-        if (matchesReg || matchesKeyword) {
-          const target = nodes.find((n) => n.id === edge.to_node_id);
-          const hop = target?.tier ?? 1;
-          hits.push({
-            node_id: edge.to_node_id,
-            hop,
-            reason: `Regulation matches dependency tag on edge "${edge.contract_name}".`,
-            broken_clause: edge.key_clauses[0] ?? "Adherence to applicable laws",
-            severity: hop === 1 ? "high" : hop === 2 ? "medium" : "low",
-            indirect_exposure_usd: Math.round(edge.contract_value * 0.4),
-          });
-        }
-      }
-
-      // Deduplicate by node_id keeping highest hop/severity
-      const byNode = new Map<string, CascadeHit>();
-      for (const h of hits) {
-        if (!byNode.has(h.node_id)) byNode.set(h.node_id, h);
-      }
-      return Array.from(byNode.values());
-    };
+    if (!nodes.length || !edges.length)
+      return {
+        hits: [],
+        summary: "No supplier graph is available to analyze.",
+        remediation: [],
+        total_indirect_exposure: 0,
+        fallback: false,
+      };
 
     let hits: CascadeHit[] = [];
     let summary = "";
@@ -230,11 +201,12 @@ ${JSON.stringify(graphContext)}`;
           try {
             const parsed = JSON.parse(content);
             const coerced = coerceHits(parsed, valid);
-            if (coerced && coerced.length > 0) {
+            if (coerced) {
               hits = coerced;
-              summary = typeof (parsed as { summary?: unknown }).summary === "string"
-                ? (parsed as { summary: string }).summary
-                : "";
+              summary =
+                typeof (parsed as { summary?: unknown }).summary === "string"
+                  ? (parsed as { summary: string }).summary
+                  : "";
               const rem = (parsed as { remediation?: unknown }).remediation;
               if (Array.isArray(rem)) remediation = rem.map(String).filter(Boolean).slice(0, 6);
               fallback = false;
@@ -248,18 +220,10 @@ ${JSON.stringify(graphContext)}`;
       }
     }
 
-    if (hits.length === 0) {
-      hits = heuristicHits();
-      summary = summary || "Cascade traced from directly-impacted upstream provider back to your organization.";
-      remediation = remediation.length
-        ? remediation
-        : [
-            "Require your Tier-1 supplier to audit its own subprocessors for compliance with this rule.",
-            "Add a right-to-audit clause covering N-tier providers to your master services agreement.",
-            "Request written attestation from upstream vendors within 30 days of any regulatory change.",
-            "Model contract-value at risk quarterly for every hop in the dependency graph.",
-          ];
-    }
+    if (fallback)
+      throw new Error(
+        "AI provider unavailable or returned invalid cascade data. No cascade was saved.",
+      );
 
     const total_indirect_exposure = hits
       .filter((h) => h.hop > 0)
@@ -273,12 +237,7 @@ ${JSON.stringify(graphContext)}`;
           `INSERT INTO public.simulation_runs (org_id, input_regulation_text, result_json, triggered_by, run_type)
            VALUES ($1, $2, $3::jsonb, $4, 'supply_chain')
            RETURNING id`,
-          [
-            orgId,
-            data.regulationText,
-            JSON.stringify(result),
-            userId,
-          ]
+          [orgId, data.regulationText, JSON.stringify(result), userId],
         );
         if (row?.id) result.run_id = row.id;
       } catch (err) {

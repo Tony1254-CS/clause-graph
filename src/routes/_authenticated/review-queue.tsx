@@ -78,10 +78,7 @@ export const Route = createFileRoute("/_authenticated/review-queue")({
   ),
 });
 
-const STATUS_BADGES: Record<
-  ReviewStatus,
-  { label: string; badge: string; icon: typeof Clock }
-> = {
+const STATUS_BADGES: Record<ReviewStatus, { label: string; badge: string; icon: typeof Clock }> = {
   PENDING_REVIEW: {
     label: "Pending Review",
     badge: "border-[#DEDBD1] bg-[#F4E5C3] text-[#082738]",
@@ -110,7 +107,6 @@ const STATUS_BADGES: Record<
 };
 
 const RISK_BADGES: Record<ReviewRiskLevel, string> = {
-  critical: "on-navy border-[#082738] bg-[#082738] text-[#FDF8EC]",
   high: "border-[#082738]/30 bg-[#F4E5C3] text-[#082738]",
   medium: "border-[#DEDBD1] bg-[#EEEBE5] text-[#082738]",
   low: "border-[#DEDBD1] bg-[#C7E3DE] text-[#082738]",
@@ -133,11 +129,11 @@ function ReviewQueuePage() {
       totalApproved: 0,
       totalRejected: 0,
       highRiskCount: 0,
-    }
+    },
   );
 
   const [selectedTaskId, setSelectedTaskId] = useState<string | null>(
-    initialTaskList[0]?.id || null
+    initialTaskList[0]?.id || null,
   );
   const [statusFilter, setStatusFilter] = useState<ReviewStatus | "ALL">("ALL");
   const [riskFilter, setRiskFilter] = useState<ReviewRiskLevel | "ALL">("ALL");
@@ -190,7 +186,7 @@ function ReviewQueuePage() {
       const updated = await assignTaskAction({
         data: {
           taskId,
-          assignToUserId: isClaim ? "CLAIM_ME" : null,
+          assigneeId: isClaim ? undefined : null,
         },
       });
       setTasks((prev) => prev.map((t) => (t.id === taskId ? updated : t)));
@@ -208,7 +204,10 @@ function ReviewQueuePage() {
       return;
     }
 
-    if (decisionAction === "REQUEST_CORRECTION" && (!proposedCorrection || proposedCorrection.trim().length < 5)) {
+    if (
+      decisionAction === "REQUEST_CORRECTION" &&
+      (!proposedCorrection || proposedCorrection.trim().length < 5)
+    ) {
       setDecisionError("Please provide the proposed corrected statutory language.");
       return;
     }
@@ -261,7 +260,7 @@ function ReviewQueuePage() {
 
   const selectedTask = useMemo(
     () => tasks.find((t) => t.id === selectedTaskId) || null,
-    [tasks, selectedTaskId]
+    [tasks, selectedTaskId],
   );
 
   const filteredTasks = useMemo(() => {
@@ -341,7 +340,9 @@ function ReviewQueuePage() {
               disabled={isLoading}
               className="coastal-pill-outline px-4 py-2 text-[12px] font-medium min-h-[44px] inline-flex items-center gap-2 cursor-pointer"
             >
-              <RefreshCw className={`h-3.5 w-3.5 text-[#082738] ${isLoading ? "animate-spin" : ""}`} />
+              <RefreshCw
+                className={`h-3.5 w-3.5 text-[#082738] ${isLoading ? "animate-spin" : ""}`}
+              />
               Refresh
             </button>
           </div>
@@ -354,9 +355,7 @@ function ReviewQueuePage() {
               <span className="text-[12px] font-medium">Pending review</span>
               <Clock className="h-4 w-4 text-[#082738]/75" />
             </div>
-            <div className="mt-2 stat-number text-[26px] text-[#082738]">
-              {stats.totalPending}
-            </div>
+            <div className="mt-2 stat-number text-[26px] text-[#082738]">{stats.totalPending}</div>
           </div>
 
           <div className="rounded-[12px] border border-[#DEDBD1] bg-[#C4E0EB] p-4">
@@ -364,9 +363,7 @@ function ReviewQueuePage() {
               <span className="text-[12px] font-medium">In review</span>
               <User className="h-4 w-4 text-[#082738]/75" />
             </div>
-            <div className="mt-2 stat-number text-[26px] text-[#082738]">
-              {stats.totalInReview}
-            </div>
+            <div className="mt-2 stat-number text-[26px] text-[#082738]">{stats.totalInReview}</div>
           </div>
 
           <div className="coastal-card p-4">
@@ -384,9 +381,7 @@ function ReviewQueuePage() {
               <span className="text-[12px] font-medium text-[#FDF8EC]/85">High risk</span>
               <AlertOctagon className="h-4 w-4 text-[#F4E5C3]" />
             </div>
-            <div className="mt-2 stat-number text-[26px] text-[#FDF8EC]">
-              {stats.highRiskCount}
-            </div>
+            <div className="mt-2 stat-number text-[26px] text-[#FDF8EC]">{stats.highRiskCount}</div>
           </div>
 
           <div className="rounded-[12px] border border-[#DEDBD1] bg-[#C7E3DE] p-4 col-span-2 sm:col-span-1">
@@ -394,9 +389,7 @@ function ReviewQueuePage() {
               <span className="text-[12px] font-medium">Approved</span>
               <CheckCircle2 className="h-4 w-4 text-[#082738]" />
             </div>
-            <div className="mt-2 stat-number text-[26px] text-[#082738]">
-              {stats.totalApproved}
-            </div>
+            <div className="mt-2 stat-number text-[26px] text-[#082738]">{stats.totalApproved}</div>
           </div>
         </div>
 
@@ -421,12 +414,27 @@ function ReviewQueuePage() {
                   <SelectValue placeholder="All Statuses" />
                 </SelectTrigger>
                 <SelectContent className="border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] text-[12px]">
-                  <SelectItem value="ALL" className="cursor-pointer focus:bg-[#F4E5C3]">All Statuses</SelectItem>
-                  <SelectItem value="PENDING_REVIEW" className="cursor-pointer focus:bg-[#F4E5C3]">Pending Review</SelectItem>
-                  <SelectItem value="IN_REVIEW" className="cursor-pointer focus:bg-[#F4E5C3]">In Review</SelectItem>
-                  <SelectItem value="NEEDS_CORRECTION" className="cursor-pointer focus:bg-[#F4E5C3]">Needs Correction</SelectItem>
-                  <SelectItem value="APPROVED" className="cursor-pointer focus:bg-[#F4E5C3]">Approved</SelectItem>
-                  <SelectItem value="REJECTED" className="cursor-pointer focus:bg-[#F4E5C3]">Rejected</SelectItem>
+                  <SelectItem value="ALL" className="cursor-pointer focus:bg-[#F4E5C3]">
+                    All Statuses
+                  </SelectItem>
+                  <SelectItem value="PENDING_REVIEW" className="cursor-pointer focus:bg-[#F4E5C3]">
+                    Pending Review
+                  </SelectItem>
+                  <SelectItem value="IN_REVIEW" className="cursor-pointer focus:bg-[#F4E5C3]">
+                    In Review
+                  </SelectItem>
+                  <SelectItem
+                    value="NEEDS_CORRECTION"
+                    className="cursor-pointer focus:bg-[#F4E5C3]"
+                  >
+                    Needs Correction
+                  </SelectItem>
+                  <SelectItem value="APPROVED" className="cursor-pointer focus:bg-[#F4E5C3]">
+                    Approved
+                  </SelectItem>
+                  <SelectItem value="REJECTED" className="cursor-pointer focus:bg-[#F4E5C3]">
+                    Rejected
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -437,17 +445,26 @@ function ReviewQueuePage() {
                   <SelectValue placeholder="All Risk Levels" />
                 </SelectTrigger>
                 <SelectContent className="border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] text-[12px]">
-                  <SelectItem value="ALL" className="cursor-pointer focus:bg-[#F4E5C3]">All Risk Levels</SelectItem>
-                  <SelectItem value="high" className="cursor-pointer focus:bg-[#F4E5C3]">High Risk</SelectItem>
-                  <SelectItem value="medium" className="cursor-pointer focus:bg-[#F4E5C3]">Medium Risk</SelectItem>
-                  <SelectItem value="low" className="cursor-pointer focus:bg-[#F4E5C3]">Low Risk</SelectItem>
+                  <SelectItem value="ALL" className="cursor-pointer focus:bg-[#F4E5C3]">
+                    All Risk Levels
+                  </SelectItem>
+                  <SelectItem value="high" className="cursor-pointer focus:bg-[#F4E5C3]">
+                    High Risk
+                  </SelectItem>
+                  <SelectItem value="medium" className="cursor-pointer focus:bg-[#F4E5C3]">
+                    Medium Risk
+                  </SelectItem>
+                  <SelectItem value="low" className="cursor-pointer focus:bg-[#F4E5C3]">
+                    Low Risk
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
           </div>
 
           <div className="text-[12px] font-mono text-[#082738]/70">
-            Showing <strong className="text-[#082738]">{filteredTasks.length}</strong> of {tasks.length} tasks
+            Showing <strong className="text-[#082738]">{filteredTasks.length}</strong> of{" "}
+            {tasks.length} tasks
           </div>
         </div>
 
@@ -471,8 +488,12 @@ function ReviewQueuePage() {
                     <tr>
                       <td colSpan={6} className="py-14 text-center text-[#082738]/65">
                         <CheckCircle2 className="h-8 w-8 text-[#082738] mx-auto mb-2" />
-                        <span className="font-editorial text-[18px] block text-[#082738]">No review tasks match filter</span>
-                        <span className="text-[12px] block mt-1">Adjust search terms or status filters above.</span>
+                        <span className="font-editorial text-[18px] block text-[#082738]">
+                          No review tasks match filter
+                        </span>
+                        <span className="text-[12px] block mt-1">
+                          Adjust search terms or status filters above.
+                        </span>
                       </td>
                     </tr>
                   ) : (
@@ -490,9 +511,7 @@ function ReviewQueuePage() {
                           }`}
                         >
                           <td className="px-5 py-4 max-w-md">
-                            <div className="font-medium text-[#082738] line-clamp-1">
-                              {t.title}
-                            </div>
+                            <div className="font-medium text-[#082738] line-clamp-1">{t.title}</div>
                           </td>
 
                           <td className="px-4 py-4 whitespace-nowrap">
@@ -616,7 +635,8 @@ function ReviewQueuePage() {
                     No review tasks pending
                   </h3>
                   <p className="mt-1 text-[13px] max-w-xs mx-auto">
-                    All automated AI responses adhere to citation rules or have already been signed off by legal review.
+                    All automated AI responses adhere to citation rules or have already been signed
+                    off by legal review.
                   </p>
                 </div>
               ) : (
@@ -702,7 +722,9 @@ function ReviewQueuePage() {
               ) : (
                 <div className="coastal-card p-12 text-center text-[#082738]/65">
                   <FileText className="h-9 w-9 mx-auto mb-2 text-[#082738]/60" />
-                  <p className="text-[13px] font-medium">Select a review task on the left to inspect evidence and submit determinations.</p>
+                  <p className="text-[13px] font-medium">
+                    Select a review task on the left to inspect evidence and submit determinations.
+                  </p>
                 </div>
               )}
             </div>
@@ -710,53 +732,57 @@ function ReviewQueuePage() {
         )}
 
         {/* MODAL DRAWER (When in Table View) */}
-        {viewMode === "table" && isDetailDrawerOpen && selectedTask && typeof document !== "undefined" && createPortal(
-          <div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/55"
-            onClick={() => setIsDetailDrawerOpen(false)}
-            role="dialog"
-            aria-modal="true"
-          >
+        {viewMode === "table" &&
+          isDetailDrawerOpen &&
+          selectedTask &&
+          typeof document !== "undefined" &&
+          createPortal(
             <div
-              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#DEDBD1] bg-[#FDF8EC] p-4 sm:p-6 space-y-4"
-              onClick={(e) => e.stopPropagation()}
+              className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/55"
+              onClick={() => setIsDetailDrawerOpen(false)}
+              role="dialog"
+              aria-modal="true"
             >
-              <div className="flex justify-end">
-                <button
-                  type="button"
-                  onClick={() => setIsDetailDrawerOpen(false)}
-                  className="coastal-pill-outline px-4 py-2 text-[12px] font-medium min-h-[40px] inline-flex items-center gap-1.5 cursor-pointer"
-                  aria-label="Close details inspector"
-                  title="Close (or press Esc)"
-                >
-                  <span>Close</span>
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
+              <div
+                className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#DEDBD1] bg-[#FDF8EC] p-4 sm:p-6 space-y-4"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setIsDetailDrawerOpen(false)}
+                    className="coastal-pill-outline px-4 py-2 text-[12px] font-medium min-h-[40px] inline-flex items-center gap-1.5 cursor-pointer"
+                    aria-label="Close details inspector"
+                    title="Close (or press Esc)"
+                  >
+                    <span>Close</span>
+                    <X className="h-4 w-4" />
+                  </button>
+                </div>
 
-              <DetailInspector
-                task={selectedTask}
-                inspectorTab={inspectorTab}
-                setInspectorTab={setInspectorTab}
-                handleAssign={handleAssign}
-                decisionAction={decisionAction}
-                setDecisionAction={setDecisionAction}
-                decisionReason={decisionReason}
-                setDecisionReason={setDecisionReason}
-                proposedCorrection={proposedCorrection}
-                setProposedCorrection={setProposedCorrection}
-                decisionError={decisionError}
-                setDecisionError={setDecisionError}
-                isSubmittingDecision={isSubmittingDecision}
-                handleDecisionSubmit={async (e) => {
-                  await handleDecisionSubmit(e);
-                  setIsDetailDrawerOpen(false);
-                }}
-              />
-            </div>
-          </div>,
-          document.body
-        )}
+                <DetailInspector
+                  task={selectedTask}
+                  inspectorTab={inspectorTab}
+                  setInspectorTab={setInspectorTab}
+                  handleAssign={handleAssign}
+                  decisionAction={decisionAction}
+                  setDecisionAction={setDecisionAction}
+                  decisionReason={decisionReason}
+                  setDecisionReason={setDecisionReason}
+                  proposedCorrection={proposedCorrection}
+                  setProposedCorrection={setProposedCorrection}
+                  decisionError={decisionError}
+                  setDecisionError={setDecisionError}
+                  isSubmittingDecision={isSubmittingDecision}
+                  handleDecisionSubmit={async (e) => {
+                    await handleDecisionSubmit(e);
+                    setIsDetailDrawerOpen(false);
+                  }}
+                />
+              </div>
+            </div>,
+            document.body,
+          )}
       </div>
     </AppShell>
   );
@@ -882,7 +908,8 @@ function DetailInspector({
               }`}
             >
               <GitCompare className="h-3.5 w-3.5" />
-              Side-by-Side Diff {task.correctedContent && <span className="h-2 w-2 rounded-full bg-[#C7E3DE]" />}
+              Side-by-Side Diff{" "}
+              {task.correctedContent && <span className="h-2 w-2 rounded-full bg-[#C7E3DE]" />}
             </button>
 
             <button
@@ -968,7 +995,8 @@ function DetailInspector({
               <div className="p-8 text-center border border-dashed border-[#DEDBD1] rounded-[12px] bg-[#EEEBE5]/40">
                 <GitCompare className="h-7 w-7 mx-auto text-[#082738]/60 mb-2" />
                 <p className="text-[13px] text-[#082738]/70">
-                  No corrective language has been proposed yet. Submit a determination with <strong>&ldquo;Correct&rdquo;</strong> to generate a side-by-side diff.
+                  No corrective language has been proposed yet. Submit a determination with{" "}
+                  <strong>&ldquo;Correct&rdquo;</strong> to generate a side-by-side diff.
                 </p>
               </div>
             )}
@@ -991,9 +1019,7 @@ function DetailInspector({
                       </span>
                       <span>{new Date(d.createdAt).toLocaleString()}</span>
                     </div>
-                    <p className="text-[#082738]/85 leading-relaxed">
-                      {d.reason}
-                    </p>
+                    <p className="text-[#082738]/85 leading-relaxed">{d.reason}</p>
                     {d.proposedCorrections && (
                       <div className="mt-2 text-[#082738] font-mono text-[12px] bg-[#C4E0EB]/60 p-3 rounded-[8px] border border-[#DEDBD1]">
                         <strong>Proposed Substitution:</strong> {d.proposedCorrections}
@@ -1005,7 +1031,9 @@ function DetailInspector({
             ) : (
               <div className="p-8 text-center border border-dashed border-[#DEDBD1] rounded-[12px] bg-[#EEEBE5]/40">
                 <History className="h-7 w-7 mx-auto text-[#082738]/60 mb-2" />
-                <p className="text-[13px] text-[#082738]/70">No prior review decisions recorded for this task.</p>
+                <p className="text-[13px] text-[#082738]/70">
+                  No prior review decisions recorded for this task.
+                </p>
               </div>
             )}
           </div>
@@ -1106,7 +1134,8 @@ function DetailInspector({
 
                 <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
                   <p className="text-[11px] text-[#082738]/65 max-w-sm">
-                    * Approvals record reviewer audit determination and enforce statutory traceability.
+                    * Approvals record reviewer audit determination and enforce statutory
+                    traceability.
                   </p>
 
                   <button

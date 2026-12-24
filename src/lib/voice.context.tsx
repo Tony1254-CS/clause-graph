@@ -9,6 +9,7 @@ import React, {
 } from "react";
 import type {
   VoiceSettings,
+  VoicePersona,
   PlaybackState,
   ListeningState,
   SpeakOptions,
@@ -106,9 +107,7 @@ export function VoiceProvider({ children }: { children: React.ReactNode }) {
 
   const isMicSupported = useMemo(() => {
     if (typeof window === "undefined") return false;
-    return Boolean(
-      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
-    );
+    return Boolean((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition);
   }, []);
 
   // Stop function
@@ -157,7 +156,7 @@ export function VoiceProvider({ children }: { children: React.ReactNode }) {
     const chosenVoice = selectVoiceForPersona(
       availableVoices,
       voiceSettings.persona,
-      voiceSettings.selectedVoiceName
+      voiceSettings.selectedVoiceName,
     );
 
     if (chosenVoice) {
@@ -213,7 +212,7 @@ export function VoiceProvider({ children }: { children: React.ReactNode }) {
       options?.onStart?.();
       playNextChunk();
     },
-    [isSpeechSupported, activeSpeechId, playbackState, stop, playNextChunk]
+    [isSpeechSupported, activeSpeechId, playbackState, stop, playNextChunk],
   );
 
   const pause = useCallback(() => {
@@ -234,7 +233,7 @@ export function VoiceProvider({ children }: { children: React.ReactNode }) {
     (id: string) => {
       return activeSpeechId === id && playbackState === "speaking";
     },
-    [activeSpeechId, playbackState]
+    [activeSpeechId, playbackState],
   );
 
   // Speech-to-Text (Mic Dictation)
@@ -266,7 +265,7 @@ export function VoiceProvider({ children }: { children: React.ReactNode }) {
         },
         () => {
           setListeningState("idle");
-        }
+        },
       );
 
       if (!started) {
@@ -275,7 +274,7 @@ export function VoiceProvider({ children }: { children: React.ReactNode }) {
 
       return started;
     },
-    [isMicSupported, playbackState, pause]
+    [isMicSupported, playbackState, pause],
   );
 
   const stopListening = useCallback(() => {
@@ -342,7 +341,7 @@ export function VoiceProvider({ children }: { children: React.ReactNode }) {
 
       return false;
     },
-    [pause, resume, stop, togglePlaybackRate]
+    [pause, resume, stop, togglePlaybackRate],
   );
 
   // Cleanup on unmount
@@ -399,7 +398,7 @@ export function VoiceProvider({ children }: { children: React.ReactNode }) {
       availableVoices,
       isSpeechSupported,
       isMicSupported,
-    ]
+    ],
   );
 
   return <VoiceContext.Provider value={value}>{children}</VoiceContext.Provider>;

@@ -26,6 +26,7 @@ test("Regression: coerceImpacts maintains backward-compatible schema", () => {
   };
 
   const parsed = coerceImpacts(raw, validIds);
+  assert.ok(parsed);
   assert.equal(parsed.length, 1);
   assert.equal(parsed[0].contract_id, "CTR-001");
   assert.equal(parsed[0].severity, "high");

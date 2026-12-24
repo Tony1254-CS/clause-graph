@@ -45,7 +45,7 @@ export const generateComplianceCode = createServerFn({ method: "POST" })
   .handler(async ({ data, context }): Promise<ComplianceCode> => {
     const { userId, orgId } = context;
     const { query } = await import("./db.server");
-    const { coerceComplianceCode, fallbackArtifact } = await import("./compliance-code.server");
+    const { coerceComplianceCode } = await import("./compliance-code.server");
     const { chatCompletion } = await import("./ai.server");
 
     // Server-side entitlement gate: compliance-as-code
@@ -100,7 +100,11 @@ TARGET STACK: ${data.stack.toUpperCase()}`;
       console.error("[compliance-code] exception", err);
     }
 
-    const finalResult = result ?? fallbackArtifact(data.gap, data.stack);
+    if (!result)
+      throw new Error(
+        "AI provider unavailable or returned invalid compliance code. No artifact was saved.",
+      );
+    const finalResult = result;
 
     if (orgId) {
       try {
@@ -119,7 +123,7 @@ TARGET STACK: ${data.stack.toUpperCase()}`;
             finalResult.runbook,
             finalResult.test_cases,
             userId,
-          ]
+          ],
         );
       } catch (insertErr) {
         console.error("[compliance-code] persist error", insertErr);

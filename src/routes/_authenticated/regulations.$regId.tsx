@@ -43,19 +43,16 @@ export const Route = createFileRoute("/_authenticated/regulations/$regId")({
   },
   component: RegulationDetail,
   errorComponent: DetailError,
-  notFoundComponent: () => {
+  notFoundComponent: function DetailNotFound() {
     const { regId } = Route.useParams();
     return (
       <AppShell>
         <div className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-8 text-center max-w-md mx-auto">
-          <p className="text-xs font-medium text-[#082738]/70">
-            Not found
+          <p className="text-xs font-medium text-[#082738]/70">Not found</p>
+          <p className="mt-2 font-editorial text-xl text-[#082738]">
+            No regulation with ID {regId}.
           </p>
-          <p className="mt-2 font-editorial text-xl text-[#082738]">No regulation with ID {regId}.</p>
-          <Link
-            to="/feed"
-            className="coastal-pill-outline mt-5"
-          >
+          <Link to="/feed" className="coastal-pill-outline mt-5">
             Back to regulatory feed
           </Link>
         </div>
@@ -79,9 +76,7 @@ function RegulationDetail() {
   };
 
   const citingContracts = useMemo(() => {
-    return contracts.filter((c) =>
-      c.clauses.some((cl) => cl.linked_regs.includes(regId))
-    );
+    return contracts.filter((c) => c.clauses.some((cl) => cl.linked_regs.includes(regId)));
   }, [contracts, regId]);
 
   const totalExposure = useMemo(() => {
@@ -91,14 +86,16 @@ function RegulationDetail() {
   const citingClauses = useMemo(() => {
     return contracts.reduce(
       (acc, c) => acc + c.clauses.filter((cl) => cl.linked_regs.includes(regId)).length,
-      0
+      0,
     );
   }, [contracts, regId]);
 
   const filteredObligations = useMemo(() => {
     if (!obligationQueryStr.trim()) return reg.obligations;
     const q = obligationQueryStr.toLowerCase();
-    return reg.obligations.filter((ob) => ob.text.toLowerCase().includes(q) || ob.id.toLowerCase().includes(q));
+    return reg.obligations.filter(
+      (ob) => ob.text.toLowerCase().includes(q) || ob.id.toLowerCase().includes(q),
+    );
   }, [reg.obligations, obligationQueryStr]);
 
   return (
@@ -106,10 +103,7 @@ function RegulationDetail() {
       <div className="w-full max-w-[1080px] pb-14 space-y-7">
         {/* Top Navigation */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            to="/dashboard"
-            className="coastal-pill-outline min-h-[44px] px-4 text-sm"
-          >
+          <Link to="/dashboard" className="coastal-pill-outline min-h-[44px] px-4 text-sm">
             <ArrowLeft className="h-4 w-4" />
             <span>Dashboard topology</span>
           </Link>
@@ -135,22 +129,14 @@ function RegulationDetail() {
                 title="Click to copy framework ID"
               >
                 <span>{reg.id}</span>
-                {idCopied ? (
-                  <Check className="h-3.5 w-3.5" />
-                ) : (
-                  <Copy className="h-3.5 w-3.5" />
-                )}
+                {idCopied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
               </button>
             </div>
           </div>
 
-          <h1 className="font-editorial text-3xl sm:text-4xl text-[#082738]">
-            {reg.title}
-          </h1>
+          <h1 className="font-editorial text-3xl sm:text-4xl text-[#082738]">{reg.title}</h1>
 
-          <p className="mt-4 text-base leading-7 text-[#082738]/75 max-w-3xl">
-            {reg.summary}
-          </p>
+          <p className="mt-4 text-base leading-7 text-[#082738]/75 max-w-3xl">{reg.summary}</p>
 
           {/* KPI Metrics Grid */}
           <div className="mt-7 grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-4 gap-3.5 border-t border-[#DEDBD1] pt-6">
@@ -158,35 +144,30 @@ function RegulationDetail() {
               <span className="text-xs font-medium text-[#082738]/70 block">
                 Total valuation linked
               </span>
+              <p className="stat-number !text-xl">{formatUSD(totalExposure)}</p>
+            </div>
+
+            <div className="rounded-[20px] bg-[#EEEBE5]/60 p-4 space-y-1">
+              <span className="text-xs font-medium text-[#082738]/70 block">Citing agreements</span>
               <p className="stat-number !text-xl">
-                {formatUSD(totalExposure)}
+                {citingContracts.length}{" "}
+                <span className="text-xs text-[#082738]/70 font-normal">contracts</span>
               </p>
             </div>
 
             <div className="rounded-[20px] bg-[#EEEBE5]/60 p-4 space-y-1">
-              <span className="text-xs font-medium text-[#082738]/70 block">
-                Citing agreements
-              </span>
+              <span className="text-xs font-medium text-[#082738]/70 block">Active provisions</span>
               <p className="stat-number !text-xl">
-                {citingContracts.length} <span className="text-xs text-[#082738]/70 font-normal">contracts</span>
+                {citingClauses}{" "}
+                <span className="text-xs text-[#082738]/70 font-normal">clauses</span>
               </p>
             </div>
 
             <div className="rounded-[20px] bg-[#EEEBE5]/60 p-4 space-y-1">
-              <span className="text-xs font-medium text-[#082738]/70 block">
-                Active provisions
-              </span>
+              <span className="text-xs font-medium text-[#082738]/70 block">Mandated rules</span>
               <p className="stat-number !text-xl">
-                {citingClauses} <span className="text-xs text-[#082738]/70 font-normal">clauses</span>
-              </p>
-            </div>
-
-            <div className="rounded-[20px] bg-[#EEEBE5]/60 p-4 space-y-1">
-              <span className="text-xs font-medium text-[#082738]/70 block">
-                Mandated rules
-              </span>
-              <p className="stat-number !text-xl">
-                {reg.obligations.length} <span className="text-xs text-[#082738]/70 font-normal">obligations</span>
+                {reg.obligations.length}{" "}
+                <span className="text-xs text-[#082738]/70 font-normal">obligations</span>
               </p>
             </div>
           </div>
@@ -214,13 +195,16 @@ function RegulationDetail() {
           {citingContracts.length === 0 ? (
             <div className="rounded-[20px] border border-dashed border-[#DEDBD1] bg-[#EEEBE5]/50 p-8 text-center">
               <p className="text-sm text-[#082738]/70">
-                No active contracts in your indexed portfolio currently cite this statutory framework.
+                No active contracts in your indexed portfolio currently cite this statutory
+                framework.
               </p>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
               {citingContracts.map((c) => {
-                const clauseMatches = c.clauses.filter((cl) => cl.linked_regs.includes(regId)).length;
+                const clauseMatches = c.clauses.filter((cl) =>
+                  cl.linked_regs.includes(regId),
+                ).length;
                 return (
                   <Link
                     key={c.id}
@@ -237,7 +221,8 @@ function RegulationDetail() {
                           {c.name}
                         </h3>
                         <p className="text-xs text-[#082738]/70 mt-0.5">
-                          Counterparty: <strong className="text-[#082738] font-medium">{c.counterparty}</strong>
+                          Counterparty:{" "}
+                          <strong className="text-[#082738] font-medium">{c.counterparty}</strong>
                         </p>
                       </div>
 
@@ -252,7 +237,9 @@ function RegulationDetail() {
                     </div>
 
                     <div className="flex items-center justify-between pt-2.5 border-t border-[#DEDBD1] text-xs font-medium text-[#082738]">
-                      <span className="group-hover:underline underline-offset-4">Inspect contract provisions</span>
+                      <span className="group-hover:underline underline-offset-4">
+                        Inspect contract provisions
+                      </span>
                       <ArrowRight className="h-3.5 w-3.5" />
                     </div>
                   </Link>
@@ -301,16 +288,12 @@ function RegulationDetail() {
                   </span>
                   <div className="space-y-1.5 flex-1 min-w-0">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="font-mono text-xs text-[#082738]/65">
-                        Rule ID: {ob.id}
-                      </span>
+                      <span className="font-mono text-xs text-[#082738]/65">Rule ID: {ob.id}</span>
                       <span className="inline-flex items-center gap-1 rounded-full bg-[#C7E3DE] px-2.5 py-0.5 text-xs font-medium text-[#082738]">
                         <ShieldCheck className="h-3.5 w-3.5" /> Mandatory
                       </span>
                     </div>
-                    <p className="text-sm leading-6 text-[#082738]">
-                      {ob.text}
-                    </p>
+                    <p className="text-sm leading-6 text-[#082738]">{ob.text}</p>
                   </div>
                 </div>
               </div>
@@ -322,19 +305,17 @@ function RegulationDetail() {
   );
 }
 
-function DetailError({ error, reset }: { error: Error; reset: () => void }) {
+function DetailError({ error, reset }: { error: unknown; reset: () => void }) {
   const router = useRouter();
   return (
     <AppShell>
       <div className="rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-8 max-w-md mx-auto text-center">
-        <p className="text-xs font-medium text-[#082738]/70">
-          Couldn&apos;t load regulation
-        </p>
+        <p className="text-xs font-medium text-[#082738]/70">Couldn&apos;t load regulation</p>
         <p className="font-editorial mt-2 text-2xl text-[#082738]">
           This ontology entry isn&apos;t responding right now.
         </p>
         <p className="mt-2 text-sm leading-6 text-[#082738]/75">
-          {error.message}
+          {error instanceof Error ? error.message : "Unexpected error"}
         </p>
         <button
           onClick={() => {
@@ -349,4 +330,3 @@ function DetailError({ error, reset }: { error: Error; reset: () => void }) {
     </AppShell>
   );
 }
-

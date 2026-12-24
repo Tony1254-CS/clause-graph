@@ -112,9 +112,5 @@ VALUES
   ('SRC-SEC-EDGAR', 'U.S. SEC Regulatory Releases', 'https://www.sec.gov/rules/final', 'US', 'REGULATION', 'HTTP_POLL', 'daily', 'VERIFIED'),
   ('SRC-CPPA-GOV', 'California Privacy Protection Agency (CPPA)', 'https://cppa.ca.gov/regulations/', 'US', 'REGULATION', 'HTTP_POLL', 'weekly', 'VERIFIED'),
   ('SRC-BB-CIRCULARS', 'Bangladesh Bank Regulations & Circulars', 'https://www.bb.org.bd/en/index.php/mediaroom/circular', 'BD', 'CIRCULAR', 'OFFICIAL_GAZETTE_FEED', 'daily', 'VERIFIED')
-ON CONFLICT (id) DO UPDATE SET
-  official_url = EXCLUDED.official_url,
-  source_name = EXCLUDED.source_name,
-  jurisdiction = EXCLUDED.jurisdiction,
-  document_category = EXCLUDED.document_category,
-  updated_at = NOW();
+-- Preserve source settings maintained by an existing deployment.
+ON CONFLICT (id) DO NOTHING;

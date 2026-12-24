@@ -73,29 +73,29 @@ const RUN_META: Record<
   string,
   { label: string; icon: typeof Zap; to: string; badgeClass: string }
 > = {
-  reactive: { 
-    label: "Simulate Impact", 
-    icon: Zap, 
+  reactive: {
+    label: "Simulate Impact",
+    icon: Zap,
     to: "/simulate",
-    badgeClass: "bg-[#C7E3DE] text-[#082738] border-[#DEDBD1]" 
+    badgeClass: "bg-[#C7E3DE] text-[#082738] border-[#DEDBD1]",
   },
-  forecast: { 
-    label: "Predictive Forecast", 
-    icon: Radar, 
+  forecast: {
+    label: "Predictive Forecast",
+    icon: Radar,
     to: "/predictive",
-    badgeClass: "bg-[#C4E0EB] text-[#082738] border-[#DEDBD1]" 
+    badgeClass: "bg-[#C4E0EB] text-[#082738] border-[#DEDBD1]",
   },
-  what_if: { 
-    label: "What-If Sandbox", 
-    icon: FlaskConical, 
+  what_if: {
+    label: "What-If Sandbox",
+    icon: FlaskConical,
     to: "/what-if",
-    badgeClass: "bg-[#F4E5C3] text-[#082738] border-[#DEDBD1]" 
+    badgeClass: "bg-[#F4E5C3] text-[#082738] border-[#DEDBD1]",
   },
-  supply_chain: { 
-    label: "Supply Chain Cascade", 
-    icon: Network, 
+  supply_chain: {
+    label: "Supply Chain Cascade",
+    icon: Network,
     to: "/supply-chain",
-    badgeClass: "bg-[#EEEBE5] text-[#082738] border-[#DEDBD1]" 
+    badgeClass: "bg-[#EEEBE5] text-[#082738] border-[#DEDBD1]",
   },
 };
 
@@ -115,11 +115,7 @@ const FILTERS = [
 
 function ts(iso: string): string {
   const d = new Date(iso);
-  return d
-    .toISOString()
-    .replace("T", " ")
-    .slice(0, 16)
-    .concat(" UTC");
+  return d.toISOString().replace("T", " ").slice(0, 16).concat(" UTC");
 }
 
 function CopyButton({ text, label }: { text: string; label: string }) {
@@ -145,7 +141,7 @@ function ArtifactConsoleCard({
   art,
   isSingle,
 }: {
-  art: (typeof complianceArtifactsQuery)["_TData"][number];
+  art: import("@/data/queries").ComplianceArtifactRow;
   isSingle: boolean;
 }) {
   const [activeTab, setActiveTab] = useState<"audit" | "remediation" | "runbook">("audit");
@@ -154,23 +150,23 @@ function ArtifactConsoleCard({
   const stackColor = stackUpper.includes("AZURE")
     ? "border-[#DEDBD1] bg-[#C4E0EB] text-[#082738]"
     : stackUpper.includes("AWS")
-    ? "border-[#DEDBD1] bg-[#F4E5C3] text-[#082738]"
-    : stackUpper.includes("GCP") || stackUpper.includes("GOOGLE")
-    ? "border-[#DEDBD1] bg-[#C7E3DE] text-[#082738]"
-    : "border-[#DEDBD1] bg-[#EEEBE5] text-[#082738]";
+      ? "border-[#DEDBD1] bg-[#F4E5C3] text-[#082738]"
+      : stackUpper.includes("GCP") || stackUpper.includes("GOOGLE")
+        ? "border-[#DEDBD1] bg-[#C7E3DE] text-[#082738]"
+        : "border-[#DEDBD1] bg-[#EEEBE5] text-[#082738]";
 
   return (
     <div
-      className={`coastal-card overflow-hidden p-0 ${
-        isSingle ? "max-w-4xl mx-auto" : "w-full"
-      }`}
+      className={`coastal-card overflow-hidden p-0 ${isSingle ? "max-w-4xl mx-auto" : "w-full"}`}
     >
       {/* Console Top Header Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-5 py-3.5 border-b border-[#DEDBD1] bg-[#EEEBE5]/60">
         <div className="flex items-center gap-2.5 min-w-0">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <span className={`px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium border ${stackColor}`}>
+              <span
+                className={`px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium border ${stackColor}`}
+              >
                 {stackUpper}
               </span>
               <span className="font-mono text-[11px] text-[#082738]/65">
@@ -327,7 +323,7 @@ function ActionsPage() {
   const [artifactViewMode, setArtifactViewMode] = useState<"table" | "grid">("table");
   const [artifactPage, setArtifactPage] = useState(1);
   const [selectedArtifactForModal, setSelectedArtifactForModal] = useState<
-    (typeof complianceArtifactsQuery)["_TData"][number] | null
+    import("@/data/queries").ComplianceArtifactRow | null
   >(null);
   const artifactPageSize = 10;
 
@@ -375,8 +371,7 @@ function ActionsPage() {
       const matchContract = (r.result.impacts || []).some((i) => {
         const c = contractsById.get(i.contract_id);
         return (
-          i.contract_id.toLowerCase().includes(q) ||
-          (c?.name && c.name.toLowerCase().includes(q))
+          i.contract_id.toLowerCase().includes(q) || (c?.name && c.name.toLowerCase().includes(q))
         );
       });
       return matchText.includes(q) || matchSummary.includes(q) || matchContract;
@@ -448,7 +443,6 @@ function ActionsPage() {
   return (
     <AppShell>
       <div className="w-full max-w-[1280px] mx-auto space-y-6 pb-16">
-        
         {/* ── Top Header & Context Banner ── */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#DEDBD1]">
           <div>
@@ -472,9 +466,7 @@ function ActionsPage() {
         {runs.length > 0 && (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="coastal-card p-5">
-              <span className="text-[12px] font-medium text-[#082738]/70">
-                Total runs logged
-              </span>
+              <span className="text-[12px] font-medium text-[#082738]/70">Total runs logged</span>
               <div className="mt-2.5 flex flex-wrap items-baseline justify-between gap-2">
                 <span className="stat-number text-[28px] text-[#082738] tabular-nums">
                   {totals.runs.toLocaleString()}
@@ -610,7 +602,8 @@ function ActionsPage() {
               No simulation runs yet
             </h2>
             <p className="mt-2 text-[13px] leading-relaxed text-[#082738]/70">
-              Run your first regulatory stress test or sandbox experiment and its complete forensic trace will appear here.
+              Run your first regulatory stress test or sandbox experiment and its complete forensic
+              trace will appear here.
             </p>
             <Link
               to="/simulate"
@@ -640,8 +633,12 @@ function ActionsPage() {
                     <tr>
                       <td colSpan={6} className="py-14 text-center text-[#082738]/65">
                         <ListChecks className="mx-auto h-8 w-8 text-[#082738]/55 mb-2" />
-                        <span className="font-editorial text-[18px] block text-[#082738]">No matching runs found</span>
-                        <span className="text-[12px] block mt-1">Adjust search keywords or filter pills.</span>
+                        <span className="font-editorial text-[18px] block text-[#082738]">
+                          No matching runs found
+                        </span>
+                        <span className="text-[12px] block mt-1">
+                          Adjust search keywords or filter pills.
+                        </span>
                       </td>
                     </tr>
                   ) : (
@@ -659,13 +656,17 @@ function ActionsPage() {
                           {/* Summary */}
                           <td className="px-4 sm:px-6 py-4 max-w-md">
                             <div className="font-medium text-[#082738] line-clamp-1">
-                              {run.result.summary || run.input_regulation_text.slice(0, 90) || "Simulation Execution"}
+                              {run.result.summary ||
+                                run.input_regulation_text.slice(0, 90) ||
+                                "Simulation Execution"}
                             </div>
                           </td>
 
                           {/* Mode Badge */}
                           <td className="px-4 py-4 whitespace-nowrap">
-                            <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono border font-medium ${meta.badgeClass}`}>
+                            <span
+                              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono border font-medium ${meta.badgeClass}`}
+                            >
                               {meta.label}
                             </span>
                           </td>
@@ -780,10 +781,7 @@ function ActionsPage() {
               const runExposure = exposureOf(run);
 
               return (
-                <div
-                  key={run.id}
-                  className="coastal-card overflow-hidden p-0 transition-colors"
-                >
+                <div key={run.id} className="coastal-card overflow-hidden p-0 transition-colors">
                   {/* Card Header Accordion Trigger */}
                   <div
                     role="button"
@@ -797,7 +795,9 @@ function ActionsPage() {
                       </div>
                       <div className="min-w-0 space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${meta.badgeClass}`}>
+                          <span
+                            className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${meta.badgeClass}`}
+                          >
                             {meta.label}
                           </span>
                           <span className="font-mono text-[11px] text-[#082738]/65">
@@ -810,7 +810,9 @@ function ActionsPage() {
                           )}
                         </div>
                         <h3 className="text-[14px] font-semibold text-[#082738] truncate max-w-xl">
-                          {run.result.summary || run.input_regulation_text.slice(0, 100) || "Simulation Execution"}
+                          {run.result.summary ||
+                            run.input_regulation_text.slice(0, 100) ||
+                            "Simulation Execution"}
                         </h3>
                       </div>
                     </div>
@@ -854,7 +856,8 @@ function ActionsPage() {
                           </div>
                           <div className="rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] p-4 max-h-56 overflow-y-auto">
                             <p className="font-mono text-[12px] leading-relaxed text-[#082738] whitespace-pre-wrap">
-                              {run.input_regulation_text || "(No regulation input recorded for this run)"}
+                              {run.input_regulation_text ||
+                                "(No regulation input recorded for this run)"}
                             </p>
                           </div>
                         </div>
@@ -867,7 +870,10 @@ function ActionsPage() {
                           {(run.result.remediation ?? []).length > 0 ? (
                             <div className="space-y-2.5 rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] p-4">
                               {(run.result.remediation ?? []).map((step, idx) => (
-                                <div key={idx} className="flex items-start gap-3 text-[13px] leading-relaxed text-[#082738]">
+                                <div
+                                  key={idx}
+                                  className="flex items-start gap-3 text-[13px] leading-relaxed text-[#082738]"
+                                >
                                   <span className="font-mono text-[11px] font-semibold text-[#082738] bg-[#F4E5C3] px-2 py-0.5 rounded-full border border-[#DEDBD1] shrink-0">
                                     {String(idx + 1).padStart(2, "0")}
                                   </span>
@@ -889,7 +895,8 @@ function ActionsPage() {
                           <div className="flex items-center justify-between">
                             <span className="text-[13px] text-[#082738] font-semibold flex items-center gap-2">
                               <ShieldAlert className="h-4 w-4 text-[#082738]" strokeWidth={1.75} />
-                              Flagged provisions &amp; proposed amendments ({(run.result.impacts ?? []).length})
+                              Flagged provisions &amp; proposed amendments (
+                              {(run.result.impacts ?? []).length})
                             </span>
                           </div>
 
@@ -919,7 +926,10 @@ function ActionsPage() {
                                       )}
                                       {contract && (
                                         <span className="font-mono text-[11px] text-[#082738]/65 block mt-0.5">
-                                          Portfolio valuation: <strong className="text-[#082738]">{formatUSD(contract.value)}</strong>
+                                          Portfolio valuation:{" "}
+                                          <strong className="text-[#082738]">
+                                            {formatUSD(contract.value)}
+                                          </strong>
                                         </span>
                                       )}
                                     </div>
@@ -982,113 +992,137 @@ function ActionsPage() {
         )}
 
         {/* ── MODAL INSPECTION DRAWER (via React Portal) ── */}
-        {selectedRunForModal && typeof document !== "undefined" && createPortal(
-          <div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/55"
-            onClick={() => setSelectedRunForModal(null)}
-            role="dialog"
-            aria-modal="true"
-          >
+        {selectedRunForModal &&
+          typeof document !== "undefined" &&
+          createPortal(
             <div
-              className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#DEDBD1] bg-[#FDF8EC] p-5 sm:p-8 space-y-6"
-              onClick={(e) => e.stopPropagation()}
+              className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/55"
+              onClick={() => setSelectedRunForModal(null)}
+              role="dialog"
+              aria-modal="true"
             >
-              <button
-                type="button"
-                onClick={() => setSelectedRunForModal(null)}
-                className="coastal-pill-outline py-1.5 px-3.5 text-[12px] font-medium min-h-[38px] absolute top-4 right-4 sm:top-5 sm:right-5 z-20 flex items-center gap-1.5 cursor-pointer"
-                aria-label="Close run inspection"
-                title="Close (or press Esc)"
+              <div
+                className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#DEDBD1] bg-[#FDF8EC] p-5 sm:p-8 space-y-6"
+                onClick={(e) => e.stopPropagation()}
               >
-                <span className="hidden sm:inline">Close</span>
-                <X className="h-4 w-4" />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedRunForModal(null)}
+                  className="coastal-pill-outline py-1.5 px-3.5 text-[12px] font-medium min-h-[38px] absolute top-4 right-4 sm:top-5 sm:right-5 z-20 flex items-center gap-1.5 cursor-pointer"
+                  aria-label="Close run inspection"
+                  title="Close (or press Esc)"
+                >
+                  <span className="hidden sm:inline">Close</span>
+                  <X className="h-4 w-4" />
+                </button>
 
-              {/* Modal Header */}
-              <div className="border-b border-[#DEDBD1] pb-5 pr-20">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${RUN_META[selectedRunForModal.run_type]?.badgeClass || "bg-[#EEEBE5] text-[#082738] border-[#DEDBD1]"}`}>
-                    {RUN_META[selectedRunForModal.run_type]?.label || selectedRunForModal.run_type}
-                  </span>
-                  <span className="font-mono text-[12px] text-[#082738]/65">
-                    Logged: {ts(selectedRunForModal.created_at)}
-                  </span>
-                </div>
-                <h2 className="mt-2.5 font-editorial text-[24px] sm:text-[28px] leading-[1.15] tracking-tight text-[#082738]">
-                  {selectedRunForModal.result.summary || "Simulation Impact Report"}
-                </h2>
-                <div className="mt-1 font-mono text-[12px] text-[#082738]/70">
-                  ID: {selectedRunForModal.id} &middot; <strong className="text-[#082738]">{formatUSD(exposureOf(selectedRunForModal))}</strong> total exposure
-                </div>
-              </div>
-
-              {/* Modal Body */}
-              <div className="space-y-6 text-[13px]">
-                {/* Input Regulation Box */}
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[12px] text-[#082738]/70 font-semibold">
-                      Trigger regulation
+                {/* Modal Header */}
+                <div className="border-b border-[#DEDBD1] pb-5 pr-20">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span
+                      className={`rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-medium ${RUN_META[selectedRunForModal.run_type]?.badgeClass || "bg-[#EEEBE5] text-[#082738] border-[#DEDBD1]"}`}
+                    >
+                      {RUN_META[selectedRunForModal.run_type]?.label ||
+                        selectedRunForModal.run_type}
                     </span>
-                    <CopyButton text={selectedRunForModal.input_regulation_text} label="Copy Mandate" />
+                    <span className="font-mono text-[12px] text-[#082738]/65">
+                      Logged: {ts(selectedRunForModal.created_at)}
+                    </span>
                   </div>
-                  <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 max-h-48 overflow-y-auto">
-                    <p className="font-mono text-[12px] leading-relaxed text-[#082738] whitespace-pre-wrap">
-                      {selectedRunForModal.input_regulation_text || "(Direct Trigger)"}
-                    </p>
+                  <h2 className="mt-2.5 font-editorial text-[24px] sm:text-[28px] leading-[1.15] tracking-tight text-[#082738]">
+                    {selectedRunForModal.result.summary || "Simulation Impact Report"}
+                  </h2>
+                  <div className="mt-1 font-mono text-[12px] text-[#082738]/70">
+                    ID: {selectedRunForModal.id} &middot;{" "}
+                    <strong className="text-[#082738]">
+                      {formatUSD(exposureOf(selectedRunForModal))}
+                    </strong>{" "}
+                    total exposure
                   </div>
                 </div>
 
-                {/* Remediation Steps */}
-                {(selectedRunForModal.result.remediation ?? []).length > 0 && (
+                {/* Modal Body */}
+                <div className="space-y-6 text-[13px]">
+                  {/* Input Regulation Box */}
                   <div>
-                    <span className="text-[12px] text-[#082738] font-semibold block mb-2">
-                      Remediation plan protocol
-                    </span>
-                    <div className="space-y-2.5 rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/50 p-4">
-                      {(selectedRunForModal.result.remediation ?? []).map((step, idx) => (
-                        <div key={idx} className="flex items-start gap-3 text-[13px] leading-relaxed text-[#082738]">
-                          <span className="font-mono text-[11px] font-semibold text-[#082738] bg-[#F4E5C3] px-2 py-0.5 rounded-full border border-[#DEDBD1] shrink-0">
-                            {String(idx + 1).padStart(2, "0")}
-                          </span>
-                          <span className="pt-0.5">{step}</span>
-                        </div>
-                      ))}
+                    <div className="flex items-center justify-between gap-2 mb-2">
+                      <span className="text-[12px] text-[#082738]/70 font-semibold">
+                        Trigger regulation
+                      </span>
+                      <CopyButton
+                        text={selectedRunForModal.input_regulation_text}
+                        label="Copy Mandate"
+                      />
+                    </div>
+                    <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 max-h-48 overflow-y-auto">
+                      <p className="font-mono text-[12px] leading-relaxed text-[#082738] whitespace-pre-wrap">
+                        {selectedRunForModal.input_regulation_text || "(Direct Trigger)"}
+                      </p>
                     </div>
                   </div>
-                )}
 
-                {/* Flagged Provisions */}
-                {(selectedRunForModal.result.impacts ?? []).length > 0 && (
-                  <div>
-                    <span className="text-[12px] text-[#082738]/70 font-semibold block mb-2">
-                      Impacted contracts ({(selectedRunForModal.result.impacts ?? []).length})
-                    </span>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-72 overflow-y-auto pr-1">
-                      {(selectedRunForModal.result.impacts ?? []).map((imp, idx) => {
-                        const contract = contractsById.get(imp.contract_id);
-                        return (
-                          <div key={idx} className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/50 p-3.5 space-y-2">
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="font-semibold text-[#082738] truncate">{contract?.name || imp.contract_id}</span>
-                              <span className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] capitalize font-medium border shrink-0 ${SEV_BADGE[imp.severity]}`}>
-                                {imp.severity}
-                              </span>
-                            </div>
-                            <div className="rounded-[8px] bg-[#FDF8EC] p-2.5 border border-[#DEDBD1]">
-                              <p className="text-[12px] text-[#082738]/85 leading-relaxed">{imp.suggested_amendment}</p>
-                            </div>
+                  {/* Remediation Steps */}
+                  {(selectedRunForModal.result.remediation ?? []).length > 0 && (
+                    <div>
+                      <span className="text-[12px] text-[#082738] font-semibold block mb-2">
+                        Remediation plan protocol
+                      </span>
+                      <div className="space-y-2.5 rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/50 p-4">
+                        {(selectedRunForModal.result.remediation ?? []).map((step, idx) => (
+                          <div
+                            key={idx}
+                            className="flex items-start gap-3 text-[13px] leading-relaxed text-[#082738]"
+                          >
+                            <span className="font-mono text-[11px] font-semibold text-[#082738] bg-[#F4E5C3] px-2 py-0.5 rounded-full border border-[#DEDBD1] shrink-0">
+                              {String(idx + 1).padStart(2, "0")}
+                            </span>
+                            <span className="pt-0.5">{step}</span>
                           </div>
-                        );
-                      })}
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )}
+                  )}
+
+                  {/* Flagged Provisions */}
+                  {(selectedRunForModal.result.impacts ?? []).length > 0 && (
+                    <div>
+                      <span className="text-[12px] text-[#082738]/70 font-semibold block mb-2">
+                        Impacted contracts ({(selectedRunForModal.result.impacts ?? []).length})
+                      </span>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-72 overflow-y-auto pr-1">
+                        {(selectedRunForModal.result.impacts ?? []).map((imp, idx) => {
+                          const contract = contractsById.get(imp.contract_id);
+                          return (
+                            <div
+                              key={idx}
+                              className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/50 p-3.5 space-y-2"
+                            >
+                              <div className="flex items-center justify-between gap-2">
+                                <span className="font-semibold text-[#082738] truncate">
+                                  {contract?.name || imp.contract_id}
+                                </span>
+                                <span
+                                  className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] capitalize font-medium border shrink-0 ${SEV_BADGE[imp.severity]}`}
+                                >
+                                  {imp.severity}
+                                </span>
+                              </div>
+                              <div className="rounded-[8px] bg-[#FDF8EC] p-2.5 border border-[#DEDBD1]">
+                                <p className="text-[12px] text-[#082738]/85 leading-relaxed">
+                                  {imp.suggested_amendment}
+                                </p>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
-          </div>,
-          document.body
-        )}
+            </div>,
+            document.body,
+          )}
 
         {/* ── Compliance-as-Code Terminal Console ── */}
         {artifacts.length > 0 && (
@@ -1173,8 +1207,12 @@ function ActionsPage() {
                         <tr>
                           <td colSpan={5} className="py-12 text-center text-[#082738]/65">
                             <Terminal className="mx-auto h-8 w-8 text-[#082738]/55 mb-2" />
-                            <span className="font-editorial text-[18px] block text-[#082738]">No matching artifacts</span>
-                            <span className="text-[12px] block mt-1">Adjust search keywords to locate compliance scripts.</span>
+                            <span className="font-editorial text-[18px] block text-[#082738]">
+                              No matching artifacts
+                            </span>
+                            <span className="text-[12px] block mt-1">
+                              Adjust search keywords to locate compliance scripts.
+                            </span>
                           </td>
                         </tr>
                       ) : (
@@ -1183,10 +1221,10 @@ function ActionsPage() {
                           const stackColor = stackUpper.includes("AZURE")
                             ? "border-[#DEDBD1] bg-[#C4E0EB] text-[#082738]"
                             : stackUpper.includes("AWS")
-                            ? "border-[#DEDBD1] bg-[#F4E5C3] text-[#082738]"
-                            : stackUpper.includes("GCP") || stackUpper.includes("GOOGLE")
-                            ? "border-[#DEDBD1] bg-[#C7E3DE] text-[#082738]"
-                            : "border-[#DEDBD1] bg-[#EEEBE5] text-[#082738]";
+                              ? "border-[#DEDBD1] bg-[#F4E5C3] text-[#082738]"
+                              : stackUpper.includes("GCP") || stackUpper.includes("GOOGLE")
+                                ? "border-[#DEDBD1] bg-[#C7E3DE] text-[#082738]"
+                                : "border-[#DEDBD1] bg-[#EEEBE5] text-[#082738]";
 
                           return (
                             <tr
@@ -1197,7 +1235,9 @@ function ActionsPage() {
                               {/* Cloud Target */}
                               <td className="px-4 sm:px-6 py-4 whitespace-nowrap">
                                 <div className="flex items-center gap-2">
-                                  <span className={`px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium border ${stackColor}`}>
+                                  <span
+                                    className={`px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium border ${stackColor}`}
+                                  >
                                     {stackUpper}
                                   </span>
                                 </div>
@@ -1267,7 +1307,10 @@ function ActionsPage() {
                     <div className="text-[12px] font-mono text-[#082738]/70">
                       Showing{" "}
                       <span className="font-semibold text-[#082738]">
-                        {Math.min((safeArtifactPage - 1) * artifactPageSize + 1, filteredArtifacts.length)}
+                        {Math.min(
+                          (safeArtifactPage - 1) * artifactPageSize + 1,
+                          filteredArtifacts.length,
+                        )}
                       </span>{" "}
                       to{" "}
                       <span className="font-semibold text-[#082738]">
@@ -1342,7 +1385,8 @@ function ActionsPage() {
                 {filteredArtifacts.length > artifactPageSize && (
                   <div className="coastal-card flex flex-wrap items-center justify-between gap-3 p-4">
                     <div className="text-[12px] font-mono text-[#082738]/70">
-                      Page <strong className="text-[#082738]">{safeArtifactPage}</strong> of {totalArtifactPages}
+                      Page <strong className="text-[#082738]">{safeArtifactPage}</strong> of{" "}
+                      {totalArtifactPages}
                     </div>
                     <div className="flex items-center gap-2">
                       <button
@@ -1368,55 +1412,54 @@ function ActionsPage() {
             )}
 
             {/* ── Artifact Inspection Modal (via React Portal) ── */}
-            {selectedArtifactForModal && typeof document !== "undefined" && createPortal(
-              <div
-                className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/55"
-                onClick={() => setSelectedArtifactForModal(null)}
-                role="dialog"
-                aria-modal="true"
-              >
+            {selectedArtifactForModal &&
+              typeof document !== "undefined" &&
+              createPortal(
                 <div
-                  className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#DEDBD1] bg-[#FDF8EC] p-5 sm:p-8 space-y-6"
-                  onClick={(e) => e.stopPropagation()}
+                  className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/55"
+                  onClick={() => setSelectedArtifactForModal(null)}
+                  role="dialog"
+                  aria-modal="true"
                 >
-                  <button
-                    type="button"
-                    onClick={() => setSelectedArtifactForModal(null)}
-                    className="coastal-pill-outline py-1.5 px-3.5 text-[12px] font-medium min-h-[38px] absolute top-4 right-4 sm:top-5 sm:right-5 z-20 flex items-center gap-1.5 cursor-pointer"
-                    aria-label="Close artifact inspection"
-                    title="Close (or press Esc)"
+                  <div
+                    className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#DEDBD1] bg-[#FDF8EC] p-5 sm:p-8 space-y-6"
+                    onClick={(e) => e.stopPropagation()}
                   >
-                    <span className="hidden sm:inline">Close</span>
-                    <X className="h-4 w-4" />
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedArtifactForModal(null)}
+                      className="coastal-pill-outline py-1.5 px-3.5 text-[12px] font-medium min-h-[38px] absolute top-4 right-4 sm:top-5 sm:right-5 z-20 flex items-center gap-1.5 cursor-pointer"
+                      aria-label="Close artifact inspection"
+                      title="Close (or press Esc)"
+                    >
+                      <span className="hidden sm:inline">Close</span>
+                      <X className="h-4 w-4" />
+                    </button>
 
-                  {/* Modal Header */}
-                  <div className="border-b border-[#DEDBD1] pb-5 pr-20">
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium border bg-[#C4E0EB] text-[#082738] border-[#DEDBD1]">
-                        {(selectedArtifactForModal.stack ?? "CLOUD INFRASTRUCTURE").toUpperCase()}
-                      </span>
-                      <span className="font-mono text-[12px] text-[#082738]/65">
-                        Logged: {ts(selectedArtifactForModal.created_at)}
-                      </span>
+                    {/* Modal Header */}
+                    <div className="border-b border-[#DEDBD1] pb-5 pr-20">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="px-2.5 py-0.5 rounded-full font-mono text-[11px] font-medium border bg-[#C4E0EB] text-[#082738] border-[#DEDBD1]">
+                          {(selectedArtifactForModal.stack ?? "CLOUD INFRASTRUCTURE").toUpperCase()}
+                        </span>
+                        <span className="font-mono text-[12px] text-[#082738]/65">
+                          Logged: {ts(selectedArtifactForModal.created_at)}
+                        </span>
+                      </div>
+                      <h2 className="mt-2.5 font-editorial text-[24px] sm:text-[28px] leading-[1.15] tracking-tight text-[#082738]">
+                        {selectedArtifactForModal.gap || "Automated Infrastructure Verification"}
+                      </h2>
+                      <div className="mt-1 font-mono text-[12px] text-[#082738]/70">
+                        ID: {selectedArtifactForModal.id}
+                      </div>
                     </div>
-                    <h2 className="mt-2.5 font-editorial text-[24px] sm:text-[28px] leading-[1.15] tracking-tight text-[#082738]">
-                      {selectedArtifactForModal.gap || "Automated Infrastructure Verification"}
-                    </h2>
-                    <div className="mt-1 font-mono text-[12px] text-[#082738]/70">
-                      ID: {selectedArtifactForModal.id}
-                    </div>
+
+                    {/* Render Tabbed Console Card directly in Modal */}
+                    <ArtifactConsoleCard art={selectedArtifactForModal} isSingle={true} />
                   </div>
-
-                  {/* Render Tabbed Console Card directly in Modal */}
-                  <ArtifactConsoleCard
-                    art={selectedArtifactForModal}
-                    isSingle={true}
-                  />
-                </div>
-              </div>,
-              document.body
-            )}
+                </div>,
+                document.body,
+              )}
           </section>
         )}
       </div>

@@ -27,7 +27,7 @@ export const simulateBacktest = createServerFn({ method: "POST" })
       `SELECT id, company, regulation, summary, reconstructed_prompt, reconstructed_clauses, fallback 
        FROM public.backtest_cases 
        WHERE id = $1`,
-      [data.caseId]
+      [data.caseId],
     );
 
     if (!row) throw new Error("Unknown case");
@@ -62,15 +62,23 @@ ${JSON.stringify(clauseCtx)}`;
         temperature: 0.2,
       });
 
-      if (!content) return { ...bt.fallback };
+      if (!content)
+        throw new Error(
+          "Live AI backtest unavailable or invalid. No fixture result was substituted.",
+        );
 
       let parsed: unknown;
       try {
         parsed = JSON.parse(content);
       } catch {
-        return { ...bt.fallback };
+        throw new Error(
+          "Live AI backtest unavailable or invalid. No fixture result was substituted.",
+        );
       }
-      if (!parsed || typeof parsed !== "object") return { ...bt.fallback };
+      if (!parsed || typeof parsed !== "object")
+        throw new Error(
+          "Live AI backtest unavailable or invalid. No fixture result was substituted.",
+        );
       const severities: Severity[] = ["low", "medium", "high"];
       const rawArr = Array.isArray((parsed as { impacts?: unknown }).impacts)
         ? (parsed as { impacts: unknown[] }).impacts
@@ -86,7 +94,7 @@ ${JSON.stringify(clauseCtx)}`;
         if (!validIds.has(id) || !severities.includes(sev) || !fix) continue;
         impacts.push({ contract_id: id, severity: sev, suggested_amendment: fix });
       }
-      if (impacts.length === 0) return { ...bt.fallback };
+
       const summary =
         typeof (parsed as { summary?: unknown }).summary === "string"
           ? (parsed as { summary: string }).summary
@@ -94,6 +102,8 @@ ${JSON.stringify(clauseCtx)}`;
       return { impacts, summary, fallback: false };
     } catch (err) {
       console.error("[backtest] exception", err);
-      return { ...bt.fallback };
+      throw new Error(
+        "Live AI backtest unavailable or invalid. No fixture result was substituted.",
+      );
     }
   });

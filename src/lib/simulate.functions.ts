@@ -1,6 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireAuth } from "./auth-middleware";
-import { fallbackSimulation } from "./simulate-fallback";
 import type { SimulationResult, SimulateInput } from "./simulate-types";
 
 export const simulateImpact = createServerFn({ method: "POST" })
@@ -50,17 +49,16 @@ export const simulateImpact = createServerFn({ method: "POST" })
          LEFT JOIN public.clauses cl ON cl.contract_id = c.id
          WHERE c.org_id = $1
          GROUP BY c.id`,
-        [orgId]
+        [orgId],
       ),
-      query(
-        `SELECT id, jurisdiction, title, summary, obligations FROM public.regulations`
-      ),
+      query(`SELECT id, jurisdiction, title, summary, obligations FROM public.regulations`),
     ]);
 
     const contracts = contractRows ?? [];
     const validIds = new Set(contracts.map((c) => c.id));
 
-    if (contracts.length === 0) return { ...fallbackSimulation };
+    if (contracts.length === 0)
+      return { impacts: [], summary: "No contracts are available to analyze.", fallback: false };
 
     const contractContext = contracts.map((c) => ({
       id: c.id,
@@ -91,36 +89,30 @@ ${JSON.stringify(regRows ?? [])}
 CONTRACT PORTFOLIO:
 ${JSON.stringify(contractContext)}`;
 
-    let result: SimulationResult = { ...fallbackSimulation };
+    const content = await chatCompletion({
+      model: "gpt-4o",
+      messages: [
+        { role: "system", content: system },
+        { role: "user", content: user },
+      ],
+      response_format: { type: "json_object" },
+      temperature: 0.2,
+    });
+    if (!content) throw new Error("AI provider unavailable. No simulation was saved.");
+    let parsed: { impacts?: unknown[]; summary?: string };
     try {
-      const content = await chatCompletion({
-        model: "gpt-4o",
-        messages: [
-          { role: "system", content: system },
-          { role: "user", content: user },
-        ],
-        response_format: { type: "json_object" },
-        temperature: 0.2,
-      });
-
-      if (content) {
-        try {
-          const parsed = JSON.parse(content);
-          const impacts = coerceImpacts(parsed, validIds);
-          if (impacts && impacts.length > 0) {
-            const summary =
-              typeof (parsed as { summary?: unknown }).summary === "string"
-                ? (parsed as { summary: string }).summary
-                : undefined;
-            result = { impacts, summary, fallback: false };
-          }
-        } catch {
-          /* fallback */
-        }
-      }
-    } catch (err) {
-      console.error("[simulate] exception", err);
+      parsed = JSON.parse(content);
+    } catch {
+      throw new Error("AI returned invalid simulation JSON.");
     }
+    const impacts = coerceImpacts(parsed, validIds);
+    if (!impacts || impacts.length !== parsed.impacts?.length)
+      throw new Error("AI returned invalid contract references. No simulation was saved.");
+    const result: SimulationResult = {
+      impacts,
+      summary: typeof parsed.summary === "string" ? parsed.summary : undefined,
+      fallback: false,
+    };
 
     // Citation Verification Step: Extract and verify references without modifying original text
     try {
@@ -132,7 +124,7 @@ ${JSON.stringify(contractContext)}`;
           jurisdiction: r.jurisdiction,
           summary: r.summary,
           obligations: r.obligations,
-        })
+        }),
       );
       // Verify both input regulation text and AI-generated summary/amendments
       const combinedTextToVerify = [
@@ -154,13 +146,7 @@ ${JSON.stringify(contractContext)}`;
           `INSERT INTO public.simulation_runs (org_id, input_regulation_text, result_json, triggered_by, run_type)
            VALUES ($1, $2, $3::jsonb, $4, $5)
            RETURNING id`,
-          [
-            orgId,
-            data.regulationText,
-            JSON.stringify(result),
-            userId,
-            data.runType,
-          ]
+          [orgId, data.regulationText, JSON.stringify(result), userId, data.runType],
         );
         persistedRunId = insertRes?.[0]?.id;
       } catch (insertErr) {

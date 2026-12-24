@@ -46,7 +46,8 @@ export const Route = createFileRoute("/_authenticated/jobs")({
       { title: "Background Jobs & Queue — ClauseGraph" },
       {
         name: "description",
-        content: "Distributed job queue monitoring contract extractions, citation audits, and batch evaluations.",
+        content:
+          "Distributed job queue monitoring contract extractions, citation audits, and batch evaluations.",
       },
     ],
   }),
@@ -176,7 +177,7 @@ function BackgroundJobsPage() {
               ) : (
                 <Sparkles className="h-3.5 w-3.5" />
               )}
-              Trigger AI Batch Eval
+              Run offline benchmark
             </button>
           </div>
         </div>
@@ -188,7 +189,9 @@ function BackgroundJobsPage() {
               <span className="text-[12px] font-medium text-[#082738]">Queued</span>
               <Clock className="h-4 w-4 text-[#082738]/75" />
             </div>
-            <div className="mt-2 stat-number text-[24px] text-[#082738]">{metrics?.queuedCount ?? 0}</div>
+            <div className="mt-2 stat-number text-[24px] text-[#082738]">
+              {metrics?.queuedCount ?? 0}
+            </div>
           </div>
 
           <div className="rounded-[12px] border border-[#DEDBD1] bg-[#C4E0EB] p-4">
@@ -196,7 +199,9 @@ function BackgroundJobsPage() {
               <span className="text-[12px] font-medium text-[#082738]">Running</span>
               <Activity className="h-4 w-4 text-[#082738]/75" />
             </div>
-            <div className="mt-2 stat-number text-[24px] text-[#082738]">{metrics?.runningCount ?? 0}</div>
+            <div className="mt-2 stat-number text-[24px] text-[#082738]">
+              {metrics?.runningCount ?? 0}
+            </div>
           </div>
 
           <div className="coastal-card p-4">
@@ -204,7 +209,9 @@ function BackgroundJobsPage() {
               <span className="text-[12px] font-medium text-[#082738]/70">Retrying</span>
               <RotateCcw className="h-4 w-4 text-[#082738]/70" />
             </div>
-            <div className="mt-2 stat-number text-[24px] text-[#082738]">{metrics?.retryingCount ?? 0}</div>
+            <div className="mt-2 stat-number text-[24px] text-[#082738]">
+              {metrics?.retryingCount ?? 0}
+            </div>
           </div>
 
           <div className="rounded-[12px] border border-[#DEDBD1] bg-[#C7E3DE] p-4">
@@ -212,7 +219,9 @@ function BackgroundJobsPage() {
               <span className="text-[12px] font-medium text-[#082738]">Completed</span>
               <CheckCircle2 className="h-4 w-4 text-[#082738]" />
             </div>
-            <div className="mt-2 stat-number text-[24px] text-[#082738]">{metrics?.completedCount ?? 0}</div>
+            <div className="mt-2 stat-number text-[24px] text-[#082738]">
+              {metrics?.completedCount ?? 0}
+            </div>
           </div>
 
           <div className="on-navy rounded-[12px] border border-[#082738] bg-[#082738] p-4 text-[#FDF8EC]">
@@ -220,7 +229,9 @@ function BackgroundJobsPage() {
               <span className="text-[12px] font-medium text-[#FDF8EC]/85">Failed</span>
               <AlertCircle className="h-4 w-4 text-[#F4E5C3]" />
             </div>
-            <div className="mt-2 stat-number text-[24px] text-[#FDF8EC]">{metrics?.failedCount ?? 0}</div>
+            <div className="mt-2 stat-number text-[24px] text-[#FDF8EC]">
+              {metrics?.failedCount ?? 0}
+            </div>
           </div>
 
           <div className="coastal-card p-4">
@@ -254,13 +265,27 @@ function BackgroundJobsPage() {
                   <SelectValue placeholder="All Statuses" />
                 </SelectTrigger>
                 <SelectContent className="border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] text-[12px]">
-                  <SelectItem value="ALL" className="cursor-pointer focus:bg-[#F4E5C3]">All Statuses</SelectItem>
-                  <SelectItem value="QUEUED" className="cursor-pointer focus:bg-[#F4E5C3]">Queued</SelectItem>
-                  <SelectItem value="RUNNING" className="cursor-pointer focus:bg-[#F4E5C3]">Running</SelectItem>
-                  <SelectItem value="RETRYING" className="cursor-pointer focus:bg-[#F4E5C3]">Retrying</SelectItem>
-                  <SelectItem value="COMPLETED" className="cursor-pointer focus:bg-[#F4E5C3]">Completed</SelectItem>
-                  <SelectItem value="FAILED" className="cursor-pointer focus:bg-[#F4E5C3]">Failed</SelectItem>
-                  <SelectItem value="CANCELLED" className="cursor-pointer focus:bg-[#F4E5C3]">Cancelled</SelectItem>
+                  <SelectItem value="ALL" className="cursor-pointer focus:bg-[#F4E5C3]">
+                    All Statuses
+                  </SelectItem>
+                  <SelectItem value="QUEUED" className="cursor-pointer focus:bg-[#F4E5C3]">
+                    Queued
+                  </SelectItem>
+                  <SelectItem value="RUNNING" className="cursor-pointer focus:bg-[#F4E5C3]">
+                    Running
+                  </SelectItem>
+                  <SelectItem value="RETRYING" className="cursor-pointer focus:bg-[#F4E5C3]">
+                    Retrying
+                  </SelectItem>
+                  <SelectItem value="COMPLETED" className="cursor-pointer focus:bg-[#F4E5C3]">
+                    Completed
+                  </SelectItem>
+                  <SelectItem value="FAILED" className="cursor-pointer focus:bg-[#F4E5C3]">
+                    Failed
+                  </SelectItem>
+                  <SelectItem value="CANCELLED" className="cursor-pointer focus:bg-[#F4E5C3]">
+                    Cancelled
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -271,10 +296,24 @@ function BackgroundJobsPage() {
                   <SelectValue placeholder="All Job Types" />
                 </SelectTrigger>
                 <SelectContent className="border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738] text-[12px]">
-                  <SelectItem value="ALL" className="cursor-pointer focus:bg-[#F4E5C3]">All Job Types</SelectItem>
-                  <SelectItem value="CONTRACT_EXTRACTION" className="cursor-pointer focus:bg-[#F4E5C3]">Contract Extraction</SelectItem>
-                  <SelectItem value="CITATION_REVERIFY" className="cursor-pointer focus:bg-[#F4E5C3]">Citation Re-verify</SelectItem>
-                  <SelectItem value="BATCH_EVAL_RUN" className="cursor-pointer focus:bg-[#F4E5C3]">Batch Evaluation</SelectItem>
+                  <SelectItem value="ALL" className="cursor-pointer focus:bg-[#F4E5C3]">
+                    All Job Types
+                  </SelectItem>
+                  <SelectItem
+                    value="CONTRACT_EXTRACTION"
+                    className="cursor-pointer focus:bg-[#F4E5C3]"
+                  >
+                    Contract Extraction
+                  </SelectItem>
+                  <SelectItem
+                    value="CITATION_REVERIFY"
+                    className="cursor-pointer focus:bg-[#F4E5C3]"
+                  >
+                    Citation Re-verify
+                  </SelectItem>
+                  <SelectItem value="BATCH_EVAL_RUN" className="cursor-pointer focus:bg-[#F4E5C3]">
+                    Batch Evaluation
+                  </SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -304,15 +343,21 @@ function BackgroundJobsPage() {
                   <tr>
                     <td colSpan={6} className="py-14 text-center text-[#082738]/65">
                       <Loader2 className="mx-auto h-6 w-6 animate-spin text-[#082738]" />
-                      <span className="mt-2 block font-mono text-[12px]">Loading asynchronous queue...</span>
+                      <span className="mt-2 block font-mono text-[12px]">
+                        Loading asynchronous queue...
+                      </span>
                     </td>
                   </tr>
                 ) : jobs.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="py-14 text-center text-[#082738]/65">
                       <CheckCircle2 className="mx-auto h-8 w-8 text-[#082738]" />
-                      <span className="mt-2 font-editorial text-[18px] block text-[#082738]">Queue is clear</span>
-                      <span className="text-[12px] block mt-0.5">No background tasks match current search or filters.</span>
+                      <span className="mt-2 font-editorial text-[18px] block text-[#082738]">
+                        Queue is clear
+                      </span>
+                      <span className="text-[12px] block mt-0.5">
+                        No background tasks match current search or filters.
+                      </span>
                     </td>
                   </tr>
                 ) : (
@@ -342,15 +387,17 @@ function BackgroundJobsPage() {
                               j.status === "COMPLETED"
                                 ? "bg-[#C7E3DE] text-[#082738] border-[#DEDBD1]"
                                 : j.status === "RUNNING"
-                                ? "bg-[#C4E0EB] text-[#082738] border-[#DEDBD1]"
-                                : j.status === "RETRYING"
-                                ? "bg-[#EEEBE5] text-[#082738] border-[#DEDBD1]"
-                                : j.status === "FAILED"
-                                ? "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
-                                : "bg-[#F4E5C3] text-[#082738] border-[#DEDBD1]"
+                                  ? "bg-[#C4E0EB] text-[#082738] border-[#DEDBD1]"
+                                  : j.status === "RETRYING"
+                                    ? "bg-[#EEEBE5] text-[#082738] border-[#DEDBD1]"
+                                    : j.status === "FAILED"
+                                      ? "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
+                                      : "bg-[#F4E5C3] text-[#082738] border-[#DEDBD1]"
                             }`}
                           >
-                            {j.status === "RUNNING" && <Loader2 className="h-2.5 w-2.5 animate-spin" />}
+                            {j.status === "RUNNING" && (
+                              <Loader2 className="h-2.5 w-2.5 animate-spin" />
+                            )}
                             {j.status}
                           </span>
                         </td>
@@ -366,8 +413,8 @@ function BackgroundJobsPage() {
                                   j.status === "COMPLETED"
                                     ? "bg-[#082738]"
                                     : j.status === "FAILED"
-                                    ? "bg-[#082738]"
-                                    : "bg-[#082738]/65"
+                                      ? "bg-[#082738]"
+                                      : "bg-[#082738]/65"
                                 }`}
                                 style={{ width: `${j.progress}%` }}
                               />
@@ -380,10 +427,17 @@ function BackgroundJobsPage() {
                         </td>
 
                         <td className="px-4 py-4 whitespace-nowrap font-mono text-[12px] text-[#082738]/70">
-                          {new Date(j.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })}
+                          {new Date(j.created_at).toLocaleTimeString([], {
+                            hour: "2-digit",
+                            minute: "2-digit",
+                            second: "2-digit",
+                          })}
                         </td>
 
-                        <td className="px-5 py-4 whitespace-nowrap text-right" onClick={(e) => e.stopPropagation()}>
+                        <td
+                          className="px-5 py-4 whitespace-nowrap text-right"
+                          onClick={(e) => e.stopPropagation()}
+                        >
                           <div className="inline-flex items-center gap-2">
                             {j.status === "FAILED" || j.status === "CANCELLED" ? (
                               <button
@@ -480,144 +534,156 @@ function BackgroundJobsPage() {
         </div>
 
         {/* Full Details Modal */}
-        {selectedJob && typeof document !== "undefined" && createPortal(
-          <div
-            className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/55"
-            onClick={() => setSelectedJob(null)}
-            role="dialog"
-            aria-modal="true"
-          >
+        {selectedJob &&
+          typeof document !== "undefined" &&
+          createPortal(
             <div
-              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8 space-y-6"
-              onClick={(e) => e.stopPropagation()}
+              className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-[#082738]/55"
+              onClick={() => setSelectedJob(null)}
+              role="dialog"
+              aria-modal="true"
             >
-              <button
-                type="button"
-                onClick={() => setSelectedJob(null)}
-                className="coastal-pill-outline absolute top-5 right-5 z-20 px-3.5 py-1.5 text-[12px] font-medium min-h-[40px] inline-flex items-center gap-1.5 cursor-pointer"
-                aria-label="Close job details"
-                title="Close (or press Esc)"
+              <div
+                className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-[16px] border border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-8 space-y-6"
+                onClick={(e) => e.stopPropagation()}
               >
-                <span className="hidden sm:inline">Close</span>
-                <X className="h-4 w-4" />
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setSelectedJob(null)}
+                  className="coastal-pill-outline absolute top-5 right-5 z-20 px-3.5 py-1.5 text-[12px] font-medium min-h-[40px] inline-flex items-center gap-1.5 cursor-pointer"
+                  aria-label="Close job details"
+                  title="Close (or press Esc)"
+                >
+                  <span className="hidden sm:inline">Close</span>
+                  <X className="h-4 w-4" />
+                </button>
 
-              <div className="border-b border-[#DEDBD1] pb-5 pr-20">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span
-                    className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium border ${
-                      selectedJob.status === "COMPLETED"
-                        ? "bg-[#C7E3DE] text-[#082738] border-[#DEDBD1]"
-                        : selectedJob.status === "RUNNING"
-                        ? "bg-[#C4E0EB] text-[#082738] border-[#DEDBD1]"
-                        : selectedJob.status === "RETRYING"
-                        ? "bg-[#EEEBE5] text-[#082738] border-[#DEDBD1]"
-                        : selectedJob.status === "FAILED"
-                        ? "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
-                        : "bg-[#F4E5C3] text-[#082738] border-[#DEDBD1]"
-                    }`}
-                  >
-                    {selectedJob.status === "RUNNING" && <Loader2 className="h-2.5 w-2.5 animate-spin" />}
-                    {selectedJob.status}
-                  </span>
-                  <span className="font-mono text-[12px] font-semibold text-[#082738]">{selectedJob.job_type}</span>
-                </div>
-                <h2 className="mt-2 font-editorial text-[24px] text-[#082738]">
-                  Job execution inspector
-                </h2>
-                <div className="mt-1 font-mono text-[12px] text-[#082738]/65 break-all">
-                  ID: {selectedJob.id}
-                </div>
-              </div>
-
-              <div className="space-y-5 text-[13px]">
-                <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 space-y-2">
-                  <div className="flex items-center justify-between font-mono text-[12px]">
-                    <span className="text-[#082738]/70">Current stage:</span>
-                    <span className="font-semibold text-[#082738]">{selectedJob.progress_stage || "Queued in runner"}</span>
-                  </div>
-                  <div className="h-2.5 w-full rounded-full border border-[#DEDBD1] bg-[#FDF8EC] overflow-hidden">
-                    <div
-                      className={`h-full ${
+                <div className="border-b border-[#DEDBD1] pb-5 pr-20">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-medium border ${
                         selectedJob.status === "COMPLETED"
-                          ? "bg-[#082738]"
-                          : selectedJob.status === "FAILED"
-                          ? "bg-[#082738]"
-                          : "bg-[#082738]/65"
+                          ? "bg-[#C7E3DE] text-[#082738] border-[#DEDBD1]"
+                          : selectedJob.status === "RUNNING"
+                            ? "bg-[#C4E0EB] text-[#082738] border-[#DEDBD1]"
+                            : selectedJob.status === "RETRYING"
+                              ? "bg-[#EEEBE5] text-[#082738] border-[#DEDBD1]"
+                              : selectedJob.status === "FAILED"
+                                ? "on-navy bg-[#082738] text-[#FDF8EC] border-[#082738]"
+                                : "bg-[#F4E5C3] text-[#082738] border-[#DEDBD1]"
                       }`}
-                      style={{ width: `${selectedJob.progress}%` }}
-                    />
+                    >
+                      {selectedJob.status === "RUNNING" && (
+                        <Loader2 className="h-2.5 w-2.5 animate-spin" />
+                      )}
+                      {selectedJob.status}
+                    </span>
+                    <span className="font-mono text-[12px] font-semibold text-[#082738]">
+                      {selectedJob.job_type}
+                    </span>
                   </div>
-                  <div className="text-right font-mono text-[11px] font-medium text-[#082738]">
-                    {selectedJob.progress}% completed
+                  <h2 className="mt-2 font-editorial text-[24px] text-[#082738]">
+                    Job execution inspector
+                  </h2>
+                  <div className="mt-1 font-mono text-[12px] text-[#082738]/65 break-all">
+                    ID: {selectedJob.id}
                   </div>
                 </div>
 
-                {selectedJob.error_message && (
-                  <div className="rounded-[12px] border border-[#082738]/25 bg-[#F4E5C3] p-4 text-[#082738]">
-                    <div className="font-semibold text-[#082738] flex items-center gap-1.5 mb-2 text-[12px]">
-                      <AlertCircle className="h-4 w-4" />
-                      Execution error diagnostic
+                <div className="space-y-5 text-[13px]">
+                  <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4 space-y-2">
+                    <div className="flex items-center justify-between font-mono text-[12px]">
+                      <span className="text-[#082738]/70">Current stage:</span>
+                      <span className="font-semibold text-[#082738]">
+                        {selectedJob.progress_stage || "Queued in runner"}
+                      </span>
                     </div>
-                    <div className="font-mono text-[12px] whitespace-pre-wrap bg-[#FDF8EC] p-3 rounded-[8px] border border-[#DEDBD1]">
-                      {selectedJob.error_message}
+                    <div className="h-2.5 w-full rounded-full border border-[#DEDBD1] bg-[#FDF8EC] overflow-hidden">
+                      <div
+                        className={`h-full ${
+                          selectedJob.status === "COMPLETED"
+                            ? "bg-[#082738]"
+                            : selectedJob.status === "FAILED"
+                              ? "bg-[#082738]"
+                              : "bg-[#082738]/65"
+                        }`}
+                        style={{ width: `${selectedJob.progress}%` }}
+                      />
+                    </div>
+                    <div className="text-right font-mono text-[11px] font-medium text-[#082738]">
+                      {selectedJob.progress}% completed
                     </div>
                   </div>
-                )}
 
-                <div>
-                  <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#082738] mb-1.5">
-                    <Terminal className="h-3.5 w-3.5 text-[#082738]" />
-                    Invocation payload
-                  </div>
-                  <pre className="max-h-48 overflow-auto rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3.5 font-mono text-[12px] text-[#082738]">
-                    {JSON.stringify(selectedJob.payload, null, 2)}
-                  </pre>
-                </div>
+                  {selectedJob.error_message && (
+                    <div className="rounded-[12px] border border-[#082738]/25 bg-[#F4E5C3] p-4 text-[#082738]">
+                      <div className="font-semibold text-[#082738] flex items-center gap-1.5 mb-2 text-[12px]">
+                        <AlertCircle className="h-4 w-4" />
+                        Execution error diagnostic
+                      </div>
+                      <div className="font-mono text-[12px] whitespace-pre-wrap bg-[#FDF8EC] p-3 rounded-[8px] border border-[#DEDBD1]">
+                        {selectedJob.error_message}
+                      </div>
+                    </div>
+                  )}
 
-                {selectedJob.result && (
                   <div>
                     <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#082738] mb-1.5">
-                      <CheckCircle2 className="h-3.5 w-3.5 text-[#082738]" />
-                      Execution result output
+                      <Terminal className="h-3.5 w-3.5 text-[#082738]" />
+                      Invocation payload
                     </div>
-                    <pre className="max-h-56 overflow-auto rounded-[12px] border border-[#DEDBD1] bg-[#C7E3DE]/40 p-3.5 font-mono text-[12px] text-[#082738]">
-                      {JSON.stringify(selectedJob.result, null, 2)}
+                    <pre className="max-h-48 overflow-auto rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3.5 font-mono text-[12px] text-[#082738]">
+                      {JSON.stringify(selectedJob.payload, null, 2)}
                     </pre>
                   </div>
-                )}
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#DEDBD1] font-mono text-[12px]">
-                  <div className="rounded-[10px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3">
-                    <span className="text-[#082738]/65 block text-[11px]">Started</span>
-                    <span className="font-semibold text-[#082738]">
-                      {selectedJob.started_at ? new Date(selectedJob.started_at).toLocaleTimeString() : "—"}
-                    </span>
-                  </div>
-                  <div className="rounded-[10px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3">
-                    <span className="text-[#082738]/65 block text-[11px]">Finished</span>
-                    <span className="font-semibold text-[#082738]">
-                      {selectedJob.completed_at ? new Date(selectedJob.completed_at).toLocaleTimeString() : "—"}
-                    </span>
-                  </div>
-                  <div className="rounded-[10px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3">
-                    <span className="text-[#082738]/65 block text-[11px]">Locked By</span>
-                    <span className="font-semibold text-[#082738] truncate block">
-                      {selectedJob.locked_by || "—"}
-                    </span>
-                  </div>
-                  <div className="rounded-[10px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3">
-                    <span className="text-[#082738]/65 block text-[11px]">Retries</span>
-                    <span className="font-semibold text-[#082738]">
-                      {selectedJob.retry_count} / {selectedJob.max_retries}
-                    </span>
+                  {selectedJob.result != null && (
+                    <div>
+                      <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#082738] mb-1.5">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#082738]" />
+                        Execution result output
+                      </div>
+                      <pre className="max-h-56 overflow-auto rounded-[12px] border border-[#DEDBD1] bg-[#C7E3DE]/40 p-3.5 font-mono text-[12px] text-[#082738]">
+                        {JSON.stringify(selectedJob.result, null, 2)}
+                      </pre>
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-[#DEDBD1] font-mono text-[12px]">
+                    <div className="rounded-[10px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3">
+                      <span className="text-[#082738]/65 block text-[11px]">Started</span>
+                      <span className="font-semibold text-[#082738]">
+                        {selectedJob.started_at
+                          ? new Date(selectedJob.started_at).toLocaleTimeString()
+                          : "—"}
+                      </span>
+                    </div>
+                    <div className="rounded-[10px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3">
+                      <span className="text-[#082738]/65 block text-[11px]">Finished</span>
+                      <span className="font-semibold text-[#082738]">
+                        {selectedJob.completed_at
+                          ? new Date(selectedJob.completed_at).toLocaleTimeString()
+                          : "—"}
+                      </span>
+                    </div>
+                    <div className="rounded-[10px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3">
+                      <span className="text-[#082738]/65 block text-[11px]">Locked By</span>
+                      <span className="font-semibold text-[#082738] truncate block">
+                        {selectedJob.locked_by || "—"}
+                      </span>
+                    </div>
+                    <div className="rounded-[10px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-3">
+                      <span className="text-[#082738]/65 block text-[11px]">Retries</span>
+                      <span className="font-semibold text-[#082738]">
+                        {selectedJob.retry_count} / {selectedJob.max_retries}
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          </div>,
-          document.body
-        )}
+            </div>,
+            document.body,
+          )}
       </div>
     </AppShell>
   );

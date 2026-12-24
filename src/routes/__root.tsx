@@ -33,20 +33,19 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
   console.error(error);
   const router = useRouter();
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#FDF8EC] px-6 text-[#082738]">
       <div className="max-w-md rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-8 text-center">
-        <h1 className="font-editorial text-2xl text-[#082738]">
-          This page didn&apos;t load
-        </h1>
+        <h1 className="font-editorial text-2xl text-[#082738]">This page didn&apos;t load</h1>
         <p className="mt-2 text-base leading-6 text-[#082738]/75">
-          {error?.message || "Something went wrong on our end. You can try refreshing or head back home."}
+          {(error instanceof Error ? error.message : "Unexpected error") ||
+            "Something went wrong on our end. You can try refreshing or head back home."}
         </p>
-        {error?.stack && (
+        {import.meta.env.DEV && error instanceof Error && error.stack && (
           <div className="mt-4 max-h-48 overflow-auto rounded-2xl border border-[#DEDBD1] bg-[#EEEBE5] p-3 text-left font-mono text-xs text-[#082738]">
             {error.stack}
           </div>
@@ -79,9 +78,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "ClauseGraph — Legal Compliance Blast Radius" },
       { property: "og:title", content: "ClauseGraph — Legal Compliance Blast Radius" },
       { name: "twitter:title", content: "ClauseGraph — Legal Compliance Blast Radius" },
-      { name: "description", content: "Simulate the blast radius of proposed regulations across your contract portfolio. Purpose-built for compliance officers and general counsel." },
-      { property: "og:description", content: "Simulate the blast radius of proposed regulations across your contract portfolio. Purpose-built for compliance officers and general counsel." },
-      { name: "twitter:description", content: "Simulate the blast radius of proposed regulations across your contract portfolio. Purpose-built for compliance officers and general counsel." },
+      {
+        name: "description",
+        content:
+          "Simulate the blast radius of proposed regulations across your contract portfolio. Purpose-built for compliance officers and general counsel.",
+      },
+      {
+        property: "og:description",
+        content:
+          "Simulate the blast radius of proposed regulations across your contract portfolio. Purpose-built for compliance officers and general counsel.",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "Simulate the blast radius of proposed regulations across your contract portfolio. Purpose-built for compliance officers and general counsel.",
+      },
       { property: "og:image", content: "/og-cover.jpg" },
       { name: "twitter:image", content: "/og-cover.jpg" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -1,6 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
 import { requireAuth } from "./auth-middleware";
-import { fallbackActionPlan } from "./action-plan-fallback";
 import type { ActionPlan, ActionPlanInput } from "./action-plan-types";
 
 export const generateActionPlan = createServerFn({ method: "POST" })
@@ -65,21 +64,22 @@ ${JSON.stringify(data.impacts)}`;
         temperature: 0.3,
       });
 
-      if (!content) return { ...fallbackActionPlan };
+      if (!content) throw new Error("AI provider unavailable. No action plan was generated.");
 
       let parsed: unknown;
       try {
         parsed = JSON.parse(content);
       } catch {
-        return { ...fallbackActionPlan };
+        throw new Error("AI returned an invalid action plan. Please retry.");
       }
-      let finalPlan = plan ?? { ...fallbackActionPlan };
+      const finalPlan = coerceActionPlan(parsed);
+      if (!finalPlan) throw new Error("AI returned an incomplete action plan. Please retry.");
 
       // Verify citations in generated policy draft and amendments
       try {
         const { verifyCitations, mapDbRegulationToMetadata } = await import("./citation-verifier");
         const regRows = await query(
-          `SELECT id, jurisdiction, title, summary, obligations FROM public.regulations`
+          `SELECT id, jurisdiction, title, summary, obligations FROM public.regulations`,
         );
         const dbMetadata = (regRows ?? []).map((r: any) =>
           mapDbRegulationToMetadata({
@@ -88,7 +88,7 @@ ${JSON.stringify(data.impacts)}`;
             jurisdiction: r.jurisdiction,
             summary: r.summary,
             obligations: r.obligations,
-          })
+          }),
         );
         const textToAudit = [
           data.regulationText,
@@ -137,6 +137,6 @@ ${JSON.stringify(data.impacts)}`;
       return finalPlan;
     } catch (err) {
       console.error("[action-plan] exception", err);
-      return { ...fallbackActionPlan };
+      throw new Error(err instanceof Error ? err.message : "Action plan generation failed.");
     }
   });

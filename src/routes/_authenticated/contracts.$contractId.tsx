@@ -1,21 +1,14 @@
 import { useState } from "react";
 import { createFileRoute, Link, useRouter } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import {
-  ArrowLeft,
-  Layers,
-  Zap,
-  Copy,
-  Check,
-  FileText,
-  AlertCircle,
-} from "lucide-react";
+import { ArrowLeft, Layers, Zap, Copy, Check, FileText, AlertCircle } from "lucide-react";
 import { ClauseRow } from "@/components/clausegraph/ClauseRow";
 import { contractQuery, formatUSD } from "@/data/queries";
 
 export const Route = createFileRoute("/_authenticated/contracts/$contractId")({
   head: ({ loaderData }) => {
-    const data = loaderData as { name: string; counterparty: string; clauses: unknown[] } | undefined;
+    const data = loaderData as
+      { name: string; counterparty: string; clauses: unknown[] } | undefined;
     const name = data?.name ?? "Contract";
     const desc = data
       ? `${data.name} with ${data.counterparty}. ${data.clauses.length} clauses mapped to regulatory obligations.`
@@ -35,29 +28,22 @@ export const Route = createFileRoute("/_authenticated/contracts/$contractId")({
     context.queryClient.ensureQueryData(contractQuery(params.contractId)),
   component: ContractDetail,
   errorComponent: DetailError,
-  notFoundComponent: () => {
+  notFoundComponent: function DetailNotFound() {
     const { contractId } = Route.useParams();
     return (
       <div className="mx-auto max-w-md rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-8 text-center">
         <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#EEEBE5] text-[#082738]">
           <AlertCircle className="h-6 w-6" />
         </div>
-        <p className="mt-4 text-xs font-medium text-[#082738]/70">
-          Contract unavailable
-        </p>
+        <p className="mt-4 text-xs font-medium text-[#082738]/70">Contract unavailable</p>
         <p className="font-editorial mt-2 text-2xl text-[#082738]">
           This contract no longer exists in your workspace.
         </p>
         <p className="mt-2 text-sm leading-6 text-[#082738]/75">
           It may have been removed, or the sample corpus was re-seeded and this link is now stale.
         </p>
-        <p className="mt-3 font-mono text-xs text-[#082738]/60 break-all">
-          {contractId}
-        </p>
-        <Link
-          to="/contracts"
-          className="coastal-pill-outline mt-6"
-        >
+        <p className="mt-3 font-mono text-xs text-[#082738]/60 break-all">{contractId}</p>
+        <Link to="/contracts" className="coastal-pill-outline mt-6">
           Back to contracts portfolio
         </Link>
       </div>
@@ -77,26 +63,18 @@ function ContractDetail() {
   }
 
   // Count unique regulations cited across all clauses
-  const uniqueRegs = Array.from(
-    new Set(contract.clauses.flatMap((c) => c.linked_regs || []))
-  );
+  const uniqueRegs = Array.from(new Set(contract.clauses.flatMap((c) => c.linked_regs || [])));
 
   return (
     <div className="w-full max-w-[1080px] pb-12 space-y-7">
       {/* Top Navigation & Breadcrumbs */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link
-          to="/contracts"
-          className="coastal-pill-outline min-h-[44px] px-4 text-sm"
-        >
+        <Link to="/contracts" className="coastal-pill-outline min-h-[44px] px-4 text-sm">
           <ArrowLeft className="h-4 w-4" />
           <span>All contracts</span>
         </Link>
 
-        <Link
-          to="/simulate"
-          className="coastal-pill-btn min-h-[44px] px-5 text-sm"
-        >
+        <Link to="/simulate" className="coastal-pill-btn min-h-[44px] px-5 text-sm">
           <Zap className="h-4 w-4" />
           Simulate blast radius
         </Link>
@@ -112,11 +90,7 @@ function ContractDetail() {
               title="Click to copy full contract ID"
             >
               <span>ID: {contract.id}</span>
-              {idCopied ? (
-                <Check className="h-3.5 w-3.5" />
-              ) : (
-                <Copy className="h-3.5 w-3.5" />
-              )}
+              {idCopied ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
             </button>
           </div>
 
@@ -128,21 +102,15 @@ function ContractDetail() {
           </div>
         </div>
 
-        <h1 className="font-editorial text-3xl sm:text-4xl text-[#082738]">
-          {contract.name}
-        </h1>
+        <h1 className="font-editorial text-3xl sm:text-4xl text-[#082738]">{contract.name}</h1>
 
         <div className="mt-6 grid grid-cols-1 gap-4 border-t border-[#DEDBD1] pt-6 sm:grid-cols-3">
           <div className="flex items-center rounded-[20px] bg-[#EEEBE5]/60 p-4">
-            <div className="text-base font-medium text-[#082738]">
-              {contract.counterparty}
-            </div>
+            <div className="text-base font-medium text-[#082738]">{contract.counterparty}</div>
           </div>
 
           <div className="flex items-center rounded-[20px] bg-[#EEEBE5]/60 p-4">
-            <div className="stat-number !text-2xl">
-              {formatUSD(contract.value)}
-            </div>
+            <div className="stat-number !text-2xl">{formatUSD(contract.value)}</div>
           </div>
 
           <div className="flex items-center rounded-[20px] bg-[#EEEBE5]/60 p-4">
@@ -156,9 +124,7 @@ function ContractDetail() {
       {/* Clauses & Obligations Section */}
       <section>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <span className="text-sm font-medium text-[#082738]/75">
-            Contractual clauses
-          </span>
+          <span className="text-sm font-medium text-[#082738]/75">Contractual clauses</span>
         </div>
 
         <div className="flex flex-col gap-4">
@@ -171,21 +137,19 @@ function ContractDetail() {
   );
 }
 
-function DetailError({ error, reset }: { error: Error; reset: () => void }) {
+function DetailError({ error, reset }: { error: unknown; reset: () => void }) {
   const router = useRouter();
   return (
     <div className="mx-auto max-w-md rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-8 text-center">
       <div className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-[#F4E5C3] text-[#082738]">
         <AlertCircle className="h-6 w-6" />
       </div>
-      <p className="mt-4 text-xs font-medium text-[#082738]/70">
-        Couldn&apos;t load contract
-      </p>
+      <p className="mt-4 text-xs font-medium text-[#082738]/70">Couldn&apos;t load contract</p>
       <p className="font-editorial mt-2 text-2xl text-[#082738]">
         This agreement isn&apos;t responding right now.
       </p>
       <p className="mt-2 text-sm leading-6 text-[#082738]/75">
-        {error.message}
+        {error instanceof Error ? error.message : "Unexpected error"}
       </p>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         <button
@@ -197,14 +161,10 @@ function DetailError({ error, reset }: { error: Error; reset: () => void }) {
         >
           Retry
         </button>
-        <Link
-          to="/contracts"
-          className="coastal-pill-outline min-h-[44px] px-5 text-sm"
-        >
+        <Link to="/contracts" className="coastal-pill-outline min-h-[44px] px-5 text-sm">
           Back to list
         </Link>
       </div>
     </div>
   );
 }
-

@@ -2,12 +2,7 @@ import { useEffect, useState } from "react";
 import { createFileRoute, Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { z } from "zod";
 import { ArrowUpRight, Loader2 } from "lucide-react";
-import {
-  getToken,
-  signInWithPassword,
-  signUpWithPassword,
-  signInDemo,
-} from "@/lib/auth-client";
+import { getToken, signInWithPassword, signUpWithPassword, signInDemo } from "@/lib/auth-client";
 
 const searchSchema = z.object({
   redirect: z.string().optional(),
@@ -105,7 +100,9 @@ function AuthPage() {
         await signInWithPassword(email, password);
         navigate({ to: safeRedirect(search.redirect), replace: true });
       } else {
-        setNotice("If this workspace exists, an admin can update your password under settings.");
+        setNotice(
+          "Email password recovery is not configured. Contact your workspace administrator.",
+        );
       }
     } catch (err) {
       console.error("[Auth Error]", err);
@@ -219,14 +216,10 @@ function AuthPage() {
             )}
 
             {error && (
-              <p className="rounded-2xl bg-[#F4E5C3] px-4 py-3 text-sm text-[#082738]">
-                {error}
-              </p>
+              <p className="rounded-2xl bg-[#F4E5C3] px-4 py-3 text-sm text-[#082738]">{error}</p>
             )}
             {notice && (
-              <p className="rounded-2xl bg-[#C7E3DE] px-4 py-3 text-sm text-[#082738]">
-                {notice}
-              </p>
+              <p className="rounded-2xl bg-[#C7E3DE] px-4 py-3 text-sm text-[#082738]">{notice}</p>
             )}
 
             <button

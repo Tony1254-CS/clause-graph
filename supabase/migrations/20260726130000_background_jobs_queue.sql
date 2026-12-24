@@ -67,12 +67,14 @@ CREATE INDEX IF NOT EXISTS idx_background_jobs_org_listing
 -- Enable RLS
 ALTER TABLE public.background_jobs ENABLE ROW LEVEL SECURITY;
 
+DROP POLICY IF EXISTS background_jobs_org_read ON public.background_jobs;
 CREATE POLICY background_jobs_org_read ON public.background_jobs
   FOR SELECT
   USING (org_id IN (
     SELECT org_id FROM public.profiles WHERE id = auth.uid()
   ));
 
+DROP POLICY IF EXISTS background_jobs_org_insert ON public.background_jobs;
 CREATE POLICY background_jobs_org_insert ON public.background_jobs
   FOR INSERT
   WITH CHECK (org_id IN (

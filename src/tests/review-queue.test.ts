@@ -1,3 +1,5 @@
+import { after } from "node:test";
+import { getPool } from "../lib/db.server";
 import test from "node:test";
 import assert from "node:assert/strict";
 
@@ -15,7 +17,7 @@ import { query } from "../lib/db.server.js";
 // Helper to acquire a valid org_id and user_id for test execution
 async function getTestFixtures() {
   const users = await query<{ id: string; org_id: string }>(
-    `SELECT u.id, p.org_id FROM auth.users u JOIN public.profiles p ON p.id = u.id LIMIT 2`
+    `SELECT u.id, p.org_id FROM auth.users u JOIN public.profiles p ON p.id = u.id LIMIT 2`,
   );
   if (!users || users.length === 0) {
     throw new Error("No test users found in database");
@@ -103,7 +105,11 @@ test("Review Tasks: creation, assignment, claiming, and audit history", async ()
 
   assert.equal(approved.status, "APPROVED");
   assert.ok(approved.completedAt, "Terminal task must set completedAt timestamp");
-  assert.equal(approved.decisionHistory?.length, 2, "Decision audit trail must record both decisions");
+  assert.equal(
+    approved.decisionHistory?.length,
+    2,
+    "Decision audit trail must record both decisions",
+  );
 });
 
 test("Review Tasks: Deduplication prevents redundant active tasks for identical source trigger", async () => {
@@ -133,7 +139,11 @@ test("Review Tasks: Deduplication prevents redundant active tasks for identical 
     createdBy: reviewer1,
   });
 
-  assert.equal(task1?.id, task2?.id, "Must return existing active task instead of creating a duplicate");
+  assert.equal(
+    task1?.id,
+    task2?.id,
+    "Must return existing active task instead of creating a duplicate",
+  );
 });
 
 test("Review Security: Prevents decision without substantive reason and prevents invalid transitions", async () => {
@@ -153,18 +163,15 @@ test("Review Security: Prevents decision without substantive reason and prevents
   assert.ok(task);
 
   // Reject decision with empty reason
-  await assert.rejects(
-    async () => {
-      await submitReviewDecision({
-        taskId: task!.id,
-        orgId,
-        reviewerId: reviewer1,
-        action: "REJECT",
-        reason: "   ",
-      });
-    },
-    /substantive reason/i
-  );
+  await assert.rejects(async () => {
+    await submitReviewDecision({
+      taskId: task!.id,
+      orgId,
+      reviewerId: reviewer1,
+      action: "REJECT",
+      reason: "   ",
+    });
+  }, /substantive reason/i);
 
   // Approve task
   const approved = await submitReviewDecision({
@@ -177,18 +184,15 @@ test("Review Security: Prevents decision without substantive reason and prevents
   assert.equal(approved.status, "APPROVED");
 
   // Attempt invalid transition on terminal task
-  await assert.rejects(
-    async () => {
-      await submitReviewDecision({
-        taskId: task!.id,
-        orgId,
-        reviewerId: reviewer1,
-        action: "REJECT",
-        reason: "Attempting to reject an already approved task.",
-      });
-    },
-    /Invalid status transition/i
-  );
+  await assert.rejects(async () => {
+    await submitReviewDecision({
+      taskId: task!.id,
+      orgId,
+      reviewerId: reviewer1,
+      action: "REJECT",
+      reason: "Attempting to reject an already approved task.",
+    });
+  }, /Invalid status transition/i);
 });
 
 test("Review Queue Stats: Computes pending, in_review, and high risk metrics", async () => {
@@ -201,3 +205,5 @@ test("Review Queue Stats: Computes pending, in_review, and high risk metrics", a
   assert.equal(typeof stats.totalRejected, "number");
   assert.equal(typeof stats.highRiskCount, "number");
 });
+
+after(async () => getPool().end());

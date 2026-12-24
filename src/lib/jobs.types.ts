@@ -2,13 +2,7 @@
  * Canonical Types for ClauseGraph Background Job Queue
  */
 
-export type JobStatus =
-  | "QUEUED"
-  | "RUNNING"
-  | "RETRYING"
-  | "COMPLETED"
-  | "FAILED"
-  | "CANCELLED";
+export type JobStatus = "QUEUED" | "RUNNING" | "RETRYING" | "COMPLETED" | "FAILED" | "CANCELLED";
 
 export type JobType =
   | "CONTRACT_EXTRACTION"
@@ -20,7 +14,10 @@ export type JobType =
 
 export type JobPriority = "low" | "normal" | "high" | "critical";
 
-export interface JobRecord<TPayload = unknown, TResult = unknown> {
+export type JsonValue =
+  string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
+
+export interface JobRecord<TPayload = JsonValue, TResult = JsonValue> {
   id: string;
   org_id: string;
   created_by?: string | null;
@@ -85,5 +82,5 @@ export interface JobHandlerContext {
 
 export type JobHandler<TPayload = any, TResult = any> = (
   payload: TPayload,
-  ctx: JobHandlerContext
+  ctx: JobHandlerContext,
 ) => Promise<TResult>;

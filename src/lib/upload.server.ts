@@ -1,9 +1,9 @@
+import { validateExtractedClauses } from "./extraction-validation";
 import { query, queryOne, transaction } from "./db.server";
 import { chatCompletion } from "./ai.server";
 
-type ExtractedClause = { text: string; linked_regs: string[] };
-
 const SYSTEM = `You are a contracts analyst. Given a contract's raw text and a regulatory ontology, do TWO things:
+Copy clause text VERBATIM from the source, without paraphrasing or adding text.
 1. Segment the contract into distinct clauses (numbered sections, obligations, definitions — merge tiny fragments; typical contract yields 5-20 clauses).
 2. For each clause, list the IDs of any regulations in the ontology it plausibly cites or is governed by (linked_regs). Only include IDs that exist in the ontology. Empty array is fine.
 
@@ -41,25 +41,19 @@ export async function runContractExtraction(contractId: string, rawText: string)
     });
 
     if (!content) throw new Error("AI extraction returned empty response");
-    const parsed = JSON.parse(content) as { clauses?: ExtractedClause[] };
+    const parsed = JSON.parse(content) as unknown;
     const validRegIds = new Set(ontology.map((r) => r.id));
-    const clauses: ExtractedClause[] = (parsed.clauses ?? [])
-      .filter((c) => c && typeof c.text === "string" && c.text.trim().length > 0)
-      .map((c) => ({
-        text: c.text.trim(),
-        linked_regs: (c.linked_regs ?? []).filter((id) => validRegIds.has(id)),
-      }));
-
-    if (clauses.length === 0) throw new Error("No clauses extracted");
+    const clauses = validateExtractedClauses(parsed, rawText, validRegIds);
 
     // Insert extracted clauses in a transaction
     await transaction(async (client) => {
+      await client.query("DELETE FROM public.clauses WHERE contract_id=$1", [contractId]);
       for (let idx = 0; idx < clauses.length; idx++) {
         const c = clauses[idx];
         await client.query(
           `INSERT INTO public.clauses (contract_id, text, linked_regs, position, confidence)
-           VALUES ($1, $2, $3, $4, 0.9)`,
-          [contractId, c.text, c.linked_regs, idx]
+           VALUES ($1, $2, $3, $4, NULL)`,
+          [contractId, c.text, c.linked_regs, idx],
         );
       }
 
@@ -67,7 +61,7 @@ export async function runContractExtraction(contractId: string, rawText: string)
         `UPDATE public.contracts 
          SET extraction_status = 'complete', extraction_error = null 
          WHERE id = $1`,
-        [contractId]
+        [contractId],
       );
     });
   } catch (err) {
@@ -77,7 +71,7 @@ export async function runContractExtraction(contractId: string, rawText: string)
       `UPDATE public.contracts 
        SET extraction_status = 'failed', extraction_error = $1 
        WHERE id = $2`,
-      [msg.slice(0, 500), contractId]
+      [msg.slice(0, 500), contractId],
     );
   }
 }

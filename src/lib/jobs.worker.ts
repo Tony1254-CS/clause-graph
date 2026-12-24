@@ -1,3 +1,4 @@
+import { validateExtractedClauses } from "./extraction-validation";
 /**
  * Background Job Worker Registry & Execution Engine
  *
@@ -21,7 +22,9 @@ const HANDLERS: Partial<Record<JobType, JobHandler>> = {
   // ── 1. CONTRACT_EXTRACTION ──────────────────────────────────────────
   CONTRACT_EXTRACTION: async (payload: { contractId: string; rawText: string }, ctx) => {
     if (!payload?.contractId || !payload?.rawText) {
-      throw new PermanentJobError("Invalid contract extraction payload: contractId and rawText required");
+      throw new PermanentJobError(
+        "Invalid contract extraction payload: contractId and rawText required",
+      );
     }
 
     await ctx.updateProgress(15, "Loading regulatory ontology");
@@ -44,7 +47,7 @@ const HANDLERS: Partial<Record<JobType, JobHandler>> = {
 
     await ctx.updateProgress(35, "Segmenting clauses via AI engine");
 
-    const systemPrompt = `You are a contracts analyst. Given a contract's raw text and a regulatory ontology, do TWO things:
+    const systemPrompt = `You are a contracts analyst. Copy every clause VERBATIM from the source; never paraphrase or add text. Given a contract's raw text and a regulatory ontology, do TWO things:
 1. Segment the contract into distinct clauses (numbered sections, obligations, definitions — merge tiny fragments; typical contract yields 5-20 clauses).
 2. For each clause, list the IDs of any regulations in the ontology it plausibly cites or is governed by (linked_regs). Only include IDs that exist in the ontology. Empty array is fine.
 
@@ -79,28 +82,32 @@ Return STRICT JSON only:
     }
 
     const validRegIds = new Set(ontology.map((r) => r.id));
-    const clauses = (parsed.clauses ?? [])
-      .filter((c) => c && typeof c.text === "string" && c.text.trim().length > 0)
-      .map((c) => ({
-        text: c.text.trim(),
-        linked_regs: (c.linked_regs ?? []).filter((id) => validRegIds.has(id)),
-      }));
-
-    if (clauses.length === 0) {
-      throw new PermanentJobError("No legal clauses could be extracted from contract text");
-    }
+    const clauses = validateExtractedClauses(parsed, payload.rawText, validRegIds);
 
     // Persist extracted clauses and mark complete
     await transaction(async (client) => {
+      const state = await client.query(
+        "SELECT status FROM public.background_jobs WHERE id=$1 FOR UPDATE",
+        [ctx.jobId],
+      );
+      if (state.rows[0]?.status !== "RUNNING")
+        throw new PermanentJobError("Extraction job is no longer running.");
+      const owned = await client.query(
+        "SELECT id FROM public.contracts WHERE id=$1 AND org_id=$2 FOR UPDATE",
+        [payload.contractId, ctx.orgId],
+      );
+      if (!owned.rowCount) throw new PermanentJobError("Contract not found in this workspace.");
       // Clear any prior extraction attempts
-      await client.query(`DELETE FROM public.clauses WHERE contract_id = $1::uuid`, [payload.contractId]);
+      await client.query(`DELETE FROM public.clauses WHERE contract_id = $1::uuid`, [
+        payload.contractId,
+      ]);
 
       for (let idx = 0; idx < clauses.length; idx++) {
         const c = clauses[idx];
         await client.query(
           `INSERT INTO public.clauses (contract_id, text, linked_regs, position, confidence)
-           VALUES ($1::uuid, $2, $3, $4, 0.95)`,
-          [payload.contractId, c.text, c.linked_regs, idx]
+           VALUES ($1::uuid, $2, $3, $4, NULL)`,
+          [payload.contractId, c.text, c.linked_regs, idx],
         );
       }
 
@@ -108,7 +115,7 @@ Return STRICT JSON only:
         `UPDATE public.contracts 
          SET extraction_status = 'complete', extraction_error = null 
          WHERE id = $1::uuid`,
-        [payload.contractId]
+        [payload.contractId],
       );
     });
 
@@ -122,7 +129,9 @@ Return STRICT JSON only:
     const { query } = await import("./db.server");
     const { verifyCitations, mapDbRegulationToMetadata } = await import("./citation-verifier");
 
-    const regRows = await query(`SELECT id, jurisdiction, title, summary, obligations FROM public.regulations`);
+    const regRows = await query(
+      `SELECT id, jurisdiction, title, summary, obligations FROM public.regulations`,
+    );
     const dbMetadata = (regRows ?? []).map((r: any) =>
       mapDbRegulationToMetadata({
         id: r.id,
@@ -130,7 +139,7 @@ Return STRICT JSON only:
         jurisdiction: r.jurisdiction,
         summary: r.summary,
         obligations: r.obligations,
-      })
+      }),
     );
 
     let whereClause = "WHERE c.org_id = $1::uuid";
@@ -145,7 +154,7 @@ Return STRICT JSON only:
        FROM public.clauses cl
        JOIN public.contracts c ON c.id = cl.contract_id
        ${whereClause}`,
-      params
+      params,
     );
 
     await ctx.updateProgress(50, `Auditing citations across ${clauses?.length ?? 0} clauses`);
@@ -182,6 +191,7 @@ Return STRICT JSON only:
 
     await ctx.updateProgress(100, "Evaluation complete");
     return {
+      mode: payload?.mode ?? "offline",
       passRate: report.summary.pass_rate,
       totalTestCases: report.summary.total_test_cases,
       passedTestCases: report.summary.passed_test_cases,
@@ -207,7 +217,10 @@ Return STRICT JSON only:
   },
 
   // ── 5. SYSTEM_BACKUP_RUN ───────────────────────────────────────────
-  SYSTEM_BACKUP_RUN: async (payload: { orgId: string; runRestoreTest?: boolean; createdBy?: string }, ctx) => {
+  SYSTEM_BACKUP_RUN: async (
+    payload: { orgId: string; runRestoreTest?: boolean; createdBy?: string },
+    ctx,
+  ) => {
     if (!payload?.orgId) {
       throw new PermanentJobError("Invalid backup run payload: orgId required");
     }
@@ -243,7 +256,7 @@ export async function processJob(job: JobRecord): Promise<void> {
     await failJob(
       job.id,
       new PermanentJobError(`No registered handler for job type: ${job.job_type}`),
-      true
+      true,
     );
     return;
   }
@@ -269,7 +282,7 @@ export async function processJob(job: JobRecord): Promise<void> {
  */
 export async function runWorkerIteration(
   workerId = `worker-${process.pid}`,
-  batchSize = 2
+  batchSize = 2,
 ): Promise<number> {
   const jobs = await acquireNextJobs(workerId, batchSize);
   if (jobs.length === 0) return 0;
@@ -284,7 +297,7 @@ export async function runWorkerIteration(
  */
 export async function startWorkerDaemon(
   workerId = `worker-${process.pid}-${Date.now().toString(36)}`,
-  pollIntervalMs = 2000
+  pollIntervalMs = 2000,
 ): Promise<() => void> {
   let isRunning = true;
   console.log(`[Worker] Started background worker ${workerId} (interval: ${pollIntervalMs}ms)`);

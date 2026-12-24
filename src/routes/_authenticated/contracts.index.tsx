@@ -147,23 +147,17 @@ function ContractsIndex() {
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#082738]/70">
-              Total portfolio value
-            </span>
+            <span className="text-xs font-medium text-[#082738]/70">Total portfolio value</span>
             <div className="grid h-9 w-9 place-items-center rounded-full bg-[#C7E3DE] text-[#082738]">
               <DollarSign className="h-4 w-4" />
             </div>
           </div>
-          <div className="stat-number mt-3 !text-2xl">
-            {formatUSD(totalNotional)}
-          </div>
+          <div className="stat-number mt-3 !text-2xl">{formatUSD(totalNotional)}</div>
         </div>
 
         <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#082738]/70">
-              Instruments indexed
-            </span>
+            <span className="text-xs font-medium text-[#082738]/70">Instruments indexed</span>
             <div className="grid h-9 w-9 place-items-center rounded-full bg-[#F4E5C3] text-[#082738]">
               <FileText className="h-4 w-4" />
             </div>
@@ -176,31 +170,24 @@ function ContractsIndex() {
 
         <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#082738]/70">
-              Indexed obligations
-            </span>
+            <span className="text-xs font-medium text-[#082738]/70">Indexed obligations</span>
             <div className="grid h-9 w-9 place-items-center rounded-full bg-[#BDE1F5] text-[#082738]">
               <Layers className="h-4 w-4" />
             </div>
           </div>
           <div className="stat-number mt-3 !text-2xl">
-            {totalClauses}{" "}
-            <span className="text-sm font-normal text-[#082738]/70">clauses</span>
+            {totalClauses} <span className="text-sm font-normal text-[#082738]/70">clauses</span>
           </div>
         </div>
 
         <div className="rounded-[24px] border border-[#DEDBD1] bg-[#FDF8EC] p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-[#082738]/70">
-              Average instrument
-            </span>
+            <span className="text-xs font-medium text-[#082738]/70">Average instrument</span>
             <div className="grid h-9 w-9 place-items-center rounded-full bg-[#C4E0EB] text-[#082738]">
               <Scale className="h-4 w-4" />
             </div>
           </div>
-          <div className="stat-number mt-3 !text-2xl">
-            {formatUSD(avgNotional)}
-          </div>
+          <div className="stat-number mt-3 !text-2xl">{formatUSD(avgNotional)}</div>
         </div>
       </section>
 
@@ -322,9 +309,7 @@ function ContractsIndex() {
           <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#C7E3DE] text-[#082738]">
             <FileText className="h-7 w-7" />
           </div>
-          <p className="mt-4 text-xs font-medium text-[#082738]/70">
-            Portfolio empty
-          </p>
+          <p className="mt-4 text-xs font-medium text-[#082738]/70">Portfolio empty</p>
           <h2 className="font-editorial mt-2 text-2xl sm:text-3xl text-[#082738]">
             No contracts in your workspace yet.
           </h2>
@@ -349,7 +334,8 @@ function ContractsIndex() {
             No matching contracts found
           </h3>
           <p className="mt-2 text-sm text-[#082738]/75">
-            No instruments matched &ldquo;{searchQuery || filterTab}&rdquo;. Try adjusting your filters or search keywords.
+            No instruments matched &ldquo;{searchQuery || filterTab}&rdquo;. Try adjusting your
+            filters or search keywords.
           </p>
           <button
             onClick={() => {
@@ -394,7 +380,11 @@ function ContractsIndex() {
                         id: c.id,
                         title: c.name,
                         content: `Contract '${c.name}' with ${c.counterparty}. Value: ${formatUSD(c.value)}. Clauses: ${c.clauses.length}. Applicable statutes: ${uniqueRegs.join(", ") || "None"}.`,
-                        metadata: { contract_id: c.id, counterparty: c.counterparty, value: c.value },
+                        metadata: {
+                          contract_id: c.id,
+                          counterparty: c.counterparty,
+                          value: c.value,
+                        },
                       })}
                       className="group transition-colors hover:bg-[#EEEBE5]/40"
                     >
@@ -469,17 +459,17 @@ function ContractsIndex() {
   );
 }
 
-function ContractsError({ error, reset }: { error: Error; reset: () => void }) {
+function ContractsError({ error, reset }: { error: unknown; reset: () => void }) {
   const router = useRouter();
   return (
     <div className="mx-auto max-w-md rounded-[32px] border border-[#DEDBD1] bg-[#FDF8EC] p-8 text-center">
-      <p className="text-xs font-medium text-[#082738]/70">
-        Error loading contracts
-      </p>
+      <p className="text-xs font-medium text-[#082738]/70">Error loading contracts</p>
       <p className="font-editorial mt-2 text-2xl text-[#082738]">
         Something got in the way of reading the portfolio.
       </p>
-      <p className="mt-2 text-sm leading-6 text-[#082738]/75">{error.message}</p>
+      <p className="mt-2 text-sm leading-6 text-[#082738]/75">
+        {error instanceof Error ? error.message : "Unexpected error"}
+      </p>
       <button
         onClick={() => {
           router.invalidate();

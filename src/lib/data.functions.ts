@@ -22,7 +22,7 @@ export const getContractsFn = createServerFn({ method: "GET" })
        WHERE c.org_id = $1
        GROUP BY c.id
        ORDER BY c.created_at ASC`,
-      [context.orgId]
+      [context.orgId],
     );
     return rows;
   });
@@ -39,24 +39,7 @@ export const getContractByIdFn = createServerFn({ method: "GET" })
     const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     let targetContractId = data.id;
 
-    // If input is not a UUID (e.g. legacy demo IDs like CTR-003 or SC-003), resolve to matching sample contract
-    if (!uuidRegex.test(targetContractId)) {
-      const numMatch = targetContractId.match(/\d+/);
-      const position = numMatch ? Math.max(0, parseInt(numMatch[0], 10) - 1) : 0;
-      const matched = await queryOne<{ id: string }>(
-        `SELECT c.id 
-         FROM public.contracts c
-         WHERE c.org_id = $1
-         ORDER BY c.created_at ASC
-         OFFSET $2 LIMIT 1`,
-        [context.orgId, position]
-      );
-      if (matched?.id) {
-        targetContractId = matched.id;
-      } else {
-        return null;
-      }
-    }
+    if (!uuidRegex.test(targetContractId)) return null;
 
     const row = await queryOne(
       `SELECT 
@@ -72,23 +55,22 @@ export const getContractByIdFn = createServerFn({ method: "GET" })
        LEFT JOIN public.clauses cl ON cl.contract_id = c.id
        WHERE c.id = $1 AND c.org_id = $2
        GROUP BY c.id`,
-      [targetContractId, context.orgId]
+      [targetContractId, context.orgId],
     );
     return row;
   });
 
 // ── Regulations ───────────────────────────────────────────────────────────
 
-export const getRegulationsFn = createServerFn({ method: "GET" })
-  .handler(async () => {
-    const { query } = await import("./db.server");
-    const rows = await query(
-      `SELECT id, jurisdiction, title, summary, obligations 
+export const getRegulationsFn = createServerFn({ method: "GET" }).handler(async () => {
+  const { query } = await import("./db.server");
+  const rows = await query(
+    `SELECT id, jurisdiction, title, summary, obligations
        FROM public.regulations 
-       ORDER BY id ASC`
-    );
-    return rows;
-  });
+       ORDER BY id ASC`,
+  );
+  return rows;
+});
 
 export const getRegulationByIdFn = createServerFn({ method: "GET" })
   .validator((input: { id: string }) => {
@@ -102,7 +84,7 @@ export const getRegulationByIdFn = createServerFn({ method: "GET" })
       `SELECT id, jurisdiction, title, summary, obligations 
        FROM public.regulations 
        WHERE id = $1`,
-      [data.id]
+      [data.id],
     );
     return row;
   });
@@ -127,23 +109,22 @@ export const getProfileFn = createServerFn({ method: "GET" })
        FROM public.profiles p
        LEFT JOIN public.organizations o ON o.id = p.org_id
        WHERE p.id = $1`,
-      [context.userId]
+      [context.userId],
     );
     return row;
   });
 
 // ── Backtest Cases ────────────────────────────────────────────────────────
 
-export const getBacktestCasesFn = createServerFn({ method: "GET" })
-  .handler(async () => {
-    const { query } = await import("./db.server");
-    const rows = await query(
-      `SELECT id, company, fine_usd, case_date, regulation, summary, source, reconstructed_prompt, reconstructed_clauses, fallback, position
+export const getBacktestCasesFn = createServerFn({ method: "GET" }).handler(async () => {
+  const { query } = await import("./db.server");
+  const rows = await query(
+    `SELECT id, company, fine_usd, case_date, regulation, summary, source, reconstructed_prompt, reconstructed_clauses, fallback, position
        FROM public.backtest_cases
-       ORDER BY position ASC`
-    );
-    return rows;
-  });
+       ORDER BY position ASC`,
+  );
+  return rows;
+});
 
 // ── Simulation Runs ───────────────────────────────────────────────────────
 
@@ -157,7 +138,7 @@ export const getSimulationRunsFn = createServerFn({ method: "GET" })
        WHERE org_id = $1
        ORDER BY created_at DESC
        LIMIT 50`,
-      [context.orgId]
+      [context.orgId],
     );
     return rows;
   });
@@ -174,7 +155,7 @@ export const getComplianceArtifactsFn = createServerFn({ method: "GET" })
        WHERE org_id = $1
        ORDER BY created_at DESC
        LIMIT 50`,
-      [context.orgId]
+      [context.orgId],
     );
     return rows;
   });
@@ -196,7 +177,7 @@ export const getTeamMembersFn = createServerFn({ method: "GET" })
        LEFT JOIN public.user_roles r ON r.user_id = p.id AND r.org_id = p.org_id
        WHERE p.org_id = $1
        ORDER BY p.created_at ASC`,
-      [context.orgId]
+      [context.orgId],
     );
     return rows.map((r) => ({
       ...r,
@@ -210,7 +191,7 @@ export const getMyRoleFn = createServerFn({ method: "GET" })
     const { queryOne } = await import("./db.server");
     const row = await queryOne<{ role: "admin" | "member" }>(
       `SELECT role FROM public.user_roles WHERE user_id = $1 AND org_id = $2 LIMIT 1`,
-      [context.userId, context.orgId]
+      [context.userId, context.orgId],
     );
     return row?.role ?? null;
   });

@@ -19,7 +19,7 @@ import { query } from "../lib/db.server.js";
 
 async function getTestOrg() {
   const users = await query<{ id: string; org_id: string }>(
-    `SELECT u.id, p.org_id FROM auth.users u JOIN public.profiles p ON p.id = u.id LIMIT 1`
+    `SELECT u.id, p.org_id FROM auth.users u JOIN public.profiles p ON p.id = u.id LIMIT 1`,
   );
   if (!users || users.length === 0) {
     throw new Error("No test users found in database");
@@ -55,7 +55,11 @@ test("Background Jobs: Enqueue and idempotency deduplication", async () => {
     idempotencyKey,
   });
 
-  assert.equal(job1.id, job2.id, "Must return existing active job record for duplicate idempotency key");
+  assert.equal(
+    job1.id,
+    job2.id,
+    "Must return existing active job record for duplicate idempotency key",
+  );
 });
 
 test("Background Jobs: Worker acquisition with SKIP LOCKED and progress tracking", async () => {

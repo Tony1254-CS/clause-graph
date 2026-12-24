@@ -3,17 +3,17 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
-import { 
-  Zap, 
-  AlertTriangle, 
-  Loader2, 
-  LayoutList, 
-  LayoutGrid, 
-  ShieldAlert, 
-  Layers, 
-  DollarSign, 
-  ArrowRight, 
-  CheckCircle2, 
+import {
+  Zap,
+  AlertTriangle,
+  Loader2,
+  LayoutList,
+  LayoutGrid,
+  ShieldAlert,
+  Layers,
+  DollarSign,
+  ArrowRight,
+  CheckCircle2,
   ExternalLink,
   RotateCcw,
   Network,
@@ -62,8 +62,8 @@ export const Route = createFileRoute("/_authenticated/simulate")({
       search.tab === "supply-chain"
         ? "supply-chain"
         : search.tab === "what-if"
-        ? "what-if"
-        : "portfolio",
+          ? "what-if"
+          : "portfolio",
   }),
   head: () => ({
     meta: [
@@ -192,8 +192,8 @@ function SimulatePage() {
     search.tab === "supply-chain"
       ? "supply-chain"
       : search.tab === "what-if"
-      ? "what-if"
-      : "portfolio"
+        ? "what-if"
+        : "portfolio",
   );
 
   const [text, setText] = useState("");
@@ -250,13 +250,7 @@ function SimulatePage() {
     return (contractId: string) => {
       const direct = contractsById.get(contractId) || contractsById.get(contractId.toLowerCase());
       if (direct) return direct;
-      const numMatch = contractId.match(/\d+/);
-      if (numMatch && contracts.length > 0) {
-        const num = parseInt(numMatch[0], 10);
-        const idx = Math.max(0, Math.min(contracts.length - 1, num - 1));
-        return contracts[idx];
-      }
-      return contracts[0] ?? undefined;
+      return undefined;
     };
   }, [contractsById, contracts]);
 
@@ -276,7 +270,10 @@ function SimulatePage() {
 
   const totalExposure = useMemo(() => {
     if (!portResult) return 0;
-    return portResult.impacts.reduce((sum, i) => sum + (resolveContract(i.contract_id)?.value ?? 0), 0);
+    return portResult.impacts.reduce(
+      (sum, i) => sum + (resolveContract(i.contract_id)?.value ?? 0),
+      0,
+    );
   }, [portResult, resolveContract]);
 
   const portfolioTotalValue = useMemo(() => {
@@ -469,28 +466,40 @@ function SimulatePage() {
             {activeTab === "portfolio" ? (
               <>
                 <div className="flex items-center rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] px-4 py-2.5">
-                  <span className="font-mono text-[13px] font-medium text-[#082738]">{contracts.length} Agreements ({formatUSD(portfolioTotalValue)})</span>
+                  <span className="font-mono text-[13px] font-medium text-[#082738]">
+                    {contracts.length} Agreements ({formatUSD(portfolioTotalValue)})
+                  </span>
                 </div>
                 <div className="flex items-center rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] px-4 py-2.5">
-                  <span className="font-mono text-[13px] font-medium text-[#082738]">{regulations.length} Indexed</span>
+                  <span className="font-mono text-[13px] font-medium text-[#082738]">
+                    {regulations.length} Indexed
+                  </span>
                 </div>
               </>
             ) : activeTab === "supply-chain" ? (
               <>
                 <div className="flex items-center rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] px-4 py-2.5">
-                  <span className="font-mono text-[13px] font-medium text-[#082738]">{tierCount} Upstream Tiers</span>
+                  <span className="font-mono text-[13px] font-medium text-[#082738]">
+                    {tierCount} Upstream Tiers
+                  </span>
                 </div>
                 <div className="flex items-center rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] px-4 py-2.5">
-                  <span className="font-mono text-[13px] font-medium text-[#082738]">{chain.nodes.length} Nodes ({chain.edges.length} SLA Edges)</span>
+                  <span className="font-mono text-[13px] font-medium text-[#082738]">
+                    {chain.nodes.length} Nodes ({chain.edges.length} SLA Edges)
+                  </span>
                 </div>
               </>
             ) : (
               <>
                 <div className="flex items-center rounded-[12px] border border-[#DEDBD1] bg-[#F4E5C3] px-4 py-2.5">
-                  <span className="font-mono text-[13px] font-medium text-[#082738]">Isolated Run Mode</span>
+                  <span className="font-mono text-[13px] font-medium text-[#082738]">
+                    Isolated Run Mode
+                  </span>
                 </div>
                 <div className="flex items-center rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] px-4 py-2.5">
-                  <span className="font-mono text-[13px] font-medium text-[#082738]">{contracts.length} Active Instruments</span>
+                  <span className="font-mono text-[13px] font-medium text-[#082738]">
+                    {contracts.length} Active Instruments
+                  </span>
                 </div>
               </>
             )}
@@ -581,8 +590,8 @@ function SimulatePage() {
                     isSelected
                       ? "bg-[#C7E3DE] border-[#082738]"
                       : isRecommendedForCurrentTab
-                      ? "bg-[#F4E5C3]/75 border-[#DEDBD1] hover:border-[#082738]/40"
-                      : "bg-[#EEEBE5]/60 border-[#DEDBD1] hover:bg-[#FDF8EC] hover:border-[#082738]/35"
+                        ? "bg-[#F4E5C3]/75 border-[#DEDBD1] hover:border-[#082738]/40"
+                        : "bg-[#EEEBE5]/60 border-[#DEDBD1] hover:bg-[#FDF8EC] hover:border-[#082738]/35"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-1 mb-1">
@@ -593,9 +602,7 @@ function SimulatePage() {
                       <CheckCircle2 className="h-4 w-4 text-[#082738] shrink-0" />
                     ) : null}
                   </div>
-                  <h4 className="font-editorial text-[15px] text-[#082738] truncate">
-                    {p.title}
-                  </h4>
+                  <h4 className="font-editorial text-[15px] text-[#082738] truncate">{p.title}</h4>
                 </button>
               );
             })}
@@ -627,8 +634,8 @@ function SimulatePage() {
                         {activeTab === "portfolio"
                           ? "Proposed regulatory mandate"
                           : activeTab === "supply-chain"
-                          ? "Upstream disruption directive"
-                          : "Adversarial synthetic rule"}
+                            ? "Upstream disruption directive"
+                            : "Adversarial synthetic rule"}
                       </h2>
                     </div>
                   </div>
@@ -658,8 +665,8 @@ function SimulatePage() {
                       activeTab === "portfolio"
                         ? "Paste statutory amendment or regulatory draft here (e.g. 'Effective January 1, covered institutions must maintain minimum Tier-1 capital of 11.5%…')"
                         : activeTab === "supply-chain"
-                        ? "Paste supply chain due diligence directive or data center rule (e.g. 'All colocation hosting facilities must maintain PUE below 1.3…')"
-                        : "Formulate or paste any hypothetical rule (e.g. 'All AI-assisted financial decisioning is reclassified as high-risk, triggering mandatory 90-day re-consenting…')"
+                          ? "Paste supply chain due diligence directive or data center rule (e.g. 'All colocation hosting facilities must maintain PUE below 1.3…')"
+                          : "Formulate or paste any hypothetical rule (e.g. 'All AI-assisted financial decisioning is reclassified as high-risk, triggering mandatory 90-day re-consenting…')"
                     }
                     rows={8}
                     disabled={currentLoading}
@@ -699,8 +706,8 @@ function SimulatePage() {
                           {activeTab === "portfolio"
                             ? "Simulate Portfolio Impact"
                             : activeTab === "supply-chain"
-                            ? "Simulate Supply Chain Cascade"
-                            : "Run What-If Sandbox"}
+                              ? "Simulate Supply Chain Cascade"
+                              : "Run What-If Sandbox"}
                         </span>
                       </>
                     )}
@@ -726,9 +733,18 @@ function SimulatePage() {
                   data-copilot-context={JSON.stringify({
                     type: "simulation_run",
                     id: "active-simulation-result",
-                    title: activeTab === "what-if" ? "What-If Shockwave Assessment" : "Direct Portfolio Blast Assessment",
+                    title:
+                      activeTab === "what-if"
+                        ? "What-If Shockwave Assessment"
+                        : "Direct Portfolio Blast Assessment",
                     content: `Direct Capital Exposure: ${formatUSD(totalExposure)} (${exposurePercentage.toFixed(1)}% of portfolio). Impacted Contracts: ${sortedImpacts.length} (${highSeverityCount} High, ${mediumSeverityCount} Medium). Executive Diagnosis: ${portResult.summary || "Evaluation completed."}`,
-                    metadata: { totalExposure, exposurePercentage, highSeverityCount, mediumSeverityCount, impactsCount: sortedImpacts.length },
+                    metadata: {
+                      totalExposure,
+                      exposurePercentage,
+                      highSeverityCount,
+                      mediumSeverityCount,
+                      impactsCount: sortedImpacts.length,
+                    },
                   })}
                   className="coastal-card flex flex-col h-full p-5 sm:p-7 space-y-5"
                 >
@@ -736,7 +752,9 @@ function SimulatePage() {
                     <div className="flex items-center gap-2">
                       <span className="h-2 w-2 rounded-full bg-[#082738]" />
                       <p className="text-[12px] font-semibold text-[#082738]">
-                        {activeTab === "what-if" ? "What-if shockwave assessment" : "Portfolio blast assessment"}
+                        {activeTab === "what-if"
+                          ? "What-if shockwave assessment"
+                          : "Portfolio blast assessment"}
                       </p>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -751,7 +769,7 @@ function SimulatePage() {
                         </span>
                       )}
                       <span className="font-mono text-[11px] font-medium text-[#082738] border border-[#DEDBD1] rounded-full px-2.5 py-0.5 bg-[#C7E3DE]">
-                        Evaluated Live
+                        AI-generated analysis
                       </span>
                     </div>
                   </div>
@@ -765,14 +783,20 @@ function SimulatePage() {
                         {formatUSD(totalExposure)}
                       </p>
                       <p className="text-[12px] text-[#082738]/80 mt-1">
-                        Represents <span className="font-semibold font-mono">{exposurePercentage.toFixed(1)}%</span> of active portfolio value
+                        Represents{" "}
+                        <span className="font-semibold font-mono">
+                          {exposurePercentage.toFixed(1)}%
+                        </span>{" "}
+                        of active portfolio value
                       </p>
                     </div>
                     <div className="flex flex-col justify-center sm:items-end border-t sm:border-t-0 sm:border-l border-[#082738]/20 pt-3 sm:pt-0 sm:pl-4">
                       <span className="stat-number text-[24px] text-[#082738] tabular-nums">
                         {sortedImpacts.length}
                       </span>
-                      <span className="text-[12px] font-medium text-[#082738]">Impacted Contracts</span>
+                      <span className="text-[12px] font-medium text-[#082738]">
+                        Impacted Contracts
+                      </span>
                       <div className="flex items-center gap-1.5 mt-1 font-mono text-[11px] text-[#082738]/80">
                         <span>{highSeverityCount} High</span>
                         <span>&middot;</span>
@@ -787,7 +811,9 @@ function SimulatePage() {
                         <p className="text-[11px] font-semibold text-[#082738]">
                           Executive diagnosis
                         </p>
-                        <span className="text-[11px] font-mono text-[#082738]/60">Vector Alignment</span>
+                        <span className="text-[11px] font-mono text-[#082738]/60">
+                          Vector Alignment
+                        </span>
                       </div>
                       <p className="text-[13px] leading-relaxed text-[#082738]/85 line-clamp-3">
                         {portResult.summary}
@@ -800,7 +826,10 @@ function SimulatePage() {
                       <p className="text-[12px] font-medium text-[#082738]/70">
                         Ranked exposure ({sortedImpacts.length})
                       </p>
-                      <a href="#portfolio-table" className="text-[12px] font-medium text-[#082738] hover:underline">
+                      <a
+                        href="#portfolio-table"
+                        className="text-[12px] font-medium text-[#082738] hover:underline"
+                      >
                         View breakdown &darr;
                       </a>
                     </div>
@@ -810,14 +839,23 @@ function SimulatePage() {
                         const c = resolveContract(i.contract_id);
                         if (!c) return null;
                         return (
-                          <li key={i.contract_id} className="rounded-[10px] border border-[#DEDBD1] bg-[#FDF8EC] p-2.5">
+                          <li
+                            key={i.contract_id}
+                            className="rounded-[10px] border border-[#DEDBD1] bg-[#FDF8EC] p-2.5"
+                          >
                             <div className="flex items-center justify-between gap-2 text-[12px]">
-                              <span className="font-mono font-medium text-[#082738] truncate">{c.id}</span>
-                              <span className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-medium border shrink-0 ${SEV_BADGE[i.severity]}`}>
+                              <span className="font-mono font-medium text-[#082738] truncate">
+                                {c.id}
+                              </span>
+                              <span
+                                className={`px-2 py-0.5 rounded-full text-[10px] font-mono font-medium border shrink-0 ${SEV_BADGE[i.severity]}`}
+                              >
                                 {SEV_LABEL[i.severity]}
                               </span>
                             </div>
-                            <p className="text-[13px] font-medium text-[#082738] truncate mt-0.5">{c.name}</p>
+                            <p className="text-[13px] font-medium text-[#082738] truncate mt-0.5">
+                              {c.name}
+                            </p>
                           </li>
                         );
                       })}
@@ -834,7 +872,8 @@ function SimulatePage() {
                     What-If sandbox lab ready
                   </h3>
                   <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-[#082738]/70">
-                    Select a synthetic scenario above or formulate your own rule on the left. Runs in an isolated sandbox with zero filings impact.
+                    Select a synthetic scenario above or formulate your own rule on the left. Runs
+                    in an isolated sandbox with zero filings impact.
                   </p>
                   <button
                     type="button"
@@ -854,7 +893,8 @@ function SimulatePage() {
                     Direct portfolio engine ready
                   </h3>
                   <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-[#082738]/70">
-                    Click a preset scenario above or paste statutory text to compute direct contractual blast radius.
+                    Click a preset scenario above or paste statutory text to compute direct
+                    contractual blast radius.
                   </p>
                   <button
                     type="button"
@@ -865,107 +905,117 @@ function SimulatePage() {
                   </button>
                 </div>
               )
-            ) : (
-              /* Supply Chain Result or Idle */
-              chainResult ? (
-                <aside className="coastal-card flex flex-col h-full p-5 sm:p-7 space-y-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DEDBD1] pb-3.5">
-                    <div className="flex items-center gap-2">
-                      <span className="h-2 w-2 rounded-full bg-[#082738]" />
-                      <p className="text-[12px] font-semibold text-[#082738]">
-                        Upstream cascade blast
-                      </p>
-                    </div>
-                    <span className="font-mono text-[11px] font-medium text-[#082738] border border-[#DEDBD1] rounded-full px-2.5 py-0.5 bg-[#C7E3DE]">
-                      Evaluated Live
-                    </span>
+            ) : /* Supply Chain Result or Idle */
+            chainResult ? (
+              <aside className="coastal-card flex flex-col h-full p-5 sm:p-7 space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DEDBD1] pb-3.5">
+                  <div className="flex items-center gap-2">
+                    <span className="h-2 w-2 rounded-full bg-[#082738]" />
+                    <p className="text-[12px] font-semibold text-[#082738]">
+                      Upstream cascade blast
+                    </p>
                   </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-[12px] border border-[#DEDBD1] bg-[#F4E5C3] p-5">
-                    <div className="sm:col-span-2">
-                      <p className="text-[11px] font-medium text-[#082738]/75">
-                        Indirect exposure at risk
-                      </p>
-                      <p className="mt-1 stat-number text-[30px] sm:text-[34px] leading-tight text-[#082738] tabular-nums">
-                        {formatUSD(chainResult.total_indirect_exposure)}
-                      </p>
-                      <p className="text-[12px] text-[#082738]/80 mt-1">
-                        Propagating backward across upstream SLAs
-                      </p>
-                    </div>
-                    <div className="flex flex-col justify-center sm:items-end border-t sm:border-t-0 sm:border-l border-[#082738]/20 pt-3 sm:pt-0 sm:pl-4">
-                      <span className="stat-number text-[24px] text-[#082738] tabular-nums">
-                        {orderedHits.length}
-                      </span>
-                      <span className="text-[12px] font-medium text-[#082738]">Impacted Nodes</span>
-                      <div className="flex items-center gap-1.5 mt-1 font-mono text-[11px] text-[#082738]/80">
-                        <span>{highSeverityHitsCount} High Risk</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {chainResult.summary && (
-                    <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4">
-                      <div className="flex items-center justify-between mb-1">
-                        <p className="text-[11px] font-semibold text-[#082738]">
-                          Cascade diagnostic
-                        </p>
-                        <span className="text-[11px] font-mono text-[#082738]/60">Hop Propagation</span>
-                      </div>
-                      <p className="text-[13px] leading-relaxed text-[#082738]/85 line-clamp-3">
-                        {chainResult.summary}
-                      </p>
-                    </div>
-                  )}
-
-                  <div className="flex-1 flex flex-col min-h-0">
-                    <div className="flex items-center justify-between mb-2">
-                      <p className="text-[12px] font-medium text-[#082738]/70">
-                        Cascade trace ({orderedHits.length})
-                      </p>
-                      <a href="#cascade-table" className="text-[12px] font-medium text-[#082738] hover:underline">
-                        View full breakdown &darr;
-                      </a>
-                    </div>
-
-                    <ul className="flex flex-col gap-2 max-h-[190px] overflow-y-auto pr-1">
-                      {orderedHits.slice(0, 4).map((h) => {
-                        const n = nodesById.get(h.node_id);
-                        if (!n) return null;
-                        return (
-                          <li key={h.node_id} className="rounded-[10px] border border-[#DEDBD1] bg-[#FDF8EC] p-2.5">
-                            <div className="flex items-center justify-between gap-2 text-[11px]">
-                              <span className="font-mono text-[#082738]/75 font-medium">Hop {h.hop} &middot; Tier {n.tier}</span>
-                              <span className="font-mono text-[#082738] capitalize font-semibold">{h.severity}</span>
-                            </div>
-                            <p className="text-[13px] font-medium text-[#082738] truncate mt-0.5">{n.name}</p>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                </aside>
-              ) : (
-                /* Supply Chain Idle State */
-                <div className="flex flex-col items-center justify-center h-full rounded-[12px] border border-dashed border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-10 text-center min-h-[360px]">
-                  <div className="grid h-12 w-12 place-items-center rounded-full border border-[#DEDBD1] bg-[#C4E0EB] text-[#082738] mb-4">
-                    <Network className="h-5 w-5" strokeWidth={1.75} />
-                  </div>
-                  <h3 className="font-editorial text-[22px] tracking-tight text-[#082738]">
-                    Supply chain cascade engine ready
-                  </h3>
-                  <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-[#082738]/70">
-                    Select an upstream supplier scenario above to trace recursive SLA breaches.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => handleSelectPreset(PRESET_SCENARIOS[5])}
-                    className="coastal-pill-outline mt-5 px-4 py-2 text-[13px] font-medium min-h-[44px] cursor-pointer"
-                  >
-                    <span>Run EU Data Center Test &rarr;</span>
-                  </button>
+                  <span className="font-mono text-[11px] font-medium text-[#082738] border border-[#DEDBD1] rounded-full px-2.5 py-0.5 bg-[#C7E3DE]">
+                    AI-generated analysis
+                  </span>
                 </div>
-              )
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-[12px] border border-[#DEDBD1] bg-[#F4E5C3] p-5">
+                  <div className="sm:col-span-2">
+                    <p className="text-[11px] font-medium text-[#082738]/75">
+                      Indirect exposure at risk
+                    </p>
+                    <p className="mt-1 stat-number text-[30px] sm:text-[34px] leading-tight text-[#082738] tabular-nums">
+                      {formatUSD(chainResult.total_indirect_exposure)}
+                    </p>
+                    <p className="text-[12px] text-[#082738]/80 mt-1">
+                      Propagating backward across upstream SLAs
+                    </p>
+                  </div>
+                  <div className="flex flex-col justify-center sm:items-end border-t sm:border-t-0 sm:border-l border-[#082738]/20 pt-3 sm:pt-0 sm:pl-4">
+                    <span className="stat-number text-[24px] text-[#082738] tabular-nums">
+                      {orderedHits.length}
+                    </span>
+                    <span className="text-[12px] font-medium text-[#082738]">Impacted Nodes</span>
+                    <div className="flex items-center gap-1.5 mt-1 font-mono text-[11px] text-[#082738]/80">
+                      <span>{highSeverityHitsCount} High Risk</span>
+                    </div>
+                  </div>
+                </div>
+
+                {chainResult.summary && (
+                  <div className="rounded-[12px] border border-[#DEDBD1] bg-[#EEEBE5]/60 p-4">
+                    <div className="flex items-center justify-between mb-1">
+                      <p className="text-[11px] font-semibold text-[#082738]">Cascade diagnostic</p>
+                      <span className="text-[11px] font-mono text-[#082738]/60">
+                        Hop Propagation
+                      </span>
+                    </div>
+                    <p className="text-[13px] leading-relaxed text-[#082738]/85 line-clamp-3">
+                      {chainResult.summary}
+                    </p>
+                  </div>
+                )}
+
+                <div className="flex-1 flex flex-col min-h-0">
+                  <div className="flex items-center justify-between mb-2">
+                    <p className="text-[12px] font-medium text-[#082738]/70">
+                      Cascade trace ({orderedHits.length})
+                    </p>
+                    <a
+                      href="#cascade-table"
+                      className="text-[12px] font-medium text-[#082738] hover:underline"
+                    >
+                      View full breakdown &darr;
+                    </a>
+                  </div>
+
+                  <ul className="flex flex-col gap-2 max-h-[190px] overflow-y-auto pr-1">
+                    {orderedHits.slice(0, 4).map((h) => {
+                      const n = nodesById.get(h.node_id);
+                      if (!n) return null;
+                      return (
+                        <li
+                          key={h.node_id}
+                          className="rounded-[10px] border border-[#DEDBD1] bg-[#FDF8EC] p-2.5"
+                        >
+                          <div className="flex items-center justify-between gap-2 text-[11px]">
+                            <span className="font-mono text-[#082738]/75 font-medium">
+                              Hop {h.hop} &middot; Tier {n.tier}
+                            </span>
+                            <span className="font-mono text-[#082738] capitalize font-semibold">
+                              {h.severity}
+                            </span>
+                          </div>
+                          <p className="text-[13px] font-medium text-[#082738] truncate mt-0.5">
+                            {n.name}
+                          </p>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </aside>
+            ) : (
+              /* Supply Chain Idle State */
+              <div className="flex flex-col items-center justify-center h-full rounded-[12px] border border-dashed border-[#DEDBD1] bg-[#FDF8EC] p-6 sm:p-10 text-center min-h-[360px]">
+                <div className="grid h-12 w-12 place-items-center rounded-full border border-[#DEDBD1] bg-[#C4E0EB] text-[#082738] mb-4">
+                  <Network className="h-5 w-5" strokeWidth={1.75} />
+                </div>
+                <h3 className="font-editorial text-[22px] tracking-tight text-[#082738]">
+                  Supply chain cascade engine ready
+                </h3>
+                <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-[#082738]/70">
+                  Select an upstream supplier scenario above to trace recursive SLA breaches.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => handleSelectPreset(PRESET_SCENARIOS[5])}
+                  className="coastal-pill-outline mt-5 px-4 py-2 text-[13px] font-medium min-h-[44px] cursor-pointer"
+                >
+                  <span>Run EU Data Center Test &rarr;</span>
+                </button>
+              </div>
             )}
           </div>
         </div>
@@ -983,7 +1033,8 @@ function SimulatePage() {
                       Direct contract blast breakdown ({filteredImpacts.length})
                     </h3>
                     <p className="text-[13px] text-[#082738]/70 mt-0.5">
-                      Agreements directly impacted by the simulated regulation, ordered by severity and capital exposure.
+                      Agreements directly impacted by the simulated regulation, ordered by severity
+                      and capital exposure.
                     </p>
                   </div>
 
@@ -1085,19 +1136,32 @@ function SimulatePage() {
                             const c = resolveContract(i.contract_id);
                             if (!c) return null;
                             return (
-                              <tr key={i.contract_id} className="group hover:bg-[#F4E5C3]/25 transition-colors">
+                              <tr
+                                key={i.contract_id}
+                                className="group hover:bg-[#F4E5C3]/25 transition-colors"
+                              >
                                 <td className="py-3.5 px-4 font-mono text-[12px] font-medium text-[#082738] whitespace-nowrap">
-                                  <Link to="/contracts/$contractId" params={{ contractId: c.id }} className="hover:underline">
+                                  <Link
+                                    to="/contracts/$contractId"
+                                    params={{ contractId: c.id }}
+                                    className="hover:underline"
+                                  >
                                     {c.id}
                                   </Link>
                                 </td>
                                 <td className="py-3.5 px-4">
                                   <div className="font-medium text-[#082738]">{c.name}</div>
-                                  <div className="font-mono text-[11px] text-[#082738]/60">{c.type || "Commercial Agreement"}</div>
+                                  <div className="font-mono text-[11px] text-[#082738]/60">
+                                    Commercial agreement
+                                  </div>
                                 </td>
                                 <td className="py-3.5 px-4 whitespace-nowrap">
-                                  <span className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${SEV_BADGE[i.severity]}`}>
-                                    <span className={`h-1.5 w-1.5 rounded-full ${SEV_DOT[i.severity]}`} />
+                                  <span
+                                    className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${SEV_BADGE[i.severity]}`}
+                                  >
+                                    <span
+                                      className={`h-1.5 w-1.5 rounded-full ${SEV_DOT[i.severity]}`}
+                                    />
                                     {SEV_LABEL[i.severity]}
                                   </span>
                                 </td>
@@ -1130,7 +1194,10 @@ function SimulatePage() {
                       const c = resolveContract(i.contract_id);
                       if (!c) return null;
                       return (
-                        <div key={i.contract_id} className="coastal-card flex flex-col justify-between p-5">
+                        <div
+                          key={i.contract_id}
+                          className="coastal-card flex flex-col justify-between p-5"
+                        >
                           <div>
                             <div className="flex items-center justify-between gap-2 mb-2">
                               <Link
@@ -1140,15 +1207,21 @@ function SimulatePage() {
                               >
                                 {c.id}
                               </Link>
-                              <span className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${SEV_BADGE[i.severity]}`}>
-                                <span className={`h-1.5 w-1.5 rounded-full ${SEV_DOT[i.severity]}`} />
+                              <span
+                                className={`inline-flex items-center gap-1.5 font-mono text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${SEV_BADGE[i.severity]}`}
+                              >
+                                <span
+                                  className={`h-1.5 w-1.5 rounded-full ${SEV_DOT[i.severity]}`}
+                                />
                                 {SEV_LABEL[i.severity]}
                               </span>
                             </div>
                             <h4 className="font-editorial text-[17px] text-[#082738]">{c.name}</h4>
                             <div className="mt-1 flex items-center justify-between font-mono text-[12px]">
-                              <span className="text-[#082738]/65">{c.type || "Commercial"}</span>
-                              <span className="font-semibold text-[#082738]">{formatUSD(c.value)}</span>
+                              <span className="text-[#082738]/65">Commercial</span>
+                              <span className="font-semibold text-[#082738]">
+                                {formatUSD(c.value)}
+                              </span>
                             </div>
                             <div className="mt-3 rounded-[10px] border border-[#DEDBD1] bg-[#EEEBE5]/50 p-3 text-[13px] text-[#082738]/85">
                               {i.suggested_amendment}
@@ -1259,7 +1332,8 @@ function SimulatePage() {
                       Upstream disruption &amp; SLA breakdown ({filteredHits.length})
                     </h3>
                     <p className="text-[13px] text-[#082738]/70 mt-0.5">
-                      Comprehensive mapping of vendor nodes, broken clauses, and cascaded financial exposure.
+                      Comprehensive mapping of vendor nodes, broken clauses, and cascaded financial
+                      exposure.
                     </p>
                   </div>
 
@@ -1368,7 +1442,9 @@ function SimulatePage() {
                                   {h.reason}
                                 </td>
                                 <td className="py-3.5 px-4 text-right font-mono font-semibold text-[#082738] whitespace-nowrap tabular-nums">
-                                  {h.indirect_exposure_usd > 0 ? formatUSD(h.indirect_exposure_usd) : "—"}
+                                  {h.indirect_exposure_usd > 0
+                                    ? formatUSD(h.indirect_exposure_usd)
+                                    : "—"}
                                 </td>
                                 <td className="py-3.5 px-4 text-right whitespace-nowrap">
                                   <button
@@ -1401,7 +1477,9 @@ function SimulatePage() {
                           key={h.node_id}
                           onClick={() => setSelectedChainNode(n)}
                           className={`coastal-card flex flex-col justify-between p-5 cursor-pointer transition-colors ${
-                            isSelected ? "bg-[#C7E3DE]/40 border-[#082738]" : "hover:border-[#082738]/40"
+                            isSelected
+                              ? "bg-[#C7E3DE]/40 border-[#082738]"
+                              : "hover:border-[#082738]/40"
                           }`}
                         >
                           <div>
@@ -1420,13 +1498,15 @@ function SimulatePage() {
                               </span>
                             </div>
 
-                            <h4 className="font-editorial text-[17px] text-[#082738]">
-                              {n.name}
-                            </h4>
+                            <h4 className="font-editorial text-[17px] text-[#082738]">{n.name}</h4>
                             <div className="mt-1 flex items-center justify-between font-mono text-[12px]">
-                              <span className="text-[#082738]/65">Tier {n.tier} &middot; {n.jurisdiction ?? "Global"}</span>
+                              <span className="text-[#082738]/65">
+                                Tier {n.tier} &middot; {n.jurisdiction ?? "Global"}
+                              </span>
                               {h.indirect_exposure_usd > 0 && (
-                                <span className="font-semibold text-[#082738]">{formatUSD(h.indirect_exposure_usd)}</span>
+                                <span className="font-semibold text-[#082738]">
+                                  {formatUSD(h.indirect_exposure_usd)}
+                                </span>
                               )}
                             </div>
 
@@ -1453,18 +1533,21 @@ function SimulatePage() {
                     Multi-hop supply chain dependency architecture
                   </span>
                   <p className="text-[13px] text-[#082738]/70 mt-0.5">
-                    Upstream Tier-3 suppliers through Tier-1 prime vendors propagating to your organization
+                    Upstream Tier-3 suppliers through Tier-1 prime vendors propagating to your
+                    organization
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-3 font-mono text-[11px] font-medium text-[#082738]">
                   <span className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full border border-[#082738]/30 bg-[#F4E5C3]" /> Healthy Node
+                    <span className="h-2.5 w-2.5 rounded-full border border-[#082738]/30 bg-[#F4E5C3]" />{" "}
+                    Healthy Node
                   </span>
                   <span className="flex items-center gap-1.5">
                     <span className="h-2.5 w-2.5 rounded-full bg-[#082738]" /> Cascade Impact
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full border border-[#082738]/30 bg-[#C7E3DE]" /> Organization (You)
+                    <span className="h-2.5 w-2.5 rounded-full border border-[#082738]/30 bg-[#C7E3DE]" />{" "}
+                    Organization (You)
                   </span>
                 </div>
               </div>
@@ -1488,13 +1571,17 @@ function SimulatePage() {
                     </div>
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-editorial text-[17px] text-[#082738]">{selectedChainNode.name}</span>
+                        <span className="font-editorial text-[17px] text-[#082738]">
+                          {selectedChainNode.name}
+                        </span>
                         <span className="font-mono text-[11px] font-medium text-[#082738] border border-[#DEDBD1] rounded-full px-2.5 py-0.5 bg-[#FDF8EC]">
                           Tier {selectedChainNode.tier}
                         </span>
                       </div>
                       <p className="text-[#082738]/70 mt-0.5 font-mono text-[11px] flex items-center gap-1.5">
-                        <Globe2 className="h-3.5 w-3.5" /> {selectedChainNode.jurisdiction ?? "Global Jurisdiction"} &middot; Node ID: {selectedChainNode.id}
+                        <Globe2 className="h-3.5 w-3.5" />{" "}
+                        {selectedChainNode.jurisdiction ?? "Global Jurisdiction"} &middot; Node ID:{" "}
+                        {selectedChainNode.id}
                       </p>
                     </div>
                   </div>
@@ -1503,10 +1590,14 @@ function SimulatePage() {
                     <div className="sm:text-right">
                       <span className="on-navy inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#FDF8EC] bg-[#082738] px-3 py-1 rounded-full">
                         <span className="h-2 w-2 rounded-full bg-[#F4E5C3]" />
-                        Cascade Hop {chainHitMap.get(selectedChainNode.id)?.hop} ({chainHitMap.get(selectedChainNode.id)?.severity.toUpperCase()} RISK)
+                        Cascade Hop {chainHitMap.get(selectedChainNode.id)?.hop} (
+                        {chainHitMap.get(selectedChainNode.id)?.severity.toUpperCase()} RISK)
                       </span>
                       <p className="font-mono text-[12px] font-semibold text-[#082738] mt-1">
-                        At risk: {formatUSD(chainHitMap.get(selectedChainNode.id)?.indirect_exposure_usd ?? 0)}
+                        At risk:{" "}
+                        {formatUSD(
+                          chainHitMap.get(selectedChainNode.id)?.indirect_exposure_usd ?? 0,
+                        )}
                       </p>
                     </div>
                   ) : (
@@ -1525,7 +1616,8 @@ function SimulatePage() {
             {chainResult && chainResult.remediation.length > 0 && (
               <div className="coastal-card p-5 sm:p-6">
                 <p className="mb-3.5 flex items-center gap-2 font-editorial text-[19px] text-[#082738]">
-                  <ShieldAlert className="h-4 w-4" strokeWidth={1.75} /> Recommended remediation &amp; SLA re-negotiation
+                  <ShieldAlert className="h-4 w-4" strokeWidth={1.75} /> Recommended remediation
+                  &amp; SLA re-negotiation
                 </p>
                 <ul className="grid sm:grid-cols-2 gap-3">
                   {chainResult.remediation.map((r, i) => (

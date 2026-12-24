@@ -30,6 +30,9 @@ COPY --from=builder /app/src ./src
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/vite.config.ts ./vite.config.ts
 COPY --from=builder /app/tsconfig.json ./tsconfig.json
+COPY --from=builder /app/scripts ./scripts
+COPY --from=builder /app/docker ./docker
+COPY --from=builder /app/supabase/migrations ./supabase/migrations
 
 EXPOSE 3000 10000
 

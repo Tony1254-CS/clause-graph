@@ -23,12 +23,26 @@ export async function chatCompletion(options: ChatCompletionOptions): Promise<st
   const openaiKey = process.env.OPENAI_API_KEY;
   const geminiKey = process.env.GEMINI_API_KEY;
   const lovableKey = process.env.LOVABLE_API_KEY;
+  if (!openaiKey && !geminiKey && !lovableKey && process.env.GROQ_API_KEY?.trim()) {
+    const { callGroqChat } = await import("./groq.server");
+    const result = await callGroqChat({
+      ...options,
+      model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
+      max_tokens: 8192,
+    });
+    return result?.content ?? null;
+  }
   const apiKey = openaiKey || geminiKey || lovableKey;
 
   if (!apiKey) return null;
 
   const isLovable = !openaiKey && !geminiKey && Boolean(lovableKey);
-  const baseUrl = process.env.OPENAI_BASE_URL || "https://api.openai.com/v1";
+  const isGemini = !openaiKey && Boolean(geminiKey);
+  const baseUrl =
+    process.env.OPENAI_BASE_URL ||
+    (isGemini
+      ? "https://generativelanguage.googleapis.com/v1beta/openai"
+      : "https://api.openai.com/v1");
   const endpoint = isLovable
     ? "https://ai.gateway.lovable.dev/v1/chat/completions"
     : `${baseUrl.replace(/\/+$/, "")}/chat/completions`;
@@ -45,6 +59,7 @@ export async function chatCompletion(options: ChatCompletionOptions): Promise<st
 
   // Choose appropriate model based on availability
   let model = options.model ?? "gpt-4o";
+  if (isGemini) model = process.env.GEMINI_MODEL || "gemini-4-hydrogen";
   if (!isLovable && model.startsWith("google/")) {
     model = "gpt-4o-mini";
   }

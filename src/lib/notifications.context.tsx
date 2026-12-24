@@ -1,3 +1,4 @@
+import { getStoredUser } from "./auth-client";
 import React, { createContext, useContext, useState, useEffect, useMemo, useCallback } from "react";
 import type {
   LegalNotification,
@@ -7,77 +8,13 @@ import type {
   NotificationSeverity,
 } from "./notifications.types";
 
-const INITIAL_NOTIFICATIONS: LegalNotification[] = [
-  {
-    id: "notif-001",
-    type: "critical_violation",
-    severity: "critical",
-    title: "Repealed Law Reference Detected",
-    message: "Vendor agreement 'Cloud Infrastructure MSA' cites repealed Digital Security Act 2018. Immediate remediation required.",
-    timestamp: new Date(Date.now() - 1000 * 60 * 12).toISOString(), // 12 mins ago
-    isRead: false,
-    jurisdiction: "BD",
-    actionUrl: "/review-queue",
-    actionLabel: "Fix in Review Queue",
-    targetEntityId: "REG-BD-CSA-2023",
-    suggestedPrompt: "How does the repeal of Bangladesh Digital Security Act 2018 affect our Cloud Infrastructure MSA, and what is the exact amendment required?",
-    metadata: {
-      exposureUsd: 450000,
-      affectedContractCount: 1,
-      regulationTitle: "Cyber Security Act 2023 (Act 40 of 2023)",
-    },
-  },
-  {
-    id: "notif-002",
-    type: "regulatory_update",
-    severity: "high",
-    title: "New Candidate Version Discovered",
-    message: "EUR-Lex published update for DORA Article 30 (ICT Third-Party Subcontracting Rules). Candidate version awaiting review.",
-    timestamp: new Date(Date.now() - 1000 * 60 * 45).toISOString(), // 45 mins ago
-    isRead: false,
-    jurisdiction: "EU",
-    actionUrl: "/legal-sources",
-    actionLabel: "Inspect Candidate Diff",
-    targetEntityId: "REG-DORA-30",
-    suggestedPrompt: "Summarize the newly discovered candidate version for DORA Article 30 and its diff against our current baseline.",
-    metadata: {
-      regulationTitle: "Digital Operational Resilience Act (DORA)",
-      amendmentDirection: "tightened",
-    },
-  },
-  {
-    id: "notif-003",
-    type: "job_complete",
-    severity: "info",
-    title: "Contract Extraction Complete",
-    message: "Autonomous AI segmentation completed for 'Vendor_Cloud_DPA.pdf'. 14 clauses extracted with 95% confidence.",
-    timestamp: new Date(Date.now() - 1000 * 60 * 120).toISOString(), // 2 hours ago
-    isRead: false,
-    jurisdiction: "GLOBAL",
-    actionUrl: "/contracts",
-    actionLabel: "View Contract Clauses",
-    suggestedPrompt: "Review the extracted clauses of Vendor_Cloud_DPA.pdf and summarize regulatory coverage.",
-  },
-  {
-    id: "notif-004",
-    type: "contract_lifecycle",
-    severity: "medium",
-    title: "Statutory Review Milestone (60 Days)",
-    message: "Acme Analytics Data Processing Addendum reaches annual compliance audit milestone in 60 days.",
-    timestamp: new Date(Date.now() - 1000 * 60 * 60 * 5).toISOString(), // 5 hours ago
-    isRead: true,
-    jurisdiction: "US",
-    actionUrl: "/contracts",
-    actionLabel: "Inspect Schedule",
-    suggestedPrompt: "What are the required annual audit deliverables under the Acme Analytics Data Processing Addendum?",
-  },
-];
+const INITIAL_NOTIFICATIONS: LegalNotification[] = [];
 
 const DEFAULT_WEBHOOK_CONFIG: WebhookConfig = {
   slackWebhookUrl: "",
   slackEnabled: false,
-  emailDigestEnabled: true,
-  emailRecipient: "compliance-team@clausegraph.internal",
+  emailDigestEnabled: false,
+  emailRecipient: "",
   notifyOnCriticalOnly: true,
   notifyOnRegulatoryCandidates: true,
   notifyOnContractExtraction: false,
@@ -102,14 +39,17 @@ interface NotificationContextValue {
 
 const NotificationContext = createContext<NotificationContextValue | null>(null);
 
-const STORAGE_KEY_NOTIFS = "clausegraph_notifications_v1";
-const STORAGE_KEY_CONFIG = "clausegraph_webhook_config_v1";
+const STORAGE_KEY_NOTIFS = "clausegraph_notifications_v2";
+const STORAGE_KEY_CONFIG = "clausegraph_webhook_config_v2";
 
 export function NotificationProvider({ children }: { children: React.ReactNode }) {
+  const account = getStoredUser();
+  const notificationsKey = `${STORAGE_KEY_NOTIFS}:${account?.orgId ?? "anonymous"}`;
+  const configKey = `${STORAGE_KEY_CONFIG}:${account?.orgId ?? "anonymous"}`;
   const [notifications, setNotifications] = useState<LegalNotification[]>(() => {
     if (typeof window === "undefined") return INITIAL_NOTIFICATIONS;
     try {
-      const stored = localStorage.getItem(STORAGE_KEY_NOTIFS);
+      const stored = localStorage.getItem(notificationsKey);
       if (stored) return JSON.parse(stored);
     } catch {
       // ignore
@@ -120,7 +60,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
   const [webhookConfig, setWebhookConfig] = useState<WebhookConfig>(() => {
     if (typeof window === "undefined") return DEFAULT_WEBHOOK_CONFIG;
     try {
-      const stored = localStorage.getItem(STORAGE_KEY_CONFIG);
+      const stored = localStorage.getItem(configKey);
       if (stored) return JSON.parse(stored);
     } catch {
       // ignore
@@ -134,35 +74,32 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
   // Sync notifications to localStorage
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY_NOTIFS, JSON.stringify(notifications));
+      localStorage.setItem(notificationsKey, JSON.stringify(notifications));
     } catch {
       // ignore
     }
-  }, [notifications]);
+  }, [notifications, notificationsKey]);
 
   // Sync webhook config to localStorage
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(webhookConfig));
+      localStorage.setItem(configKey, JSON.stringify(webhookConfig));
     } catch {
       // ignore
     }
-  }, [webhookConfig]);
+  }, [webhookConfig, configKey]);
 
-  const unreadCount = useMemo(
-    () => notifications.filter((n) => !n.isRead).length,
-    [notifications]
-  );
+  const unreadCount = useMemo(() => notifications.filter((n) => !n.isRead).length, [notifications]);
 
   const criticalCount = useMemo(
-    () => notifications.filter((n) => !n.isRead && (n.severity === "critical" || n.severity === "high")).length,
-    [notifications]
+    () =>
+      notifications.filter((n) => !n.isRead && (n.severity === "critical" || n.severity === "high"))
+        .length,
+    [notifications],
   );
 
   const markAsRead = useCallback((id: string) => {
-    setNotifications((prev) =>
-      prev.map((n) => (n.id === id ? { ...n, isRead: true } : n))
-    );
+    setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, isRead: true } : n)));
   }, []);
 
   const markAllAsRead = useCallback(() => {
@@ -188,7 +125,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
         dismissToast(id);
       }, duration);
     },
-    [dismissToast]
+    [dismissToast],
   );
 
   const addNotification = useCallback(
@@ -217,7 +154,7 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
           : undefined,
       });
     },
-    [showToast]
+    [showToast],
   );
 
   const updateWebhookConfig = useCallback((newConfig: Partial<WebhookConfig>) => {
@@ -256,14 +193,10 @@ export function NotificationProvider({ children }: { children: React.ReactNode }
       updateWebhookConfig,
       isChannelsModalOpen,
       setIsChannelsModalOpen,
-    ]
+    ],
   );
 
-  return (
-    <NotificationContext.Provider value={value}>
-      {children}
-    </NotificationContext.Provider>
-  );
+  return <NotificationContext.Provider value={value}>{children}</NotificationContext.Provider>;
 }
 
 export function useNotifications() {

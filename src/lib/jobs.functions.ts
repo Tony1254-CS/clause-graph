@@ -54,12 +54,12 @@ export const enqueueCitationAuditFn = createServerFn({ method: "POST" })
       ? `audit::contract::${data.contractId}`
       : `audit::org::${context.orgId}::${Math.floor(Date.now() / 60000)}`;
 
-    return enqueueJob({
+    return enqueueJob<Record<string, string>>({
       orgId: context.orgId,
       createdBy: context.userId,
       jobType: "CITATION_REVERIFY",
       priority: "normal",
-      payload: { contractId: data.contractId },
+      payload: data.contractId ? { contractId: data.contractId } : {},
       idempotencyKey: key,
     });
   });

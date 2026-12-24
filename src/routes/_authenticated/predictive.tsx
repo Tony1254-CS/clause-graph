@@ -4,7 +4,11 @@ import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Radar } from "lucide-react";
 import { AppShell } from "@/components/clausegraph/AppShell";
-import { predictAmendmentRisk, type ForecastEntry, type ProbabilityBand } from "@/lib/predict.functions";
+import {
+  predictAmendmentRisk,
+  type ForecastEntry,
+  type ProbabilityBand,
+} from "@/lib/predict.functions";
 import { Button } from "@/components/ui/button";
 
 export const forecastsQuery = () =>
@@ -48,7 +52,7 @@ export const Route = createFileRoute("/_authenticated/predictive")({
   notFoundComponent: PredictiveNotFound,
 });
 
-function PredictiveError({ error, reset }: { error: Error; reset: () => void }) {
+function PredictiveError({ error, reset }: { error: unknown; reset: () => void }) {
   const router = useRouter();
   return (
     <AppShell>
@@ -59,7 +63,9 @@ function PredictiveError({ error, reset }: { error: Error; reset: () => void }) 
         <h1 className="mt-2 font-editorial text-[26px] leading-[1.15] tracking-tight text-[#082738]">
           Forecast data did not load.
         </h1>
-        <p className="mt-3 text-[14px] leading-[1.6] text-[#082738]/75">{error.message}</p>
+        <p className="mt-3 text-[14px] leading-[1.6] text-[#082738]/75">
+          {error instanceof Error ? error.message : "Unexpected error"}
+        </p>
         <Button
           className="mt-5"
           onClick={() => {
@@ -78,9 +84,7 @@ function PredictiveNotFound() {
   return (
     <AppShell>
       <div className="coastal-card max-w-md p-8 text-center">
-        <p className="text-[11px] font-semibold tracking-wide text-[#082738]/65">
-          Not found
-        </p>
+        <p className="text-[11px] font-semibold tracking-wide text-[#082738]/65">Not found</p>
         <h1 className="mt-2 font-editorial text-[24px] leading-[1.15] text-[#082738]">
           Forecast route unavailable.
         </h1>
@@ -110,7 +114,7 @@ function PredictiveLayout() {
     (m) =>
       m.routeId.includes("$regulationId") ||
       m.pathname.startsWith("/predictive/") ||
-      m.routeId === "/_authenticated/predictive/$regulationId"
+      m.routeId === "/_authenticated/predictive/$regulationId",
   );
   if (onDetail) return <Outlet />;
   return <RadarDashboard />;
@@ -122,7 +126,7 @@ function RadarDashboard() {
 
   const highRiskCount = useMemo(
     () => forecasts.filter((f) => f.band === "high").length,
-    [forecasts]
+    [forecasts],
   );
   const avgWindow = useMemo(() => {
     if (!forecasts.length) return 0;
@@ -149,11 +153,15 @@ function RadarDashboard() {
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="rounded-[12px] border border-[#DEDBD1] bg-[#FDF8EC] px-4 py-2">
               <span className="block text-[11px] font-medium text-[#082738]/65">Monitored</span>
-              <span className="font-mono text-[14px] font-semibold text-[#082738]">{forecasts.length} Frameworks</span>
+              <span className="font-mono text-[14px] font-semibold text-[#082738]">
+                {forecasts.length} Frameworks
+              </span>
             </div>
             <div className="rounded-[12px] border border-[#DEDBD1] bg-[#F4E5C3] px-4 py-2">
               <span className="block text-[11px] font-medium text-[#082738]/75">High Horizon</span>
-              <span className="font-mono text-[14px] font-semibold text-[#082738]">{highRiskCount} Imminent</span>
+              <span className="font-mono text-[14px] font-semibold text-[#082738]">
+                {highRiskCount} Imminent
+              </span>
             </div>
           </div>
         </div>
@@ -192,9 +200,7 @@ function RadarDashboard() {
 
           <div className="rounded-[12px] border border-[#DEDBD1] bg-[#C7E3DE] p-5">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-medium text-[#082738]/80">
-                Public signal feed
-              </span>
+              <span className="text-[12px] font-medium text-[#082738]/80">Public signal feed</span>
               <div className="grid h-8 w-8 place-items-center rounded-full border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738]">
                 <span className="h-2.5 w-2.5 rounded-full bg-[#082738]" />
               </div>
@@ -209,9 +215,7 @@ function RadarDashboard() {
         {/* Filter Controls Bar */}
         <section className="coastal-card flex flex-wrap items-center justify-between gap-3 p-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[12px] font-medium text-[#082738]/70 px-1">
-              Horizon filter:
-            </span>
+            <span className="text-[12px] font-medium text-[#082738]/70 px-1">Horizon filter:</span>
             <div className="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-full border border-[#DEDBD1] bg-[#EEEBE5]">
               <button
                 type="button"
@@ -243,7 +247,9 @@ function RadarDashboard() {
                     : "text-[#082738] hover:bg-[#F4E5C3]"
                 }`}
               >
-                <span className={`h-2 w-2 rounded-full ${filterBand === "high" ? "bg-[#F4E5C3]" : "bg-[#082738]"}`} />
+                <span
+                  className={`h-2 w-2 rounded-full ${filterBand === "high" ? "bg-[#F4E5C3]" : "bg-[#082738]"}`}
+                />
                 <span>High Risk</span>
                 <span className="font-mono text-[11px] px-1.5 py-0.5 rounded-full border border-[#DEDBD1] bg-[#FDF8EC] text-[#082738]">
                   {highRiskCount}
@@ -295,7 +301,10 @@ function RadarCard({ entry }: { entry: ForecastEntry }) {
   const isMed = entry.band === "medium";
   const pct = Math.round(entry.probability * 100);
   const lastAmended = entry.last_amended_on
-    ? new Date(entry.last_amended_on).toLocaleDateString(undefined, { year: "numeric", month: "short" })
+    ? new Date(entry.last_amended_on).toLocaleDateString(undefined, {
+        year: "numeric",
+        month: "short",
+      })
     : "—";
 
   return (
@@ -333,11 +342,7 @@ function RadarCard({ entry }: { entry: ForecastEntry }) {
           <div className="h-2 w-full rounded-full border border-[#DEDBD1] bg-[#EEEBE5] overflow-hidden">
             <div
               className={`h-full ${
-                isHigh
-                  ? "bg-[#082738]"
-                  : isMed
-                    ? "bg-[#082738]/65"
-                    : "bg-[#082738]/35"
+                isHigh ? "bg-[#082738]" : isMed ? "bg-[#082738]/65" : "bg-[#082738]/35"
               }`}
               style={{ width: `${pct}%` }}
             />

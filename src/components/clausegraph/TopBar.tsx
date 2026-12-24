@@ -32,9 +32,7 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
     staleTime: 30_000,
   });
 
-  const effectivePlan = BILLING_ENABLED
-    ? (usage?.plan ?? profile?.org?.plan)
-    : "pro";
+  const effectivePlan = BILLING_ENABLED ? (usage?.plan ?? profile?.org?.plan) : "pro";
   const contractCount = contracts?.length ?? 0;
   const orgName = profile?.org?.name ?? "Workspace";
 
@@ -63,7 +61,14 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
     }
     function handleExportDossier() {
       toast.info("Generating Board Compliance Dossier...");
-      generateExecutiveComplianceDossier({ orgName, contractCount });
+      void generateExecutiveComplianceDossier({
+        orgName,
+        contractCount,
+        totalValuation: contracts?.reduce((sum, c) => sum + c.value, 0) ?? 0,
+        frameworkCount: new Set(
+          contracts?.flatMap((c) => c.clauses.flatMap((cl) => cl.linked_regs)) ?? [],
+        ).size,
+      }).catch(() => toast.error("Could not generate the workspace snapshot."));
     }
 
     window.addEventListener("clausegraph:open_shock_modal", handleOpenShock);
@@ -75,7 +80,7 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
       window.removeEventListener("clausegraph:open_redline_modal", handleOpenRedline);
       window.removeEventListener("clausegraph:export_dossier", handleExportDossier);
     };
-  }, [orgName, contractCount]);
+  }, [orgName, contractCount, contracts]);
 
   async function handleSignOut() {
     setMenuOpen(false);
@@ -87,8 +92,11 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
 
   const { isInspectModeActive, toggleInspectMode } = useCopilot();
 
-  const initial =
-    (profile?.full_name?.trim().charAt(0) || profile?.email?.trim().charAt(0) || "?").toUpperCase();
+  const initial = (
+    profile?.full_name?.trim().charAt(0) ||
+    profile?.email?.trim().charAt(0) ||
+    "?"
+  ).toUpperCase();
 
   return (
     <>
@@ -145,7 +153,14 @@ export function TopBar({ onOpenMobileNav }: { onOpenMobileNav?: () => void }) {
             type="button"
             onClick={() => {
               toast.info("Generating Board Compliance Dossier...");
-              generateExecutiveComplianceDossier({ orgName, contractCount });
+              void generateExecutiveComplianceDossier({
+                orgName,
+                contractCount,
+                totalValuation: contracts?.reduce((sum, c) => sum + c.value, 0) ?? 0,
+                frameworkCount: new Set(
+                  contracts?.flatMap((c) => c.clauses.flatMap((cl) => cl.linked_regs)) ?? [],
+                ).size,
+              }).catch(() => toast.error("Could not generate the workspace snapshot."));
             }}
             title="Export Board Compliance Dossier (PDF)"
             className="hidden lg:inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#FDF8EC] px-4 py-2 text-sm font-medium text-[#082738] transition-opacity hover:opacity-85 cursor-pointer"

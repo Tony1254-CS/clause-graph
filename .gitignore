@@ -43,3 +43,15 @@ recordings/
 # Graphify transient caches and machine sidecars
 graphify-out/cache/
 graphify-out/.*
+
+# Runtime environment files must never be committed.
+.env
+.env.*
+!.env.example
+
+# Private runtime snapshots and generated evaluation artifacts
+storage/backups/
+reports/eval/
+
+# Local QA evidence may contain private test snapshots.
+reports/qa-*/

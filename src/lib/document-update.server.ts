@@ -31,22 +31,21 @@ import { PermanentJobError } from "./jobs.server";
 
 export async function listLegalSources(): Promise<LegalSourceRecord[]> {
   return await query<LegalSourceRecord>(
-    `SELECT * FROM public.legal_sources ORDER BY jurisdiction ASC, source_name ASC`
+    `SELECT * FROM public.legal_sources ORDER BY jurisdiction ASC, source_name ASC`,
   );
 }
 
 export async function getLegalSourceById(id: string): Promise<LegalSourceRecord | null> {
-  return await queryOne<LegalSourceRecord>(
-    `SELECT * FROM public.legal_sources WHERE id = $1`,
-    [id]
-  );
+  return await queryOne<LegalSourceRecord>(`SELECT * FROM public.legal_sources WHERE id = $1`, [
+    id,
+  ]);
 }
 
 export async function updateLegalSourceStatus(
   id: string,
   verificationStatus: LegalSourceRecord["verification_status"],
   errorMessage?: string | null,
-  discoveredVersionTag?: string | null
+  discoveredVersionTag?: string | null,
 ): Promise<void> {
   const isSuccess = verificationStatus === "VERIFIED";
   await query(
@@ -58,7 +57,7 @@ export async function updateLegalSourceStatus(
          last_discovered_version = COALESCE($5, last_discovered_version),
          updated_at = NOW()
      WHERE id = $1`,
-    [id, verificationStatus, isSuccess, errorMessage ?? null, discoveredVersionTag ?? null]
+    [id, verificationStatus, isSuccess, errorMessage ?? null, discoveredVersionTag ?? null],
   );
 }
 
@@ -79,7 +78,11 @@ export function computeDocumentHash(content: string, obligations: string[] = [])
  */
 export function computeVersionDiff(
   current: { summary: string; obligations: string[] } | null,
-  candidate: { summary: string; obligations: string[]; amendmentDirection?: "tightened" | "loosened" | "expanded" | "clarified" }
+  candidate: {
+    summary: string;
+    obligations: string[];
+    amendmentDirection?: "tightened" | "loosened" | "expanded" | "clarified";
+  },
 ): VersionDiffSummary {
   if (!current) {
     return {
@@ -119,7 +122,7 @@ export async function ingestCandidateUpdate(
     httpStatus: number;
     rawPayloadSize: number;
     headers?: Record<string, string>;
-  }
+  },
 ): Promise<{ versionId: string; isDuplicate: boolean; status: LegalDocVersionStatus }> {
   // 1. Verify regulation exists
   const activeReg = await queryOne<{
@@ -133,7 +136,7 @@ export async function ingestCandidateUpdate(
 
   if (!activeReg) {
     throw new PermanentJobError(
-      `Cannot attach candidate version: regulation '${candidate.regulationId}' not found in ontology`
+      `Cannot attach candidate version: regulation '${candidate.regulationId}' not found in ontology`,
     );
   }
 
@@ -150,7 +153,10 @@ export async function ingestCandidateUpdate(
   }
 
   // 2. Compute Content Hash
-  const contentHash = computeDocumentHash(candidate.rawContent || candidate.summary, candidate.obligations);
+  const contentHash = computeDocumentHash(
+    candidate.rawContent || candidate.summary,
+    candidate.obligations,
+  );
 
   // 3. Check for existing duplicate version
   const existingVersion = await queryOne<{
@@ -159,7 +165,7 @@ export async function ingestCandidateUpdate(
   }>(
     `SELECT id, status FROM public.legal_document_versions
      WHERE regulation_id = $1 AND content_hash = $2`,
-    [candidate.regulationId, contentHash]
+    [candidate.regulationId, contentHash],
   );
 
   if (existingVersion) {
@@ -178,7 +184,7 @@ export async function ingestCandidateUpdate(
       summary: candidate.summary,
       obligations: candidate.obligations,
       amendmentDirection: candidate.amendmentDirection,
-    }
+    },
   );
 
   // 5. Store as candidate version (DISCOVERED / UNVERIFIED)
@@ -224,16 +230,11 @@ export async function ingestCandidateUpdate(
       candidate.amendmentRelationship || null,
       JSON.stringify(diff),
       JSON.stringify(provenanceEvidence),
-    ]
+    ],
   );
 
   // Update source record tracking
-  await updateLegalSourceStatus(
-    candidate.sourceId,
-    "VERIFIED",
-    null,
-    candidate.versionTag
-  );
+  await updateLegalSourceStatus(candidate.sourceId, "VERIFIED", null, candidate.versionTag);
 
   return {
     versionId: rows[0].id,
@@ -251,7 +252,7 @@ export async function ingestCandidateUpdate(
  */
 export async function listLegalDocVersions(
   regulationId?: string,
-  status?: LegalDocVersionStatus
+  status?: LegalDocVersionStatus,
 ): Promise<LegalDocVersionRecord[]> {
   const where: string[] = [];
   const params: unknown[] = [];
@@ -270,7 +271,7 @@ export async function listLegalDocVersions(
     `SELECT * FROM public.legal_document_versions
      ${whereClause}
      ORDER BY created_at DESC`,
-    params
+    params,
   );
 }
 
@@ -281,13 +282,13 @@ export async function listLegalDocVersions(
 export async function approveDocumentVersion(
   versionId: string,
   reviewerId: string,
-  reviewNotes: string
+  reviewNotes: string,
 ): Promise<{ success: boolean; regulationId: string }> {
   return await transaction(async (client) => {
     // 1. Fetch version record
     const res = await client.query(
       `SELECT * FROM public.legal_document_versions WHERE id = $1::uuid FOR UPDATE`,
-      [versionId]
+      [versionId],
     );
 
     if (res.rows.length === 0) {
@@ -308,7 +309,7 @@ export async function approveDocumentVersion(
       `UPDATE public.legal_document_versions
        SET status = 'SUPERSEDED'::public.version_status
        WHERE regulation_id = $1 AND status = 'VERIFIED'::public.version_status`,
-      [version.regulation_id]
+      [version.regulation_id],
     );
 
     // 3. Mark current version as VERIFIED with review attribution
@@ -319,7 +320,7 @@ export async function approveDocumentVersion(
            reviewed_at = NOW(),
            review_notes = $3
        WHERE id = $1::uuid`,
-      [versionId, reviewerId, reviewNotes]
+      [versionId, reviewerId, reviewNotes],
     );
 
     // 4. Update the active public.regulations row (Atomic promotion)
@@ -329,12 +330,7 @@ export async function approveDocumentVersion(
            summary = $3,
            obligations = $4::jsonb
        WHERE id = $1`,
-      [
-        version.regulation_id,
-        version.title,
-        version.summary,
-        JSON.stringify(version.obligations),
-      ]
+      [version.regulation_id, version.title, version.summary, JSON.stringify(version.obligations)],
     );
 
     // 5. Append amendment record if amendment relationship is recorded
@@ -344,12 +340,7 @@ export async function approveDocumentVersion(
       await client.query(
         `INSERT INTO public.regulation_amendments (regulation_id, amended_on, summary, direction)
          VALUES ($1, COALESCE($2, CURRENT_DATE), $3, $4)`,
-        [
-          version.regulation_id,
-          version.effective_date,
-          version.amendment_relationship,
-          direction,
-        ]
+        [version.regulation_id, version.effective_date, version.amendment_relationship, direction],
       );
     }
 
@@ -363,7 +354,7 @@ export async function approveDocumentVersion(
 export async function rejectDocumentVersion(
   versionId: string,
   reviewerId: string,
-  rejectionReason: string
+  rejectionReason: string,
 ): Promise<void> {
   if (!rejectionReason || rejectionReason.trim().length < 5) {
     throw new Error("A substantive rejection reason (at least 5 characters) is required");
@@ -376,7 +367,7 @@ export async function rejectDocumentVersion(
          reviewed_at = NOW(),
          review_notes = $3
      WHERE id = $1::uuid`,
-    [versionId, reviewerId, rejectionReason]
+    [versionId, reviewerId, rejectionReason],
   );
 }
 
@@ -405,7 +396,7 @@ export async function executeLegalSourceCheck(
     candidate?: DiscoveredCandidateUpdate;
     simulateOutage?: boolean;
     simulateRateLimit?: boolean;
-  }
+  },
 ): Promise<SourceCheckResult> {
   const source = await getLegalSourceById(sourceId);
   if (!source) {
@@ -414,7 +405,11 @@ export async function executeLegalSourceCheck(
 
   // Handle simulated or real outages
   if (mockPayload?.simulateOutage) {
-    await updateLegalSourceStatus(sourceId, "OFFLINE", "Simulated authoritative endpoint 503 Service Unavailable");
+    await updateLegalSourceStatus(
+      sourceId,
+      "OFFLINE",
+      "Simulated authoritative endpoint 503 Service Unavailable",
+    );
     return {
       sourceId,
       sourceName: source.source_name,
@@ -423,12 +418,17 @@ export async function executeLegalSourceCheck(
       documentsChecked: 0,
       candidatesDiscovered: 0,
       duplicatesSkipped: 0,
-      errorMessage: "Authoritative server returned 503 (Source marked OFFLINE; existing legal corpus untouched)",
+      errorMessage:
+        "Authoritative server returned 503 (Source marked OFFLINE; existing legal corpus untouched)",
     };
   }
 
   if (mockPayload?.simulateRateLimit) {
-    await updateLegalSourceStatus(sourceId, "RATE_LIMITED", "HTTP 429 Too Many Requests from official registry");
+    await updateLegalSourceStatus(
+      sourceId,
+      "RATE_LIMITED",
+      "HTTP 429 Too Many Requests from official registry",
+    );
     return {
       sourceId,
       sourceName: source.source_name,
@@ -437,7 +437,8 @@ export async function executeLegalSourceCheck(
       documentsChecked: 0,
       candidatesDiscovered: 0,
       duplicatesSkipped: 0,
-      errorMessage: "HTTP 429 Rate Limit exceeded on official gazette endpoint (Backing off safely)",
+      errorMessage:
+        "HTTP 429 Rate Limit exceeded on official gazette endpoint (Backing off safely)",
     };
   }
 
@@ -446,7 +447,9 @@ export async function executeLegalSourceCheck(
     const ingestRes = await ingestCandidateUpdate(mockPayload.candidate, {
       sourceUrl: source.official_url,
       httpStatus: 200,
-      rawPayloadSize: Buffer.byteLength(mockPayload.candidate.rawContent || mockPayload.candidate.summary),
+      rawPayloadSize: Buffer.byteLength(
+        mockPayload.candidate.rawContent || mockPayload.candidate.summary,
+      ),
     });
 
     return {
@@ -477,7 +480,7 @@ export async function executeLegalSourceCheck(
       await updateLegalSourceStatus(
         sourceId,
         statusCategory,
-        `HTTP check responded with status: ${status || "Connection timed out"}`
+        `HTTP check responded with status: ${status || "Connection timed out"}`,
       );
       return {
         sourceId,
@@ -538,7 +541,7 @@ function ensureBackupDir(): string {
 export async function createSystemBackup(
   orgId: string,
   backupType: "MANUAL" | "SCHEDULED" = "MANUAL",
-  createdBy?: string | null
+  createdBy?: string | null,
 ): Promise<SystemBackupRecord> {
   const dir = ensureBackupDir();
   const timestamp = new Date().toISOString().replace(/[:.]/g, "-");
@@ -548,12 +551,15 @@ export async function createSystemBackup(
   // 1. Fetch tables
   const regulations = await query(`SELECT * FROM public.regulations ORDER BY id ASC`);
   const amendments = await query(`SELECT * FROM public.regulation_amendments ORDER BY id ASC`);
-  const contracts = await query(`SELECT * FROM public.contracts WHERE org_id = $1 ORDER BY id ASC`, [orgId]);
+  const contracts = await query(
+    `SELECT * FROM public.contracts WHERE org_id = $1 ORDER BY id ASC`,
+    [orgId],
+  );
   const clauses = await query(
     `SELECT cl.* FROM public.clauses cl
      JOIN public.contracts c ON cl.contract_id = c.id
      WHERE c.org_id = $1 ORDER BY cl.id ASC`,
-    [orgId]
+    [orgId],
   );
   const sources = await query(`SELECT * FROM public.legal_sources ORDER BY id ASC`);
   const versions = await query(`SELECT * FROM public.legal_document_versions ORDER BY id ASC`);
@@ -624,7 +630,7 @@ export async function createSystemBackup(
       overallSha256,
       fileSizeBytes,
       createdBy ?? null,
-    ]
+    ],
   );
 
   return rows[0];
@@ -635,13 +641,11 @@ export async function createSystemBackup(
  * Re-validates the backup file against its SHA-256 manifest and performs
  * an in-memory or rollback test verification to prove recoverability WITHOUT corrupting production rows.
  */
-export async function runIsolatedRestoreTest(
-  backupId: string
-): Promise<RestoreVerificationResult> {
+export async function runIsolatedRestoreTest(backupId: string): Promise<RestoreVerificationResult> {
   const start = Date.now();
   const backup = await queryOne<SystemBackupRecord>(
     `SELECT * FROM public.system_backups WHERE id = $1::uuid`,
-    [backupId]
+    [backupId],
   );
 
   if (!backup) {
@@ -656,7 +660,7 @@ export async function runIsolatedRestoreTest(
            restore_test_status = 'FAILED',
            restore_test_log = $2
        WHERE id = $1::uuid`,
-      [backupId, errorMsg]
+      [backupId, errorMsg],
     );
     return {
       ok: false,
@@ -681,7 +685,7 @@ export async function runIsolatedRestoreTest(
            restore_test_status = 'FAILED',
            restore_test_log = $2
        WHERE id = $1::uuid`,
-      [backupId, errorMsg]
+      [backupId, errorMsg],
     );
     return {
       ok: false,
@@ -712,11 +716,56 @@ export async function runIsolatedRestoreTest(
   }
 
   const manifest = parsed.manifest;
-  const regHash = crypto.createHash("sha256").update(JSON.stringify(parsed.data.regulations)).digest("hex");
-  const amHash = crypto.createHash("sha256").update(JSON.stringify(parsed.data.amendments)).digest("hex");
-
-  if (regHash !== manifest.checksums.regulations || amHash !== manifest.checksums.amendments) {
-    const errorMsg = "Internal table checksum validation failed in manifest.";
+  const tables = {
+    regulations: "regulations",
+    amendments: "regulation_amendments",
+    contracts: "contracts",
+    clauses: "clauses",
+    sources: "legal_sources",
+    versions: "legal_document_versions",
+  } as const;
+  const snapshot = parsed.data as Record<string, unknown[]>;
+  try {
+    for (const key of Object.keys(tables) as Array<keyof typeof tables>) {
+      if (!Array.isArray(snapshot[key])) throw new Error(`Snapshot table missing: ${key}`);
+      const digest = crypto
+        .createHash("sha256")
+        .update(JSON.stringify(snapshot[key]))
+        .digest("hex");
+      if (digest !== manifest.checksums[key] || snapshot[key].length !== manifest.recordCounts[key])
+        throw new Error(`Snapshot checksum/count mismatch: ${key}`);
+    }
+    await transaction(async (client) => {
+      for (const [key, table] of Object.entries(tables)) {
+        const target = `cg_restore_${key}`;
+        await client.query(
+          `CREATE TEMP TABLE ${target} (LIKE public.${table} INCLUDING DEFAULTS) ON COMMIT DROP`,
+        );
+        await client.query(
+          `INSERT INTO pg_temp.${target} SELECT * FROM jsonb_populate_recordset(NULL::pg_temp.${target}, $1::jsonb)`,
+          [JSON.stringify(snapshot[key])],
+        );
+        const count = await client.query<{ total: string; unique_ids: string }>(
+          `SELECT COUNT(*)::text AS total, COUNT(DISTINCT id)::text AS unique_ids FROM pg_temp.${target}`,
+        );
+        if (
+          Number(count.rows[0].total) !== snapshot[key].length ||
+          count.rows[0].total !== count.rows[0].unique_ids
+        )
+          throw new Error(`Restored row count/identity mismatch: ${key}`);
+      }
+      const orphaned = await client.query<{ count: string }>(
+        `SELECT COUNT(*)::text AS count FROM pg_temp.cg_restore_clauses c LEFT JOIN pg_temp.cg_restore_contracts p ON p.id=c.contract_id WHERE p.id IS NULL`,
+      );
+      if (Number(orphaned.rows[0].count))
+        throw new Error("Restored clauses reference missing contracts.");
+    });
+  } catch (err) {
+    const message = err instanceof Error ? err.message : "Snapshot restore failed";
+    await query(
+      "UPDATE public.system_backups SET restore_tested_at=now(), restore_test_status='FAILED', restore_test_log=$2 WHERE id=$1",
+      [backupId, message],
+    );
     return {
       ok: false,
       backupId,
@@ -724,21 +773,11 @@ export async function runIsolatedRestoreTest(
       checksumMatches: false,
       recordsVerified: { regulations: 0, amendments: 0, contracts: 0, clauses: 0 },
       latencyMs: Date.now() - start,
-      error: errorMsg,
+      error: message,
     };
   }
 
-  // 3. Perform Transactional Rollback Simulation (Proof of restore without data corruption)
-  await transaction(async (client) => {
-    // Isolated verification query inside a rolled-back transaction
-    await client.query("SELECT COUNT(*) FROM public.regulations");
-    // Throw error or deliberately roll back to guarantee active DB remains untouched
-    await client.query("ROLLBACK");
-  }).catch(() => {
-    // Expected rollback handling
-  });
-
-  const logMessage = `Restore test verified successfully in isolated sandbox environment at ${new Date().toISOString()}. Verified: ${manifest.recordCounts.regulations} regulations, ${manifest.recordCounts.amendments} amendments, ${manifest.recordCounts.contracts} contracts, ${manifest.recordCounts.clauses} clauses. SHA-256 integrity: VALID.`;
+  const logMessage = `Data snapshot rows restored and verified in isolated temporary tables at ${new Date().toISOString()}. Verified: ${manifest.recordCounts.regulations} regulations, ${manifest.recordCounts.amendments} amendments, ${manifest.recordCounts.contracts} contracts, ${manifest.recordCounts.clauses} clauses. All six table checksums and row counts verified. Authentication, permissions, and external storage are not included.`;
 
   await query(
     `UPDATE public.system_backups
@@ -747,7 +786,7 @@ export async function runIsolatedRestoreTest(
          restore_test_log = $2,
          status = 'RESTORE_VERIFIED'::public.backup_status
      WHERE id = $1::uuid`,
-    [backupId, logMessage]
+    [backupId, logMessage],
   );
 
   return {
@@ -773,6 +812,6 @@ export async function listSystemBackups(orgId: string): Promise<SystemBackupReco
     `SELECT * FROM public.system_backups
      WHERE org_id = $1::uuid
      ORDER BY created_at DESC`,
-    [orgId]
+    [orgId],
   );
 }

@@ -8,7 +8,7 @@ services:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
       - postgres_data:/var/lib/postgresql/data
@@ -30,12 +30,36 @@ services:
       - NODE_ENV=production
       - PORT=3000
       - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/clausegraph
-      - JWT_SECRET=${JWT_SECRET:-clausegraph-super-production-jwt-secret-key-2026!}
-      - OPENAI_API_KEY=${OPENAI_API_KEY}
-      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - JWT_SECRET=${JWT_SECRET:?Set a unique random JWT_SECRET of at least 32 characters}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - LEGAL_DATA_ADMIN_USER_IDS=${LEGAL_DATA_ADMIN_USER_IDS:-}
+      - LEGAL_DATA_ADMIN_ORG_ID=${LEGAL_DATA_ADMIN_ORG_ID:-}
+    volumes:
+      - backup_data:/app/storage/backups
+    command: ["sh", "-c", "npm run db:migrate && npm run preview -- --host 0.0.0.0 --port 3000"]
     depends_on:
       postgres:
         condition: service_healthy
 
+  worker:
+    build: .
+    restart: unless-stopped
+    command: ["sh", "-c", "npm run db:migrate && npm run worker"]
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/clausegraph
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - backup_data:/app/storage/backups
+
 volumes:
+  backup_data:
   postgres_data:

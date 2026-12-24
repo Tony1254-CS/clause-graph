@@ -2,17 +2,17 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useSuspenseQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { 
-  UserMinus, 
-  Mail, 
-  ShieldCheck, 
-  Users, 
-  UserPlus, 
-  CheckCircle2, 
+import {
+  UserMinus,
+  Mail,
+  ShieldCheck,
+  Users,
+  UserPlus,
+  CheckCircle2,
   AlertCircle,
   Shield,
   Clock,
-  Sparkles
+  Sparkles,
 } from "lucide-react";
 import { AppShell } from "@/components/clausegraph/AppShell";
 import { teamMembersQuery, myRoleQuery, profileQuery } from "@/data/queries";
@@ -24,9 +24,15 @@ export const Route = createFileRoute("/_authenticated/settings/team")({
   head: () => ({
     meta: [
       { title: "Team & Access Governance — ClauseGraph" },
-      { name: "description", content: "Manage teammates, roles, and administrative seats for your organization." },
+      {
+        name: "description",
+        content: "Manage teammates, roles, and administrative seats for your organization.",
+      },
       { property: "og:title", content: "Team & Access Governance — ClauseGraph" },
-      { property: "og:description", content: "Manage teammates, roles, and administrative seats for your organization." },
+      {
+        property: "og:description",
+        content: "Manage teammates, roles, and administrative seats for your organization.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -62,6 +68,7 @@ function TeamPage() {
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [invitationLink, setInvitationLink] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
 
   const qc = useQueryClient();
@@ -70,12 +77,15 @@ function TeamPage() {
 
   const inviteMut = useMutation({
     mutationFn: () => invite({ data: { email, fullName } }),
-    onSuccess: () => {
+    onSuccess: (result) => {
+      setInvitationLink(`${window.location.origin}/invite?token=${result.token}`);
       setEmail("");
       setFullName("");
       setError(null);
-      setNotice("Invitation dispatched successfully.");
-      setTimeout(() => setNotice(null), 4000);
+      setNotice(
+        "Invitation link created. Share it privately with the intended recipient. No email was sent.",
+      );
+
       qc.invalidateQueries({ queryKey: ["team-members"] });
     },
     onError: (err) => {
@@ -98,6 +108,31 @@ function TeamPage() {
 
   return (
     <AppShell>
+      {invitationLink && (
+        <div className="coastal-card mb-6 p-6">
+          <label className="block text-sm font-medium">
+            Private invitation link (expires in 7 days)
+            <input
+              readOnly
+              value={invitationLink}
+              className="coastal-input mt-2 w-full"
+              onFocus={(e) => e.target.select()}
+            />
+          </label>
+          <button
+            type="button"
+            className="coastal-pill-outline mt-3"
+            onClick={() =>
+              navigator.clipboard
+                .writeText(invitationLink)
+                .then(() => setNotice("Invitation link copied."))
+                .catch(() => setNotice("Select and copy the invitation link above."))
+            }
+          >
+            Copy invitation link
+          </button>
+        </div>
+      )}
       <div className="w-full max-w-[1160px] mx-auto space-y-6 pb-16">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#DEDBD1]">
@@ -121,15 +156,11 @@ function TeamPage() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="coastal-card p-5">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-medium text-[#082738]/70">
-                Active teammates
-              </span>
+              <span className="text-[12px] font-medium text-[#082738]/70">Active teammates</span>
               <Users className="h-4 w-4 text-[#082738]/70" />
             </div>
             <div className="mt-2.5 flex items-baseline justify-between gap-2">
-              <span className="stat-number text-[28px] text-[#082738]">
-                {members.length}
-              </span>
+              <span className="stat-number text-[28px] text-[#082738]">{members.length}</span>
               <span className="text-[11px] font-mono font-medium text-[#082738] border border-[#DEDBD1] bg-[#C7E3DE] px-2.5 py-0.5 rounded-full">
                 Early Access Unlimited
               </span>
@@ -138,15 +169,11 @@ function TeamPage() {
 
           <div className="coastal-card p-5">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-medium text-[#082738]/70">
-                Organization admins
-              </span>
+              <span className="text-[12px] font-medium text-[#082738]/70">Organization admins</span>
               <ShieldCheck className="h-4 w-4 text-[#082738]/70" />
             </div>
             <div className="mt-2.5 flex items-baseline justify-between gap-2">
-              <span className="stat-number text-[28px] text-[#082738]">
-                {adminCount}
-              </span>
+              <span className="stat-number text-[28px] text-[#082738]">{adminCount}</span>
               <span className="text-[11px] font-mono text-[#082738]/65">
                 Full Write &amp; Billing
               </span>
@@ -155,15 +182,11 @@ function TeamPage() {
 
           <div className="coastal-card p-5">
             <div className="flex items-center justify-between">
-              <span className="text-[12px] font-medium text-[#082738]/70">
-                Standard analysts
-              </span>
+              <span className="text-[12px] font-medium text-[#082738]/70">Standard analysts</span>
               <Shield className="h-4 w-4 text-[#082738]/70" />
             </div>
             <div className="mt-2.5 flex items-baseline justify-between gap-2">
-              <span className="stat-number text-[28px] text-[#082738]">
-                {standardCount}
-              </span>
+              <span className="stat-number text-[28px] text-[#082738]">{standardCount}</span>
               <span className="text-[11px] font-mono font-medium text-[#082738] border border-[#DEDBD1] bg-[#C4E0EB] px-2.5 py-0.5 rounded-full">
                 Simulate &amp; Review
               </span>
@@ -180,21 +203,17 @@ function TeamPage() {
                   <UserPlus className="h-4 w-4" />
                 </div>
                 <div>
-                  <h3 className="font-editorial text-[20px] text-[#082738]">
-                    Invite new teammate
-                  </h3>
+                  <h3 className="font-editorial text-[20px] text-[#082738]">Invite new teammate</h3>
                 </div>
               </div>
               <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-[#082738] border border-[#DEDBD1] bg-[#FDF8EC] px-3 py-1 rounded-full">
-                <Sparkles className="h-3 w-3 text-[#082738]" /> Zero-friction onboarding
+                <Sparkles className="h-3 w-3 text-[#082738]" /> Recipient acceptance required
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-[1.2fr_1fr_auto] gap-3 items-end pt-2">
               <label className="block space-y-1.5">
-                <span className="text-[12px] font-medium text-[#082738]">
-                  Work email address *
-                </span>
+                <span className="text-[12px] font-medium text-[#082738]">Work email address *</span>
                 <div className="relative">
                   <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-[#082738]/55" />
                   <input
@@ -208,9 +227,7 @@ function TeamPage() {
               </label>
 
               <label className="block space-y-1.5">
-                <span className="text-[12px] font-medium text-[#082738]">
-                  Full name (optional)
-                </span>
+                <span className="text-[12px] font-medium text-[#082738]">Full name (optional)</span>
                 <input
                   type="text"
                   value={fullName}
@@ -227,7 +244,7 @@ function TeamPage() {
                 className="coastal-pill-btn min-h-[44px] px-5 text-[13px] font-medium inline-flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 <Mail className="h-3.5 w-3.5" />
-                {inviteMut.isPending ? "Sending Invite..." : "Send Invitation"}
+                {inviteMut.isPending ? "Sending Invite..." : "Create invitation link"}
               </button>
             </div>
 
@@ -332,4 +349,3 @@ function TeamPage() {
     </AppShell>
   );
 }
-

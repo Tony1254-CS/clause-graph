@@ -25,7 +25,10 @@ export async function getPublicDocsSnapshot(): Promise<DocsLiveSnapshot> {
   const dailySimulations = buildLastSevenUtcDays();
 
   const hasOpenAi = Boolean(
-    process.env.OPENAI_API_KEY?.trim() || process.env.LOVABLE_API_KEY?.trim(),
+    process.env.OPENAI_API_KEY?.trim() ||
+    process.env.GEMINI_API_KEY?.trim() ||
+    process.env.GROQ_API_KEY?.trim() ||
+    process.env.LOVABLE_API_KEY?.trim(),
   );
   const hasGroq = Boolean(process.env.GROQ_API_KEY?.trim());
 
